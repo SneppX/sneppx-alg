@@ -7,6 +7,9 @@ from SneppX_ALG.interface_bindings.mx_formats import (
     quantize_mx,
     dequantize_mx,
     mx_error,
+    _decode_elements,
+    _encode_elements,
+    _max_element,
 )
 
 RNG = np.random.default_rng(7)
@@ -62,6 +65,98 @@ def test_mxfp8_high_accuracy():
     recon = dequantize_mx(packed, scales, w.shape, format=MXFormat.MXFP8_E4M3)
     assert mx_error(w, recon, metric="snr") > 28.0
     print("  test_mxfp8_high_accuracy PASS")
+
+
+def test_mxfp8_e4m3fn_known_encodings():
+    spec = MX_FORMATS[MXFormat.MXFP8_E4M3]
+    values = np.array(
+        [
+            0.0,
+            -0.0,
+            1.0,
+            -1.0,
+            448.0,
+            480.0,
+            np.inf,
+            -np.inf,
+            np.nan,
+            2.0**-9,
+            2.0**-10,
+        ],
+        dtype=np.float32,
+    )
+    encoded = _encode_elements(values, spec)
+    expected = np.array(
+        [0x00, 0x80, 0x38, 0xB8, 0x7E, 0x7E, 0x7E, 0xFE, 0x7F, 0x01, 0x00],
+        dtype=np.uint8,
+    )
+    assert np.array_equal(encoded, expected)
+    decoded = _decode_elements(encoded, spec)
+    assert decoded[4] == 448.0
+    assert decoded[5] == 448.0
+    assert decoded[6] == 448.0
+    assert decoded[7] == -448.0
+    assert np.isnan(decoded[8])
+    assert decoded[9] == 2.0**-9
+    assert _max_element(spec) == 448.0
+    print("  test_mxfp8_e4m3fn_known_encodings PASS")
+
+
+def test_mxfp8_e5m2_known_encodings():
+    spec = MX_FORMATS[MXFormat.MXFP8_E5M2]
+    values = np.array(
+        [
+            0.0,
+            -0.0,
+            1.0,
+            -1.0,
+            57344.0,
+            70000.0,
+            np.inf,
+            -np.inf,
+            np.nan,
+            2.0**-16,
+            2.0**-17,
+        ],
+        dtype=np.float32,
+    )
+    encoded = _encode_elements(values, spec)
+    expected = np.array(
+        [0x00, 0x80, 0x3C, 0xBC, 0x7B, 0x7C, 0x7C, 0xFC, 0x7E, 0x01, 0x00],
+        dtype=np.uint8,
+    )
+    assert np.array_equal(encoded, expected)
+    decoded = _decode_elements(encoded, spec)
+    assert decoded[4] == 57344.0
+    assert np.isposinf(decoded[5])
+    assert np.isposinf(decoded[6])
+    assert np.isneginf(decoded[7])
+    assert np.isnan(decoded[8])
+    assert decoded[9] == 2.0**-16
+    assert _max_element(spec) == 57344.0
+    print("  test_mxfp8_e5m2_known_encodings PASS")
+
+
+def test_mxfp8_nonfinite_values_do_not_break_block_scaling():
+    values = np.zeros(32, dtype=np.float32)
+    values[0] = 1.0
+    values[1] = np.inf
+    values[2] = np.nan
+
+    packed_e4, scales_e4 = quantize_mx(values, format=MXFormat.MXFP8_E4M3)
+    reconstructed_e4 = dequantize_mx(
+        packed_e4, scales_e4, values.shape, format=MXFormat.MXFP8_E4M3
+    )
+    assert np.isfinite(reconstructed_e4[1])
+    assert np.isnan(reconstructed_e4[2])
+
+    packed_e5, scales_e5 = quantize_mx(values, format=MXFormat.MXFP8_E5M2)
+    reconstructed_e5 = dequantize_mx(
+        packed_e5, scales_e5, values.shape, format=MXFormat.MXFP8_E5M2
+    )
+    assert np.isposinf(reconstructed_e5[1])
+    assert np.isnan(reconstructed_e5[2])
+    print("  test_mxfp8_nonfinite_values_do_not_break_block_scaling PASS")
 
 
 def test_block_boundaries():
@@ -129,6 +224,9 @@ if __name__ == "__main__":
     test_roundtrip_all_formats()
     test_small_magnitude_subnormals()
     test_mxfp8_high_accuracy()
+    test_mxfp8_e4m3fn_known_encodings()
+    test_mxfp8_e5m2_known_encodings()
+    test_mxfp8_nonfinite_values_do_not_break_block_scaling()
     test_block_boundaries()
     test_2d_shape_preserved()
     test_per_tensor_nvfp4()
