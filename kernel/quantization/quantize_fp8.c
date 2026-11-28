@@ -18,7 +18,7 @@ static unsigned int round_to_even_nonnegative(float value)
 {
     float integral = floorf(value);
     float fraction = value - integral;
-    unsigned int rounded = (unsigned int)integral;
+    unsigned int rounded = (unsigned int) integral;
     if (fraction > 0.5f || (fraction == 0.5f && (rounded & 1U) != 0U))
         ++rounded;
     return rounded;
@@ -29,11 +29,11 @@ uint8_t SNEPPX_float_to_fp8_e4m3(float value)
 {
     uint8_t sign = signbit(value) ? 0x80U : 0U;
     if (isnan(value))
-        return (uint8_t)(sign | 0x7FU);
+        return (uint8_t) (sign | 0x7FU);
 
     float magnitude = fabsf(value);
     if (isinf(value) || magnitude >= 448.0f)
-        return (uint8_t)(sign | 0x7EU);
+        return (uint8_t) (sign | 0x7EU);
     if (magnitude == 0.0f)
         return sign;
 
@@ -43,15 +43,14 @@ uint8_t SNEPPX_float_to_fp8_e4m3(float value)
         if (mantissa == 0U)
             return sign;
         if (mantissa >= 8U)
-            return (uint8_t)(sign | 0x08U);
-        return (uint8_t)(sign | mantissa);
+            return (uint8_t) (sign | 0x08U);
+        return (uint8_t) (sign | mantissa);
     }
 
     int exponent;
     float fraction = frexpf(magnitude, &exponent);
     int unbiased_exponent = exponent - 1;
-    unsigned int mantissa =
-        round_to_even_nonnegative((fraction * 2.0f - 1.0f) * 8.0f);
+    unsigned int mantissa = round_to_even_nonnegative((fraction * 2.0f - 1.0f) * 8.0f);
     if (mantissa == 8U)
     {
         mantissa = 0U;
@@ -60,8 +59,8 @@ uint8_t SNEPPX_float_to_fp8_e4m3(float value)
 
     int exponent_field = unbiased_exponent + 7;
     if (exponent_field > 15 || (exponent_field == 15 && mantissa > 6U))
-        return (uint8_t)(sign | 0x7EU);
-    return (uint8_t)(sign | ((unsigned int)exponent_field << 3) | mantissa);
+        return (uint8_t) (sign | 0x7EU);
+    return (uint8_t) (sign | ((unsigned int) exponent_field << 3) | mantissa);
 }
 
 float SNEPPX_fp8_e4m3_to_float(uint8_t fp8)
@@ -75,9 +74,9 @@ float SNEPPX_fp8_e4m3_to_float(uint8_t fp8)
 
     float magnitude;
     if (exponent == 0U)
-        magnitude = ldexpf((float)mantissa, -9);
+        magnitude = ldexpf((float) mantissa, -9);
     else
-        magnitude = ldexpf(1.0f + (float)mantissa / 8.0f, (int)exponent - 7);
+        magnitude = ldexpf(1.0f + (float) mantissa / 8.0f, (int) exponent - 7);
     return sign ? -magnitude : magnitude;
 }
 
@@ -104,9 +103,9 @@ uint8_t SNEPPX_float_to_fp8_e5m2(float value)
 {
     uint8_t sign = signbit(value) ? 0x80U : 0U;
     if (isnan(value))
-        return (uint8_t)(sign | 0x7EU);
+        return (uint8_t) (sign | 0x7EU);
     if (isinf(value))
-        return (uint8_t)(sign | 0x7CU);
+        return (uint8_t) (sign | 0x7CU);
 
     float magnitude = fabsf(value);
     if (magnitude == 0.0f)
@@ -118,15 +117,14 @@ uint8_t SNEPPX_float_to_fp8_e5m2(float value)
         if (mantissa == 0U)
             return sign;
         if (mantissa >= 4U)
-            return (uint8_t)(sign | 0x04U);
-        return (uint8_t)(sign | mantissa);
+            return (uint8_t) (sign | 0x04U);
+        return (uint8_t) (sign | mantissa);
     }
 
     int exponent;
     float fraction = frexpf(magnitude, &exponent);
     int unbiased_exponent = exponent - 1;
-    unsigned int mantissa =
-        round_to_even_nonnegative((fraction * 2.0f - 1.0f) * 4.0f);
+    unsigned int mantissa = round_to_even_nonnegative((fraction * 2.0f - 1.0f) * 4.0f);
     if (mantissa == 4U)
     {
         mantissa = 0U;
@@ -135,8 +133,8 @@ uint8_t SNEPPX_float_to_fp8_e5m2(float value)
 
     int exponent_field = unbiased_exponent + 15;
     if (exponent_field >= 31)
-        return (uint8_t)(sign | 0x7CU);
-    return (uint8_t)(sign | ((unsigned int)exponent_field << 2) | mantissa);
+        return (uint8_t) (sign | 0x7CU);
+    return (uint8_t) (sign | ((unsigned int) exponent_field << 2) | mantissa);
 }
 
 float SNEPPX_fp8_e5m2_to_float(uint8_t fp8)
@@ -154,9 +152,9 @@ float SNEPPX_fp8_e5m2_to_float(uint8_t fp8)
 
     float magnitude;
     if (exponent == 0U)
-        magnitude = ldexpf((float)mantissa, -16);
+        magnitude = ldexpf((float) mantissa, -16);
     else
-        magnitude = ldexpf(1.0f + (float)mantissa / 4.0f, (int)exponent - 15);
+        magnitude = ldexpf(1.0f + (float) mantissa / 4.0f, (int) exponent - 15);
     return sign ? -magnitude : magnitude;
 }
 

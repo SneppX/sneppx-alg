@@ -161,20 +161,19 @@ static int test_fp8_subnormal_values(void)
 {
     for (uint8_t mantissa = 1; mantissa <= 7; ++mantissa)
     {
-        float expected = ldexpf((float)mantissa, -9);
+        float expected = ldexpf((float) mantissa, -9);
         assert(SNEPPX_fp8_e4m3_to_float(mantissa) == expected);
-        assert(SNEPPX_fp8_e4m3_to_float((uint8_t)(0x80U | mantissa)) == -expected);
+        assert(SNEPPX_fp8_e4m3_to_float((uint8_t) (0x80U | mantissa)) == -expected);
     }
     for (uint8_t mantissa = 1; mantissa <= 3; ++mantissa)
     {
-        float expected = ldexpf((float)mantissa, -16);
+        float expected = ldexpf((float) mantissa, -16);
         assert(SNEPPX_fp8_e5m2_to_float(mantissa) == expected);
-        assert(SNEPPX_fp8_e5m2_to_float((uint8_t)(0x80U | mantissa)) == -expected);
+        assert(SNEPPX_fp8_e5m2_to_float((uint8_t) (0x80U | mantissa)) == -expected);
     }
     printf("  FP8 subnormal decoding PASS\n");
     return 0;
 }
-
 
 static int test_awq_quantize(void)
 {

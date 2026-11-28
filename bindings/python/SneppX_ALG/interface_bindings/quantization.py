@@ -246,7 +246,6 @@ def _fp8_e5m2_to_float(fp8: int) -> float:
     return -magnitude if sign else magnitude
 
 
-
 def quantize_fp8_e4m3(tensor: Tensor) -> Tensor:
     """Quantize tensor to FP8 E4M3 format."""
     vec = tensor.data.flatten()

@@ -239,7 +239,6 @@ def test_fp8_subnormals_and_all_codes_decode_without_overflow():
             assert decoded == (-expected if sign else expected)
 
 
-
 def test_awq_scale():
     w = Tensor.randn((4, 32))
     act_scales = Tensor(np.random.rand(32).astype(np.float32))
