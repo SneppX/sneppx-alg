@@ -116,40 +116,62 @@ static int test_int4_roundtrip(void)
 static int test_fp8_e4m3_encdec(void)
 {
     float test_vals[] = {0.0f, 1.0f, -1.0f, 2.5f, 127.0f, -64.0f, 0.125f};
-    for (int i = 0; i < 7; i++)
+    for (size_t i = 0; i < sizeof(test_vals) / sizeof(test_vals[0]); ++i)
     {
         uint8_t fp8 = SNEPPX_float_to_fp8_e4m3(test_vals[i]);
         float dec = SNEPPX_fp8_e4m3_to_float(fp8);
-        printf("  E4M3: %.4f -> 0x%02X -> %.4f\n", test_vals[i], fp8, dec);
+        printf("  E4M3FN: %.4f -> 0x%02X -> %.4f\n", test_vals[i], fp8, dec);
     }
+    assert(SNEPPX_float_to_fp8_e4m3(1.0f) == 0x38U);
+    assert(SNEPPX_float_to_fp8_e4m3(-1.0f) == 0xB8U);
+    assert(SNEPPX_float_to_fp8_e4m3(448.0f) == 0x7EU);
+    assert(SNEPPX_float_to_fp8_e4m3(INFINITY) == 0x7EU);
+    assert(SNEPPX_float_to_fp8_e4m3(-INFINITY) == 0xFEU);
+    assert(SNEPPX_float_to_fp8_e4m3(ldexpf(1.0f, -9)) == 0x01U);
+    assert(SNEPPX_float_to_fp8_e4m3(ldexpf(1.0f, -10)) == 0x00U);
+    assert(SNEPPX_float_to_fp8_e4m3(1.0625f) == 0x38U);
+    assert(SNEPPX_float_to_fp8_e4m3(1.1875f) == 0x3AU);
+    assert(SNEPPX_fp8_e4m3_to_float(0x78U) == 256.0f);
+    assert(SNEPPX_fp8_e4m3_to_float(0x7EU) == 448.0f);
+    assert(isnan(SNEPPX_fp8_e4m3_to_float(0x7FU)));
     return 0;
 }
 
 static int test_fp8_e5m2_encdec(void)
 {
     float test_vals[] = {0.0f, 1.0f, -1.0f, 256.0f, -128.0f, 0.25f};
-    for (int i = 0; i < 6; i++)
+    for (size_t i = 0; i < sizeof(test_vals) / sizeof(test_vals[0]); ++i)
     {
         uint8_t fp8 = SNEPPX_float_to_fp8_e5m2(test_vals[i]);
         float dec = SNEPPX_fp8_e5m2_to_float(fp8);
         printf("  E5M2: %.4f -> 0x%02X -> %.4f\n", test_vals[i], fp8, dec);
     }
+    assert(SNEPPX_float_to_fp8_e5m2(57344.0f) == 0x7BU);
+    assert(SNEPPX_float_to_fp8_e5m2(INFINITY) == 0x7CU);
+    assert(SNEPPX_float_to_fp8_e5m2(NAN) == 0x7EU);
+    assert(SNEPPX_float_to_fp8_e5m2(ldexpf(1.0f, -16)) == 0x01U);
+    assert(SNEPPX_float_to_fp8_e5m2(ldexpf(1.0f, -17)) == 0x00U);
+    assert(SNEPPX_fp8_e5m2_to_float(0x7BU) == 57344.0f);
+    assert(isinf(SNEPPX_fp8_e5m2_to_float(0x7CU)));
+    assert(isnan(SNEPPX_fp8_e5m2_to_float(0x7EU)));
     return 0;
 }
 
-static int test_fp8_subnormal_flush_to_signed_zero(void)
+static int test_fp8_subnormal_values(void)
 {
     for (uint8_t mantissa = 1; mantissa <= 7; ++mantissa)
     {
-        assert(SNEPPX_fp8_e4m3_to_float(mantissa) == 0.0f);
-        assert(signbit(SNEPPX_fp8_e4m3_to_float((uint8_t) (0x80 | mantissa))));
+        float expected = ldexpf((float) mantissa, -9);
+        assert(SNEPPX_fp8_e4m3_to_float(mantissa) == expected);
+        assert(SNEPPX_fp8_e4m3_to_float((uint8_t) (0x80U | mantissa)) == -expected);
     }
     for (uint8_t mantissa = 1; mantissa <= 3; ++mantissa)
     {
-        assert(SNEPPX_fp8_e5m2_to_float(mantissa) == 0.0f);
-        assert(signbit(SNEPPX_fp8_e5m2_to_float((uint8_t) (0x80 | mantissa))));
+        float expected = ldexpf((float) mantissa, -16);
+        assert(SNEPPX_fp8_e5m2_to_float(mantissa) == expected);
+        assert(SNEPPX_fp8_e5m2_to_float((uint8_t) (0x80U | mantissa)) == -expected);
     }
-    printf("  FP8 subnormal flush-to-zero PASS\n");
+    printf("  FP8 subnormal decoding PASS\n");
     return 0;
 }
 
@@ -196,7 +218,7 @@ int main(void)
     test_int4_roundtrip();
     test_fp8_e4m3_encdec();
     test_fp8_e5m2_encdec();
-    test_fp8_subnormal_flush_to_signed_zero();
+    test_fp8_subnormal_values();
     test_awq_quantize();
     test_gptq_hessian();
     test_quant_mode_names();

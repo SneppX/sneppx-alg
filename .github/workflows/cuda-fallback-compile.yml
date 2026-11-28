@@ -1,0 +1,38 @@
+name: CUDA software fallback compile
+
+on:
+  push:
+    branches: ["**"]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: cuda-fallback-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  compile-cuda-fallback:
+    name: Compile FP8 CUDA fallback for sm_80 and sm_90
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Check out source
+        uses: actions/checkout@08c6903cd8c0fde910a37f88322edcfb5dd907a8
+        with:
+          persist-credentials: false
+
+      - name: Compile CUDA kernels for sm_80 and sm_90
+        shell: bash
+        run: |
+          set -euo pipefail
+          docker run --rm -v "$GITHUB_WORKSPACE:/workspace" -w /workspace nvidia/cuda:12.6.3-devel-ubuntu22.04 bash -lc '
+            set -euo pipefail
+            apt-get update
+            apt-get install -y --no-install-recommends g++
+            nvcc --version
+            nvcc -std=c++17 -arch=sm_80 -Iinclude -c kernel/quantization/quantize_cuda.cu -o /tmp/sneppx-quantize-sm80.o
+            nvcc -std=c++17 -arch=sm_90 -Iinclude -c kernel/quantization/quantize_cuda.cu -o /tmp/sneppx-quantize-sm90.o
+          '

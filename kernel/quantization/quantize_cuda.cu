@@ -21,7 +21,6 @@
  */
 #include "quantization.h"
 #include <cuda_runtime.h>
-#include <cuda_fp16.h>
 #include <math.h>
 #include <float.h>
 
@@ -101,74 +100,90 @@ __global__ void quantize_int8_channel_kernel(const float* input, int8_t* output,
 }
 
 // ============================================================================
-// FP8 CUDA Kernels (use native FP8 when available)
+// FP8 CUDA software fallback kernels (E4M3FN)
 // ============================================================================
 
-#if defined(__CUDA_ARCH__) && __CUDA_ARCH__ >= 900
-// Hopper native FP8 via __nv_float8 types
-#include <cuda_fp8.h>
-
-__global__ void quantize_fp8_e4m3_kernel(const half* input, __nv_fp8_e4m3* output,
-                                          size_t n)
+__device__ inline unsigned int fp8_round_to_even_nonnegative(float value)
 {
-    for (size_t i = blockIdx.x * blockDim.x + threadIdx.x; i < n;
-         i += blockDim.x * gridDim.x) {
-        output[i] = __nv_fp8_e4m3(input[i]);
-    }
+    float integral = floorf(value);
+    float fraction = value - integral;
+    unsigned int rounded = (unsigned int)integral;
+    if (fraction > 0.5f || (fraction == 0.5f && (rounded & 1U) != 0U))
+        ++rounded;
+    return rounded;
 }
 
-__global__ void dequantize_fp8_e4m3_kernel(const __nv_fp8_e4m3* input,
-                                            half* output, size_t n)
+__device__ inline uint8_t fp8_float_to_e4m3fn(float value)
 {
-    for (size_t i = blockIdx.x * blockDim.x + threadIdx.x; i < n;
-         i += blockDim.x * gridDim.x) {
-        output[i] = half(input[i]);
+    uint8_t sign = (uint8_t)((__float_as_uint(value) >> 24) & 0x80U);
+    if (isnan(value))
+        return (uint8_t)(sign | 0x7FU);
+
+    float magnitude = fabsf(value);
+    if (isinf(value) || magnitude >= 448.0f)
+        return (uint8_t)(sign | 0x7EU);
+    if (magnitude == 0.0f)
+        return sign;
+
+    if (magnitude < 0.015625f)
+    {
+        unsigned int mantissa = fp8_round_to_even_nonnegative(ldexpf(magnitude, 9));
+        if (mantissa == 0U)
+            return sign;
+        if (mantissa >= 8U)
+            return (uint8_t)(sign | 0x08U);
+        return (uint8_t)(sign | mantissa);
     }
+
+    int exponent;
+    float fraction = frexpf(magnitude, &exponent);
+    int unbiased_exponent = exponent - 1;
+    unsigned int mantissa =
+        fp8_round_to_even_nonnegative((fraction * 2.0f - 1.0f) * 8.0f);
+    if (mantissa == 8U)
+    {
+        mantissa = 0U;
+        ++unbiased_exponent;
+    }
+
+    int exponent_field = unbiased_exponent + 7;
+    if (exponent_field > 15 || (exponent_field == 15 && mantissa > 6U))
+        return (uint8_t)(sign | 0x7EU);
+    return (uint8_t)(sign | ((unsigned int)exponent_field << 3) | mantissa);
 }
 
-#else
-// Software fallback kernels (pre-Hopper)
+__device__ inline float fp8_e4m3fn_to_float(uint8_t code)
+{
+    unsigned int sign = (code >> 7) & 1U;
+    unsigned int exponent = (code >> 3) & 0x0FU;
+    unsigned int mantissa = code & 0x07U;
+
+    if (exponent == 0x0FU && mantissa == 0x07U)
+        return copysignf(NAN, sign ? -1.0f : 1.0f);
+
+    float magnitude;
+    if (exponent == 0U)
+        magnitude = ldexpf((float)mantissa, -9);
+    else
+        magnitude = ldexpf(1.0f + (float)mantissa / 8.0f, (int)exponent - 7);
+    return sign ? -magnitude : magnitude;
+}
+
 __global__ void quantize_fp8_e4m3_sw_kernel(const float* input, uint8_t* output,
-                                              size_t n)
+                                             size_t n)
 {
     for (size_t i = blockIdx.x * blockDim.x + threadIdx.x; i < n;
-         i += blockDim.x * gridDim.x) {
-        float v = input[i];
-        uint32_t b;
-        memcpy(&b, &v, sizeof(b));
-        uint32_t sign = (b >> 31) & 1;
-        int32_t exp = (int32_t)((b >> 23) & 0xFF) - 127;
-        uint32_t mant = (b >> 20) & 0x07;
-        uint8_t result;
-        if (exp < -6) {
-            result = (uint8_t)(sign << 7);
-        } else if (exp > 8) {
-            result = (uint8_t)((sign << 7) | 0x7F);
-        } else {
-            uint8_t e4m3_exp = (uint8_t)(exp + 7);
-            result = (uint8_t)((sign << 7) | (e4m3_exp << 3) | mant);
-        }
-        output[i] = result;
-    }
+         i += blockDim.x * gridDim.x)
+        output[i] = fp8_float_to_e4m3fn(input[i]);
 }
 
 __global__ void dequantize_fp8_e4m3_sw_kernel(const uint8_t* input,
-                                                float* output, size_t n)
+                                               float* output, size_t n)
 {
     for (size_t i = blockIdx.x * blockDim.x + threadIdx.x; i < n;
-         i += blockDim.x * gridDim.x) {
-        uint8_t fp8 = input[i];
-        if (fp8 == 0 || fp8 == 0x80) { output[i] = 0.0f; continue; }
-        uint32_t sign = (uint32_t)((fp8 >> 7) & 1);
-        uint32_t e4m3_exp = (uint32_t)((fp8 >> 3) & 0x0F);
-        uint32_t e4m3_mant = (uint32_t)(fp8 & 0x07);
-        int32_t exp = (int32_t)e4m3_exp - 7;
-        uint32_t f32_exp = (uint32_t)(exp + 127);
-        uint32_t f32 = (sign << 31) | (f32_exp << 23) | (e4m3_mant << 20);
-        memcpy(&output[i], &f32, sizeof(float));
-    }
+         i += blockDim.x * gridDim.x)
+        output[i] = fp8_e4m3fn_to_float(input[i]);
 }
-#endif
 
 // ============================================================================
 // CUDA API wrappers
@@ -206,13 +221,7 @@ int sneppx_cuda_quantize_fp8_e4m3(const float* input, uint8_t* output,
     int threads = 256;
     int blocks = (n + threads - 1) / threads;
     blocks = min(blocks, 1024);
-#if defined(__CUDA_ARCH__) && __CUDA_ARCH__ >= 900
-    // Use native FP8 on Hopper
-    // (placeholder for actual Hopper path)
-#else
-    quantize_fp8_e4m3_sw_kernel<<<blocks, threads, 0, stream>>>(
-        input, output, n);
-#endif
+quantize_fp8_e4m3_sw_kernel<<<blocks, threads, 0, stream>>>(input, output, n);
     return 0;
 }
 
@@ -223,11 +232,7 @@ int sneppx_cuda_dequantize_fp8_e4m3(const uint8_t* input, float* output,
     int threads = 256;
     int blocks = (n + threads - 1) / threads;
     blocks = min(blocks, 1024);
-#if defined(__CUDA_ARCH__) && __CUDA_ARCH__ >= 900
-#else
-    dequantize_fp8_e4m3_sw_kernel<<<blocks, threads, 0, stream>>>(
-        input, output, n);
-#endif
+dequantize_fp8_e4m3_sw_kernel<<<blocks, threads, 0, stream>>>(input, output, n);
     return 0;
 }
 

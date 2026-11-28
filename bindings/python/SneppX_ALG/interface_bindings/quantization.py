@@ -6,8 +6,13 @@ when the C backend is available.
 
 from typing import Optional, Tuple, List, Union
 from .tensor import Tensor, _HAS_C_BACKEND
+from .fp8 import (
+    _float_to_fp8_e4m3,
+    _float_to_fp8_e5m2,
+    _fp8_e4m3_to_float,
+    _fp8_e5m2_to_float,
+)
 import numpy as np
-import math
 import ctypes
 
 
@@ -129,88 +134,6 @@ def dequantize_int4_sym(qtensor: Tensor, scale: float, n: int) -> Tensor:
 # ============================================================================
 # FP8 Quantization (E4M3 / E5M2)
 # ============================================================================
-
-
-def _float_to_fp8_e4m3(value: float) -> int:
-    """Encode a single float32 to FP8 E4M3."""
-    b = np.float32(value).view(np.uint32)
-    sign = (b >> 31) & 1
-    exp_bits = (b >> 23) & 0xFF
-    if exp_bits == 0xFF:
-        return int((sign << 7) | 0x78)  # Inf
-    if exp_bits == 0:
-        return int(sign << 7)  # Zero/subnormal
-    exp = int(exp_bits) - 127
-    mant = (b >> 20) & 0x07
-    if exp < -6:
-        return int(sign << 7)
-    if exp > 8:
-        return int((sign << 7) | 0x78)  # Inf
-    e4m3_exp = exp + 7
-    return int((sign << 7) | (e4m3_exp << 3) | mant)
-
-
-def _fp8_e4m3_to_float(fp8: int) -> float:
-    """Decode FP8 E4M3; subnormals follow the encoder's flush-to-zero policy."""
-    fp8 = int(fp8)
-    sign = (fp8 >> 7) & 1
-    e4m3_exp = (fp8 >> 3) & 0x0F
-    e4m3_mant = fp8 & 0x07
-    if e4m3_exp == 0x0F:
-        if e4m3_mant == 0:
-            return float("inf") if sign == 0 else float("-inf")
-        return float("nan")
-    if e4m3_exp == 0:
-        return -0.0 if sign else 0.0
-    exp = e4m3_exp - 7
-    f32_exp = exp + 127
-    if f32_exp <= 0:
-        return 0.0
-    if f32_exp >= 255:
-        return float("inf") if sign == 0 else float("-inf")
-    f32 = int((sign << 31) | (f32_exp << 23) | (e4m3_mant << 20))
-    return np.uint32(f32).view(np.float32).item()
-
-
-def _float_to_fp8_e5m2(value: float) -> int:
-    """Encode a single float32 to FP8 E5M2."""
-    b = np.float32(value).view(np.uint32)
-    sign = (b >> 31) & 1
-    exp_bits = (b >> 23) & 0xFF
-    if exp_bits == 0xFF:
-        return int((sign << 7) | 0x7C)  # Inf
-    if exp_bits == 0:
-        return int(sign << 7)
-    exp = int(exp_bits) - 127
-    mant = (b >> 22) & 0x01
-    if exp < -14:
-        return int(sign << 7)
-    if exp > 15:
-        return int((sign << 7) | 0x7C)  # Inf
-    e5m2_exp = exp + 15
-    return int((sign << 7) | (e5m2_exp << 2) | mant)
-
-
-def _fp8_e5m2_to_float(fp8: int) -> float:
-    """Decode FP8 E5M2; subnormals follow the encoder's flush-to-zero policy."""
-    fp8 = int(fp8)
-    sign = (fp8 >> 7) & 1
-    e5m2_exp = (fp8 >> 2) & 0x1F
-    e5m2_mant = fp8 & 0x03
-    if e5m2_exp == 0x1F:
-        if e5m2_mant == 0:
-            return float("inf") if sign == 0 else float("-inf")
-        return float("nan")
-    if e5m2_exp == 0:
-        return -0.0 if sign else 0.0
-    exp = e5m2_exp - 15
-    f32_exp = exp + 127
-    if f32_exp <= 0:
-        return 0.0
-    if f32_exp >= 255:
-        return float("inf") if sign == 0 else float("-inf")
-    f32 = int((sign << 31) | (f32_exp << 23) | (e5m2_mant << 21))
-    return np.uint32(f32).view(np.float32).item()
 
 
 def quantize_fp8_e4m3(tensor: Tensor) -> Tensor:

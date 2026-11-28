@@ -60,7 +60,13 @@ wq = dequantize_int4_sym(qw, scale, n=flat)
 
 **Notes:** Remember to pass the **unpacked** `n`. CPU-safe.
 
-## 5. FP8 E4M3 / E5M2
+## 5. FP8 E4M3FN / E5M2
+
+E4M3 uses the finite-only E4M3FN encoding (maximum finite magnitude 448). It
+supports subnormals and NaN but has no infinity encoding; infinities and
+overflow saturate to the signed maximum finite value. E5M2 uses the IEEE-style
+layout with subnormals, infinities, and NaNs. Both encoders use round-to-nearest,
+ties-to-even.
 
 **Intent:** Modern GPU-friendly 8-bit float for activation quantization.
 
@@ -73,8 +79,9 @@ xr = dequantize_fp8_e4m3(q)
 q2 = quantize_fp8_e5m2(x)
 ```
 
-**Notes:** Per-element Python loop in the NumPy path — vectorize for big
-tensors or use the CUDA kernel (`quantize_cuda.cu`) with `SNEPPX_BUILD_CUDA=ON`.
+**Notes:** The NumPy path uses per-element conversion. The optional CUDA path is a
+correctness-first software conversion kernel; hardware FP8 acceleration is not
+wired into this API yet.
 
 ## 6. AWQ (activation-aware weight quantization)
 
@@ -166,6 +173,6 @@ sneppx-quantize --model-dir ./checkpoints/llama2-7b --mode int8 --out ./quantize
 # Quantize to INT4 with group size 128
 sneppx-quantize --model-dir ./checkpoints/llama2-7b --mode int4 --group-size 128 --out ./quantized/llama2-7b-int4
 
-# Quantize to FP8 E4M3 for faster CPU inference
+# Quantize to finite-only FP8 E4M3FN
 sneppx-quantize --model-dir ./checkpoints/llama2-7b --mode fp8 --out ./quantized/llama2-7b-fp8
 ```

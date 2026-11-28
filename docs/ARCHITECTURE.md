@@ -557,7 +557,7 @@ typedef enum {
     SNEPPX_BFLOAT16,   // sizeof(uint16_t) — Brain float
     SNEPPX_FLOAT32,    // sizeof(float) — default
     SNEPPX_FLOAT64,    // sizeof(double)
-    SNEPPX_FLOAT8,     // sizeof(uint8_t) — FP8 E4M3/E5M2
+    SNEPPX_FLOAT8,     // sizeof(uint8_t) — FP8 E4M3FN/E5M2
     SNEPPX_COMPLEX64,  // sizeof(float) * 2
     SNEPPX_COMPLEX128, // sizeof(double) * 2
 } SNEPPXDType;

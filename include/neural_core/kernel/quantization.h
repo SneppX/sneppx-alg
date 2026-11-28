@@ -159,39 +159,39 @@ extern "C"
      */
     int SNEPPX_dequantize_int4_sym(const uint8_t* input, float* output, size_t n, float scale);
 
-    /* FP8 E4M3 encode/decode (software fallback) */
+    /* FP8 E4M3FN encode/decode (software fallback) */
     /**
-     * @brief Perform Float To Fp8 E4m3.
+     * @brief Encode a float as finite-only FP8 E4M3FN.
      *
-     * @param value [in] Value value.
+     * @param value [in] Input value.
      *
-     * @return 0 on success, -1 on error.
+     * @return Encoded 8-bit FP8 value.
      */
     uint8_t SNEPPX_float_to_fp8_e4m3(float value);
     /**
-     * @brief Perform Fp8 E4m3 To Float.
+     * @brief Decode finite-only FP8 E4M3FN to float.
      *
-     * @param fp8 [in] Fp8 value.
+     * @param fp8 [in] Encoded FP8 value.
      *
-     * @return The result value, or 0 on error.
+     * @return Decoded float value; NaN for the E4M3FN NaN encoding.
      */
     float SNEPPX_fp8_e4m3_to_float(uint8_t fp8);
     /**
-     * @brief Perform Quantize Fp8 E4m3.
+     * @brief Quantize an array using finite-only FP8 E4M3FN.
      *
-     * @param input [in] Input value.
-     * @param output [out] Output value.
-     * @param n [in] N value.
+     * @param input [in] Input values.
+     * @param output [out] Encoded FP8 values.
+     * @param n [in] Number of elements.
      *
      * @return 0 on success, -1 on error.
      */
     int SNEPPX_quantize_fp8_e4m3(const float* input, uint8_t* output, size_t n);
     /**
-     * @brief Perform Dequantize Fp8 E4m3.
+     * @brief Dequantize an array of finite-only FP8 E4M3FN values.
      *
-     * @param input [in] Input value.
-     * @param output [out] Output value.
-     * @param n [in] N value.
+     * @param input [in] Encoded FP8 values.
+     * @param output [out] Decoded float values.
+     * @param n [in] Number of elements.
      *
      * @return 0 on success, -1 on error.
      */
@@ -199,41 +199,42 @@ extern "C"
 
     /* FP8 E5M2 encode/decode (software fallback) */
     /**
-     * @brief Perform Float To Fp8 E5m2.
+     * @brief Encode a float as FP8 E5M2.
      *
-     * @param value [in] Value value.
+     * @param value [in] Input value.
      *
-     * @return 0 on success, -1 on error.
+     * @return Encoded 8-bit FP8 value.
      */
     uint8_t SNEPPX_float_to_fp8_e5m2(float value);
     /**
-     * @brief Perform Fp8 E5m2 To Float.
+     * @brief Decode FP8 E5M2 to float.
      *
-     * @param fp8 [in] Fp8 value.
+     * @param fp8 [in] Encoded FP8 value.
      *
-     * @return The result value, or 0 on error.
+     * @return Decoded float value.
      */
     float SNEPPX_fp8_e5m2_to_float(uint8_t fp8);
     /**
-     * @brief Perform Quantize Fp8 E5m2.
+     * @brief Quantize an array using FP8 E5M2.
      *
-     * @param input [in] Input value.
-     * @param output [out] Output value.
-     * @param n [in] N value.
+     * @param input [in] Input values.
+     * @param output [out] Encoded FP8 values.
+     * @param n [in] Number of elements.
      *
      * @return 0 on success, -1 on error.
      */
     int SNEPPX_quantize_fp8_e5m2(const float* input, uint8_t* output, size_t n);
     /**
-     * @brief Perform Dequantize Fp8 E5m2.
+     * @brief Dequantize an array of FP8 E5M2 values.
      *
-     * @param input [in] Input value.
-     * @param output [out] Output value.
-     * @param n [in] N value.
+     * @param input [in] Encoded FP8 values.
+     * @param output [out] Decoded float values.
+     * @param n [in] Number of elements.
      *
      * @return 0 on success, -1 on error.
      */
     int SNEPPX_dequantize_fp8_e5m2(const uint8_t* input, float* output, size_t n);
+
 
     /* AWQ: Activation-aware Weight Quantization */
     /**
