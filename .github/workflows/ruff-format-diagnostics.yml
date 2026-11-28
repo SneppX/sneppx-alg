@@ -36,10 +36,16 @@ jobs:
           set -euo pipefail
           set +e
           pre-commit run ruff-format --all-files
-          first_status=$?
+          ruff_status=$?
           set -e
-          echo "Initial formatter exit status: $first_status"
+          echo "Initial Ruff formatter exit status: $ruff_status"
+          set +e
+          pre-commit run clang-format --all-files
+          clang_status=$?
+          set -e
+          echo "Initial clang-format exit status: $clang_status"
           pre-commit run ruff-format --all-files
+          pre-commit run clang-format --all-files
           git diff --check
           git diff --name-only
           if git diff --quiet; then
