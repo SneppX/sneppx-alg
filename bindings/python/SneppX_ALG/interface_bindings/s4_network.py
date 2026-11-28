@@ -110,7 +110,7 @@ class TransportSecurity:
 
     def verify_certificate(self, cert_pem: str, expected_cn: str) -> bool:
         """Verify a PEM-encoded certificate against expected CN.
-        
+
         In this fallback, we cannot perform real X.509 validation.
         Fails closed: returns False unless both inputs are non-empty
         and the CN is present in the certificate (best-effort substring check).
