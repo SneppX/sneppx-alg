@@ -235,7 +235,6 @@ extern "C"
      */
     int SNEPPX_dequantize_fp8_e5m2(const uint8_t* input, float* output, size_t n);
 
-
     /* AWQ: Activation-aware Weight Quantization */
     /**
      * @brief Perform Awq Scale Weights.
