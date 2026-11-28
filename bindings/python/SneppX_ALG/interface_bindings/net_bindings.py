@@ -383,10 +383,14 @@ class RDMA:
                 self._ctx["regions"].pop(idx)
 
     def read(self, remote_addr: int, local: np.ndarray, length: int) -> int:
-        raise RuntimeError("RDMA read is a no-op in this fallback; use a real RDMA backend")
+        raise RuntimeError(
+            "RDMA read is a no-op in this fallback; use a real RDMA backend"
+        )
 
     def write(self, remote_addr: int, local: np.ndarray, length: int) -> int:
-        raise RuntimeError("RDMA write is a no-op in this fallback; use a real RDMA backend")
+        raise RuntimeError(
+            "RDMA write is a no-op in this fallback; use a real RDMA backend"
+        )
 
 
 class GRPCService:

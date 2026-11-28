@@ -863,11 +863,11 @@ def export_onnx(
     dynamic_axes: Optional[Dict[str, Dict[int, str]]] = None,
 ):
     """High-level export function.
-    
+
     NOTE: Automatic model traversal is not implemented in this fallback.
     Use OnnxExporter directly to build the graph programmatically, or
     implement a custom exporter for your model type.
-    
+
     Raises:
         NotImplementedError: Always in this fallback implementation.
     """

@@ -102,11 +102,11 @@ class AdvancedMonitor:
     @staticmethod
     def detect_anomaly(metrics: dict) -> float:
         """Compute anomaly score from metrics dict.
-        
+
         In this fallback, we implement a simple statistical anomaly detector
         based on z-score of numeric metrics against running baselines.
         Returns score in [0, 1], where >0.5 is anomalous.
-        
+
         Note: Without persistent state, this is a per-call heuristic.
         For production, use the C backend or supply baselines.
         """
@@ -123,7 +123,7 @@ class AdvancedMonitor:
         var = sum((x - mean) ** 2 for x in numeric) / len(numeric)
         if var == 0:
             return 0.0
-        std = var ** 0.5
+        std = var**0.5
         max_z = max(abs(x - mean) / std for x in numeric)
         # Sigmoid-ish squashing to [0, 1]
         return min(1.0, max_z / 5.0)

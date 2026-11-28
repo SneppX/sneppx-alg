@@ -128,33 +128,47 @@ class Tracker:
         config: Optional[Dict[str, Any]] = None,
         tags: Optional[Dict[str, str]] = None,
     ):
-        raise NotImplementedError("Use LogTracker or MLflowTracker, or subclass Tracker")
+        raise NotImplementedError(
+            "Use LogTracker or MLflowTracker, or subclass Tracker"
+        )
 
     def log_metric(self, key: str, value: float, step: int = 0):
-        raise NotImplementedError("Use LogTracker or MLflowTracker, or subclass Tracker")
+        raise NotImplementedError(
+            "Use LogTracker or MLflowTracker, or subclass Tracker"
+        )
 
     def log_metrics(self, metrics: Dict[str, float], step: int = 0):
         for k, v in metrics.items():
             self.log_metric(k, v, step)
 
     def log_param(self, key: str, value: Any):
-        raise NotImplementedError("Use LogTracker or MLflowTracker, or subclass Tracker")
+        raise NotImplementedError(
+            "Use LogTracker or MLflowTracker, or subclass Tracker"
+        )
 
     def log_params(self, params: Dict[str, Any]):
         for k, v in params.items():
             self.log_param(k, v)
 
     def log_artifact(self, path: str):
-        raise NotImplementedError("Use LogTracker or MLflowTracker, or subclass Tracker")
+        raise NotImplementedError(
+            "Use LogTracker or MLflowTracker, or subclass Tracker"
+        )
 
     def set_tag(self, key: str, value: str):
-        raise NotImplementedError("Use LogTracker or MLflowTracker, or subclass Tracker")
+        raise NotImplementedError(
+            "Use LogTracker or MLflowTracker, or subclass Tracker"
+        )
 
     def set_status(self, status: str):
-        raise NotImplementedError("Use LogTracker or MLflowTracker, or subclass Tracker")
+        raise NotImplementedError(
+            "Use LogTracker or MLflowTracker, or subclass Tracker"
+        )
 
     def end_run(self):
-        raise NotImplementedError("Use LogTracker or MLflowTracker, or subclass Tracker")
+        raise NotImplementedError(
+            "Use LogTracker or MLflowTracker, or subclass Tracker"
+        )
 
 
 class LogTracker(Tracker):
