@@ -131,86 +131,120 @@ def dequantize_int4_sym(qtensor: Tensor, scale: float, n: int) -> Tensor:
 # ============================================================================
 
 
+def _round_to_nearest_even(value: float) -> int:
+    """Round a non-negative value to the nearest integer, ties to even."""
+    return int(round(value))
+
+
 def _float_to_fp8_e4m3(value: float) -> int:
-    """Encode a single float32 to FP8 E4M3."""
-    b = np.float32(value).view(np.uint32)
-    sign = (b >> 31) & 1
-    exp_bits = (b >> 23) & 0xFF
-    if exp_bits == 0xFF:
-        return int((sign << 7) | 0x78)  # Inf
-    if exp_bits == 0:
-        return int(sign << 7)  # Zero/subnormal
-    exp = int(exp_bits) - 127
-    mant = (b >> 20) & 0x07
-    if exp < -6:
-        return int(sign << 7)
-    if exp > 8:
-        return int((sign << 7) | 0x78)  # Inf
-    e4m3_exp = exp + 7
-    return int((sign << 7) | (e4m3_exp << 3) | mant)
+    """Encode float32 as finite-only FP8 E4M3FN (exponent bias 7)."""
+    with np.errstate(over="ignore", invalid="ignore"):
+        value32 = np.float32(value)
+    value = float(value32)
+    sign = 0x80 if np.signbit(value32) else 0
+
+    if math.isnan(value):
+        return sign | 0x7F
+
+    magnitude = abs(value)
+    if math.isinf(value) or magnitude >= 448.0:
+        return sign | 0x7E
+    if magnitude == 0.0:
+        return sign
+
+    if magnitude < 2.0**-6:
+        mantissa = _round_to_nearest_even(math.ldexp(magnitude, 9))
+        if mantissa == 0:
+            return sign
+        if mantissa >= 8:
+            return sign | 0x08
+        return sign | mantissa
+
+    fraction, exponent = math.frexp(magnitude)
+    unbiased_exponent = exponent - 1
+    mantissa = _round_to_nearest_even((fraction * 2.0 - 1.0) * 8.0)
+    if mantissa == 8:
+        mantissa = 0
+        unbiased_exponent += 1
+
+    exponent_field = unbiased_exponent + 7
+    if exponent_field > 15 or (exponent_field == 15 and mantissa > 6):
+        return sign | 0x7E
+    return sign | (exponent_field << 3) | mantissa
 
 
 def _fp8_e4m3_to_float(fp8: int) -> float:
-    """Decode FP8 E4M3; subnormals follow the encoder's flush-to-zero policy."""
-    fp8 = int(fp8)
+    """Decode finite-only FP8 E4M3FN, including subnormals and NaN."""
+    fp8 = int(fp8) & 0xFF
     sign = (fp8 >> 7) & 1
-    e4m3_exp = (fp8 >> 3) & 0x0F
-    e4m3_mant = fp8 & 0x07
-    if e4m3_exp == 0x0F:
-        if e4m3_mant == 0:
-            return float("inf") if sign == 0 else float("-inf")
-        return float("nan")
-    if e4m3_exp == 0:
-        return -0.0 if sign else 0.0
-    exp = e4m3_exp - 7
-    f32_exp = exp + 127
-    if f32_exp <= 0:
-        return 0.0
-    if f32_exp >= 255:
-        return float("inf") if sign == 0 else float("-inf")
-    f32 = int((sign << 31) | (f32_exp << 23) | (e4m3_mant << 20))
-    return np.uint32(f32).view(np.float32).item()
+    exponent = (fp8 >> 3) & 0x0F
+    mantissa = fp8 & 0x07
+
+    if exponent == 0x0F and mantissa == 0x07:
+        return math.copysign(float("nan"), -1.0 if sign else 1.0)
+
+    if exponent == 0:
+        magnitude = math.ldexp(float(mantissa), -9)
+    else:
+        magnitude = math.ldexp(1.0 + mantissa / 8.0, exponent - 7)
+    return -magnitude if sign else magnitude
 
 
 def _float_to_fp8_e5m2(value: float) -> int:
-    """Encode a single float32 to FP8 E5M2."""
-    b = np.float32(value).view(np.uint32)
-    sign = (b >> 31) & 1
-    exp_bits = (b >> 23) & 0xFF
-    if exp_bits == 0xFF:
-        return int((sign << 7) | 0x7C)  # Inf
-    if exp_bits == 0:
-        return int(sign << 7)
-    exp = int(exp_bits) - 127
-    mant = (b >> 22) & 0x01
-    if exp < -14:
-        return int(sign << 7)
-    if exp > 15:
-        return int((sign << 7) | 0x7C)  # Inf
-    e5m2_exp = exp + 15
-    return int((sign << 7) | (e5m2_exp << 2) | mant)
+    """Encode float32 as FP8 E5M2 (exponent bias 15)."""
+    with np.errstate(over="ignore", invalid="ignore"):
+        value32 = np.float32(value)
+    value = float(value32)
+    sign = 0x80 if np.signbit(value32) else 0
+
+    if math.isnan(value):
+        return sign | 0x7E
+    if math.isinf(value):
+        return sign | 0x7C
+
+    magnitude = abs(value)
+    if magnitude == 0.0:
+        return sign
+
+    if magnitude < 2.0**-14:
+        mantissa = _round_to_nearest_even(math.ldexp(magnitude, 16))
+        if mantissa == 0:
+            return sign
+        if mantissa >= 4:
+            return sign | 0x04
+        return sign | mantissa
+
+    fraction, exponent = math.frexp(magnitude)
+    unbiased_exponent = exponent - 1
+    mantissa = _round_to_nearest_even((fraction * 2.0 - 1.0) * 4.0)
+    if mantissa == 4:
+        mantissa = 0
+        unbiased_exponent += 1
+
+    exponent_field = unbiased_exponent + 15
+    if exponent_field >= 31:
+        return sign | 0x7C
+    return sign | (exponent_field << 2) | mantissa
 
 
 def _fp8_e5m2_to_float(fp8: int) -> float:
-    """Decode FP8 E5M2; subnormals follow the encoder's flush-to-zero policy."""
-    fp8 = int(fp8)
+    """Decode FP8 E5M2, including subnormals, infinities, and NaN."""
+    fp8 = int(fp8) & 0xFF
     sign = (fp8 >> 7) & 1
-    e5m2_exp = (fp8 >> 2) & 0x1F
-    e5m2_mant = fp8 & 0x03
-    if e5m2_exp == 0x1F:
-        if e5m2_mant == 0:
-            return float("inf") if sign == 0 else float("-inf")
-        return float("nan")
-    if e5m2_exp == 0:
-        return -0.0 if sign else 0.0
-    exp = e5m2_exp - 15
-    f32_exp = exp + 127
-    if f32_exp <= 0:
-        return 0.0
-    if f32_exp >= 255:
-        return float("inf") if sign == 0 else float("-inf")
-    f32 = int((sign << 31) | (f32_exp << 23) | (e5m2_mant << 21))
-    return np.uint32(f32).view(np.float32).item()
+    exponent = (fp8 >> 2) & 0x1F
+    mantissa = fp8 & 0x03
+
+    if exponent == 0x1F:
+        if mantissa == 0:
+            return float("-inf") if sign else float("inf")
+        return math.copysign(float("nan"), -1.0 if sign else 1.0)
+
+    if exponent == 0:
+        magnitude = math.ldexp(float(mantissa), -16)
+    else:
+        magnitude = math.ldexp(1.0 + mantissa / 4.0, exponent - 15)
+    return -magnitude if sign else magnitude
+
 
 
 def quantize_fp8_e4m3(tensor: Tensor) -> Tensor:

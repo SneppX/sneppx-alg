@@ -118,17 +118,110 @@ def test_fp8_e5m2_roundtrip():
     print(f"  test_fp8_e5m2_roundtrip: MSE={err:.6f} PASS")
 
 
+def test_fp8_e4m3fn_known_encodings():
+    values = Tensor(
+        np.array(
+            [
+                0.0,
+                -0.0,
+                1.0,
+                -1.0,
+                448.0,
+                480.0,
+                np.inf,
+                -np.inf,
+                np.nan,
+                2.0**-9,
+                2.0**-10,
+                1.0625,
+                1.1875,
+            ],
+            dtype=np.float32,
+        )
+    )
+    encoded = quantize_fp8_e4m3(values).data.reshape(-1)
+    expected = np.array(
+        [
+            0x00,
+            0x80,
+            0x38,
+            0xB8,
+            0x7E,
+            0x7E,
+            0x7E,
+            0xFE,
+            0x7F,
+            0x01,
+            0x00,
+            0x38,
+            0x3A,
+        ],
+        dtype=np.uint8,
+    )
+    assert np.array_equal(encoded, expected)
+
+
+def test_fp8_e5m2_known_encodings():
+    values = Tensor(
+        np.array(
+            [
+                0.0,
+                -0.0,
+                1.0,
+                -1.0,
+                57344.0,
+                70000.0,
+                np.inf,
+                -np.inf,
+                np.nan,
+                2.0**-16,
+                2.0**-17,
+                1.125,
+                1.375,
+            ],
+            dtype=np.float32,
+        )
+    )
+    encoded = quantize_fp8_e5m2(values).data.reshape(-1)
+    expected = np.array(
+        [
+            0x00,
+            0x80,
+            0x3C,
+            0xBC,
+            0x7B,
+            0x7C,
+            0x7C,
+            0xFC,
+            0x7E,
+            0x01,
+            0x00,
+            0x3C,
+            0x3E,
+        ],
+        dtype=np.uint8,
+    )
+    assert np.array_equal(encoded, expected)
+
+
 def test_fp8_special_values():
-    x = Tensor([0.0, float("inf"), float("-inf")])
+    x = Tensor([0.0, float("inf"), float("-inf"), float("nan")])
     q_e4m3 = quantize_fp8_e4m3(x)
     dq_e4m3 = dequantize_fp8_e4m3(q_e4m3)
     assert dq_e4m3.data[0] == 0.0
-    assert np.isinf(dq_e4m3.data[1])
-    assert np.isinf(dq_e4m3.data[2])
-    print("  test_fp8_special_values PASS")
+    assert dq_e4m3.data[1] == 448.0
+    assert dq_e4m3.data[2] == -448.0
+    assert np.isnan(dq_e4m3.data[3])
+
+    q_e5m2 = quantize_fp8_e5m2(x)
+    dq_e5m2 = dequantize_fp8_e5m2(q_e5m2)
+    assert dq_e5m2.data[0] == 0.0
+    assert np.isposinf(dq_e5m2.data[1])
+    assert np.isneginf(dq_e5m2.data[2])
+    assert np.isnan(dq_e5m2.data[3])
 
 
-def test_fp8_subnormals_flush_to_signed_zero_without_overflow():
+def test_fp8_subnormals_and_all_codes_decode_without_overflow():
     with warnings.catch_warnings():
         warnings.simplefilter("error", RuntimeWarning)
         for code in range(256):
@@ -137,13 +230,14 @@ def test_fp8_subnormals_flush_to_signed_zero_without_overflow():
 
     for sign in (0, 0x80):
         for mantissa in range(1, 8):
+            expected = float(mantissa) * (2.0**-9)
             decoded = _fp8_e4m3_to_float(np.uint8(sign | mantissa))
-            assert decoded == 0.0
-            assert bool(np.signbit(decoded)) == bool(sign)
+            assert decoded == (-expected if sign else expected)
         for mantissa in range(1, 4):
+            expected = float(mantissa) * (2.0**-16)
             decoded = _fp8_e5m2_to_float(np.uint8(sign | mantissa))
-            assert decoded == 0.0
-            assert bool(np.signbit(decoded)) == bool(sign)
+            assert decoded == (-expected if sign else expected)
+
 
 
 def test_awq_scale():
@@ -267,8 +361,10 @@ if __name__ == "__main__":
     test_int4_roundtrip()
     test_fp8_e4m3_roundtrip()
     test_fp8_e5m2_roundtrip()
+    test_fp8_e4m3fn_known_encodings()
+    test_fp8_e5m2_known_encodings()
     test_fp8_special_values()
-    test_fp8_subnormals_flush_to_signed_zero_without_overflow()
+    test_fp8_subnormals_and_all_codes_decode_without_overflow()
     test_awq_scale()
     test_awq_quantize()
     test_gptq_hessian()
