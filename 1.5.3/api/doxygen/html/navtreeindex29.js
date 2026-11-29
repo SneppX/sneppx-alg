@@ -1,5 +1,6 @@
 var NAVTREEINDEX29 =
 {
+"soar__engine_8h.html#a8098b6eb79315980206e31ac54a62e9baa1cc5ec8f3a2a69bd82fab6f978287ea":[2,0,2,1,0,7,3],
 "soar__engine_8h.html#a8098b6eb79315980206e31ac54a62e9babfe569005be971e7296e0874611ecd1d":[2,0,2,1,0,7,8],
 "soar__engine_8h.html#a8098b6eb79315980206e31ac54a62e9bad9ff18a3b33a433448ef96ce8b67198a":[2,0,2,1,0,7,10],
 "soar__engine_8h.html#a8098b6eb79315980206e31ac54a62e9badf36cf1ab8a3cdd138329f33c034b97e":[2,0,2,1,0,7,13],
@@ -248,6 +249,5 @@ var NAVTREEINDEX29 =
 "structDashboardState.html":[1,0,26],
 "structDashboardState.html#a0775a9f0bea5f6e82e5f4ea6739ab96d":[1,0,26,8],
 "structDashboardState.html#a0f1723ca0fbf5fdfd34a64496bc8dc06":[1,0,26,1],
-"structDashboardState.html#a212a19978f2f1d0682ab227775d065f7":[1,0,26,9],
-"structDashboardState.html#a394bc1610bd663a7f6fa5d74852673b4":[1,0,26,0]
+"structDashboardState.html#a212a19978f2f1d0682ab227775d065f7":[1,0,26,9]
 };

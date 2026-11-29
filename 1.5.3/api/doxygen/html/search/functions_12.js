@@ -94,8 +94,9 @@ var searchData=
   ['rotation_5freset_5ftimer_91',['rotation_reset_timer',['../s6__extensions_8c.html#ab1a2ebf92b53ab43a9669ce87e2abf1f',1,'s6_extensions.c']]],
   ['rotation_5fshould_5frotate_5fnow_92',['rotation_should_rotate_now',['../s6__extensions_8c.html#a2890e751c4d958427bd5d6811009c361',1,'s6_extensions.c']]],
   ['rotl64_93',['rotl64',['../siphash_8c.html#a6f476462ad749f36acbdb86eaeff342e',1,'siphash.c']]],
-  ['round_5fup_5fpage_94',['round_up_page',['../secure__allocator_8c.html#a65bc4c7fca279945428b1ce7579165bd',1,'secure_allocator.c']]],
-  ['rshift128_95',['rshift128',['../ed25519_8c.html#a74b045b2a35c71df0c3beb943d383337',1,'ed25519.c']]],
-  ['rule_5fmatches_96',['rule_matches',['../firewall__engine_8c.html#a78c3f18c6a37cbf2c5354a6757f2890c',1,'firewall_engine.c']]],
-  ['run_5fself_5ftest_97',['run_self_test',['../classSNEPPX_1_1SNEPPXObfuscator.html#a19d1747231eaed56813a93be5bf494b6',1,'SNEPPX::SNEPPXObfuscator']]]
+  ['round_5fto_5feven_5fnonnegative_94',['round_to_even_nonnegative',['../quantize__fp8_8c.html#aab8d7bd6d81edf9dfde7121392a446a1',1,'quantize_fp8.c']]],
+  ['round_5fup_5fpage_95',['round_up_page',['../secure__allocator_8c.html#a65bc4c7fca279945428b1ce7579165bd',1,'secure_allocator.c']]],
+  ['rshift128_96',['rshift128',['../ed25519_8c.html#a74b045b2a35c71df0c3beb943d383337',1,'ed25519.c']]],
+  ['rule_5fmatches_97',['rule_matches',['../firewall__engine_8c.html#a78c3f18c6a37cbf2c5354a6757f2890c',1,'firewall_engine.c']]],
+  ['run_5fself_5ftest_98',['run_self_test',['../classSNEPPX_1_1SNEPPXObfuscator.html#a19d1747231eaed56813a93be5bf494b6',1,'SNEPPX::SNEPPXObfuscator']]]
 ];

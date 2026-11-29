@@ -1,0 +1,11 @@
+<map id="round_to_even_nonnegative" name="round_to_even_nonnegative">
+<area shape="rect" id="Node000001" title=" " alt="" coords="509,32,714,60"/>
+<area shape="rect" id="Node000002" href="$quantize__fp8_8c.html#ab8d55c329f4a0f320dda850b2f22a1cb" title="Encode a float as finite&#45;only FP8 E4M3FN." alt="" coords="261,5,461,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="491,33,462,33,462,27,496,33"/>
+<area shape="rect" id="Node000004" href="$quantize__fp8_8c.html#a31a64916682af1a473233e4ff6e8c60a" title="Encode a float as FP8 E5M2." alt="" coords="261,57,461,85"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="496,58,462,64,461,58,491,58"/>
+<area shape="rect" id="Node000003" href="$quantize__fp8_8c.html#a82fda52994bda218d096d96bf25b70d2" title="Quantize an array using finite&#45;only FP8 E4M3FN." alt="" coords="5,5,213,33"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="243,20,214,22,213,17,248,19"/>
+<area shape="rect" id="Node000005" href="$quantize__fp8_8c.html#ade8c69c7af432718bf5463c08cf35472" title="Quantize an array using FP8 E5M2." alt="" coords="5,57,213,85"/>
+<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="243,71,213,74,213,69,248,71"/>
+</map>

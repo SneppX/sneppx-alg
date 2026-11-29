@@ -1,0 +1,5 @@
+<map id="SNEPPX_float_to_fp8_e4m3" name="SNEPPX_float_to_fp8_e4m3">
+<area shape="rect" id="Node000001" title="Encode a float as finite&#45;only FP8 E4M3FN." alt="" coords="5,5,206,33"/>
+<area shape="rect" id="Node000002" href="$quantize__fp8_8c.html#aab8d7bd6d81edf9dfde7121392a446a1" title=" " alt="" coords="254,5,459,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="206,17,241,19,235,19,206,22"/>
+</map>

@@ -173,21 +173,21 @@ Functions</h2></td></tr>
 <tr class="memitem:ae3c1288e0c09f254f5dcca57619f86d1" id="r_ae3c1288e0c09f254f5dcca57619f86d1"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ae3c1288e0c09f254f5dcca57619f86d1">SNEPPX_dequantize_int4_sym</a> (const uint8_t *input, float *output, size_t n, float scale)</td></tr>
 <tr class="memdesc:ae3c1288e0c09f254f5dcca57619f86d1"><td class="mdescLeft">&#160;</td><td class="mdescRight">Perform Dequantize Int4 Sym.  <br /></td></tr>
 <tr class="memitem:ab8d55c329f4a0f320dda850b2f22a1cb" id="r_ab8d55c329f4a0f320dda850b2f22a1cb"><td class="memItemLeft" align="right" valign="top">uint8_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ab8d55c329f4a0f320dda850b2f22a1cb">SNEPPX_float_to_fp8_e4m3</a> (float value)</td></tr>
-<tr class="memdesc:ab8d55c329f4a0f320dda850b2f22a1cb"><td class="mdescLeft">&#160;</td><td class="mdescRight">Perform Float To Fp8 E4m3.  <br /></td></tr>
+<tr class="memdesc:ab8d55c329f4a0f320dda850b2f22a1cb"><td class="mdescLeft">&#160;</td><td class="mdescRight">Encode a float as finite-only FP8 E4M3FN.  <br /></td></tr>
 <tr class="memitem:a0741f4884797021b4be39894427442f9" id="r_a0741f4884797021b4be39894427442f9"><td class="memItemLeft" align="right" valign="top">float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a0741f4884797021b4be39894427442f9">SNEPPX_fp8_e4m3_to_float</a> (uint8_t fp8)</td></tr>
-<tr class="memdesc:a0741f4884797021b4be39894427442f9"><td class="mdescLeft">&#160;</td><td class="mdescRight">Perform Fp8 E4m3 To Float.  <br /></td></tr>
+<tr class="memdesc:a0741f4884797021b4be39894427442f9"><td class="mdescLeft">&#160;</td><td class="mdescRight">Decode finite-only FP8 E4M3FN to float.  <br /></td></tr>
 <tr class="memitem:a82fda52994bda218d096d96bf25b70d2" id="r_a82fda52994bda218d096d96bf25b70d2"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a82fda52994bda218d096d96bf25b70d2">SNEPPX_quantize_fp8_e4m3</a> (const float *input, uint8_t *output, size_t n)</td></tr>
-<tr class="memdesc:a82fda52994bda218d096d96bf25b70d2"><td class="mdescLeft">&#160;</td><td class="mdescRight">Perform Quantize Fp8 E4m3.  <br /></td></tr>
+<tr class="memdesc:a82fda52994bda218d096d96bf25b70d2"><td class="mdescLeft">&#160;</td><td class="mdescRight">Quantize an array using finite-only FP8 E4M3FN.  <br /></td></tr>
 <tr class="memitem:a9f23615cacdaf8e304eeac3b031b641d" id="r_a9f23615cacdaf8e304eeac3b031b641d"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a9f23615cacdaf8e304eeac3b031b641d">SNEPPX_dequantize_fp8_e4m3</a> (const uint8_t *input, float *output, size_t n)</td></tr>
-<tr class="memdesc:a9f23615cacdaf8e304eeac3b031b641d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Perform Dequantize Fp8 E4m3.  <br /></td></tr>
+<tr class="memdesc:a9f23615cacdaf8e304eeac3b031b641d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Dequantize an array of finite-only FP8 E4M3FN values.  <br /></td></tr>
 <tr class="memitem:a31a64916682af1a473233e4ff6e8c60a" id="r_a31a64916682af1a473233e4ff6e8c60a"><td class="memItemLeft" align="right" valign="top">uint8_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a31a64916682af1a473233e4ff6e8c60a">SNEPPX_float_to_fp8_e5m2</a> (float value)</td></tr>
-<tr class="memdesc:a31a64916682af1a473233e4ff6e8c60a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Perform Float To Fp8 E5m2.  <br /></td></tr>
+<tr class="memdesc:a31a64916682af1a473233e4ff6e8c60a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Encode a float as FP8 E5M2.  <br /></td></tr>
 <tr class="memitem:ae78976490c433c0021ad69c053766e61" id="r_ae78976490c433c0021ad69c053766e61"><td class="memItemLeft" align="right" valign="top">float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ae78976490c433c0021ad69c053766e61">SNEPPX_fp8_e5m2_to_float</a> (uint8_t fp8)</td></tr>
-<tr class="memdesc:ae78976490c433c0021ad69c053766e61"><td class="mdescLeft">&#160;</td><td class="mdescRight">Perform Fp8 E5m2 To Float.  <br /></td></tr>
+<tr class="memdesc:ae78976490c433c0021ad69c053766e61"><td class="mdescLeft">&#160;</td><td class="mdescRight">Decode FP8 E5M2 to float.  <br /></td></tr>
 <tr class="memitem:ade8c69c7af432718bf5463c08cf35472" id="r_ade8c69c7af432718bf5463c08cf35472"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ade8c69c7af432718bf5463c08cf35472">SNEPPX_quantize_fp8_e5m2</a> (const float *input, uint8_t *output, size_t n)</td></tr>
-<tr class="memdesc:ade8c69c7af432718bf5463c08cf35472"><td class="mdescLeft">&#160;</td><td class="mdescRight">Perform Quantize Fp8 E5m2.  <br /></td></tr>
+<tr class="memdesc:ade8c69c7af432718bf5463c08cf35472"><td class="mdescLeft">&#160;</td><td class="mdescRight">Quantize an array using FP8 E5M2.  <br /></td></tr>
 <tr class="memitem:a941ff09c284d3dfec366869daa119944" id="r_a941ff09c284d3dfec366869daa119944"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a941ff09c284d3dfec366869daa119944">SNEPPX_dequantize_fp8_e5m2</a> (const uint8_t *input, float *output, size_t n)</td></tr>
-<tr class="memdesc:a941ff09c284d3dfec366869daa119944"><td class="mdescLeft">&#160;</td><td class="mdescRight">Perform Dequantize Fp8 E5m2.  <br /></td></tr>
+<tr class="memdesc:a941ff09c284d3dfec366869daa119944"><td class="mdescLeft">&#160;</td><td class="mdescRight">Dequantize an array of FP8 E5M2 values.  <br /></td></tr>
 <tr class="memitem:aeb5deba284ce22e0c94dfc09ff0cc15e" id="r_aeb5deba284ce22e0c94dfc09ff0cc15e"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aeb5deba284ce22e0c94dfc09ff0cc15e">SNEPPX_awq_scale_weights</a> (float *weights, size_t rows, size_t cols, const float *act_scales, float *scale_out)</td></tr>
 <tr class="memdesc:aeb5deba284ce22e0c94dfc09ff0cc15e"><td class="mdescLeft">&#160;</td><td class="mdescRight">Perform Awq Scale Weights.  <br /></td></tr>
 <tr class="memitem:a96b739e20bb0ee7b696bd21760c58f26" id="r_a96b739e20bb0ee7b696bd21760c58f26"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a96b739e20bb0ee7b696bd21760c58f26">SNEPPX_awq_quantize</a> (const float *weights, int8_t *qweight, const float *act_scales, float *scales, size_t rows, size_t cols, int group_size)</td></tr>
@@ -401,25 +401,25 @@ Here is the call graph for this function:</div>
       </table>
 </div><div class="memdoc">
 
-<p>Perform Dequantize Fp8 E4m3. </p>
+<p>Dequantize an array of finite-only FP8 E4M3FN values. </p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
-    <tr><td class="paramname">input</td><td>[in] Input value. </td></tr>
-    <tr><td class="paramname">output</td><td>[out] Output value. </td></tr>
-    <tr><td class="paramname">n</td><td>[in] N value.</td></tr>
+    <tr><td class="paramname">input</td><td>[in] Encoded FP8 values. </td></tr>
+    <tr><td class="paramname">output</td><td>[out] Decoded float values. </td></tr>
+    <tr><td class="paramname">n</td><td>[in] Number of elements.</td></tr>
   </table>
   </dd>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>0 on success, -1 on error. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="quantize__fp8_8c_source.html#l00137">137</a> of file <a class="el" href="quantize__fp8_8c_source.html">quantize_fp8.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="quantize__fp8_8c_source.html#l00092">92</a> of file <a class="el" href="quantize__fp8_8c_source.html">quantize_fp8.c</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
 <div class="center"><img src="quantization_8h_a9f23615cacdaf8e304eeac3b031b641d_cgraph.png" border="0" usemap="#aquantization_8h_a9f23615cacdaf8e304eeac3b031b641d_cgraph" loading="lazy" alt=""/></div>
 <map name="aquantization_8h_a9f23615cacdaf8e304eeac3b031b641d_cgraph" id="aquantization_8h_a9f23615cacdaf8e304eeac3b031b641d_cgraph">
-<area shape="rect" title="Perform Dequantize Fp8 E4m3." alt="" coords="5,14,229,42"/>
-<area shape="rect" href="quantize__fp8_8c.html#a0741f4884797021b4be39894427442f9" title="Perform Fp8 E4m3 To Float." alt="" coords="277,5,441,50"/>
+<area shape="rect" title="Dequantize an array of finite&#45;only FP8 E4M3FN values." alt="" coords="5,14,229,42"/>
+<area shape="rect" href="quantize__fp8_8c.html#a0741f4884797021b4be39894427442f9" title="Decode finite&#45;only FP8 E4M3FN to float." alt="" coords="277,5,441,50"/>
 <area shape="poly" title=" " alt="" coords="229,25,264,28,258,28,229,30"/>
 </map>
 </div>
@@ -450,25 +450,25 @@ Here is the call graph for this function:</div>
       </table>
 </div><div class="memdoc">
 
-<p>Perform Dequantize Fp8 E5m2. </p>
+<p>Dequantize an array of FP8 E5M2 values. </p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
-    <tr><td class="paramname">input</td><td>[in] Input value. </td></tr>
-    <tr><td class="paramname">output</td><td>[out] Output value. </td></tr>
-    <tr><td class="paramname">n</td><td>[in] N value.</td></tr>
+    <tr><td class="paramname">input</td><td>[in] Encoded FP8 values. </td></tr>
+    <tr><td class="paramname">output</td><td>[out] Decoded float values. </td></tr>
+    <tr><td class="paramname">n</td><td>[in] Number of elements.</td></tr>
   </table>
   </dd>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>0 on success, -1 on error. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="quantize__fp8_8c_source.html#l00250">250</a> of file <a class="el" href="quantize__fp8_8c_source.html">quantize_fp8.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="quantize__fp8_8c_source.html#l00170">170</a> of file <a class="el" href="quantize__fp8_8c_source.html">quantize_fp8.c</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
 <div class="center"><img src="quantization_8h_a941ff09c284d3dfec366869daa119944_cgraph.png" border="0" usemap="#aquantization_8h_a941ff09c284d3dfec366869daa119944_cgraph" loading="lazy" alt=""/></div>
 <map name="aquantization_8h_a941ff09c284d3dfec366869daa119944_cgraph" id="aquantization_8h_a941ff09c284d3dfec366869daa119944_cgraph">
-<area shape="rect" title="Perform Dequantize Fp8 E5m2." alt="" coords="5,14,229,42"/>
-<area shape="rect" href="quantize__fp8_8c.html#ae78976490c433c0021ad69c053766e61" title="Perform Fp8 E5m2 To Float." alt="" coords="277,5,441,50"/>
+<area shape="rect" title="Dequantize an array of FP8 E5M2 values." alt="" coords="5,14,229,42"/>
+<area shape="rect" href="quantize__fp8_8c.html#ae78976490c433c0021ad69c053766e61" title="Decode FP8 E5M2 to float." alt="" coords="277,5,441,50"/>
 <area shape="poly" title=" " alt="" coords="229,25,264,28,258,28,229,30"/>
 </map>
 </div>
@@ -631,23 +631,33 @@ Here is the call graph for this function:</div>
       </table>
 </div><div class="memdoc">
 
-<p>Perform Float To Fp8 E4m3. </p>
+<p>Encode a float as finite-only FP8 E4M3FN. </p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
-    <tr><td class="paramname">value</td><td>[in] Value value.</td></tr>
+    <tr><td class="paramname">value</td><td>[in] Input value.</td></tr>
   </table>
   </dd>
 </dl>
-<dl class="section return"><dt>Returns</dt><dd>0 on success, -1 on error. </dd></dl>
+<dl class="section return"><dt>Returns</dt><dd>Encoded 8-bit FP8 value. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="quantize__fp8_8c_source.html#l00039">39</a> of file <a class="el" href="quantize__fp8_8c_source.html">quantize_fp8.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="quantize__fp8_8c_source.html#l00028">28</a> of file <a class="el" href="quantize__fp8_8c_source.html">quantize_fp8.c</a>.</p>
+<div class="dynheader">
+Here is the call graph for this function:</div>
+<div class="dyncontent">
+<div class="center"><img src="quantization_8h_ab8d55c329f4a0f320dda850b2f22a1cb_cgraph.png" border="0" usemap="#aquantization_8h_ab8d55c329f4a0f320dda850b2f22a1cb_cgraph" loading="lazy" alt=""/></div>
+<map name="aquantization_8h_ab8d55c329f4a0f320dda850b2f22a1cb_cgraph" id="aquantization_8h_ab8d55c329f4a0f320dda850b2f22a1cb_cgraph">
+<area shape="rect" title="Encode a float as finite&#45;only FP8 E4M3FN." alt="" coords="5,5,206,33"/>
+<area shape="rect" href="quantize__fp8_8c.html#aab8d7bd6d81edf9dfde7121392a446a1" title=" " alt="" coords="254,5,459,33"/>
+<area shape="poly" title=" " alt="" coords="206,17,241,19,235,19,206,22"/>
+</map>
+</div>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
 <div class="center"><img src="quantization_8h_ab8d55c329f4a0f320dda850b2f22a1cb_icgraph.png" border="0" usemap="#aquantization_8h_ab8d55c329f4a0f320dda850b2f22a1cb_icgraph" loading="lazy" alt=""/></div>
 <map name="aquantization_8h_ab8d55c329f4a0f320dda850b2f22a1cb_icgraph" id="aquantization_8h_ab8d55c329f4a0f320dda850b2f22a1cb_icgraph">
-<area shape="rect" title="Perform Float To Fp8 E4m3." alt="" coords="261,5,461,33"/>
-<area shape="rect" href="quantize__fp8_8c.html#a82fda52994bda218d096d96bf25b70d2" title="Perform Quantize Fp8 E4m3." alt="" coords="5,5,213,33"/>
+<area shape="rect" title="Encode a float as finite&#45;only FP8 E4M3FN." alt="" coords="261,5,461,33"/>
+<area shape="rect" href="quantize__fp8_8c.html#a82fda52994bda218d096d96bf25b70d2" title="Quantize an array using finite&#45;only FP8 E4M3FN." alt="" coords="5,5,213,33"/>
 <area shape="poly" title=" " alt="" coords="243,19,213,22,213,17,248,19"/>
 </map>
 </div>
@@ -669,23 +679,33 @@ Here is the caller graph for this function:</div>
       </table>
 </div><div class="memdoc">
 
-<p>Perform Float To Fp8 E5m2. </p>
+<p>Encode a float as FP8 E5M2. </p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
-    <tr><td class="paramname">value</td><td>[in] Value value.</td></tr>
+    <tr><td class="paramname">value</td><td>[in] Input value.</td></tr>
   </table>
   </dd>
 </dl>
-<dl class="section return"><dt>Returns</dt><dd>0 on success, -1 on error. </dd></dl>
+<dl class="section return"><dt>Returns</dt><dd>Encoded 8-bit FP8 value. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="quantize__fp8_8c_source.html#l00156">156</a> of file <a class="el" href="quantize__fp8_8c_source.html">quantize_fp8.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="quantize__fp8_8c_source.html#l00102">102</a> of file <a class="el" href="quantize__fp8_8c_source.html">quantize_fp8.c</a>.</p>
+<div class="dynheader">
+Here is the call graph for this function:</div>
+<div class="dyncontent">
+<div class="center"><img src="quantization_8h_a31a64916682af1a473233e4ff6e8c60a_cgraph.png" border="0" usemap="#aquantization_8h_a31a64916682af1a473233e4ff6e8c60a_cgraph" loading="lazy" alt=""/></div>
+<map name="aquantization_8h_a31a64916682af1a473233e4ff6e8c60a_cgraph" id="aquantization_8h_a31a64916682af1a473233e4ff6e8c60a_cgraph">
+<area shape="rect" title="Encode a float as FP8 E5M2." alt="" coords="5,5,206,33"/>
+<area shape="rect" href="quantize__fp8_8c.html#aab8d7bd6d81edf9dfde7121392a446a1" title=" " alt="" coords="254,5,459,33"/>
+<area shape="poly" title=" " alt="" coords="206,17,241,19,235,19,206,22"/>
+</map>
+</div>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
 <div class="center"><img src="quantization_8h_a31a64916682af1a473233e4ff6e8c60a_icgraph.png" border="0" usemap="#aquantization_8h_a31a64916682af1a473233e4ff6e8c60a_icgraph" loading="lazy" alt=""/></div>
 <map name="aquantization_8h_a31a64916682af1a473233e4ff6e8c60a_icgraph" id="aquantization_8h_a31a64916682af1a473233e4ff6e8c60a_icgraph">
-<area shape="rect" title="Perform Float To Fp8 E5m2." alt="" coords="261,5,461,33"/>
-<area shape="rect" href="quantize__fp8_8c.html#ade8c69c7af432718bf5463c08cf35472" title="Perform Quantize Fp8 E5m2." alt="" coords="5,5,213,33"/>
+<area shape="rect" title="Encode a float as FP8 E5M2." alt="" coords="261,5,461,33"/>
+<area shape="rect" href="quantize__fp8_8c.html#ade8c69c7af432718bf5463c08cf35472" title="Quantize an array using FP8 E5M2." alt="" coords="5,5,213,33"/>
 <area shape="poly" title=" " alt="" coords="243,19,213,22,213,17,248,19"/>
 </map>
 </div>
@@ -707,23 +727,23 @@ Here is the caller graph for this function:</div>
       </table>
 </div><div class="memdoc">
 
-<p>Perform Fp8 E4m3 To Float. </p>
+<p>Decode finite-only FP8 E4M3FN to float. </p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
-    <tr><td class="paramname">fp8</td><td>[in] Fp8 value.</td></tr>
+    <tr><td class="paramname">fp8</td><td>[in] Encoded FP8 value.</td></tr>
   </table>
   </dd>
 </dl>
-<dl class="section return"><dt>Returns</dt><dd>The result value, or 0 on error. </dd></dl>
+<dl class="section return"><dt>Returns</dt><dd>Decoded float value; NaN for the E4M3FN NaN encoding. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="quantize__fp8_8c_source.html#l00080">80</a> of file <a class="el" href="quantize__fp8_8c_source.html">quantize_fp8.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="quantize__fp8_8c_source.html#l00066">66</a> of file <a class="el" href="quantize__fp8_8c_source.html">quantize_fp8.c</a>.</p>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
 <div class="center"><img src="quantization_8h_a0741f4884797021b4be39894427442f9_icgraph.png" border="0" usemap="#aquantization_8h_a0741f4884797021b4be39894427442f9_icgraph" loading="lazy" alt=""/></div>
 <map name="aquantization_8h_a0741f4884797021b4be39894427442f9_icgraph" id="aquantization_8h_a0741f4884797021b4be39894427442f9_icgraph">
-<area shape="rect" title="Perform Fp8 E4m3 To Float." alt="" coords="277,5,441,50"/>
-<area shape="rect" href="quantize__fp8_8c.html#a9f23615cacdaf8e304eeac3b031b641d" title="Perform Dequantize Fp8 E4m3." alt="" coords="5,14,229,42"/>
+<area shape="rect" title="Decode finite&#45;only FP8 E4M3FN to float." alt="" coords="277,5,441,50"/>
+<area shape="rect" href="quantize__fp8_8c.html#a9f23615cacdaf8e304eeac3b031b641d" title="Dequantize an array of finite&#45;only FP8 E4M3FN values." alt="" coords="5,14,229,42"/>
 <area shape="poly" title=" " alt="" coords="258,28,229,30,229,25,264,28"/>
 </map>
 </div>
@@ -745,23 +765,23 @@ Here is the caller graph for this function:</div>
       </table>
 </div><div class="memdoc">
 
-<p>Perform Fp8 E5m2 To Float. </p>
+<p>Decode FP8 E5M2 to float. </p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
-    <tr><td class="paramname">fp8</td><td>[in] Fp8 value.</td></tr>
+    <tr><td class="paramname">fp8</td><td>[in] Encoded FP8 value.</td></tr>
   </table>
   </dd>
 </dl>
-<dl class="section return"><dt>Returns</dt><dd>The result value, or 0 on error. </dd></dl>
+<dl class="section return"><dt>Returns</dt><dd>Decoded float value. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="quantize__fp8_8c_source.html#l00194">194</a> of file <a class="el" href="quantize__fp8_8c_source.html">quantize_fp8.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="quantize__fp8_8c_source.html#l00140">140</a> of file <a class="el" href="quantize__fp8_8c_source.html">quantize_fp8.c</a>.</p>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
 <div class="center"><img src="quantization_8h_ae78976490c433c0021ad69c053766e61_icgraph.png" border="0" usemap="#aquantization_8h_ae78976490c433c0021ad69c053766e61_icgraph" loading="lazy" alt=""/></div>
 <map name="aquantization_8h_ae78976490c433c0021ad69c053766e61_icgraph" id="aquantization_8h_ae78976490c433c0021ad69c053766e61_icgraph">
-<area shape="rect" title="Perform Fp8 E5m2 To Float." alt="" coords="277,5,441,50"/>
-<area shape="rect" href="quantize__fp8_8c.html#a941ff09c284d3dfec366869daa119944" title="Perform Dequantize Fp8 E5m2." alt="" coords="5,14,229,42"/>
+<area shape="rect" title="Decode FP8 E5M2 to float." alt="" coords="277,5,441,50"/>
+<area shape="rect" href="quantize__fp8_8c.html#a941ff09c284d3dfec366869daa119944" title="Dequantize an array of FP8 E5M2 values." alt="" coords="5,14,229,42"/>
 <area shape="poly" title=" " alt="" coords="258,28,229,30,229,25,264,28"/>
 </map>
 </div>
@@ -1064,26 +1084,28 @@ Here is the caller graph for this function:</div>
       </table>
 </div><div class="memdoc">
 
-<p>Perform Quantize Fp8 E4m3. </p>
+<p>Quantize an array using finite-only FP8 E4M3FN. </p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
-    <tr><td class="paramname">input</td><td>[in] Input value. </td></tr>
-    <tr><td class="paramname">output</td><td>[out] Output value. </td></tr>
-    <tr><td class="paramname">n</td><td>[in] N value.</td></tr>
+    <tr><td class="paramname">input</td><td>[in] Input values. </td></tr>
+    <tr><td class="paramname">output</td><td>[out] Encoded FP8 values. </td></tr>
+    <tr><td class="paramname">n</td><td>[in] Number of elements.</td></tr>
   </table>
   </dd>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>0 on success, -1 on error. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="quantize__fp8_8c_source.html#l00117">117</a> of file <a class="el" href="quantize__fp8_8c_source.html">quantize_fp8.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="quantize__fp8_8c_source.html#l00083">83</a> of file <a class="el" href="quantize__fp8_8c_source.html">quantize_fp8.c</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
 <div class="center"><img src="quantization_8h_a82fda52994bda218d096d96bf25b70d2_cgraph.png" border="0" usemap="#aquantization_8h_a82fda52994bda218d096d96bf25b70d2_cgraph" loading="lazy" alt=""/></div>
 <map name="aquantization_8h_a82fda52994bda218d096d96bf25b70d2_cgraph" id="aquantization_8h_a82fda52994bda218d096d96bf25b70d2_cgraph">
-<area shape="rect" title="Perform Quantize Fp8 E4m3." alt="" coords="5,5,213,33"/>
-<area shape="rect" href="quantize__fp8_8c.html#ab8d55c329f4a0f320dda850b2f22a1cb" title="Perform Float To Fp8 E4m3." alt="" coords="261,5,461,33"/>
+<area shape="rect" title="Quantize an array using finite&#45;only FP8 E4M3FN." alt="" coords="5,5,213,33"/>
+<area shape="rect" href="quantize__fp8_8c.html#ab8d55c329f4a0f320dda850b2f22a1cb" title="Encode a float as finite&#45;only FP8 E4M3FN." alt="" coords="261,5,461,33"/>
 <area shape="poly" title=" " alt="" coords="213,17,248,19,242,19,213,22"/>
+<area shape="rect" href="quantize__fp8_8c.html#aab8d7bd6d81edf9dfde7121392a446a1" title=" " alt="" coords="509,5,714,33"/>
+<area shape="poly" title=" " alt="" coords="461,17,496,19,491,19,461,22"/>
 </map>
 </div>
 
@@ -1113,26 +1135,28 @@ Here is the call graph for this function:</div>
       </table>
 </div><div class="memdoc">
 
-<p>Perform Quantize Fp8 E5m2. </p>
+<p>Quantize an array using FP8 E5M2. </p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
-    <tr><td class="paramname">input</td><td>[in] Input value. </td></tr>
-    <tr><td class="paramname">output</td><td>[out] Output value. </td></tr>
-    <tr><td class="paramname">n</td><td>[in] N value.</td></tr>
+    <tr><td class="paramname">input</td><td>[in] Input values. </td></tr>
+    <tr><td class="paramname">output</td><td>[out] Encoded FP8 values. </td></tr>
+    <tr><td class="paramname">n</td><td>[in] Number of elements.</td></tr>
   </table>
   </dd>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>0 on success, -1 on error. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="quantize__fp8_8c_source.html#l00230">230</a> of file <a class="el" href="quantize__fp8_8c_source.html">quantize_fp8.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="quantize__fp8_8c_source.html#l00161">161</a> of file <a class="el" href="quantize__fp8_8c_source.html">quantize_fp8.c</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
 <div class="center"><img src="quantization_8h_ade8c69c7af432718bf5463c08cf35472_cgraph.png" border="0" usemap="#aquantization_8h_ade8c69c7af432718bf5463c08cf35472_cgraph" loading="lazy" alt=""/></div>
 <map name="aquantization_8h_ade8c69c7af432718bf5463c08cf35472_cgraph" id="aquantization_8h_ade8c69c7af432718bf5463c08cf35472_cgraph">
-<area shape="rect" title="Perform Quantize Fp8 E5m2." alt="" coords="5,5,213,33"/>
-<area shape="rect" href="quantize__fp8_8c.html#a31a64916682af1a473233e4ff6e8c60a" title="Perform Float To Fp8 E5m2." alt="" coords="261,5,461,33"/>
+<area shape="rect" title="Quantize an array using FP8 E5M2." alt="" coords="5,5,213,33"/>
+<area shape="rect" href="quantize__fp8_8c.html#a31a64916682af1a473233e4ff6e8c60a" title="Encode a float as FP8 E5M2." alt="" coords="261,5,461,33"/>
 <area shape="poly" title=" " alt="" coords="213,17,248,19,242,19,213,22"/>
+<area shape="rect" href="quantize__fp8_8c.html#aab8d7bd6d81edf9dfde7121392a446a1" title=" " alt="" coords="509,5,714,33"/>
+<area shape="poly" title=" " alt="" coords="461,17,496,19,491,19,461,22"/>
 </map>
 </div>
 

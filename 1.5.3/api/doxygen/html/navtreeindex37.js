@@ -1,5 +1,6 @@
 var NAVTREEINDEX37 =
 {
+"structSNEPPXNPEProgram.html#a9cdc501ac438318e2a6e0f9044932c9b":[1,0,316,3],
 "structSNEPPXNPEProgram.html#ac3c6e03be3d92be6045dd62871c80646":[1,0,316,2],
 "structSNEPPXNPEProgram.html#ac6c71a7b7be210426699655200caca88":[1,0,316,1],
 "structSNEPPXNPEProgram.html#af3d9961fbb4648c49dc43bd50490e742":[1,0,316,5],
@@ -248,6 +249,5 @@ var NAVTREEINDEX37 =
 "structSNEPPXPoly1305State.html#a739ebc1bc463ec8056bed13dd97e5d8e":[1,0,338,1],
 "structSNEPPXPoly1305State.html#aa78eed57f4a0b600b3255fdb7af97211":[1,0,338,0],
 "structSNEPPXPoly1305State.html#af437d02a1e4dff9afa9f6f34492e1cfa":[1,0,338,2],
-"structSNEPPXPoly1305State.html#af686c2709fddd87ebf0cf7c2f67ebfbe":[1,0,338,4],
-"structSNEPPXPqcSuite.html":[1,0,339]
+"structSNEPPXPoly1305State.html#af686c2709fddd87ebf0cf7c2f67ebfbe":[1,0,338,4]
 };

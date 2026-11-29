@@ -1,5 +1,7 @@
 <map id="SNEPPX_quantize_fp8_e5m2" name="SNEPPX_quantize_fp8_e5m2">
-<area shape="rect" id="Node000001" title="Perform Quantize Fp8 E5m2." alt="" coords="5,5,213,33"/>
-<area shape="rect" id="Node000002" href="$quantize__fp8_8c.html#a31a64916682af1a473233e4ff6e8c60a" title="Perform Float To Fp8 E5m2." alt="" coords="261,5,461,33"/>
+<area shape="rect" id="Node000001" title="Quantize an array using FP8 E5M2." alt="" coords="5,5,213,33"/>
+<area shape="rect" id="Node000002" href="$quantize__fp8_8c.html#a31a64916682af1a473233e4ff6e8c60a" title="Encode a float as FP8 E5M2." alt="" coords="261,5,461,33"/>
 <area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="213,17,248,19,242,19,213,22"/>
+<area shape="rect" id="Node000003" href="$quantize__fp8_8c.html#aab8d7bd6d81edf9dfde7121392a446a1" title=" " alt="" coords="509,5,714,33"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="461,17,496,19,491,19,461,22"/>
 </map>

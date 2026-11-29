@@ -1,5 +1,6 @@
 var quantize__fp8_8c =
 [
+    [ "round_to_even_nonnegative", "quantize__fp8_8c.html#aab8d7bd6d81edf9dfde7121392a446a1", null ],
     [ "SNEPPX_dequantize_fp8_e4m3", "quantize__fp8_8c.html#a9f23615cacdaf8e304eeac3b031b641d", null ],
     [ "SNEPPX_dequantize_fp8_e5m2", "quantize__fp8_8c.html#a941ff09c284d3dfec366869daa119944", null ],
     [ "SNEPPX_float_to_fp8_e4m3", "quantize__fp8_8c.html#ab8d55c329f4a0f320dda850b2f22a1cb", null ],

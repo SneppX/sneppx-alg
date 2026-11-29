@@ -1,5 +1,6 @@
 var NAVTREEINDEX43 =
 {
+"structSNEPPX__CheckpointCoord.html#aed931fb2626b90443558430edb3c2686":[1,0,94,8],
 "structSNEPPX__CudaRNG.html":[1,0,95],
 "structSNEPPX__CudaRNG.html#a43109c24ae09d5268e1c128c66b1b75a":[1,0,95,0],
 "structSNEPPX__CudaRNG.html#a48281d7573e76c808f28b09ff759b797":[1,0,95,1],
@@ -248,6 +249,5 @@ var NAVTREEINDEX43 =
 "structSNEPPX__MemoryPool.html":[1,0,120],
 "structSNEPPX__MemoryPool.html#a1f99be85025903d8fd6063ac55ae06fc":[1,0,120,8],
 "structSNEPPX__MemoryPool.html#a3db6ab7bd6a7ab2a41d3199f8b960039":[1,0,120,7],
-"structSNEPPX__MemoryPool.html#a5528f5f5c289c560f5d468548e48a5b4":[1,0,120,0],
-"structSNEPPX__MemoryPool.html#a618f6e156b35e7ab48d3a3d629a6b2c2":[1,0,120,2]
+"structSNEPPX__MemoryPool.html#a5528f5f5c289c560f5d468548e48a5b4":[1,0,120,0]
 };

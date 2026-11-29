@@ -1,5 +1,6 @@
 var NAVTREEINDEX38 =
 {
+"structSNEPPXPqcSuite.html":[1,0,339],
 "structSNEPPXPqcSuite.html#a25a7559882f06a10d79f4003c925cb44":[1,0,339,0],
 "structSNEPPXPqcSuite.html#a3937d2341b1fe7cd25a0aaf9e9c4b57e":[1,0,339,9],
 "structSNEPPXPqcSuite.html#a72dc470aa167d06eafcae00e8c0b30f2":[1,0,339,7],
@@ -248,6 +249,5 @@ var NAVTREEINDEX38 =
 "structSNEPPXSERLayer.html#aacb49533fa267a6864e3b53877430689":[1,0,380,4],
 "structSNEPPXSERLayer.html#acf12ae0dfa497cfb35111ce7d3fe5d50":[1,0,380,6],
 "structSNEPPXSERModel.html":[1,0,381],
-"structSNEPPXSERModel.html#a4cbfe89ec04b15debacc8048f68d2843":[1,0,381,2],
-"structSNEPPXSERModel.html#a8cc8b339365cf317e5c233c7a1a9373e":[1,0,381,0]
+"structSNEPPXSERModel.html#a4cbfe89ec04b15debacc8048f68d2843":[1,0,381,2]
 };

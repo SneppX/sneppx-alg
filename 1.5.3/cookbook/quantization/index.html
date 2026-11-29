@@ -1076,10 +1076,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#5-fp8-e4m3-e5m2" class="md-nav__link">
+  <a href="#5-fp8-e4m3fn-e5m2" class="md-nav__link">
     <span class="md-ellipsis">
       
-        5. FP8 E4M3 / E5M2
+        5. FP8 E4M3FN / E5M2
       
     </span>
   </a>
@@ -5110,10 +5110,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#5-fp8-e4m3-e5m2" class="md-nav__link">
+  <a href="#5-fp8-e4m3fn-e5m2" class="md-nav__link">
     <span class="md-ellipsis">
       
-        5. FP8 E4M3 / E5M2
+        5. FP8 E4M3FN / E5M2
       
     </span>
   </a>
@@ -5293,7 +5293,12 @@
 <span class="n">wq</span> <span class="o">=</span> <span class="n">dequantize_int4_sym</span><span class="p">(</span><span class="n">qw</span><span class="p">,</span> <span class="n">scale</span><span class="p">,</span> <span class="n">n</span><span class="o">=</span><span class="n">flat</span><span class="p">)</span>
 </code></pre></div>
 <p><strong>Notes:</strong> Remember to pass the <strong>unpacked</strong> <code>n</code>. CPU-safe.</p>
-<h2 id="5-fp8-e4m3-e5m2">5. FP8 E4M3 / E5M2<a class="headerlink" href="#5-fp8-e4m3-e5m2" title="Permanent link">&para;</a></h2>
+<h2 id="5-fp8-e4m3fn-e5m2">5. FP8 E4M3FN / E5M2<a class="headerlink" href="#5-fp8-e4m3fn-e5m2" title="Permanent link">&para;</a></h2>
+<p>E4M3 uses the finite-only E4M3FN encoding (maximum finite magnitude 448). It
+supports subnormals and NaN but has no infinity encoding; infinities and
+overflow saturate to the signed maximum finite value. E5M2 uses the IEEE-style
+layout with subnormals, infinities, and NaNs. Both encoders use round-to-nearest,
+ties-to-even.</p>
 <p><strong>Intent:</strong> Modern GPU-friendly 8-bit float for activation quantization.</p>
 <div class="highlight"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">SneppX_ALG</span><span class="w"> </span><span class="kn">import</span> <span class="n">Tensor</span><span class="p">,</span> <span class="n">quantize_fp8_e4m3</span><span class="p">,</span> <span class="n">dequantize_fp8_e4m3</span><span class="p">,</span> <span class="n">quantize_fp8_e5m2</span>
 
@@ -5302,8 +5307,9 @@
 <span class="n">xr</span> <span class="o">=</span> <span class="n">dequantize_fp8_e4m3</span><span class="p">(</span><span class="n">q</span><span class="p">)</span>
 <span class="n">q2</span> <span class="o">=</span> <span class="n">quantize_fp8_e5m2</span><span class="p">(</span><span class="n">x</span><span class="p">)</span>
 </code></pre></div>
-<p><strong>Notes:</strong> Per-element Python loop in the NumPy path — vectorize for big
-tensors or use the CUDA kernel (<code>quantize_cuda.cu</code>) with <code>SNEPPX_BUILD_CUDA=ON</code>.</p>
+<p><strong>Notes:</strong> The NumPy path uses per-element conversion. The optional CUDA path is a
+correctness-first software conversion kernel; hardware FP8 acceleration is not
+wired into this API yet.</p>
 <h2 id="6-awq-activation-aware-weight-quantization">6. AWQ (activation-aware weight quantization)<a class="headerlink" href="#6-awq-activation-aware-weight-quantization" title="Permanent link">&para;</a></h2>
 <p><strong>Intent:</strong> Quantize weights with minimal accuracy drop.</p>
 <div class="highlight"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">SneppX_ALG</span><span class="w"> </span><span class="kn">import</span> <span class="n">Tensor</span><span class="p">,</span> <span class="n">awq_scale_weights</span><span class="p">,</span> <span class="n">awq_quantize</span>
@@ -5368,7 +5374,7 @@ memory-constrained CPU serving. For GPU, enable the CUDA path.</p>
 <span class="c"># Quantize to INT4 with group size 128</span>
 <span class="n">sneppx-quantize</span> <span class="p">-</span><span class="n">-model-dir</span> <span class="p">./</span><span class="n">checkpoints</span><span class="p">/</span><span class="n">llama2</span><span class="p">-</span><span class="n">7b</span> <span class="p">-</span><span class="n">-mode</span> <span class="n">int4</span> <span class="p">-</span><span class="n">-group-size</span> <span class="n">128</span> <span class="p">-</span><span class="n">-out</span> <span class="p">./</span><span class="n">quantized</span><span class="p">/</span><span class="n">llama2</span><span class="p">-</span><span class="n">7b-int4</span>
 
-<span class="c"># Quantize to FP8 E4M3 for faster CPU inference</span>
+<span class="c"># Quantize to finite-only FP8 E4M3FN</span>
 <span class="n">sneppx-quantize</span> <span class="p">-</span><span class="n">-model-dir</span> <span class="p">./</span><span class="n">checkpoints</span><span class="p">/</span><span class="n">llama2</span><span class="p">-</span><span class="n">7b</span> <span class="p">-</span><span class="n">-mode</span> <span class="n">fp8</span> <span class="p">-</span><span class="n">-out</span> <span class="p">./</span><span class="n">quantized</span><span class="p">/</span><span class="n">llama2</span><span class="p">-</span><span class="n">7b-fp8</span>
 </code></pre></div>
 

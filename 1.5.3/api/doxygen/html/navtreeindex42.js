@@ -1,5 +1,6 @@
 var NAVTREEINDEX42 =
 {
+"structSNEPPXWorker.html#a247f371135506ff5a630a43cfb2a573f":[1,0,452,5],
 "structSNEPPXWorker.html#a2925905db511eae79e463cd209d40545":[1,0,452,2],
 "structSNEPPXWorker.html#a4a1dd4d5d9e3e0a3aa66ea058a893ac8":[1,0,452,8],
 "structSNEPPXWorker.html#a581e9ff38001f81fc36691d15157b87b":[1,0,452,1],
@@ -248,6 +249,5 @@ var NAVTREEINDEX42 =
 "structSNEPPX__CheckpointCoord.html#aa3eb7aa25d0cf77a5e3f5e612cc5e5a4":[1,0,94,1],
 "structSNEPPX__CheckpointCoord.html#ab5a99466c7cac32ba0057c78308225c1":[1,0,94,6],
 "structSNEPPX__CheckpointCoord.html#ad09fcf16f588a4af98f1c8492275c743":[1,0,94,2],
-"structSNEPPX__CheckpointCoord.html#aeb95b6d231c840424f07b1c2b3031363":[1,0,94,0],
-"structSNEPPX__CheckpointCoord.html#aed931fb2626b90443558430edb3c2686":[1,0,94,8]
+"structSNEPPX__CheckpointCoord.html#aeb95b6d231c840424f07b1c2b3031363":[1,0,94,0]
 };
