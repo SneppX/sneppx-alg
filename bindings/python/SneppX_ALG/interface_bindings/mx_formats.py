@@ -24,6 +24,13 @@ from typing import Optional, Tuple
 
 import numpy as np
 
+from .fp8 import (
+    _float_to_fp8_e4m3,
+    _float_to_fp8_e5m2,
+    _fp8_e4m3_to_float,
+    _fp8_e5m2_to_float,
+)
+
 __all__ = [
     "MXFormat",
     "MXFormatSpec",
@@ -70,6 +77,19 @@ MX_FORMATS: dict = {
 
 def _decode_elements(raw: np.ndarray, spec: MXFormatSpec) -> np.ndarray:
     """Decode a packed uint8 array into float32 elements (low-bits-first)."""
+    if spec.name == MXFormat.MXFP8_E4M3:
+        return np.fromiter(
+            (_fp8_e4m3_to_float(code) for code in raw),
+            dtype=np.float32,
+            count=raw.size,
+        )
+    if spec.name == MXFormat.MXFP8_E5M2:
+        return np.fromiter(
+            (_fp8_e5m2_to_float(code) for code in raw),
+            dtype=np.float32,
+            count=raw.size,
+        )
+
     bits = spec.bits
     total = raw.size * 8
     n = total // bits
@@ -92,6 +112,19 @@ def _decode_elements(raw: np.ndarray, spec: MXFormatSpec) -> np.ndarray:
 
 def _encode_elements(arr: np.ndarray, spec: MXFormatSpec) -> np.ndarray:
     """Encode float32 elements into a packed uint8 array (low-bits-first)."""
+    if spec.name == MXFormat.MXFP8_E4M3:
+        return np.fromiter(
+            (_float_to_fp8_e4m3(value) for value in arr),
+            dtype=np.uint8,
+            count=arr.size,
+        )
+    if spec.name == MXFormat.MXFP8_E5M2:
+        return np.fromiter(
+            (_float_to_fp8_e5m2(value) for value in arr),
+            dtype=np.uint8,
+            count=arr.size,
+        )
+
     bits = spec.bits
     n = arr.size
     sign = np.where(arr < 0, 1, 0).astype(np.int32)
@@ -129,6 +162,8 @@ def _encode_elements(arr: np.ndarray, spec: MXFormatSpec) -> np.ndarray:
 
 def _max_element(spec: MXFormatSpec) -> float:
     """Largest finite value one element can hold (all exponent fields used)."""
+    if spec.name in (MXFormat.MXFP8_E4M3, MXFormat.MXFP8_E5M2):
+        return spec.max_exp
     exp_max = (1 << spec.exp_bits) - 1
     return (2.0 - 2.0 ** (-spec.mant_bits)) * (2.0 ** (exp_max - spec.bias))
 
@@ -168,8 +203,14 @@ def quantize_mx(
     spec = MX_FORMATS[format]
     bs = block_size or spec.block_size
 
+    is_fp8 = spec.name in (MXFormat.MXFP8_E4M3, MXFormat.MXFP8_E5M2)
+
     if bs is None or bs <= 0:
-        peak = float(np.abs(arr).max()) if arr.size else 1.0
+        if is_fp8:
+            finite_abs = np.abs(arr[np.isfinite(arr)])
+            peak = float(finite_abs.max()) if finite_abs.size else 0.0
+        else:
+            peak = float(np.abs(arr).max()) if arr.size else 1.0
         peak = peak if peak > 0 else 1.0
         scale_exp = _scale_exp(peak, spec)
         scaled = arr / (2.0**scale_exp)
@@ -186,7 +227,10 @@ def quantize_mx(
         )
     nblocks = moved.shape[-1] // bs
     blocked = moved.reshape(moved.shape[:-1] + (nblocks, bs))
-    peak = np.abs(blocked).max(axis=-1)
+    if is_fp8:
+        peak = np.where(np.isfinite(blocked), np.abs(blocked), 0.0).max(axis=-1)
+    else:
+        peak = np.abs(blocked).max(axis=-1)
     peak = np.where(peak <= 0, 1.0, peak)
     scale_exp = np.ceil(np.log2(peak) - np.log2(_max_element(spec))).astype(np.int64)
     scaled = blocked / (2.0 ** scale_exp[..., None])

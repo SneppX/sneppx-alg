@@ -1,259 +1,177 @@
 #include "quantization.h"
 #include <math.h>
+#include <stddef.h>
 #include <stdint.h>
-#include <string.h>
+
 /*
  * SNEPPX - FP8 Quantization
  *
- * WHAT
- *   FP8 Quantization.
+ * E4M3 uses the finite-only E4M3FN encoding: exponent bias 7, subnormals,
+ * maximum finite magnitude 448, and one NaN encoding per sign. Infinities
+ * and finite overflow saturate to the maximum finite value.
  *
- * CONCEPT
- *   FP8 Quantization implementation.
- *
- * ROLE
- *   Core kernel module used throughout the SNEPPX-Algo system.
- *
- * REFERENCES
- *   None (internal kernel module).
+ * E5M2 uses exponent bias 15, IEEE-style subnormals, infinities, and NaNs.
+ * Both encoders use round-to-nearest, ties-to-even.
  */
 
-/*
- * FP8 E4M3: 1 sign bit, 4 exponent bits, 3 mantissa bits
- *   Range: ±448, supports 0, ±inf, NaN
- *   Bias: 7
- *
- * FP8 E5M2: 1 sign bit, 5 exponent bits, 2 mantissa bits
- *   Range: ±57344, supports 0, ±inf, NaN
- *   Bias: 15
- */
+static unsigned int round_to_even_nonnegative(float value)
+{
+    float integral = floorf(value);
+    float fraction = value - integral;
+    unsigned int rounded = (unsigned int) integral;
+    if (fraction > 0.5f || (fraction == 0.5f && (rounded & 1U) != 0U))
+        ++rounded;
+    return rounded;
+}
 
-/* ---- E4M3 ---- */
-/**
- * @brief Perform Float To Fp8 E4m3.
- *
- * @param value [in] Value value.
- *
- * @return 0 on success, -1 on error.
- */
+/* ---- E4M3FN ---- */
 uint8_t SNEPPX_float_to_fp8_e4m3(float value)
 {
-    uint32_t b;
-    memcpy(&b, &value, sizeof(b));
-    uint32_t sign = (b >> 31) & 1;
-    uint32_t exp_bits = (b >> 23) & 0xFF;
+    uint8_t sign = signbit(value) ? 0x80U : 0U;
+    if (isnan(value))
+        return (uint8_t) (sign | 0x7FU);
 
-    /* Handle special float32 values */
-    if (exp_bits == 0xFF)
-    {
-        /* Inf or NaN -> FP8 Inf (0x78/0xF8) */
-        return (uint8_t) ((sign << 7) | 0x78);
-    }
-    if (exp_bits == 0)
-    {
-        /* Subnormal or zero -> FP8 zero */
-        return (uint8_t) (sign << 7);
-    }
-    int32_t exp = (int32_t) exp_bits - 127;
-    uint32_t mant = (b >> 20) & 0x07;
+    float magnitude = fabsf(value);
+    if (isinf(value) || magnitude >= 448.0f)
+        return (uint8_t) (sign | 0x7EU);
+    if (magnitude == 0.0f)
+        return sign;
 
-    if (exp < -6)
+    if (magnitude < 0.015625f)
     {
-        return (uint8_t) (sign << 7);
+        unsigned int mantissa = round_to_even_nonnegative(ldexpf(magnitude, 9));
+        if (mantissa == 0U)
+            return sign;
+        if (mantissa >= 8U)
+            return (uint8_t) (sign | 0x08U);
+        return (uint8_t) (sign | mantissa);
     }
-    if (exp > 8)
+
+    int exponent;
+    float fraction = frexpf(magnitude, &exponent);
+    int unbiased_exponent = exponent - 1;
+    unsigned int mantissa = round_to_even_nonnegative((fraction * 2.0f - 1.0f) * 8.0f);
+    if (mantissa == 8U)
     {
-        return (uint8_t) ((sign << 7) | 0x78); /* Inf */
+        mantissa = 0U;
+        ++unbiased_exponent;
     }
-    uint8_t e4m3_exp = (uint8_t) (exp + 7);
-    uint8_t e4m3 = (uint8_t) ((sign << 7) | (e4m3_exp << 3) | mant);
-    return e4m3;
+
+    int exponent_field = unbiased_exponent + 7;
+    if (exponent_field > 15 || (exponent_field == 15 && mantissa > 6U))
+        return (uint8_t) (sign | 0x7EU);
+    return (uint8_t) (sign | ((unsigned int) exponent_field << 3) | mantissa);
 }
 
-/**
- * @brief Perform Fp8 E4m3 To Float.
- *
- * @param fp8 [in] Fp8 value.
- *
- * @return The result value, or 0 on error.
- */
 float SNEPPX_fp8_e4m3_to_float(uint8_t fp8)
 {
-    uint32_t sign = (uint32_t) ((fp8 >> 7) & 1);
-    uint32_t e4m3_exp = (uint32_t) ((fp8 >> 3) & 0x0F);
-    uint32_t e4m3_mant = (uint32_t) (fp8 & 0x07);
+    unsigned int sign = (fp8 >> 7) & 1U;
+    unsigned int exponent = (fp8 >> 3) & 0x0FU;
+    unsigned int mantissa = fp8 & 0x07U;
 
-    if (e4m3_exp == 0x0F)
-    {
-        /* Inf or NaN */
-        if (e4m3_mant == 0)
-        {
-            return sign ? -INFINITY : INFINITY;
-        }
-        return NAN;
-    }
-    if (e4m3_exp == 0)
-    {
-        /* Subnormals are flushed to signed zero by the matching encoder. */
-        return sign ? -0.0f : 0.0f;
-    }
-    int32_t exp = (int32_t) e4m3_exp - 7;
-    uint32_t f32_exp = (uint32_t) (exp + 127);
-    uint32_t f32 = (sign << 31) | (f32_exp << 23) | (e4m3_mant << 20);
-    float result;
-    memcpy(&result, &f32, sizeof(result));
-    return result;
+    if (exponent == 0x0FU && mantissa == 0x07U)
+        return copysignf(NAN, sign ? -1.0f : 1.0f);
+
+    float magnitude;
+    if (exponent == 0U)
+        magnitude = ldexpf((float) mantissa, -9);
+    else
+        magnitude = ldexpf(1.0f + (float) mantissa / 8.0f, (int) exponent - 7);
+    return sign ? -magnitude : magnitude;
 }
 
-/**
- * @brief Perform Quantize Fp8 E4m3.
- *
- * @param input [in] Input value.
- * @param output [out] Output value.
- * @param n [in] N value.
- *
- * @return 0 on success, -1 on error.
- */
 int SNEPPX_quantize_fp8_e4m3(const float* input, uint8_t* output, size_t n)
 {
     if (!input || !output)
         return -1;
-    for (size_t i = 0; i < n; i++)
-    {
+    for (size_t i = 0; i < n; ++i)
         output[i] = SNEPPX_float_to_fp8_e4m3(input[i]);
-    }
     return 0;
 }
 
-/**
- * @brief Perform Dequantize Fp8 E4m3.
- *
- * @param input [in] Input value.
- * @param output [out] Output value.
- * @param n [in] N value.
- *
- * @return 0 on success, -1 on error.
- */
 int SNEPPX_dequantize_fp8_e4m3(const uint8_t* input, float* output, size_t n)
 {
     if (!input || !output)
         return -1;
-    for (size_t i = 0; i < n; i++)
-    {
+    for (size_t i = 0; i < n; ++i)
         output[i] = SNEPPX_fp8_e4m3_to_float(input[i]);
-    }
     return 0;
 }
 
 /* ---- E5M2 ---- */
-/**
- * @brief Perform Float To Fp8 E5m2.
- *
- * @param value [in] Value value.
- *
- * @return 0 on success, -1 on error.
- */
 uint8_t SNEPPX_float_to_fp8_e5m2(float value)
 {
-    uint32_t b;
-    memcpy(&b, &value, sizeof(b));
-    uint32_t sign = (b >> 31) & 1;
-    uint32_t exp_bits = (b >> 23) & 0xFF;
+    uint8_t sign = signbit(value) ? 0x80U : 0U;
+    if (isnan(value))
+        return (uint8_t) (sign | 0x7EU);
+    if (isinf(value))
+        return (uint8_t) (sign | 0x7CU);
 
-    if (exp_bits == 0xFF)
-    {
-        return (uint8_t) ((sign << 7) | 0x7C); /* Inf */
-    }
-    if (exp_bits == 0)
-    {
-        return (uint8_t) (sign << 7);
-    }
-    int32_t exp = (int32_t) exp_bits - 127;
-    uint32_t mant = (b >> 22) & 0x01;
+    float magnitude = fabsf(value);
+    if (magnitude == 0.0f)
+        return sign;
 
-    if (exp < -14)
+    if (magnitude < 0.00006103515625f)
     {
-        return (uint8_t) (sign << 7);
+        unsigned int mantissa = round_to_even_nonnegative(ldexpf(magnitude, 16));
+        if (mantissa == 0U)
+            return sign;
+        if (mantissa >= 4U)
+            return (uint8_t) (sign | 0x04U);
+        return (uint8_t) (sign | mantissa);
     }
-    if (exp > 15)
+
+    int exponent;
+    float fraction = frexpf(magnitude, &exponent);
+    int unbiased_exponent = exponent - 1;
+    unsigned int mantissa = round_to_even_nonnegative((fraction * 2.0f - 1.0f) * 4.0f);
+    if (mantissa == 4U)
     {
-        return (uint8_t) ((sign << 7) | 0x7C); /* Inf */
+        mantissa = 0U;
+        ++unbiased_exponent;
     }
-    uint8_t e5m2_exp = (uint8_t) (exp + 15);
-    uint8_t e5m2 = (uint8_t) ((sign << 7) | (e5m2_exp << 2) | mant);
-    return e5m2;
+
+    int exponent_field = unbiased_exponent + 15;
+    if (exponent_field >= 31)
+        return (uint8_t) (sign | 0x7CU);
+    return (uint8_t) (sign | ((unsigned int) exponent_field << 2) | mantissa);
 }
 
-/**
- * @brief Perform Fp8 E5m2 To Float.
- *
- * @param fp8 [in] Fp8 value.
- *
- * @return The result value, or 0 on error.
- */
 float SNEPPX_fp8_e5m2_to_float(uint8_t fp8)
 {
-    uint32_t sign = (uint32_t) ((fp8 >> 7) & 1);
-    uint32_t e5m2_exp = (uint32_t) ((fp8 >> 2) & 0x1F);
-    uint32_t e5m2_mant = (uint32_t) (fp8 & 0x03);
+    unsigned int sign = (fp8 >> 7) & 1U;
+    unsigned int exponent = (fp8 >> 2) & 0x1FU;
+    unsigned int mantissa = fp8 & 0x03U;
 
-    if (e5m2_exp == 0x1F)
+    if (exponent == 0x1FU)
     {
-        if (e5m2_mant == 0)
-        {
+        if (mantissa == 0U)
             return sign ? -INFINITY : INFINITY;
-        }
-        return NAN;
+        return copysignf(NAN, sign ? -1.0f : 1.0f);
     }
-    if (e5m2_exp == 0)
-    {
-        /* Subnormals are flushed to signed zero by the matching encoder. */
-        return sign ? -0.0f : 0.0f;
-    }
-    int32_t exp = (int32_t) e5m2_exp - 15;
-    uint32_t f32_exp = (uint32_t) (exp + 127);
-    uint32_t f32 = (sign << 31) | (f32_exp << 23) | (e5m2_mant << 21);
-    float result;
-    memcpy(&result, &f32, sizeof(result));
-    return result;
+
+    float magnitude;
+    if (exponent == 0U)
+        magnitude = ldexpf((float) mantissa, -16);
+    else
+        magnitude = ldexpf(1.0f + (float) mantissa / 4.0f, (int) exponent - 15);
+    return sign ? -magnitude : magnitude;
 }
 
-/**
- * @brief Perform Quantize Fp8 E5m2.
- *
- * @param input [in] Input value.
- * @param output [out] Output value.
- * @param n [in] N value.
- *
- * @return 0 on success, -1 on error.
- */
 int SNEPPX_quantize_fp8_e5m2(const float* input, uint8_t* output, size_t n)
 {
     if (!input || !output)
         return -1;
-    for (size_t i = 0; i < n; i++)
-    {
+    for (size_t i = 0; i < n; ++i)
         output[i] = SNEPPX_float_to_fp8_e5m2(input[i]);
-    }
     return 0;
 }
 
-/**
- * @brief Perform Dequantize Fp8 E5m2.
- *
- * @param input [in] Input value.
- * @param output [out] Output value.
- * @param n [in] N value.
- *
- * @return 0 on success, -1 on error.
- */
 int SNEPPX_dequantize_fp8_e5m2(const uint8_t* input, float* output, size_t n)
 {
     if (!input || !output)
         return -1;
-    for (size_t i = 0; i < n; i++)
-    {
+    for (size_t i = 0; i < n; ++i)
         output[i] = SNEPPX_fp8_e5m2_to_float(input[i]);
-    }
     return 0;
 }

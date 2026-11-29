@@ -32,6 +32,8 @@ All notable changes to SNEPPX-Algo.
 
 ## [Unreleased]
 
+- **FP8 numerical correctness:** define E4M3 as finite-only E4M3FN, use round-to-nearest-even, preserve subnormals, and align NaN/overflow handling across C, Python, MXFP8, and the CUDA software fallback; correct E5M2 subnormal and special-value handling.
+
 ### Release candidate 1.5.3-rc.1 (2026-11-18)
 
 - Prepared a patch candidate with corrected autograd behavior, aligned Python build metadata, and artifact-level regression validation. This candidate has not been published.
@@ -219,10 +221,10 @@ All notable changes to SNEPPX-Algo.
 ### Quantization & Compression (Phase 5)
 
 - INT8 sym/asym per-channel quant/dequant, INT4 packed
-- FP8 E4M3/E5M2 bit-level encode/decode with special value handling
+- FP8 E4M3FN/E5M2 bit-level encode/decode with subnormal and special-value handling
 - AWQ optimal scale grid search, weight scaling, quantize
 - GPTQ Hessian computation, Cholesky inverse, column-by-column quant
-- CUDA INT8/FP8 kernels (shared mem reduction, Hopper native FP8)
+- CUDA INT8 kernels and an E4M3FN software fallback; native Hopper FP8 dispatch is not wired into the public API
 - Python 17-test suite (all pass)
 
 ### Async Checkpointing & Fault Tolerance (Phase 6)

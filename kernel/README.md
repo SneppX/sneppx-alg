@@ -59,7 +59,7 @@ position encodings (YaRN NTK-RoPE, ALiBi).
 ### `quantization/` — Model Compression
 
 - `quantize_int8.c` — INT8 symmetric/asymmetric, per-channel; INT4 packed
-- `quantize_fp8.c` — FP8 E4M3/E5M2 bit-level encode/decode
+- `quantize_fp8.c` — FP8 E4M3FN/E5M2 bit-level encode/decode with subnormal and special-value support
 - `awq.c` — AWQ optimal scale grid search
 - `gptq.c` — GPTQ Hessian-based quantization
 
