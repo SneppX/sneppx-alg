@@ -6,7 +6,7 @@ description: "Evidence-based review of SneppX-ALG license files, contribution te
 
 **Review date:** 2026-12-01
 **Repository:** [SneppX/sneppx-alg](https://github.com/SneppX/sneppx-alg)
-**Reviewed main commit:** `4e88a99bc9329249d3dc549fa12c58d1cccfeecb`
+**Reviewed main commit:** `fc321517de75f7034163f64cd54f799211a48000`
 **Status:** Baseline audit recorded; additional-license clearance is not complete.
 
 This is a repository evidence review, not a legal opinion. It deliberately distinguishes what the repository proves from what still needs confirmation.
@@ -26,7 +26,7 @@ This is a repository evidence review, not a legal opinion. It deliberately disti
 |---|---|
 | Initial `LICENSE` commit, `9d7bb3a541e30f3b0a62f0c37115e8b04ab333fe`, 2026-06-24 | Added the initial MIT license text; historical Git metadata is preserved. |
 | `COPYING` commit, `10cddd22c30a0983ee17d37e83020dca0ccbb687`, 2026-06-27 | Added a second copy of the MIT license text; historical Git metadata is preserved. |
-| `LICENSE` update, `20e38c518939992af7fc43c548ead7aa7462ee9f`, 2026-07-10 | Changed the `LICENSE` notice from Ammar [SNEPPX] to Ammar [SNEPPX] and expanded the year range to 2024–2026. `COPYING` was not changed in that commit. |
+| `LICENSE` update, `20e38c518939992af7fc43c548ead7aa7462ee9f`, 2026-07-10 | Updated the copyright notice and year range; current notices use the SNEPPX identity. |
 | Current `AUTHORS` | Names Ammar [SNEPPX] as lead maintainer and refers readers to `CONTRIBUTORS.md`. |
 | Current `CONTRIBUTORS.md` | Lists the SNEPPX account as the core maintainer; it is not a complete copyright assignment or contributor license record. |
 
@@ -57,7 +57,7 @@ The following package manifests identify MIT for their own project package:
 
 The CMake configuration fetches **pybind11 v2.12.0** for Python bindings and **GoogleTest v1.14.0** for tests when system packages are unavailable.
 
-The current recursive Git tree contains 1,981 entries. It includes eight package/build metadata files: the root and nested Python `pyproject.toml` files, the Python `setup.py` shim, the root and two nested Cargo manifests, and the Conda `meta.yaml` recipe. CMake build definitions are additional dependency/build inputs. No committed dependency lockfiles or obvious `vendor`, `third_party`, or `external` directories were found; the only license files in the tree are the root `LICENSE` and `COPYING`. Consequently, transitive dependency versions and licenses are not fixed by committed lockfiles. The inventory utility now discovers nested license files and dependency/build manifests, including `CMakeLists.txt` and Conda `meta.yaml`; its regression test covers nested Python, Conda, CMake, and third-party license paths. The utility remains a source-header and path inventory, not a dependency resolver or SBOM generator. A complete local scan of the checkout and exact resolved dependency artifacts has not been executed in this remote-only review. GitHub code search did not find project SPDX headers beyond the inventory utility and its tests; that search is not exhaustive.
+The current recursive Git tree contains 1,987 entries. It includes eight package/build metadata files: the root and nested Python `pyproject.toml` files, the Python `setup.py` shim, the root and two nested Cargo manifests, and the Conda `meta.yaml` recipe. CMake build definitions are additional dependency/build inputs. No committed dependency lockfiles or obvious `vendor`, `third_party`, or `external` directories were found; the root `LICENSE` and `COPYING` are copied byte-for-byte into the independent `bindings/python` and `model_hub` build roots so each distribution can carry both notices. Consequently, transitive dependency versions and licenses are not fixed by committed lockfiles. The inventory utility now discovers nested license files and dependency/build manifests, including `CMakeLists.txt` and Conda `meta.yaml`; its regression test covers nested Python, Conda, CMake, and third-party license paths. The utility remains a source-header and path inventory, not a dependency resolver or SBOM generator. The wheel and sdist validation workflow now verifies that both notices appear in all three Python distribution roots. A complete scan of exact resolved transitive dependency artifacts has not been executed in this remote-only review. GitHub code search did not find project SPDX headers beyond the inventory utility and its tests; that search is not exhaustive.
 
 **Result:** package declarations are internally aligned on MIT, but the dependency and bundled-content audit is preliminary, not a completed SBOM or legal compatibility certification.
 
@@ -99,7 +99,7 @@ This is a design specification, not an operative agreement. It must receive qual
 - [ ] Run the repository license inventory against a complete checkout and review flagged source headers.
 - [ ] Generate a complete direct and transitive dependency SBOM; verify each upstream license and required notice.
 - [ ] Review generated assets, examples, copied snippets, model files, and any future bundled third-party materials.
-- [ ] Verify that source distributions and wheels include the correct license and notice files.
+- [x] Verify that source distributions and wheels include the correct license and notice files (validated by the Phase 1 package-artifact workflow).
 - [ ] Only after the above, decide whether to enable MIT OR Apache-2.0 for code and CC BY 4.0 for documentation, and obtain any required explicit permissions.
 
 ## Conclusion

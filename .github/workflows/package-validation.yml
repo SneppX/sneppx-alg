@@ -23,6 +23,8 @@ jobs:
             project_path: .
           - label: python-bindings
             project_path: bindings/python
+          - label: model-hub
+            project_path: model_hub
     steps:
       - name: Check out source
         uses: actions/checkout@08c6903cd8c0fde910a37f88322edcfb5dd907a8
@@ -64,6 +66,11 @@ jobs:
           mkdir -p "$DIST_DIR/from-sdist"
           python -m pip wheel --no-deps --wheel-dir "$DIST_DIR/from-sdist" "$SDIST"
 
+      - name: Verify license files in all distribution artifacts
+        env:
+          BUILD_LABEL: ${{ matrix.label }}
+        run: python scripts/validate_license_artifacts.py "$RUNNER_TEMP/dist/$BUILD_LABEL"
+
       - name: Compare published PyPI 1.5.2 autograd source with the current bindings build
         if: matrix.label == 'python-bindings'
         run: |
@@ -100,6 +107,7 @@ jobs:
           PY
 
       - name: Install each built wheel and run autograd regressions
+        if: matrix.label != 'model-hub'
         env:
           BUILD_LABEL: ${{ matrix.label }}
         run: |
@@ -118,3 +126,20 @@ jobs:
             "$PY" -m pytest tests/python/test_autograd_regressions.py -q -p no:cacheprovider
           done < <(find "$DIST_DIR" -maxdepth 2 -name '*.whl' -type f | sort)
 
+
+      - name: Install Model Hub wheel and verify package import
+        if: matrix.label == 'model-hub'
+        env:
+          BUILD_LABEL: ${{ matrix.label }}
+        run: |
+          set -euo pipefail
+          DIST_DIR="$RUNNER_TEMP/dist/$BUILD_LABEL"
+          VENV="$RUNNER_TEMP/venv-$BUILD_LABEL"
+          python -m venv "$VENV"
+          PY="$VENV/bin/python"
+          "$PY" -m pip install --upgrade pip
+          while IFS= read -r WHEEL; do
+            echo "Testing artifact: $WHEEL"
+            "$PY" -m pip install --force-reinstall "$WHEEL"
+            "$PY" -c "import importlib.metadata as m, model_hub; print('version:', m.version('sneppx-hub')); print('import:', model_hub.__file__)"
+          done < <(find "$DIST_DIR" -maxdepth 2 -name '*.whl' -type f | sort)

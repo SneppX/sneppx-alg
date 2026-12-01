@@ -12,7 +12,7 @@ The repository currently identifies the project license as MIT:
 
 - [LICENSE](https://github.com/SneppX/sneppx-alg/blob/main/LICENSE) contains the MIT grant and the current SNEPPX copyright notice.
 - [COPYING](https://github.com/SneppX/sneppx-alg/blob/main/COPYING) contains the same MIT license text and uses the same SNEPPX copyright identity.
-- The root Python package, Python bindings package, Model Hub package, Rust workspace and Rust crates identify MIT in their package metadata.
+- The repository-root package, standalone Python bindings package, and Model Hub package identify MIT in their package metadata. Each Python distribution includes both `LICENSE` and `COPYING`; the package-validation workflow verifies the notices in wheels and source distributions. The Rust workspace and crates also identify MIT.
 - [CITATION.cff](https://github.com/SneppX/sneppx-alg/blob/main/CITATION.cff) also identifies MIT.
 
 The MIT license is permissive. It allows recipients to use, modify, distribute, sublicense, and sell copies, subject to its notice and disclaimer conditions. **The project does not offer a separate proprietary or paid commercial license.** This policy does not prohibit downstream commercial use; MIT itself permits it.

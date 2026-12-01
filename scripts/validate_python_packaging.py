@@ -59,7 +59,8 @@ def main() -> int:
                 )
         elif root_value != bindings_value:
             errors.append(
-                f"project.{field} differs: root={root_value!r}, bindings={bindings_value!r}"
+                f"project.{field} differs: root={root_value!r}, "
+                f"bindings={bindings_value!r}"
             )
 
     root_build = root_config.get("build-system", {})

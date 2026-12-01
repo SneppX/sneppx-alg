@@ -1,5 +1,6 @@
 include README.md
 include LICENSE
+include COPYING
 include VERSION
 include CHANGELOG.md
 include CONTRIBUTING.md
