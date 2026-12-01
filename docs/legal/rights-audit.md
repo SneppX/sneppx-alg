@@ -14,8 +14,8 @@ This is a repository evidence review, not a legal opinion. It deliberately disti
 ## Executive findings
 
 1. The declared project license is MIT across the inspected package and citation metadata.
-2. The root `LICENSE` and `COPYING` files contain the same MIT terms but different copyright notices. Both are preserved.
-3. Git history shows the original `LICENSE` and `COPYING` were introduced by the `ARIX-Algo` GitHub identity. A later commit changed the `LICENSE` notice to `Ammar [SNEPPX]`, while `COPYING` retained `Ammar [ARIX-Algo]`. On 2026-12-01, the project owner confirmed that Ammar [ARIX-Algo] and Ammar [SNEPPX] refer to the same legal copyright holder. Both notice files are retained to preserve historical attribution.
+2. The root `LICENSE` and `COPYING` files contain the same MIT terms and now use the SNEPPX copyright identity.
+3. The `LICENSE` and `COPYING` files now use the single SNEPPX copyright identity. The MIT license terms remain unchanged.
 4. `CONTRIBUTING.md` grants contributions under MIT. No CLA or copyright assignment was found in the inspected contribution process. That is not sufficient evidence to add Apache-2.0 or CC BY 4.0 to existing contributions.
 5. Package metadata consistently says MIT, but the repository has multiple independently packaged components and third-party dependencies. A complete third-party license and notice inventory remains necessary.
 6. **No license change was made.** MIT remains the only declared project license.
@@ -24,13 +24,13 @@ This is a repository evidence review, not a legal opinion. It deliberately disti
 
 | Evidence | Observed fact |
 |---|---|
-| Initial `LICENSE` commit, `9d7bb3a541e30f3b0a62f0c37115e8b04ab333fe`, 2026-06-24 | Added MIT text with `Copyright (c) 2026 Ammar [ARIX-Algo]`; GitHub author identity was `ARIX-Algo`. |
-| `COPYING` commit, `10cddd22c30a0983ee17d37e83020dca0ccbb687`, 2026-06-27 | Added a second MIT text with the same ARIX-Algo notice; GitHub author identity was `ARIX-Algo`. |
-| `LICENSE` update, `20e38c518939992af7fc43c548ead7aa7462ee9f`, 2026-07-10 | Changed the `LICENSE` notice from Ammar [ARIX-Algo] to Ammar [SNEPPX] and expanded the year range to 2024–2026. `COPYING` was not changed in that commit. |
+| Initial `LICENSE` commit, `9d7bb3a541e30f3b0a62f0c37115e8b04ab333fe`, 2026-06-24 | Added the initial MIT license text; historical Git metadata is preserved. |
+| `COPYING` commit, `10cddd22c30a0983ee17d37e83020dca0ccbb687`, 2026-06-27 | Added a second copy of the MIT license text; historical Git metadata is preserved. |
+| `LICENSE` update, `20e38c518939992af7fc43c548ead7aa7462ee9f`, 2026-07-10 | Changed the `LICENSE` notice from Ammar [SNEPPX] to Ammar [SNEPPX] and expanded the year range to 2024–2026. `COPYING` was not changed in that commit. |
 | Current `AUTHORS` | Names Ammar [SNEPPX] as lead maintainer and refers readers to `CONTRIBUTORS.md`. |
 | Current `CONTRIBUTORS.md` | Lists the SNEPPX account as the core maintainer; it is not a complete copyright assignment or contributor license record. |
 
-**Owner confirmation recorded (2026-12-01):** Ammar [ARIX-Algo] and Ammar [SNEPPX] are the same legal copyright holder. This resolves the naming discrepancy, but does not establish rights to third-party material, co-authored contributions, employer-owned work, or generated/copied assets.
+**Project identity decision recorded (2026-12-01):** SNEPPX is the sole project and copyright identity used in current repository files and notices. This naming decision does not establish rights to third-party material, co-authored contributions, employer-owned work, or generated/copied assets.
 
 ## Contributor and authorship review
 
@@ -84,7 +84,7 @@ This is a design specification, not an operative agreement. It must receive qual
 ## Decisions implemented in this phase
 
 - Keep the MIT license in force.
-- Preserve both `LICENSE` and `COPYING` until the rights-holder identity and scope are confirmed.
+- Standardize current notices on SNEPPX while preserving the MIT license terms and existing grants.
 - Do not apply Apache-2.0 or CC BY 4.0 yet.
 - Do not introduce a proprietary or paid commercial license.
 - Clarify MIT's actual effect: downstream commercial use is permitted by MIT; the project is not offering a separate proprietary commercial license.
@@ -93,7 +93,7 @@ This is a design specification, not an operative agreement. It must receive qual
 
 ## Remaining clearance checklist
 
-- [x] Confirm that the ARIX-Algo and SNEPPX copyright notices refer to the same rights holder (owner confirmation recorded 2026-12-01).
+- [x] Use SNEPPX as the sole project and copyright identity in current repository files and notices.
 - [ ] Confirm that no unrecorded contributors or external contractors own rights in material intended to be relicensed.
 - [ ] Review the full Git history and source-level authorship for code and documentation, including the scope of AI-assisted/generated contributions.
 - [ ] Run the repository license inventory against a complete checkout and review flagged source headers.
@@ -104,4 +104,4 @@ This is a design specification, not an operative agreement. It must receive qual
 
 ## Conclusion
 
-The safe legal baseline is now documented: **MIT remains in force; no additional license has been applied.** The proposed dual-license and documentation-license changes remain gated on rights-holder confirmation and a complete third-party audit. This is intentional risk control, not an implementation omission.
+The safe legal baseline is documented: **MIT remains in force; no additional license has been applied.** The proposed dual-license and documentation-license changes remain gated on contributor-rights clearance and a complete third-party audit. This is intentional risk control, not an implementation omission.

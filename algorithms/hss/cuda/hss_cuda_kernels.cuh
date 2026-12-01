@@ -1,5 +1,5 @@
-#ifndef ARIX_HSS_CUDA_KERNELS_H
-#define ARIX_HSS_CUDA_KERNELS_H
+#ifndef SNEPPX_HSS_CUDA_KERNELS_H
+#define SNEPPX_HSS_CUDA_KERNELS_H
 /*
  * SNEPPX - Hss Cuda Kernels
  *
@@ -65,4 +65,4 @@ void launch_hss_parallel_scan(cudaStream_t stream,
 }
 #endif
 
-#endif /* ARIX_HSS_CUDA_KERNELS_H */
+#endif /* SNEPPX_HSS_CUDA_KERNELS_H */

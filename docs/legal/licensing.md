@@ -11,7 +11,7 @@ description: "Current MIT licensing terms, contributor rights, third-party notic
 The repository currently identifies the project license as MIT:
 
 - [LICENSE](https://github.com/SneppX/sneppx-alg/blob/main/LICENSE) contains the MIT grant and the current SNEPPX copyright notice.
-- [COPYING](https://github.com/SneppX/sneppx-alg/blob/main/COPYING) contains the same MIT license text with a different ARIX-Algo copyright notice. Both files are intentionally retained pending rights-holder confirmation; neither notice is silently discarded.
+- [COPYING](https://github.com/SneppX/sneppx-alg/blob/main/COPYING) contains the same MIT license text and uses the same SNEPPX copyright identity.
 - The root Python package, Python bindings package, Model Hub package, Rust workspace and Rust crates identify MIT in their package metadata.
 - [CITATION.cff](https://github.com/SneppX/sneppx-alg/blob/main/CITATION.cff) also identifies MIT.
 
@@ -52,7 +52,7 @@ Software copyright licenses do not automatically grant rights to use project nam
 A proposed license change requires all of the following before implementation:
 
 1. Identify every relevant copyright holder and contributor for the affected material.
-2. Confirm the relationship between historical author identities and current rights holders using evidence, not assumptions.
+2. Use SNEPPX as the sole project and copyright identity in current repository files and notices.
 3. Obtain and retain explicit permission for any additional license that is not already granted.
 4. Inventory source headers, generated files, documentation, bundled assets, and third-party code.
 5. Verify dependency license compatibility and preserve required notices.

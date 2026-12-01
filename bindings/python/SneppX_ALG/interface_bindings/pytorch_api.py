@@ -12,12 +12,9 @@ from typing import List, Tuple, Optional, Callable, Dict, Any, Union
 import numpy as np
 
 try:
-    from . import _arix_c as _backend
+    from . import _SNEPPX_c as _backend
 except ImportError:
-    try:
-        from . import _SNEPPX_c as _backend
-    except ImportError:
-        _backend = None
+    _backend = None
 
 
 # ============================================================================

@@ -982,7 +982,7 @@ fn add_laplace_noise(data: &mut [f32], epsilon: f64, _delta: f64, clip_norm: f32
 // ============================================================================
 
 #[no_mangle]
-pub unsafe extern "C" fn arix_dist_init(config: *const DistConfig) -> i32 {
+pub unsafe extern "C" fn SNEPPX_dist_init(config: *const DistConfig) -> i32 {
     let mut guard = GLOBAL.lock().unwrap();
     if guard.is_some() {
         return DistError::ERR_ALREADY_INIT as i32;
@@ -1038,7 +1038,7 @@ pub unsafe extern "C" fn arix_dist_init(config: *const DistConfig) -> i32 {
 }
 
 #[no_mangle]
-pub extern "C" fn arix_dist_shutdown() {
+pub extern "C" fn SNEPPX_dist_shutdown() {
     let mut guard = GLOBAL.lock().unwrap();
     if let Some(runtime) = guard.take() {
         runtime.state.running.store(false, Ordering::Relaxed);
@@ -1055,7 +1055,7 @@ pub extern "C" fn arix_dist_shutdown() {
 }
 
 #[no_mangle]
-pub unsafe extern "C" fn arix_dist_connect(addr: *const c_char, port: u16) -> i32 {
+pub unsafe extern "C" fn SNEPPX_dist_connect(addr: *const c_char, port: u16) -> i32 {
     if addr.is_null() {
         return DistError::ERR_NULL_PTR as i32;
     }
@@ -1105,7 +1105,7 @@ pub unsafe extern "C" fn arix_dist_connect(addr: *const c_char, port: u16) -> i3
 }
 
 #[no_mangle]
-pub unsafe extern "C" fn arix_dist_all_reduce(data: *mut f32, count: usize, op: ReduceOp) -> i32 {
+pub unsafe extern "C" fn SNEPPX_dist_all_reduce(data: *mut f32, count: usize, op: ReduceOp) -> i32 {
     let guard = GLOBAL.lock().unwrap();
     let runtime = match guard.as_ref() {
         Some(r) => r,
@@ -1130,7 +1130,7 @@ pub unsafe extern "C" fn arix_dist_all_reduce(data: *mut f32, count: usize, op: 
 }
 
 #[no_mangle]
-pub unsafe extern "C" fn arix_dist_ring_all_reduce(data: *mut f32, count: usize) -> i32 {
+pub unsafe extern "C" fn SNEPPX_dist_ring_all_reduce(data: *mut f32, count: usize) -> i32 {
     let guard = GLOBAL.lock().unwrap();
     let runtime = match guard.as_ref() {
         Some(r) => r,
@@ -1155,7 +1155,7 @@ pub unsafe extern "C" fn arix_dist_ring_all_reduce(data: *mut f32, count: usize)
 }
 
 #[no_mangle]
-pub unsafe extern "C" fn arix_dist_sync_params(
+pub unsafe extern "C" fn SNEPPX_dist_sync_params(
     params: *mut *mut f32,
     shapes: *mut usize,
     n: usize,
@@ -1185,7 +1185,7 @@ pub unsafe extern "C" fn arix_dist_sync_params(
 }
 
 #[no_mangle]
-pub unsafe extern "C" fn arix_dist_add_noise(
+pub unsafe extern "C" fn SNEPPX_dist_add_noise(
     data: *mut f32,
     count: usize,
     epsilon: f64,
@@ -1209,7 +1209,7 @@ pub unsafe extern "C" fn arix_dist_add_noise(
 // ============================================================================
 
 pub fn init(config: DistConfig) -> Result<(), DistError> {
-    let result = unsafe { arix_dist_init(&config as *const DistConfig) };
+    let result = unsafe { SNEPPX_dist_init(&config as *const DistConfig) };
     if result >= 0 {
         Ok(())
     } else {
@@ -1218,12 +1218,12 @@ pub fn init(config: DistConfig) -> Result<(), DistError> {
 }
 
 pub fn shutdown() {
-    arix_dist_shutdown()
+    SNEPPX_dist_shutdown()
 }
 
 pub fn connect(addr: &str, port: u16) -> Result<(), DistError> {
     let c_addr = std::ffi::CString::new(addr).map_err(|_| DistError::ERR_CONNECT)?;
-    let result = unsafe { arix_dist_connect(c_addr.as_ptr(), port) };
+    let result = unsafe { SNEPPX_dist_connect(c_addr.as_ptr(), port) };
     if result >= 0 {
         Ok(())
     } else {
@@ -1232,7 +1232,7 @@ pub fn connect(addr: &str, port: u16) -> Result<(), DistError> {
 }
 
 pub fn all_reduce(data: &mut [f32], op: ReduceOp) -> Result<(), DistError> {
-    let result = unsafe { arix_dist_all_reduce(data.as_mut_ptr(), data.len(), op) };
+    let result = unsafe { SNEPPX_dist_all_reduce(data.as_mut_ptr(), data.len(), op) };
     if result >= 0 {
         Ok(())
     } else {
@@ -1241,7 +1241,7 @@ pub fn all_reduce(data: &mut [f32], op: ReduceOp) -> Result<(), DistError> {
 }
 
 pub fn ring_all_reduce(data: &mut [f32]) -> Result<(), DistError> {
-    let result = unsafe { arix_dist_ring_all_reduce(data.as_mut_ptr(), data.len()) };
+    let result = unsafe { SNEPPX_dist_ring_all_reduce(data.as_mut_ptr(), data.len()) };
     if result >= 0 {
         Ok(())
     } else {
@@ -1253,7 +1253,7 @@ pub fn sync_params(params: &mut [&mut [f32]]) -> Result<(), DistError> {
     let mut ptrs: Vec<*mut f32> = params.iter_mut().map(|p| p.as_mut_ptr()).collect();
     let mut shapes: Vec<usize> = params.iter().map(|p| p.len()).collect();
     let result =
-        unsafe { arix_dist_sync_params(ptrs.as_mut_ptr(), shapes.as_mut_ptr(), params.len()) };
+        unsafe { SNEPPX_dist_sync_params(ptrs.as_mut_ptr(), shapes.as_mut_ptr(), params.len()) };
     if result >= 0 {
         Ok(())
     } else {
@@ -1262,7 +1262,7 @@ pub fn sync_params(params: &mut [&mut [f32]]) -> Result<(), DistError> {
 }
 
 pub fn add_noise(data: &mut [f32], epsilon: f64, delta: f64) {
-    unsafe { arix_dist_add_noise(data.as_mut_ptr(), data.len(), epsilon, delta) }
+    unsafe { SNEPPX_dist_add_noise(data.as_mut_ptr(), data.len(), epsilon, delta) }
 }
 
 // ============================================================================

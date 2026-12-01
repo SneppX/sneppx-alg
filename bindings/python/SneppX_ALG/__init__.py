@@ -8,14 +8,11 @@ Usage:
 """
 
 try:
-    from . import _arix_c as _neural_engine_bridge
+    from . import _SNEPPX_c as _neural_engine_bridge
 except ImportError:
-    try:
-        from . import _SNEPPX_c as _neural_engine_bridge
-    except ImportError:
-        import types
+    import types
 
-        _neural_engine_bridge = types.ModuleType("_neural_engine_bridge_fallback")
+    _neural_engine_bridge = types.ModuleType("_neural_engine_bridge_fallback")
 
 from .interface_bindings import *
 from .interface_bindings import __version__

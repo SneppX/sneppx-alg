@@ -1,5 +1,5 @@
 #!/usr/bin/env pwsh
-# SNEPPX Developer Tool Chain - run all 7 tools against the ARIX_Algo codebase.
+# SNEPPX Developer Tool Chain - run all 7 tools against the SneppX-ALG codebase.
 # Usage:
 #   powershell -ExecutionPolicy Bypass -File scripts\dev-tools.ps1 [--all] [--no-test] [--build-dir build]
 #

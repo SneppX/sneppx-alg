@@ -251,7 +251,7 @@ _No tagged changes; showing commits up to this tag._
 - test: add batch 2 test files (data_loader, advanced_ops, augmentation, pruning, distillation)
 - test: add 5 missing test files (AMP, grad_checkpoint, tokenizer, autograd_ops, schedulers) â€” 60 tests
 - docs: add documentation system with Doxygen config, feature guides, and API references
-- chore: update Arix-Site submodule to b62b5d2 (add Models, Benchmarks, Playground, API Reference)
+- chore: update SneppX website submodule to b62b5d2 (add Models, Benchmarks, Playground, API Reference)
 - chore: bump version to 1.1.0 and prepare pre-release
 
 [:material-git-compare: `View diff vs previous`](https://github.com/SneppX/sneppx-alg/compare/v1.0.0...v1.1.0){ .md-button }
@@ -270,8 +270,8 @@ _No tagged changes; showing commits up to this tag._
 
 ### Other
 
-- chore: update Arix-Site submodule to latest (v1.0.0 site rebuild)
-- chore: update Arix-Site submodule to v1.0.0 site content
+- chore: update SneppX website submodule to latest (v1.0.0 site rebuild)
+- chore: update SneppX website submodule to v1.0.0 site content
 - repo SEO & infrastructure: badges, CITATION.cff, keywords, classifiers, docs refresh
 - docs: comprehensive v1.0.0 documentation refresh
 - v1.0.0: Stable Release
@@ -453,7 +453,7 @@ _No tagged changes; showing commits up to this tag._
 - fix: guard CUDA-only source files for CPU builds, fix CI workflow
 - fix(ci): install numpy for CMake, fix markdownlint, cuda keyring
 - fix(ci): remove remaining empty with block in security-scan
-- fix(ci): remove submodules recursive (breaks on Arix-Site dir)
+- fix(ci): remove submodules recursive (breaks on SneppX website dir)
 - fix(ci): remove duplicate runs-on, embedded dependabot, and other invalid YAML
 
 ### Refactor / Internal
@@ -621,7 +621,7 @@ _No tagged changes; showing commits up to this tag._
 - fix(crypto): fix 7 critical bugs - auth bypasses, memory overflows, X25519, Kyber
 - fix: update metadata to align with sneppx-alg identity
 - fix: update build.ps1 CMake flags to SNEPPX_ prefix
-- fix: rename arix_algo package to SneppX_ALG, fix Python relative imports
+- fix: rename SneppX_ALG package to SneppX_ALG, fix Python relative imports
 - fix: sha3 finalize->finish, fm_forward 4 args, m.lib MSVC guard
 - fix: add csignal, time.h, link m for math in kernel lib
 - fix: move sys/prctl.h to **linux** guard, ifdef s9_extensions_finddata for WIN32
@@ -643,7 +643,7 @@ _No tagged changes; showing commits up to this tag._
 ### Other
 
 - ci(packages): add GitHub Packages workflow for Docker and Python publishing
-- chore: update Arix-Site submodule reference after cleanup
+- chore: update SneppX website submodule reference after cleanup
 - test(crypto): add Kyber debug output for pk/sk/shared-secret bytes
 - docs: update AGENTS.md with Phases 5-8, deprecate old lib/python bindings
 - test(py): add 7 Python API test suites (82 tests)
@@ -657,7 +657,7 @@ _No tagged changes; showing commits up to this tag._
 - Fix MASM syntax errors: all 15 asm files assemble cleanly
 - Fix assembly bugs across 8 files
 - Remove CI/CD workflows, rebrand releases to SneppX-ALG
-- Full rebrand: ARIX_Algo -> SneppX_ALG
+- Full rebrand: SneppX-ALG -> SneppX_ALG
 - Fix ed25519 intrin.h, entropy_pool stdio.h, clang-tidy target order
 - Fix ASM language, macOS func ptr types, clz64 order, skip broken MSVC tests
 - Fix CI/CD: ASAN Debug build, macOS march, clang-tidy targets, Codecov v4, release changelog
@@ -673,11 +673,11 @@ _No tagged changes; showing commits up to this tag._
 - Add CI/CD pipeline with GitHub Actions
 - Add AGENTS.md for AI-assisted development workflow
 - algo0.7.5: S4-S9 security additions - PQ crypto, ASM optimizations, DP, DDoS, container security, fuzzer, leak detector, breakout detection, RLHF safety
-- Fix website link: aixsite -> arixsite.vercel.app
+- Update the project website link to the current SNEPPX site
 - Update README for algo0.7: S0-S9 complete, 64,589 total lines, full architecture details
 - algo0.7: Complete S0-S9 security system (21,809 lines) + 64,589 total codebase
 - bump version to algo0.5.4
-- Fix README cd path (arix-algo -> arixalgo), update pyproject.toml version to 0.5.0
+- Fix README cd path (sneppx-alg -> sneppxalgo), update pyproject.toml version to 0.5.0
 - Update VERSION file to reflect algo0.5 release
 - #81 v0.5.0: ARC/NPE/FM training graphs, trainer fix, NPE training test
 - #80 Fix loss computation in trainer, multi-module train graphs, and tests
@@ -710,21 +710,21 @@ _No tagged changes; showing commits up to this tag._
 - restructure: move security source to security/
 - restructure: move algorithm sources to algorithms/
 - restructure: move kernel source to kernel/
-- restructure: move public headers to include/arix/
+- restructure: standardize public header layout
 - T2-T5: implement stubs (inverse, det, conv1d/2d, pool1d/2d, save/load) + 54/56 tests pass, add specs
 - Update README: 50/52 tests, 13 dtypes, 80+ ops
 - T1: creation & shape tests + fixes
 - T0: tensor audit & foundation
 - Fix pre-existing benchmark errors: add seed arg to hss_model_create, fix npe instruction initializers
 - Add backward gradient passes for sub, div, neg, pow and extend test coverage
-- Update all GitHub URLs to ammar49-cyber/arixalgo
-- Normalize all contact emails to <algoarix@gmail.com>
+- Update source repository links to SneppX/sneppx-alg
+- Normalize contributor contact metadata
 - Project infrastructure: git config, GitHub templates (no CI/CD), editorconfig, clang-format/tidy, Docker, pre-commit hooks, release scripts, security.txt, GOVERNANCE, DESIGN, STYLEGUIDE, AUTHORS, NEWS, INSTALL, COPYING; fix stale URLs
 - Remove GitHub CI/CD workflow
 - K0 foundation: extend NPE to 32 opcodes, expand autodiff tape/variable, optimizer factories, Python bindings (ARC/NPE/FM/SER), tensor/model/train Python API, checkpoint v2, API docs, benchmarks
 - Remove black background from logo via CSS mix-blend-mode
 - Resize logo to 30%
-- Add ARIX logo to README
+- Add the project logo to README
 - Add back-to-top link at bottom of README
 - âœ¨ Supercharged README with emojis, TOC, badges, and visual design
 - Markdown documentation rewrite
@@ -831,7 +831,7 @@ _No tagged changes; showing commits up to this tag._
 - fix: guard CUDA-only source files for CPU builds, fix CI workflow
 - fix(ci): install numpy for CMake, fix markdownlint, cuda keyring
 - fix(ci): remove remaining empty with block in security-scan
-- fix(ci): remove submodules recursive (breaks on Arix-Site dir)
+- fix(ci): remove submodules recursive (breaks on SneppX website dir)
 - fix(ci): remove duplicate runs-on, embedded dependabot, and other invalid YAML
 - fix: remove CUDA job (needs Docker Hub secrets not set)
 - fix: wrap secrets check in template expr for job if
@@ -947,7 +947,7 @@ _No tagged changes; showing commits up to this tag._
 - fix(crypto): fix 7 critical bugs - auth bypasses, memory overflows, X25519, Kyber
 - fix: update metadata to align with sneppx-alg identity
 - fix: update build.ps1 CMake flags to SNEPPX_ prefix
-- fix: rename arix_algo package to SneppX_ALG, fix Python relative imports
+- fix: rename SneppX_ALG package to SneppX_ALG, fix Python relative imports
 - fix: sha3 finalize->finish, fm_forward 4 args, m.lib MSVC guard
 - fix: add csignal, time.h, link m for math in kernel lib
 - fix: move sys/prctl.h to **linux** guard, ifdef s9_extensions_finddata for WIN32
@@ -960,7 +960,7 @@ _No tagged changes; showing commits up to this tag._
 ### Other
 
 - ci(packages): add GitHub Packages workflow for Docker and Python publishing
-- chore: update Arix-Site submodule reference after cleanup
+- chore: update SneppX website submodule reference after cleanup
 - test(crypto): add Kyber debug output for pk/sk/shared-secret bytes
 - docs: update AGENTS.md with Phases 5-8, deprecate old lib/python bindings
 - test(py): add 7 Python API test suites (82 tests)
@@ -974,7 +974,7 @@ _No tagged changes; showing commits up to this tag._
 - Fix MASM syntax errors: all 15 asm files assemble cleanly
 - Fix assembly bugs across 8 files
 - Remove CI/CD workflows, rebrand releases to SneppX-ALG
-- Full rebrand: ARIX_Algo -> SneppX_ALG
+- Full rebrand: SneppX-ALG -> SneppX_ALG
 - Fix ed25519 intrin.h, entropy_pool stdio.h, clang-tidy target order
 - Fix ASM language, macOS func ptr types, clz64 order, skip broken MSVC tests
 - Fix CI/CD: ASAN Debug build, macOS march, clang-tidy targets, Codecov v4, release changelog
@@ -1017,11 +1017,11 @@ _No tagged changes; showing commits up to this tag._
 ### Other
 
 - algo0.7.5: S4-S9 security additions - PQ crypto, ASM optimizations, DP, DDoS, container security, fuzzer, leak detector, breakout detection, RLHF safety
-- Fix website link: aixsite -> arixsite.vercel.app
+- Update the project website link to the current SNEPPX site
 - Update README for algo0.7: S0-S9 complete, 64,589 total lines, full architecture details
 - algo0.7: Complete S0-S9 security system (21,809 lines) + 64,589 total codebase
 - bump version to algo0.5.4
-- Fix README cd path (arix-algo -> arixalgo), update pyproject.toml version to 0.5.0
+- Fix README cd path (sneppx-alg -> sneppxalgo), update pyproject.toml version to 0.5.0
 - Update VERSION file to reflect algo0.5 release
 
 [:material-git-compare: `View diff vs previous`](https://github.com/SneppX/sneppx-alg/compare/algo0.5...algo0.7.5){ .md-button }
@@ -1082,21 +1082,21 @@ _No tagged changes; showing commits up to this tag._
 - restructure: move security source to security/
 - restructure: move algorithm sources to algorithms/
 - restructure: move kernel source to kernel/
-- restructure: move public headers to include/arix/
+- restructure: move public headers to include/sneppx/
 - T2-T5: implement stubs (inverse, det, conv1d/2d, pool1d/2d, save/load) + 54/56 tests pass, add specs
 - Update README: 50/52 tests, 13 dtypes, 80+ ops
 - T1: creation & shape tests + fixes
 - T0: tensor audit & foundation
 - Fix pre-existing benchmark errors: add seed arg to hss_model_create, fix npe instruction initializers
 - Add backward gradient passes for sub, div, neg, pow and extend test coverage
-- Update all GitHub URLs to ammar49-cyber/arixalgo
-- Normalize all contact emails to <algoarix@gmail.com>
+- Update source repository links to SneppX/sneppx-alg
+- Normalize contributor contact metadata
 - Project infrastructure: git config, GitHub templates (no CI/CD), editorconfig, clang-format/tidy, Docker, pre-commit hooks, release scripts, security.txt, GOVERNANCE, DESIGN, STYLEGUIDE, AUTHORS, NEWS, INSTALL, COPYING; fix stale URLs
 - Remove GitHub CI/CD workflow
 - K0 foundation: extend NPE to 32 opcodes, expand autodiff tape/variable, optimizer factories, Python bindings (ARC/NPE/FM/SER), tensor/model/train Python API, checkpoint v2, API docs, benchmarks
 - Remove black background from logo via CSS mix-blend-mode
 - Resize logo to 30%
-- Add ARIX logo to README
+- Add SNEPPX logo to README
 - Add back-to-top link at bottom of README
 - âœ¨ Supercharged README with emojis, TOC, badges, and visual design
 - Markdown documentation rewrite

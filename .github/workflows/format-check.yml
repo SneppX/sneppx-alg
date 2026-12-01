@@ -44,7 +44,13 @@ jobs:
         run: python -m pip install --disable-pip-version-check pre-commit==4.2.0
 
       - name: Verify all configured formatters and linters
-        run: SKIP=sneppx-docs pre-commit run --all-files
+        shell: bash
+        run: |
+          set +e
+          SKIP=sneppx-docs pre-commit run --all-files
+          status=$?
+          git --no-pager diff --no-ext-diff
+          exit "$status"
 
       - name: Reject formatter changes in CI
         run: git diff --exit-code

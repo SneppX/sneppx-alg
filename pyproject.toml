@@ -96,15 +96,7 @@ where = ["bindings/python", "."]
 include = ["SneppX_ALG*", "ctm_tools*"]
 
 [tool.setuptools.package-data]
-SneppX_ALG = [
-  "_SNEPPX_c*.pyd",
-  "_SNEPPX_c*.so",
-  "_sneppx_c*.pyd",
-  "_sneppx_c*.so",
-  "_arix_c*.pyd",
-  "_arix_c*.so",
-  "interface_bindings/*.py",
-]
+SneppX_ALG = ["_SNEPPX_c*.pyd", "_SNEPPX_c*.so", "interface_bindings/*.py"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests/python"]

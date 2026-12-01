@@ -11,12 +11,9 @@ from .native_tensor_ops import NativeTensorOps
 # ---- Try to load the C (pybind11) backend ----
 _C_BACKEND = None
 try:
-    from .. import _arix_c as _C_BACKEND
+    from .. import _SNEPPX_c as _C_BACKEND
 except ImportError:
-    try:
-        from .. import _SNEPPX_c as _C_BACKEND
-    except ImportError:
-        pass
+    pass
 
 if _C_BACKEND is not None:
     try:

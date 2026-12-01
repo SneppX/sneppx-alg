@@ -9,7 +9,7 @@ This page is produced automatically from the `SneppX_ALG` source by
 mirrors the curated [Python API](python.md) guide and is always in sync with the
 installed package.
 
-The C backend (`_SNEPPX_c` / `_arix_c`) is optional: wrappers use native
+The C backend (`_SNEPPX_c` / `_SNEPPX_c`) is optional: wrappers use native
 compute where an implementation is available and otherwise fall back to the
 pure-NumPy engine. The post-quantum crypto implementations are experimental
 and are not yet fully interoperable with finalized FIPS 203–205. See
