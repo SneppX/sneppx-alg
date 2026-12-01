@@ -5184,7 +5184,7 @@ cmake<span class="w"> </span>--build<span class="w"> </span>build<span class="w"
 pip<span class="w"> </span>install<span class="w"> </span>-e<span class="w"> </span>bindings/python
 python<span class="w"> </span>-c<span class="w"> </span><span class="s2">"from SneppX_ALG import Tensor, Linear, AdamW, Trainer; print('ok')"</span>
 </code></pre></div>
-<p>The bindings fall back to a pure-NumPy engine when no native <code>_arix_c</code>/<code>_SNEPPX_c</code>
+<p>The bindings fall back to a pure-NumPy engine when no native <code>_SNEPPX_c</code>/<code>_SNEPPX_c</code>
 extension is present, so imports succeed on any Python 3.11+ machine.</p>
 <h2 id="3-run-your-first-tensor-op">3. Run your first tensor op<a class="headerlink" href="#3-run-your-first-tensor-op" title="Permanent link">&para;</a></h2>
 <div class="highlight"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">SneppX_ALG</span><span class="w"> </span><span class="kn">import</span> <span class="n">Tensor</span><span class="p">,</span> <span class="n">SNEPPXDtype</span>

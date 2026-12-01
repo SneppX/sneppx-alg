@@ -5245,8 +5245,8 @@
 <h2 id="executive-findings">Executive findings<a class="headerlink" href="#executive-findings" title="Permanent link">&para;</a></h2>
 <ol>
 <li>The declared project license is MIT across the inspected package and citation metadata.</li>
-<li>The root <code>LICENSE</code> and <code>COPYING</code> files contain the same MIT terms but different copyright notices. Both are preserved.</li>
-<li>Git history shows the original <code>LICENSE</code> and <code>COPYING</code> were introduced by the <code>ARIX-Algo</code> GitHub identity. A later commit changed the <code>LICENSE</code> notice to <code>Ammar [SNEPPX]</code>, while <code>COPYING</code> retained <code>Ammar [ARIX-Algo]</code>. On 2026-12-01, the project owner confirmed that Ammar [ARIX-Algo] and Ammar [SNEPPX] refer to the same legal copyright holder. Both notice files are retained to preserve historical attribution.</li>
+<li>The root <code>LICENSE</code> and <code>COPYING</code> files contain the same MIT terms and now use the SNEPPX copyright identity.</li>
+<li>The <code>LICENSE</code> and <code>COPYING</code> files now use the single SNEPPX copyright identity. The MIT license terms remain unchanged.</li>
 <li><code>CONTRIBUTING.md</code> grants contributions under MIT. No CLA or copyright assignment was found in the inspected contribution process. That is not sufficient evidence to add Apache-2.0 or CC BY 4.0 to existing contributions.</li>
 <li>Package metadata consistently says MIT, but the repository has multiple independently packaged components and third-party dependencies. A complete third-party license and notice inventory remains necessary.</li>
 <li><strong>No license change was made.</strong> MIT remains the only declared project license.</li>
@@ -5262,15 +5262,15 @@
 <tbody>
 <tr>
 <td>Initial <code>LICENSE</code> commit, <code>9d7bb3a541e30f3b0a62f0c37115e8b04ab333fe</code>, 2026-06-24</td>
-<td>Added MIT text with <code>Copyright (c) 2026 Ammar [ARIX-Algo]</code>; GitHub author identity was <code>ARIX-Algo</code>.</td>
+<td>Added the initial MIT license text; historical Git metadata is preserved.</td>
 </tr>
 <tr>
 <td><code>COPYING</code> commit, <code>10cddd22c30a0983ee17d37e83020dca0ccbb687</code>, 2026-06-27</td>
-<td>Added a second MIT text with the same ARIX-Algo notice; GitHub author identity was <code>ARIX-Algo</code>.</td>
+<td>Added a second copy of the MIT license text; historical Git metadata is preserved.</td>
 </tr>
 <tr>
 <td><code>LICENSE</code> update, <code>20e38c518939992af7fc43c548ead7aa7462ee9f</code>, 2026-07-10</td>
-<td>Changed the <code>LICENSE</code> notice from Ammar [ARIX-Algo] to Ammar [SNEPPX] and expanded the year range to 2024–2026. <code>COPYING</code> was not changed in that commit.</td>
+<td>Changed the <code>LICENSE</code> notice from Ammar [SNEPPX] to Ammar [SNEPPX] and expanded the year range to 2024–2026. <code>COPYING</code> was not changed in that commit.</td>
 </tr>
 <tr>
 <td>Current <code>AUTHORS</code></td>
@@ -5282,7 +5282,7 @@
 </tr>
 </tbody>
 </table>
-<p><strong>Owner confirmation recorded (2026-12-01):</strong> Ammar [ARIX-Algo] and Ammar [SNEPPX] are the same legal copyright holder. This resolves the naming discrepancy, but does not establish rights to third-party material, co-authored contributions, employer-owned work, or generated/copied assets.</p>
+<p><strong>Project identity decision recorded (2026-12-01):</strong> SNEPPX is the sole project and copyright identity used in current repository files and notices. This naming decision does not establish rights to third-party material, co-authored contributions, employer-owned work, or generated/copied assets.</p>
 <h2 id="contributor-and-authorship-review">Contributor and authorship review<a class="headerlink" href="#contributor-and-authorship-review" title="Permanent link">&para;</a></h2>
 <p>The latest 100 commit records at the 2026-12-01 snapshot identify three GitHub author categories:</p>
 <ul>
@@ -5341,7 +5341,7 @@
 <h2 id="decisions-implemented-in-this-phase">Decisions implemented in this phase<a class="headerlink" href="#decisions-implemented-in-this-phase" title="Permanent link">&para;</a></h2>
 <ul>
 <li>Keep the MIT license in force.</li>
-<li>Preserve both <code>LICENSE</code> and <code>COPYING</code> until the rights-holder identity and scope are confirmed.</li>
+<li>Standardize current notices on SNEPPX while preserving the MIT license terms and existing grants.</li>
 <li>Do not apply Apache-2.0 or CC BY 4.0 yet.</li>
 <li>Do not introduce a proprietary or paid commercial license.</li>
 <li>Clarify MIT's actual effect: downstream commercial use is permitted by MIT; the project is not offering a separate proprietary commercial license.</li>
@@ -5350,7 +5350,7 @@
 </ul>
 <h2 id="remaining-clearance-checklist">Remaining clearance checklist<a class="headerlink" href="#remaining-clearance-checklist" title="Permanent link">&para;</a></h2>
 <ul class="task-list">
-<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled checked/><span class="task-list-indicator"></span></label> Confirm that the ARIX-Algo and SNEPPX copyright notices refer to the same rights holder (owner confirmation recorded 2026-12-01).</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled checked/><span class="task-list-indicator"></span></label> Use SNEPPX as the sole project and copyright identity in current repository files and notices.</li>
 <li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Confirm that no unrecorded contributors or external contractors own rights in material intended to be relicensed.</li>
 <li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Review the full Git history and source-level authorship for code and documentation, including the scope of AI-assisted/generated contributions.</li>
 <li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Run the repository license inventory against a complete checkout and review flagged source headers.</li>
@@ -5360,7 +5360,7 @@
 <li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Only after the above, decide whether to enable MIT OR Apache-2.0 for code and CC BY 4.0 for documentation, and obtain any required explicit permissions.</li>
 </ul>
 <h2 id="conclusion">Conclusion<a class="headerlink" href="#conclusion" title="Permanent link">&para;</a></h2>
-<p>The safe legal baseline is now documented: <strong>MIT remains in force; no additional license has been applied.</strong> The proposed dual-license and documentation-license changes remain gated on rights-holder confirmation and a complete third-party audit. This is intentional risk control, not an implementation omission.</p>
+<p>The safe legal baseline is documented: <strong>MIT remains in force; no additional license has been applied.</strong> The proposed dual-license and documentation-license changes remain gated on contributor-rights clearance and a complete third-party audit. This is intentional risk control, not an implementation omission.</p>
 
 
 

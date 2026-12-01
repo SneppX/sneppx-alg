@@ -1,7 +1,7 @@
 {
   "repository": "SneppX/sneppx-alg",
   "default_branch": "main",
-  "generated_at": "2026-12-01T21:37:04.774755+00:00",
+  "generated_at": "2026-12-01T22:08:05.211013+00:00",
   "branches": [
     {
       "name": "automation/format-45061834339",
@@ -346,6 +346,15 @@
       "search_truncated": false
     },
     {
+      "name": "ci/phase1-sneppx-only",
+      "id": "Y2kvcGhhc2UxLXNuZXBweC1vbmx5",
+      "commit": "cc5f0221e4191c21a94ae3073a2aee5762797d02",
+      "file_count": 1674,
+      "commit_count": 2970,
+      "search_count": 0,
+      "search_truncated": false
+    },
+    {
       "name": "dependabot/docker/nvidia/cuda-13.5.0-runtime-ubuntu22.04",
       "id": "ZGVwZW5kYWJvdC9kb2NrZXIvbnZpZGlhL2N1ZGEtMTMuNS4wLXJ1bnRpbWUtdWJ1bnR1MjIuMDQ",
       "commit": "b3d640d394d4362941056a86ee99640ecac416d7",
@@ -510,18 +519,18 @@
     {
       "name": "gh-pages",
       "id": "Z2gtcGFnZXM",
-      "commit": "2c2c4fa3f10ddb2a7264f2e5efde36d50a56e1f5",
+      "commit": "f9d6a47a355b8b9765cb88fc401c25e7c55d0967",
       "file_count": 43228,
-      "commit_count": 176,
+      "commit_count": 178,
       "search_count": 0,
       "search_truncated": false
     },
     {
       "name": "main",
       "id": "bWFpbg",
-      "commit": "351c1293882ba13fe08645751502a83f478cbe26",
-      "file_count": 1675,
-      "commit_count": 2969,
+      "commit": "fc321517de75f7034163f64cd54f799211a48000",
+      "file_count": 1674,
+      "commit_count": 2970,
       "search_count": 0,
       "search_truncated": false
     },
@@ -819,6 +828,15 @@
       "commit": "51ea18eacfc59cfc52b067b6b9b0a7c25b222670",
       "file_count": 1665,
       "commit_count": 2916,
+      "search_count": 0,
+      "search_truncated": false
+    },
+    {
+      "name": "validation/phase1-sneppx-only",
+      "id": "dmFsaWRhdGlvbi9waGFzZTEtc25lcHB4LW9ubHk",
+      "commit": "fc321517de75f7034163f64cd54f799211a48000",
+      "file_count": 1674,
+      "commit_count": 2970,
       "search_count": 0,
       "search_truncated": false
     },
