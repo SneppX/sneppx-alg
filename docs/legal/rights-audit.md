@@ -4,9 +4,9 @@ description: "Evidence-based review of SneppX-ALG license files, contribution te
 
 # Copyright and licensing review
 
-**Review date:** 2026-12-01  
-**Repository:** [SneppX/sneppx-alg](https://github.com/SneppX/sneppx-alg)  
-**Reviewed main commit:** `5050564e8d7892b259d8dc0cd9af45c7a6393ac2`  
+**Review date:** 2026-12-01
+**Repository:** [SneppX/sneppx-alg](https://github.com/SneppX/sneppx-alg)
+**Reviewed main commit:** `5050564e8d7892b259d8dc0cd9af45c7a6393ac2`
 **Status:** Baseline audit recorded; additional-license clearance is not complete.
 
 This is a repository evidence review, not a legal opinion. It deliberately distinguishes what the repository proves from what still needs confirmation.
