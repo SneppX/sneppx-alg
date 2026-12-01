@@ -163,9 +163,13 @@ See `CODE_OF_CONDUCT.md`. All contributors must follow it.
 
 ---
 
-## License
+## License and contributor rights
 
-By contributing, you agree that your contributions are licensed under the MIT License (see `LICENSE`).
+By submitting a contribution, you agree that the contribution is provided under the project's current MIT License (see `LICENSE`). This is a license grant under the MIT terms; it is not a copyright assignment.
+
+The repository does not currently require a Contributor License Agreement (CLA), and the existing contribution process does not grant permission to add Apache-2.0, CC BY 4.0, or other additional license terms to an existing contribution. The project will not apply an additional license to existing contributions without documented permission from the relevant rights holders. Any future multi-license contribution process will be announced before it applies to new submissions and will use an explicit written agreement.
+
+Third-party code, dependencies, and assets remain subject to their respective upstream licenses and notices. Contributors must identify material copied or adapted from outside the project and provide its source and license information. See the [licensing policy](docs/legal/licensing.md) and [copyright review](docs/legal/rights-audit.md).
 
 ---
 

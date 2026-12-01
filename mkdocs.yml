@@ -223,6 +223,8 @@ nav:
   - Community:
       - Community hub: community/index.md
       - Contributing: contributing.md
+      - Licensing and copyright: licensing.md
+      - Copyright review: legal/rights-audit.md
       - Video series: learn/videos.md
   - Development:
       - Development workflow: DEVELOPMENT.md
