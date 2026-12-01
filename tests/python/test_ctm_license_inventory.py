@@ -11,16 +11,24 @@ INVENTORY_SCRIPT = REPOSITORY_ROOT / "ctm_tools" / "py" / "ctm_license_inventory
 
 
 def test_inventory_discovers_nested_manifests_and_license_files(tmp_path):
-    (tmp_path / "pyproject.toml").write_text("[project]\nname = 'sample'\n", encoding="utf-8")
+    (tmp_path / "pyproject.toml").write_text(
+        "[project]\nname = 'sample'\n", encoding="utf-8"
+    )
     nested = tmp_path / "bindings" / "python"
     nested.mkdir(parents=True)
-    (nested / "pyproject.toml").write_text("[project]\nname = 'nested'\n", encoding="utf-8")
+    (nested / "pyproject.toml").write_text(
+        "[project]\nname = 'nested'\n", encoding="utf-8"
+    )
     recipe = tmp_path / "conda-forge-recipe"
     recipe.mkdir()
-    (recipe / "meta.yaml").write_text("package:\n  name: sample\n", encoding="utf-8")
+    (recipe / "meta.yaml").write_text(
+        "package:\n  name: sample\n", encoding="utf-8"
+    )
     native = tmp_path / "native"
     native.mkdir()
-    (native / "CMakeLists.txt").write_text("project(sample)\n", encoding="utf-8")
+    (native / "CMakeLists.txt").write_text(
+        "project(sample)\n", encoding="utf-8"
+    )
     third_party = tmp_path / "third_party" / "sample"
     third_party.mkdir(parents=True)
     (third_party / "LICENSE").write_text("MIT License\n", encoding="utf-8")
