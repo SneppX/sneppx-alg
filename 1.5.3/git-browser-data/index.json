@@ -1,7 +1,7 @@
 {
   "repository": "SneppX/sneppx-alg",
   "default_branch": "main",
-  "generated_at": "2026-11-29T00:07:34.344141+00:00",
+  "generated_at": "2026-12-01T21:01:09.786343+00:00",
   "branches": [
     {
       "name": "automation/format-45061834339",
@@ -357,9 +357,9 @@
     {
       "name": "dependabot/github_actions/actions/checkout-7.0.1",
       "id": "ZGVwZW5kYWJvdC9naXRodWJfYWN0aW9ucy9hY3Rpb25zL2NoZWNrb3V0LTcuMC4x",
-      "commit": "5efa8ec16ac9260eeddaa183ad98e31e33bbdec2",
-      "file_count": 1667,
-      "commit_count": 2924,
+      "commit": "0e76feb7b919c4ebfcb8405da43c7b2fafe45cb4",
+      "file_count": 1672,
+      "commit_count": 2965,
       "search_count": 0,
       "search_truncated": false
     },
@@ -510,18 +510,18 @@
     {
       "name": "gh-pages",
       "id": "Z2gtcGFnZXM",
-      "commit": "60c9b1f375427fb8b9488bfb96713867416b458d",
-      "file_count": 43209,
-      "commit_count": 168,
+      "commit": "e457290d8052c5603878d3a374a8ca559c807883",
+      "file_count": 43230,
+      "commit_count": 170,
       "search_count": 0,
       "search_truncated": false
     },
     {
       "name": "main",
       "id": "bWFpbg",
-      "commit": "7d1660e0fba67e6c0fa0bc6e5a1e59317a1ca536",
-      "file_count": 1672,
-      "commit_count": 2963,
+      "commit": "08f1f8b036cb0848c1a269b26a665c77d5f42427",
+      "file_count": 1674,
+      "commit_count": 2967,
       "search_count": 0,
       "search_truncated": false
     },
@@ -790,15 +790,6 @@
       "name": "validation/alg-fp8-correctness-20261129",
       "id": "dmFsaWRhdGlvbi9hbGctZnA4LWNvcnJlY3RuZXNzLTIwMjYxMTI5",
       "commit": "d0b6cd290806f281449566e8fe4b1524a129db73",
-      "file_count": 1672,
-      "commit_count": 2963,
-      "search_count": 0,
-      "search_truncated": false
-    },
-    {
-      "name": "validation/alg-fp8-correctness-v2-20261129",
-      "id": "dmFsaWRhdGlvbi9hbGctZnA4LWNvcnJlY3RuZXNzLXYyLTIwMjYxMTI5",
-      "commit": "7d1660e0fba67e6c0fa0bc6e5a1e59317a1ca536",
       "file_count": 1672,
       "commit_count": 2963,
       "search_count": 0,
