@@ -40,6 +40,8 @@ MANIFEST_NAMES = {
     "build.gradle.kts",
     "Gemfile",
     "composer.json",
+    "CMakeLists.txt",
+    "meta.yaml",
 }
 LICENSE_FILES = {"license", "license.txt", "license.md", "copying", "copying.txt"}
 HEADER_LINES = 40
@@ -60,9 +62,9 @@ def license_inventory(
     for path in ctm.iter_files(base, include_other_text=True):
         relative = path.relative_to(base).as_posix()
         name = path.name.lower()
-        if name in LICENSE_FILES and len(path.parts) == len(base.parts) + 1:
+        if name in LICENSE_FILES:
             license_files.append(relative)
-        if path.name in MANIFEST_NAMES and len(path.parts) == len(base.parts) + 1:
+        if path.name in MANIFEST_NAMES:
             manifests.append(relative)
 
     for path in ctm.text_files(base, include_other_text=include_other_text):

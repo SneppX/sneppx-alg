@@ -6,7 +6,7 @@ description: "Evidence-based review of SneppX-ALG license files, contribution te
 
 **Review date:** 2026-12-01
 **Repository:** [SneppX/sneppx-alg](https://github.com/SneppX/sneppx-alg)
-**Reviewed main commit:** `5050564e8d7892b259d8dc0cd9af45c7a6393ac2`
+**Reviewed main commit:** `08f1f8b036cb0848c1a269b26a665c77d5f42427`
 **Status:** Baseline audit recorded; additional-license clearance is not complete.
 
 This is a repository evidence review, not a legal opinion. It deliberately distinguishes what the repository proves from what still needs confirmation.
@@ -34,11 +34,11 @@ This is a repository evidence review, not a legal opinion. It deliberately disti
 
 ## Contributor and authorship review
 
-The 100 most recent commit records available at the reviewed snapshot (2026-11-24 through 2026-11-30) identify three GitHub author categories:
+The latest 100 commit records at the 2026-12-01 snapshot identify three GitHub author categories:
 
-- `ammar49-cyber`: 84 commits
+- `ammar49-cyber`: 86 commits
 - `claude`: 3 commits
-- `github-actions[bot]`: 13 commits
+- `github-actions[bot]`: 11 commits
 
 The three recent `claude` commits are documented as README/documentation work. Automation commits are not treated as human copyright ownership. GitHub author fields, commit signatures, co-author trailers, and the current `AUTHORS` file are useful provenance signals, but none alone establishes the legal identity or rights of every contributor.
 
@@ -57,7 +57,7 @@ The following package manifests identify MIT for their own project package:
 
 The CMake configuration fetches **pybind11 v2.12.0** for Python bindings and **GoogleTest v1.14.0** for tests when system packages are unavailable.
 
-The reviewed tree contains seven package/build manifests, no obvious `vendor`, `third_party`, or `external` directory, and no dependency lockfile. This means transitive dependency versions and licenses are not fully fixed by committed lockfiles. The tree search found only the two root license/notice files. The repository's `ctm_license_inventory.py` utility exists, but a full local scan of all 1,978 tracked paths was not executed in this remote-only review. GitHub code search did not find project SPDX headers beyond the inventory tool and its tests; that search is not exhaustive.
+The current recursive Git tree contains 1,981 entries. It includes eight package/build metadata files: the root and nested Python `pyproject.toml` files, the Python `setup.py` shim, the root and two nested Cargo manifests, and the Conda `meta.yaml` recipe. CMake build definitions are additional dependency/build inputs. No committed dependency lockfiles or obvious `vendor`, `third_party`, or `external` directories were found; the only license files in the tree are the root `LICENSE` and `COPYING`. Consequently, transitive dependency versions and licenses are not fixed by committed lockfiles. The review also found that `ctm_license_inventory.py` previously restricted manifest and license-file discovery to the repository root. The Phase 1 follow-up corrects that path-depth bug, adds CMake and Conda manifest names, and adds a regression test for nested files. The utility remains a source-header and path inventory, not a dependency resolver or SBOM generator. A complete local scan of the checkout and exact resolved dependency artifacts has not been executed in this remote-only review. GitHub code search did not find project SPDX headers beyond the inventory utility and its tests; that search is not exhaustive.
 
 **Result:** package declarations are internally aligned on MIT, but the dependency and bundled-content audit is preliminary, not a completed SBOM or legal compatibility certification.
 
@@ -66,6 +66,20 @@ The reviewed tree contains seven package/build manifests, no obvious `vendor`, `
 The current contribution guide says contributions are licensed under MIT. No CLA, copyright assignment, or explicit additional-license grant was found in the inspected policy. The project therefore must not assume it can add Apache-2.0 or CC BY 4.0 to existing contributions.
 
 The contribution guide now clarifies that the current grant is MIT-only, is not a copyright assignment, and does not silently authorize additional licenses. Any future CLA must be explicit, prospective, and non-exclusive unless the project separately decides otherwise.
+
+### Prospective contributor agreement design (not adopted)
+
+If the project later approves MIT OR Apache-2.0 for code and CC BY 4.0 for project-authored documentation, the proposed contributor agreement should:
+
+- Apply only to contributions submitted after the agreement's effective date; it must not purport to relicense earlier contributions.
+- Grant the project a worldwide, perpetual, irrevocable, non-exclusive, royalty-free right to use, reproduce, modify, sublicense, and distribute contributed code under the approved project licenses.
+- Include an express patent license limited to patent claims necessarily infringed by the contribution or its combination with the project, with a clearly drafted patent-litigation termination clause.
+- Address documentation contributions separately, with an explicit CC BY 4.0 grant for contributor-authored documentation and exclusions for embedded code and third-party content.
+- Require contributors to identify third-party material, its source, and its license, and to confirm they have authority to make the grant (including any employer or contractor approvals).
+- Preserve contributor copyright ownership; no assignment is proposed.
+- Include no proprietary/commercial-only licensing grant and no requirement that contributors surrender unrelated intellectual property.
+
+This is a design specification, not an operative agreement. It must receive qualified legal review and explicit project approval before being published as a required contribution condition.
 
 ## Decisions implemented in this phase
 
