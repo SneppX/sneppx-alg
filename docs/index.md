@@ -16,7 +16,7 @@ The project is in active development. The Python API, native code, optional back
 - [Autograd guide](autograd-guide.md): reverse-mode and higher-order differentiation.
 - [API explorer](api-explorer.md): browse the documented API.
 - [Contributing](contributing.md): development setup and contribution workflow.
-- [Licensing and copyright](licensing.md): current MIT terms, contributor rights, and the future licensing policy.
+- [Licensing and copyright](legal/licensing.md): current MIT terms, contributor rights, and the future licensing policy.
 
 ## Project areas
 

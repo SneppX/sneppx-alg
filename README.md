@@ -148,4 +148,4 @@ before making changes.
 
 ## License
 
-SneppX-ALG's project-authored code and documentation are currently distributed under the [MIT License](https://github.com/SneppX/sneppx-alg/blob/main/LICENSE). The MIT License permits commercial use by recipients; the project does not offer a separate proprietary or paid commercial license. See the [licensing policy](https://sneppx.github.io/sneppx-alg/latest/licensing/) and [copyright review](https://sneppx.github.io/sneppx-alg/latest/legal/rights-audit/) for the current scope and status.
+SneppX-ALG's project-authored code and documentation are currently distributed under the [MIT License](https://github.com/SneppX/sneppx-alg/blob/main/LICENSE). The MIT License permits commercial use by recipients; the project does not offer a separate proprietary or paid commercial license. See the [licensing policy](https://sneppx.github.io/sneppx-alg/latest/legal/licensing/) and [copyright review](https://sneppx.github.io/sneppx-alg/latest/legal/rights-audit/) for the current scope and status.

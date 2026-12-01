@@ -27,7 +27,7 @@ Before accepting a contribution, contributors must identify copied or adapted th
 
 No contributor is required to sign a CLA today. If the project later adopts a multi-license model, it must first publish an explicit contributor agreement for new contributions. That agreement should grant the project a non-exclusive right to distribute the contribution under the approved project licenses; it should not silently transfer copyright ownership. Existing contributions require separate, documented rights clearance before any additional license is applied.
 
-See the [contributor guide](https://github.com/SneppX/sneppx-alg/blob/main/CONTRIBUTING.md) and the [copyright and dependency review](legal/rights-audit.md).
+See the [contributor guide](https://github.com/SneppX/sneppx-alg/blob/main/CONTRIBUTING.md) and the [copyright and dependency review](rights-audit.md).
 
 ## Future licensing direction
 
