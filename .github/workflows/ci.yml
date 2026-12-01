@@ -94,6 +94,22 @@ jobs:
             tests/python/test_blake3_pure.py \
             -q -p no:cacheprovider
 
+      - name: Run repository license and manifest inventory
+        run: |
+          python ctm_tools/py/ctm_license_inventory.py . --format json > "$RUNNER_TEMP/license-inventory.json"
+          python - "$RUNNER_TEMP/license-inventory.json" <<'PY'
+          import json
+          import sys
+
+          with open(sys.argv[1], encoding="utf-8") as stream:
+              report = json.load(stream)
+
+          print(
+              f"Discovered {len(report['manifests'])} manifests and "
+              f"{len(report['license_files'])} license files."
+          )
+          PY
+
   native-build-smoke:
     name: Native build and targeted tests
     runs-on: ubuntu-latest

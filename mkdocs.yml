@@ -225,6 +225,8 @@ nav:
       - Contributing: contributing.md
       - Licensing and copyright: legal/licensing.md
       - Copyright review: legal/rights-audit.md
+      - Dependency license inventory: legal/dependency-license-inventory.md
+      - Contributor agreement draft (not adopted): legal/contributor-agreement-draft.md
       - Video series: learn/videos.md
   - Development:
       - Development workflow: DEVELOPMENT.md

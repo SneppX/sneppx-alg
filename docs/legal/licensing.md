@@ -14,6 +14,8 @@ The repository currently identifies the project license as MIT:
 - [COPYING](https://github.com/SneppX/sneppx-alg/blob/main/COPYING) contains the same MIT license text and uses the same SNEPPX copyright identity.
 - The repository-root package, standalone Python bindings package, and Model Hub package identify MIT in their package metadata. Each Python distribution includes both `LICENSE` and `COPYING`; the package-validation workflow verifies the notices in wheels and source distributions. The Rust workspace and crates also identify MIT.
 - [CITATION.cff](https://github.com/SneppX/sneppx-alg/blob/main/CITATION.cff) also identifies MIT.
+- The [direct dependency license inventory](dependency-license-inventory.md) records the current manifest-level dependency review.
+- The [proposed contributor agreement](contributor-agreement-draft.md) is a non-binding discussion draft only; it is not adopted and no signature is required.
 
 The MIT license is permissive. It allows recipients to use, modify, distribute, sublicense, and sell copies, subject to its notice and disclaimer conditions. **The project does not offer a separate proprietary or paid commercial license.** This policy does not prohibit downstream commercial use; MIT itself permits it.
 
@@ -27,7 +29,7 @@ Before accepting a contribution, contributors must identify copied or adapted th
 
 No contributor is required to sign a CLA today. If the project later adopts a multi-license model, it must first publish an explicit contributor agreement for new contributions. That agreement should grant the project a non-exclusive right to distribute the contribution under the approved project licenses; it should not silently transfer copyright ownership. Existing contributions require separate, documented rights clearance before any additional license is applied.
 
-See the [contributor guide](https://github.com/SneppX/sneppx-alg/blob/main/CONTRIBUTING.md) and the [copyright and dependency review](rights-audit.md).
+See the [contributor guide](https://github.com/SneppX/sneppx-alg/blob/main/CONTRIBUTING.md), [copyright and dependency review](rights-audit.md), and [dependency license inventory](dependency-license-inventory.md).
 
 ## Future licensing direction
 

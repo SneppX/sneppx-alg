@@ -6,7 +6,7 @@ description: "Evidence-based review of SneppX-ALG license files, contribution te
 
 **Review date:** 2026-12-01
 **Repository:** [SneppX/sneppx-alg](https://github.com/SneppX/sneppx-alg)
-**Reviewed main commit:** `fc321517de75f7034163f64cd54f799211a48000`
+**Reviewed main commit:** `2c6d5a59b98a4cce99968aaaf466de2a68dc1996`
 **Status:** Baseline audit recorded; additional-license clearance is not complete.
 
 This is a repository evidence review, not a legal opinion. It deliberately distinguishes what the repository proves from what still needs confirmation.
@@ -14,10 +14,9 @@ This is a repository evidence review, not a legal opinion. It deliberately disti
 ## Executive findings
 
 1. The declared project license is MIT across the inspected package and citation metadata.
-2. The root `LICENSE` and `COPYING` files contain the same MIT terms and now use the SNEPPX copyright identity.
-3. The `LICENSE` and `COPYING` files now use the single SNEPPX copyright identity. The MIT license terms remain unchanged.
+2. The root `LICENSE` and `COPYING` files are byte-identical and use the single SNEPPX copyright identity.
 4. `CONTRIBUTING.md` grants contributions under MIT. No CLA or copyright assignment was found in the inspected contribution process. That is not sufficient evidence to add Apache-2.0 or CC BY 4.0 to existing contributions.
-5. Package metadata consistently says MIT, but the repository has multiple independently packaged components and third-party dependencies. A complete third-party license and notice inventory remains necessary.
+5. The three Python build roots declare MIT and include both license notices; CI checks wheel and source-distribution contents. A direct dependency license inventory is published, but the resolved transitive SBOM remains outstanding.
 6. **No license change was made.** MIT remains the only declared project license.
 
 ## License-file history
@@ -34,15 +33,25 @@ This is a repository evidence review, not a legal opinion. It deliberately disti
 
 ## Contributor and authorship review
 
-The latest 100 commit records at the 2026-12-01 snapshot identify three GitHub author categories:
+A full GitHub API enumeration of the default-branch history at the 2026-12-01 snapshot returned **2,970 commits**. The API author fields grouped them as follows:
 
-- `ammar49-cyber`: 86 commits
-- `claude`: 3 commits
-- `github-actions[bot]`: 11 commits
+| GitHub author field / display record | Commits |
+|---|---:|
+| `ammar49-cyber` | 2,574 |
+| Legacy GitHub identity | 338 |
+| `Ammar` display-name record without a linked login | 18 |
+| `SNEPPX Algo` display-name record | 3 |
+| `claude` | 3 |
+| `github-actions[bot]` | 32 |
+| `dependabot[bot]` | 2 |
 
-The three recent `claude` commits include explicit `Co-Authored-By: Claude Sonnet 5.5` trailers and session references; their diffs include README changes, support scripts, and documentation edits across multiple pages. This provenance does not establish a human rights holder or an additional-license grant. Before applying CC BY 4.0 to affected documentation, verify who supplied, selected, edited, and approved the material and review applicable provider terms. Automation commits are not treated as human copyright ownership. GitHub author fields, commit signatures, co-author trailers, and the current `AUTHORS` file are useful provenance signals, but none alone establishes the legal identity or rights of every contributor.
+Three commits (`f161291d14ca`, `1e010b88e12f`, and `7a0a92fc5fc8`) contain explicit Claude Sonnet 5.5 co-author trailers and session references. Their diffs include documentation, README content, support scripts, and a proof source file. Two commits (`209053934e88` and `dbc59fa04ad2`) contain co-author trailers for the primary GitHub account. Bot commits are automation provenance, not separate human copyright grants.
 
-The review did not establish a complete contributor list across the entire repository history, external contributions made outside GitHub, or the provenance of every generated/copied file. Those remain open checks.
+These counts are GitHub metadata, not proof of copyright ownership. The 338 commits under a legacy account, 18 `Ammar` display-name records, and 3 `SNEPPX Algo` records still need source-level and rights-holder confirmation. The three AI-coauthored commits also need review of human authorship, selection, editing, and applicable provider terms before any additional license is applied. External contributions outside GitHub and generated/copied assets are not captured by this API census.
+
+The current tracked source tree uses SNEPPX as the sole project identity. Historical commit author fields and messages were preserved; no Git history rewrite was performed.
+
+**Owner confirmation still required:** confirm whether the 338 commits attributed to the legacy GitHub account and the 18 `Ammar` / 3 `SNEPPX Algo` display-name records are your original work and whether the associated rights are controlled by SNEPPX. Until confirmed, they remain excluded from any additional-license clearance.
 
 ## Package and dependency declarations inspected
 
@@ -57,7 +66,7 @@ The following package manifests identify MIT for their own project package:
 
 The CMake configuration fetches **pybind11 v2.12.0** for Python bindings and **GoogleTest v1.14.0** for tests when system packages are unavailable.
 
-The current recursive Git tree contains 1,987 entries. It includes eight package/build metadata files: the root and nested Python `pyproject.toml` files, the Python `setup.py` shim, the root and two nested Cargo manifests, and the Conda `meta.yaml` recipe. CMake build definitions are additional dependency/build inputs. No committed dependency lockfiles or obvious `vendor`, `third_party`, or `external` directories were found; the root `LICENSE` and `COPYING` are copied byte-for-byte into the independent `bindings/python` and `model_hub` build roots so each distribution can carry both notices. Consequently, transitive dependency versions and licenses are not fixed by committed lockfiles. The inventory utility now discovers nested license files and dependency/build manifests, including `CMakeLists.txt` and Conda `meta.yaml`; its regression test covers nested Python, Conda, CMake, and third-party license paths. The utility remains a source-header and path inventory, not a dependency resolver or SBOM generator. The wheel and sdist validation workflow now verifies that both notices appear in all three Python distribution roots. A complete scan of exact resolved transitive dependency artifacts has not been executed in this remote-only review. GitHub code search did not find project SPDX headers beyond the inventory utility and its tests; that search is not exhaustive.
+The current recursive Git tree contains 1,989 entries. It includes eight package/build metadata files: the root and nested Python `pyproject.toml` files, the Python `setup.py` shim, the root and two nested Cargo manifests, and the Conda `meta.yaml` recipe. CMake build definitions are additional dependency/build inputs. No committed dependency lockfiles or obvious `vendor`, `third_party`, or `external` directories were found; the root `LICENSE` and `COPYING` are copied byte-for-byte into the independent `bindings/python` and `model_hub` build roots so each distribution can carry both notices. Consequently, transitive dependency versions and licenses are not fixed by committed lockfiles. The inventory utility now discovers nested license files and dependency/build manifests, including `CMakeLists.txt` and Conda `meta.yaml`; its regression test covers nested Python, Conda, CMake, and third-party license paths. The utility remains a source-header and path inventory, not a dependency resolver or SBOM generator. CI now runs the recursive inventory against the full checkout. The [direct dependency license inventory](dependency-license-inventory.md) records manifest declarations and upstream license findings; exact resolved transitive dependency artifacts have not been generated. GitHub code search did not find project SPDX headers beyond the inventory utility and its tests; that search is not exhaustive.
 
 **Result:** package declarations are internally aligned on MIT, but the dependency and bundled-content audit is preliminary, not a completed SBOM or legal compatibility certification.
 
@@ -65,7 +74,7 @@ The current recursive Git tree contains 1,987 entries. It includes eight package
 
 The current contribution guide says contributions are licensed under MIT. No CLA, copyright assignment, or explicit additional-license grant was found in the inspected policy. The project therefore must not assume it can add Apache-2.0 or CC BY 4.0 to existing contributions.
 
-The contribution guide now clarifies that the current grant is MIT-only, is not a copyright assignment, and does not silently authorize additional licenses. Any future CLA must be explicit, prospective, and non-exclusive unless the project separately decides otherwise.
+The contribution guide clarifies that the current grant is MIT-only, is not a copyright assignment, and does not silently authorize additional licenses. A detailed [non-binding CLA discussion draft](contributor-agreement-draft.md) now specifies a prospective code grant, a separate documentation grant, patent terms, third-party disclosures, and no assignment. It is not adopted and is not required.
 
 ### Prospective contributor agreement design (not adopted)
 
@@ -95,12 +104,12 @@ This is a design specification, not an operative agreement. It must receive qual
 
 - [x] Use SNEPPX as the sole project and copyright identity in current repository files and notices.
 - [ ] Confirm that no unrecorded contributors or external contractors own rights in material intended to be relicensed.
-- [ ] Review the full Git history and source-level authorship for code and documentation, including the scope of AI-assisted/generated contributions.
-- [ ] Run the repository license inventory against a complete checkout and review flagged source headers.
-- [ ] Generate a complete direct and transitive dependency SBOM; verify each upstream license and required notice.
+- [x] Enumerate all 2,970 GitHub commit records and co-author trailers; source-level authorship and rights clearance for ambiguous records remain open.
+- [x] Run the recursive repository license and manifest inventory in CI; review flagged source headers and generated assets remains open.
+- [x] Publish a direct dependency license inventory; [ ] generate a complete resolved transitive SBOM and verify every optional dependency.
 - [ ] Review generated assets, examples, copied snippets, model files, and any future bundled third-party materials.
 - [x] Verify that source distributions and wheels include the correct license and notice files (validated by the Phase 1 package-artifact workflow).
-- [ ] Only after the above, decide whether to enable MIT OR Apache-2.0 for code and CC BY 4.0 for documentation, and obtain any required explicit permissions.
+- [x] Publish a non-binding contributor agreement design draft; [ ] obtain legal review, rights-holder confirmations, and explicit permissions before enabling MIT OR Apache-2.0 for code or CC BY 4.0 for documentation.
 
 ## Conclusion
 
