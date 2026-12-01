@@ -2,7 +2,7 @@
 
 Priority:
 1. Compiled ``neural_core_kernel`` shared library (ctypes)
-2. Compiled ``_SNEPPX_c`` / ``_arix_c`` pybind11 module
+2. Compiled ``_SNEPPX_c`` / ``_SNEPPX_c`` pybind11 module
 3. Pure-Python / NumPy fallback
 """
 

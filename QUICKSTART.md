@@ -1,6 +1,6 @@
 # SneppX-ALG Quick Start
 
-Everything you need to build, test, run, and extend **SNEPPX-Alg (ARIX_Algo)** in one place.
+Everything you need to build, test, run, and extend **SNEPPX-Alg (SneppX-ALG)** in one place.
 For deeper docs, see [`docs/index.md`](docs/index.md).
 
 ---

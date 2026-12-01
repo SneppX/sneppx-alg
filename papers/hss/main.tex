@@ -18,8 +18,7 @@
 
 \title{HSS: Hierarchical State Space for $O(n \log n)$ Sequence Modeling}
 
-\author{Ammar~\textsc{[ARIX-Algo]} \\
-        \texttt{algoarix@gmail.com}}
+\author{Ammar~\textsc{[SNEPPX]}}
 
 \begin{document}
 
@@ -209,7 +208,7 @@ M_{\text{HSS}} = O(d \log n)
 
 \section{Security Integration}
 
-HSS integrates natively with the ARIX-Algo Adversarial Robustness
+HSS integrates natively with the SNEPPX Adversarial Robustness
 Core (ARC) and S2 obfuscation engine:
 
 \paragraph{Gradient obfuscation:} The hierarchical recurrence
@@ -227,12 +226,12 @@ built-in anomaly detection.
 
 \section{Implementation}
 
-HSS is implemented in C as part of the ARIX-Algo library
-(\url{https://github.com/ARIX-Algo/arix-algo}). Key implementation
+HSS is implemented in C as part of the SNEPPX library
+(\url{https://github.com/SneppX/sneppx-alg}). Key implementation
 details:
 
 \paragraph{Tensor operations:} All matrix-vector operations use
-the ARIX tensor library with constant-time implementations
+the SNEPPX tensor library with constant-time implementations
 and guard-page memory protection.
 
 \paragraph{Thread pool:} The hierarchical scan parallelizes

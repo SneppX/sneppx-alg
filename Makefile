@@ -39,10 +39,10 @@ clean:
 # ---- Python bindings ----
 python-build:
 	cmake -B $(BUILD_PY_DIR) -G Ninja -DSNEPPX_BUILD_PYTHON=ON -DSNEPPX_BUILD_TESTS=OFF -DSNEPPX_BUILD_BENCHMARKS=OFF
-	cmake --build $(BUILD_PY_DIR) --target _arix_c --config $(BUILD_TYPE) -j$(NPROC)
+	cmake --build $(BUILD_PY_DIR) --target _SNEPPX_c --config $(BUILD_TYPE) -j$(NPROC)
 
 python-test: python-build
-	python -c "import sys; sys.path.insert(0, 'bindings/python'); from arix_algo import _arix_c as ax; t = ax._Tensor.zeros([2,3], ax.FLOAT32); print('Python bindings OK:', t.shape)"
+	python -c "import sys; sys.path.insert(0, 'bindings/python'); from SneppX_ALG import _SNEPPX_c as ax; t = ax._Tensor.zeros([2,3], ax.FLOAT32); print('Python bindings OK:', t.shape)"
 
 # ---- Benchmarks ----
 bench: bench-build bench-run
@@ -88,7 +88,7 @@ help:
 	@echo "  build        — Configure and build C/C++ core (default)"
 	@echo "  test         — Run test suite"
 	@echo "  clean        — Remove build artifacts"
-	@echo "  python-build — Build Python bindings ((_arix_c.pyd)"
+	@echo "  python-build — Build Python bindings ((_SNEPPX_c.pyd)"
 	@echo "  python-test  — Build and verify Python bindings"
 	@echo "  bench        — Build and run PQ crypto benchmarks"
 	@echo "  format       — Format source files in-place"

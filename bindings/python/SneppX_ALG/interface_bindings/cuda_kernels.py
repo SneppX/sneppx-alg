@@ -14,17 +14,12 @@ import threading
 
 # Try to import the C++ CUDA backend
 try:
-    from .. import _arix_c as _CUDA_BACKEND
+    from .. import _SNEPPX_c as _CUDA_BACKEND
 
     _HAS_CUDA_BACKEND = True
 except ImportError:
-    try:
-        from .. import _SNEPPX_c as _CUDA_BACKEND
-
-        _HAS_CUDA_BACKEND = True
-    except ImportError:
-        _CUDA_BACKEND = None
-        _HAS_CUDA_BACKEND = False
+    _CUDA_BACKEND = None
+    _HAS_CUDA_BACKEND = False
 
 
 class ComputeCapability(Enum):

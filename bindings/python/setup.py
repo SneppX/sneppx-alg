@@ -21,7 +21,7 @@ def _find_pyd():
     if not os.path.isdir(pkg_dir):
         return None
     for f in os.listdir(pkg_dir):
-        if f.startswith(("_SNEPPX_c", "_sneppx_c", "_arix_c")) and f.endswith(
+        if f.startswith(("_SNEPPX_c",)) and f.endswith(
             (".pyd", ".so")
         ):
             return f

@@ -38,7 +38,7 @@ pip install -e bindings/python
 python -c "from SneppX_ALG import Tensor, Linear, AdamW, Trainer; print('ok')"
 ```
 
-The bindings fall back to a pure-NumPy engine when no native `_arix_c`/`_SNEPPX_c`
+The bindings fall back to a pure-NumPy engine when no native `_SNEPPX_c`/`_SNEPPX_c`
 extension is present, so imports succeed on any Python 3.11+ machine.
 
 ## 3. Run your first tensor op

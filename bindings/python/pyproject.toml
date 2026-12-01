@@ -81,9 +81,5 @@ include = ["SneppX_ALG", "SneppX_ALG.*"]
 SneppX_ALG = [
   "_SNEPPX_c*.pyd",
   "_SNEPPX_c*.so",
-  "_sneppx_c*.pyd",
-  "_sneppx_c*.so",
-  "_arix_c*.pyd",
-  "_arix_c*.so",
   "interface_bindings/*.py",
 ]

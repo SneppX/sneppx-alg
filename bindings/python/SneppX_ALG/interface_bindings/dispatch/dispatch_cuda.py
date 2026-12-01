@@ -38,7 +38,7 @@ except ImportError:
 class CudaBackend(CpuBackend):
     """Backend that runs operations on CUDA devices.
 
-    When the compiled ``_arix_c`` / ``_SNEPPX_c`` CUDA backend is
+    When the compiled ``_SNEPPX_c`` / ``_SNEPPX_c`` CUDA backend is
     available, real GPU kernels are used.  Otherwise a simulated CUDA
     device layer (``cuda_device.py``) provides API compatibility.
     """

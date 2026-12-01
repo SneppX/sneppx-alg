@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# SNEPPX Developer Tool Chain — run all 7 tools against the ARIX_Algo codebase.
+# SNEPPX Developer Tool Chain — run all 7 tools against the SneppX-ALG codebase.
 # Usage:
 #   ./scripts/dev-tools.sh [--all] [--no-test] [--build-dir build]
 #
