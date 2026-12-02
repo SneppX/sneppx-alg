@@ -19,7 +19,7 @@ The Python inventory ran on Ubuntu with CPython 3.11. The workflow resolves each
 
 The root and standalone bindings resolved to the same dependency set. The package counts include three Python environment/build tools (`pip`, `setuptools`, and `wheel`); the extra CycloneDX component in each report is the first-party distribution itself. The Model Hub report's one unresolved license-metadata record is `cuda-toolkit 13.2.2`. PyPI identifies this as an NVIDIA-owned meta-package that contains no software itself and installs other CUDA packages; the PyPI record does not expose a license field. The governing NVIDIA CUDA Toolkit 13.2 EULA has been identified, but this does not complete component-by-component redistribution review.
 
-The Python scan is a Linux/Python 3.11 snapshot. It does not yet establish that Windows, macOS, or Python 3.9 resolve identical platform-specific dependency sets.
+The full SBOM/license inventory is a Linux/Python 3.11 snapshot. A separate pip dry-run resolver matrix has now been added for all three distribution roots (repository root, standalone bindings, Model Hub), Windows/macOS/Linux, and Python 3.9/3.11. It records platform-specific resolution plans without installing the full dependency sets. These new matrix results are pending CI and must be reviewed before claiming cross-platform resolution coverage.
 
 ## Rust inventory
 
