@@ -23,10 +23,10 @@ jobs:
             project_path: .
             extras: dev,hf,serve,docs
           - label: python-bindings
-            project_path: bindings/python
+            project_path: ./bindings/python
             extras: dev,hf,serve,docs
           - label: model-hub
-            project_path: model_hub
+            project_path: ./model_hub
             extras: full,torch
     steps:
       - name: Check out source
@@ -87,14 +87,16 @@ jobs:
           report = json.loads(Path(sys.argv[2]).read_text(encoding="utf-8"))
           if not isinstance(report, list) or not report:
               raise SystemExit("License inventory is empty or malformed")
-          unknown = [
-              item.get("Name", item.get("name", "<unknown>"))
-              for item in report
-              if str(item.get("License", item.get("license", ""))).strip().lower()
-              in {"", "unknown", "unknown license"}
-          ]
+          def effective_license(item):
+              for field in ("License-Expression", "License-Metadata", "License-Classifier"):
+                  value = str(item.get(field) or "").strip()
+                  if value and value.upper() not in {"UNKNOWN", "UNKNOWN LICENSE"}:
+                      return value
+              return "UNKNOWN"
+
+          unknown = [item.get("Name", "<unknown>") for item in report if effective_license(item) == "UNKNOWN"]
           print(f"Packages inventoried: {len(report)}")
-          print(f"Packages with unknown license metadata: {len(unknown)}")
+          print(f"Packages with no license metadata: {len(unknown)}")
           for name in unknown:
               print(f"REVIEW REQUIRED: {name}")
           PY
