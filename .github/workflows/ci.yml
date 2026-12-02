@@ -36,6 +36,7 @@ jobs:
         run: |
           python -m pytest \
             tests/python/test_readme_integrity.py \
+            tests/python/test_playground_archive.py \
             tests/python/test_ctm_tools.py \
             tests/python/test_ctm_license_inventory.py \
             tests/python/test_serve_cli.py \

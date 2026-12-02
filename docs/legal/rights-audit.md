@@ -61,6 +61,19 @@ The inspected diffs do not modify C, C++, Python, or Rust implementation files. 
 
 The paginated scan covers GitHub commit metadata, not work submitted outside GitHub, and does not prove the provenance of every generated/copied file or asset. Source-level and asset provenance checks therefore remain separate clearance items.
 
+## Repository asset inventory
+
+The recursive Git tree at the reviewed snapshot contained 1,989 entries and four binary assets:
+
+- `.github/social-preview.png`, added in commit `41e888ff58ea306d32a35547842e8ceb6fd75603` under the `ammar49-cyber` GitHub author identity.
+- `docs/assets/social-preview.png`, added in commit `a3238cf55af129f7dfe68d73ed8e073455c18fb5` under the `ammar49-cyber` GitHub author identity.
+- `docs/logo.jpeg`, added in commit `94980a06e2ffe1242a659b7fdc8a58f24ab37854` with the historical author label `ARIX-Algo`.
+- `docs/assets/sneppx_py.zip`, the pure-Python source archive used by the browser playground.
+
+The Git author fields for the three image assets are provenance signals, not proof of copyright ownership or the absence of third-party artwork. The owner's confirmation above expressly covers original code and documentation, not these visual assets. Their source and rights must be confirmed before including them in any future CC BY 4.0 or dual-license scope.
+
+The playground archive contained 219 entries under `SneppX_ALG/` and no `LICENSE` or `COPYING` entry. Because the archive is downloaded by the public browser playground, that omitted the MIT notice from this source-code distribution. The archive now includes both root MIT notice files (221 entries total), and a regression test checks ZIP integrity, safe member paths, and exact notice parity with the repository files.
+
 ## Package and dependency declarations inspected
 
 The following package manifests identify MIT for their own project package:
@@ -120,7 +133,8 @@ The CI workflow at .github/workflows/dependency-sbom.yml generates Python and Ru
 - [x] Generate Python and Rust direct/transitive SBOMs and Python license/notice inventories for the recorded Linux/Python 3.11 snapshot.
 - [ ] Review the optional LGPL dependencies, NVIDIA proprietary components, and the unresolved `cuda-toolkit` license record before distributing affected environments.
 - [ ] Resolve the unpinned Conda recipe and audit Windows/macOS and Python 3.9-specific dependency resolutions.
-- [ ] Review generated assets, examples, copied snippets, model files, and any future bundled third-party materials.
+- [x] Add both MIT notices to the browser playground source archive and validate its integrity, member paths, and notice parity in CI.
+- [ ] Confirm the source and rights for the two social-preview images and the project logo; Git author metadata is not sufficient proof. Review any other generated/copied assets, examples, snippets, or model files before relicensing.
 - [x] Verify that source distributions and wheels include both license notices in all three Python distribution roots.
 - [ ] Only after the above, decide whether to enable MIT OR Apache-2.0 for code and CC BY 4.0 for documentation, and obtain any required explicit permissions.
 
