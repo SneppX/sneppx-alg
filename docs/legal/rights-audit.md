@@ -74,6 +74,8 @@ The recursive Git tree at the reviewed snapshot contained 1,989 entries and four
 
 The Git author fields for the three image assets are provenance signals, not proof of copyright ownership or the absence of third-party artwork. The owner's confirmation above expressly covers original code and documentation, not these visual assets. Their source and rights must be confirmed before including them in any future CC BY 4.0 or dual-license scope.
 
+A follow-up recursive tree inventory of main commit `704b459fdf6605a04b3e0586daa423f86e180bbf` found 1,991 tracked entries and exactly four binary/non-text assets by extension: the two social-preview PNGs, `docs/logo.jpeg`, and `docs/assets/sneppx_py.zip`. No committed model-weight or native binary artifacts with `.pt`, `.pth`, `.onnx`, `.safetensors`, `.whl`, `.so`, `.dll`, or `.exe` extensions were found. This is a repository-path inventory; it does not prove that SVGs, embedded snippets, or generated text content are original, nor does it establish image copyright ownership.
+
 The playground archive contained 219 entries under `SneppX_ALG/` and no `LICENSE` or `COPYING` entry. Because the archive is downloaded by the public browser playground, that omitted the MIT notice from this source-code distribution. The archive now includes both root MIT notice files (221 entries total), and a regression test checks ZIP integrity, safe member paths, and exact notice parity with the repository files.
 
 ## Package and dependency declarations inspected
