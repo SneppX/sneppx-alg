@@ -16,7 +16,7 @@ This is a repository evidence review, not a legal opinion. It deliberately disti
 1. The declared project license remains MIT across the inspected package metadata.
 2. All six root and nested `LICENSE`/`COPYING` files contain identical MIT text and the same `Copyright (c) 2024-2026 Ammar [SNEPPX]` notice.
 3. `CONTRIBUTING.md` grants contributions under MIT. No CLA or copyright assignment was found in the inspected contribution process.
-4. A direct/transitive Python and Rust SBOM snapshot now exists, alongside a Python license/notice inventory. Manual compatibility and redistribution review remains open for optional LGPL dependencies and NVIDIA binary components; the Conda template is not reproducible, and image/logo asset provenance still needs rights-holder confirmation.
+4. A direct/transitive Python and Rust SBOM snapshot now exists, alongside a Python license/notice inventory. The optional LGPL dependencies are separate installs and are not bundled in current project distributions; their upstream terms still apply to users who install them. NVIDIA EULA and package-metadata conflicts remain open; the Conda template is blocked, and image/logo asset provenance still needs rights-holder confirmation.
 5. **No license change was made.** MIT remains the only declared project license.
 
 ## License-file history
@@ -95,7 +95,7 @@ The `tests/data/acvp/` directory contains selected NIST ACVP sample data from `u
 
 The current recursive Git tree contains 1,987 entries at the 2026-12-01 snapshot. It includes the root and nested Python `pyproject.toml` files, the Python `setup.py` shim, the root and two nested Cargo manifests, the Conda `meta.yaml` recipe, and CMake build definitions. No committed dependency lockfiles or obvious `vendor`, `third_party`, or `external` directories were found. The CI audit now captures resolved Python requirements, Python CycloneDX SBOMs, Python license/notice inventories, per-crate Rust CycloneDX SBOMs, Cargo metadata, and the generated `Cargo.lock` as run artifacts. These artifacts are not committed lockfiles. The source inventory utility remains a path/header inventory, not an SBOM generator. The Python wheel and sdist validation checks both notices in all three Python distribution roots. GitHub code search did not find project SPDX headers beyond the inventory utility and its tests; that search is not exhaustive.
 
-**Result:** package declarations and all six project MIT notices are internally aligned, and direct/transitive Python and Rust SBOMs exist for the recorded Linux/Python 3.11 snapshot. Legal compatibility is not cleared: optional LGPL dependencies require notice/redistribution review; the Model Hub GPU extra contains NVIDIA SDK components whose exact wheel-level terms and redistribution permissions have not been mapped; the Conda recipe remains a non-reproducible template; and the source/rights for three image assets remain unconfirmed.
+**Result:** package declarations and all six project MIT notices are internally aligned, and direct/transitive Python and Rust SBOMs exist for the recorded Linux/Python 3.11 snapshot. Legal compatibility is not fully cleared: optional LGPL dependencies are installed separately and are not bundled in current project distributions; the Model Hub GPU extra contains NVIDIA SDK components with unresolved metadata-versus-license-file conflicts and EULA redistribution conditions; the Conda recipe remains a blocked, non-reproducible template; and the source/rights for three image assets remain unconfirmed.
 
 ## Contribution terms
 
