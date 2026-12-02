@@ -1,19 +1,15 @@
-"""Official NIST ML-DSA sigVer sample vectors vs the C Dilithium verifier.
+"""NIST ML-DSA signature-verification sample subset vs the C verifier.
 
-Vendored set: tests/data/acvp/mldsa_sigver_kat.json (6 valid + 6 invalid
-sigVer samples across ML-DSA-44/65/87 — FIPS 204).
+Vendored set: four official NIST external/pure-prehash vectors with empty
+context, one or two invalid cases per parameter set. The harness currently
+does not pass non-empty context or pre-hash inputs to the C verifier, so
+those cases are intentionally excluded.
 
-Honest interop scope (2026-10): the C ``dilithium_*`` implementation is a
-round-3-era simplified Dilithium (zeroed ``tr`` slot, no ``key`` domain
-separation) which is structurally adjacent to but NOT byte-compatible with
-finalized FIPS 204.  NIST's *valid* signatures therefore cannot verify
-verbatim.  What CAN be positively asserted here:
-
-1. every vector maps by pk length to a C variant and runs without crashing;
-2. zero false accepts — all NIST-``testPassed=false`` vectors are rejected;
-3. C-level self-parity: C keygen -> sign -> verify accepts, tampering is
-   rejected (variants 2 and 3);
-4. public-key lengths match the FIPS 204 sizes for each variant.
+The C implementation is a round-3-era simplified Dilithium and is not
+claimed to be byte-compatible with finalized FIPS 204. The supported subset
+contains only NIST-invalid signatures; all must be rejected. Separate C
+keygen/sign/verify roundtrip and tamper tests exercise self-parity but do not
+establish FIPS validation.
 """
 
 import pytest
