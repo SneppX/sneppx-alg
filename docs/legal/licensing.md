@@ -25,7 +25,7 @@ Contributions are currently accepted under the MIT License. The current contribu
 
 Before accepting a contribution, contributors must identify copied or adapted third-party material and provide its source and license. Maintainers must preserve applicable notices and verify compatibility before distributing it.
 
-No contributor is required to sign a CLA today. If the project later adopts a multi-license model, it must first publish an explicit contributor agreement for new contributions. That agreement should grant the project a non-exclusive right to distribute the contribution under the approved project licenses; it should not silently transfer copyright ownership. Existing contributions require separate, documented rights clearance before any additional license is applied.
+No contributor is required to sign a CLA today. If the project later adopts a multi-license model, it must first publish an explicit contributor agreement for new contributions. That agreement should grant the project a non-exclusive right to distribute the contribution under the approved project licenses; it should not silently transfer copyright ownership. Existing contributions require separate, documented rights clearance before any additional license is applied. A [non-binding contributor agreement draft](contributor-agreement-draft.md) is available for future qualified legal review only; it is not adopted and does not change the current MIT-only contribution process.
 
 See the [contributor guide](https://github.com/SneppX/sneppx-alg/blob/main/CONTRIBUTING.md) and the [copyright and dependency review](rights-audit.md).
 

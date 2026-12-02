@@ -109,7 +109,7 @@ If the project later approves MIT OR Apache-2.0 for code and CC BY 4.0 for proje
 - Preserve contributor copyright ownership; no assignment is proposed.
 - Include no proprietary/commercial-only licensing grant and no requirement that contributors surrender unrelated intellectual property.
 
-This is a design specification, not an operative agreement. It must receive qualified legal review and explicit project approval before being published as a required contribution condition.
+This is a design specification, not an operative agreement. It must receive qualified legal review and explicit project approval before being published as a required contribution condition. A fuller [non-binding contributor agreement draft](contributor-agreement-draft.md) is published separately and remains not adopted.
 
 ## Decisions implemented in this phase
 
