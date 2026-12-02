@@ -115,3 +115,41 @@ def test_sha3_kat_runner_rejects_missing_expected_digest():
 
     with pytest.raises(ValueError, match="expected md digest"):
         kat.run_sha3_256_kat(Crypto(), {"msg": "00", "len": 8})
+
+def test_acvp_fixtures_pin_nist_sources_and_distinguish_project_data():
+    pinned = "c719d09ba78c58c8a2083f0967c23fafb2e088bc"
+    official_counts = {
+        "sha3_256_kat.json": 40,
+        "mldsa_keygen_kat.json": 3,
+        "mldsa_sigver_kat.json": 4,
+        "mlkem_keygen_kat.json": 3,
+        "slhdsa_keygen_kat.json": 12,
+        "slhdsa_sigver_kat.json": 12,
+    }
+    docs = {}
+    for name, expected_count in official_counts.items():
+        doc = kat.load_kat(name)
+        docs[name] = doc
+        assert doc["source_commit"] == pinned, name
+        assert doc["source"].startswith("usnistgov/ACVP-Server@"), name
+        assert doc["count"] == len(doc["vectors"]) == expected_count, name
+
+    assert docs["mldsa_keygen_kat.json"]["vectors"][0]["seed"].startswith(
+        "0B12FA1C4D28BC2E"
+    )
+    assert docs["mlkem_keygen_kat.json"]["vectors"][0]["d"].startswith(
+        "65C47C5081A78804"
+    )
+    assert docs["slhdsa_keygen_kat.json"]["vectors"][0]["skSeed"].startswith(
+        "1010A04FBDBBE331"
+    )
+    assert all(not vector["testPassed"] for vector in docs["mldsa_sigver_kat.json"]["vectors"])
+    slh_results = [vector["testPassed"] for vector in docs["slhdsa_sigver_kat.json"]["vectors"]]
+    assert slh_results.count(False) == 9
+    assert slh_results.count(True) == 3
+
+    roundtrip = kat.load_kat("mlkem_encaps_decaps_kat.json")
+    assert roundtrip["algorithm"] == "ML-KEM self-roundtrip"
+    assert "not NIST encapsulation/decapsulation" in roundtrip["source"]
+    assert roundtrip["source_commit"] == pinned
+    assert roundtrip["count"] == len(roundtrip["vectors"]) == 6
