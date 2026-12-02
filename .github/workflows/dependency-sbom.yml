@@ -166,20 +166,29 @@ jobs:
           find . -maxdepth 6 -type f -name 'bom.cdx.json' -not -path './target/*' -print
           find . -maxdepth 6 -type f -name 'bom.cdx.json' -not -path './target/*' -exec cp --parents {} "$OUT" \;
           cp "$RUNNER_TEMP/cargo-metadata.json" "$OUT/"
+          cp Cargo.lock "$OUT/"
+          printf '%s\n' "$GITHUB_SHA" > "$OUT/source-commit.txt"
           python - "$OUT" <<'PY'
           import json
           import sys
           from pathlib import Path
 
           root = Path(sys.argv[1])
-          boms = sorted(root.rglob("bom.cdx.json"))
-          if len(boms) != 2:
-              raise SystemExit(f"Expected 2 Rust crate SBOMs, found {len(boms)}")
-          for path in boms:
+          expected = {
+              "lib/rust/bom.cdx.json": "neural-core-algo",
+              "net/distributed/bom.cdx.json": "neural-core-distributed",
+          }
+          for relative_path, package_name in expected.items():
+              path = root / relative_path
+              if not path.is_file():
+                  raise SystemExit(f"Missing Rust SBOM: {path}")
               bom = json.loads(path.read_text(encoding="utf-8"))
-              if bom.get("bomFormat") != "CycloneDX" or not bom.get("components"):
-                  raise SystemExit(f"Invalid or empty Rust SBOM: {path}")
-              print(f"{path}: {len(bom['components'])} components")
+              component = bom.get("metadata", {}).get("component", {})
+              if bom.get("bomFormat") != "CycloneDX" or component.get("name") != package_name:
+                  raise SystemExit(f"Invalid Rust SBOM root component: {path}")
+              if package_name == "neural-core-distributed" and not bom.get("components"):
+                  raise SystemExit(f"Distributed crate SBOM has no dependency components: {path}")
+              print(f"{path}: {len(bom.get('components', []))} dependencies")
           PY
 
       - name: Upload Rust SBOM and resolved metadata
