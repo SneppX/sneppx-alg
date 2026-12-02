@@ -3409,6 +3409,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#repository-asset-inventory" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Repository asset inventory
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#package-and-dependency-declarations-inspected" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -5172,6 +5183,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#repository-asset-inventory" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Repository asset inventory
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#package-and-dependency-declarations-inspected" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -5283,7 +5305,7 @@
 <h1 id="copyright-and-licensing-review">Copyright and licensing review<a class="headerlink" href="#copyright-and-licensing-review" title="Permanent link">&para;</a></h1>
 <p><strong>Review date:</strong> 2026-12-02
 <strong>Repository:</strong> <a href="https://github.com/SneppX/sneppx-alg">SneppX/sneppx-alg</a>
-<strong>Reviewed main commit:</strong> <code>2c6d5a59b98a4cce99968aaaf466de2a68dc1996</code>
+<strong>Reviewed main commit:</strong> <code>6e86e381dad3286c3239a872dd698ed15e830fd2</code>
 <strong>Status:</strong> Original-work ownership confirmation recorded; third-party dependency and provenance clearance is not complete.</p>
 <p>This is a repository evidence review, not a legal opinion. It deliberately distinguishes what the repository proves from what still needs confirmation.</p>
 <h2 id="executive-findings">Executive findings<a class="headerlink" href="#executive-findings" title="Permanent link">&para;</a></h2>
@@ -5325,19 +5347,40 @@
 </tr>
 </tbody>
 </table>
-<p><strong>Current notice discrepancy:</strong> the root <code>LICENSE</code> says <code>Copyright (c) 2024-2026 Ammar [SNEPPX]</code>, while <code>COPYING</code> says <code>Copyright (c) 2026 Ammar [SNEPPX]</code>. Both contain the same MIT terms and the same identity; the corresponding files in <code>bindings/python</code> and <code>model_hub</code> are byte-identical copies of their root counterparts. No year range has been changed. The 2024 start year and the legal scope of ownership still require confirmation.</p>
+<p><strong>Copyright notice consistency:</strong> the root <code>LICENSE</code> notice is the canonical existing notice: <code>Copyright (c) 2024-2026 Ammar [SNEPPX]</code>. The root <code>COPYING</code> and the two nested <code>COPYING</code> files have now been aligned to that exact notice. All six root/nested <code>LICENSE</code> and <code>COPYING</code> files therefore carry identical MIT text and copyright years. The existing 2024 start year was preserved rather than independently inferred from repository history.</p>
 <p><strong>Project identity decision recorded (2026-12-01):</strong> SNEPPX is the sole project and copyright identity used in current repository files and notices. This naming decision does not establish rights to third-party material, co-authored contributions, employer-owned work, or generated/copied assets.</p>
 <h2 id="owner-confirmation">Owner confirmation<a class="headerlink" href="#owner-confirmation" title="Permanent link">&para;</a></h2>
 <p><strong>Owner confirmation received:</strong> 2026-12-02. Ammar [SNEPPX] confirms that they own all original SneppX-ALG code and documentation, including original material created before the SNEPPX identity was adopted. This records the owner's representation; it is not an independent legal verification and does not extend to third-party code, dependency packages, externally licensed assets, or contributions whose rights belong to another party.</p>
 <h2 id="contributor-and-authorship-review">Contributor and authorship review<a class="headerlink" href="#contributor-and-authorship-review" title="Permanent link">&para;</a></h2>
-<p>The latest 100 commit records at the 2026-12-01 snapshot identify three GitHub author categories:</p>
+<p>A complete paginated GitHub commit-history scan was performed on 2026-12-02. It returned <strong>2,975 commit records</strong> across 30 non-empty pages; page 31 was empty. The earliest record is the initial repository commit <code>c3bf738a47b707a2d8facea4f4eea2079589db59</code> (2026-06-24), and the latest reviewed snapshot is <code>6e86e381dad3286c3239a872dd698ed15e830fd2</code>. The raw author labels and counts were:</p>
 <ul>
-<li><code>ammar49-cyber</code>: 86 commits</li>
-<li><code>claude</code>: 3 commits</li>
-<li><code>github-actions[bot]</code>: 11 commits</li>
+<li><code>ammar49-cyber</code>: 2,578</li>
+<li><code>ARIX-Algo</code>: 338</li>
+<li><code>Ammar</code>: 18</li>
+<li><code>SNEPPX Algo</code>: 3</li>
+<li><code>github-actions[bot]</code>: 32</li>
+<li><code>dependabot[bot]</code>: 3</li>
+<li><code>claude</code>: 3</li>
 </ul>
-<p>The three recent <code>claude</code> commits include explicit <code>Co-Authored-By: Claude Sonnet 5.5</code> trailers and session references; their diffs include README changes, support scripts, and documentation edits across multiple pages. This provenance does not establish a human rights holder or an additional-license grant. Before applying CC BY 4.0 to affected documentation, verify who supplied, selected, edited, and approved the material and review applicable provider terms. Automation commits are not treated as human copyright ownership. GitHub author fields, commit signatures, co-author trailers, and the current <code>AUTHORS</code> file are useful provenance signals, but none alone establishes the legal identity or rights of every contributor.</p>
-<p>The review did not establish a complete contributor list across the entire repository history, external contributions made outside GitHub, or the provenance of every generated/copied file. Those remain open checks.</p>
+<p>These are GitHub API author labels, not independent proof that historical unlinked names identify the same legal person. Ammar [SNEPPX] has separately confirmed ownership of all original SneppX-ALG code and documentation, including material created before the SNEPPX identity was adopted. Automation accounts are not treated as human rights holders.</p>
+<p>The three commits attributed to <code>claude</code> contain <code>Co-Authored-By: Claude Sonnet 5.5</code> trailers and session references:</p>
+<ul>
+<li><code>7a0a92fc5fc88224399c73f4fe51310680d25f9f</code>: documentation page metadata, docs content, <code>mkdocs.yml</code>, and the site override.</li>
+<li><code>1e010b88e12f971bd3b68f1e5dd5f824f8178f98</code>: documentation pages and a documentation blog post.</li>
+<li><code>f161291d14cacdb721c688040f5452b351938a1c</code>: README and tutorial edits, <code>.gitignore</code>, docs helper-script moves, an archived documentation snapshot, and removal of generated <code>proof.lean</code>.</li>
+</ul>
+<p>The inspected diffs do not modify C, C++, Python, or Rust implementation files. They do include documentation, README, build/site metadata, and repository-support changes. The Git history records this AI-assisted provenance; it does not by itself establish copyright status or interpret the provider's terms. The owner confirmation covers the owner's representation about original project material, but it does not grant rights to third-party material.</p>
+<p>The paginated scan covers GitHub commit metadata, not work submitted outside GitHub, and does not prove the provenance of every generated/copied file or asset. Source-level and asset provenance checks therefore remain separate clearance items.</p>
+<h2 id="repository-asset-inventory">Repository asset inventory<a class="headerlink" href="#repository-asset-inventory" title="Permanent link">&para;</a></h2>
+<p>The recursive Git tree at the reviewed snapshot contained 1,989 entries and four binary assets:</p>
+<ul>
+<li><code>.github/social-preview.png</code>, added in commit <code>41e888ff58ea306d32a35547842e8ceb6fd75603</code> under the <code>ammar49-cyber</code> GitHub author identity.</li>
+<li><code>docs/assets/social-preview.png</code>, added in commit <code>a3238cf55af129f7dfe68d73ed8e073455c18fb5</code> under the <code>ammar49-cyber</code> GitHub author identity.</li>
+<li><code>docs/logo.jpeg</code>, added in commit <code>94980a06e2ffe1242a659b7fdc8a58f24ab37854</code> with the historical author label <code>ARIX-Algo</code>.</li>
+<li><code>docs/assets/sneppx_py.zip</code>, the pure-Python source archive used by the browser playground.</li>
+</ul>
+<p>The Git author fields for the three image assets are provenance signals, not proof of copyright ownership or the absence of third-party artwork. The owner's confirmation above expressly covers original code and documentation, not these visual assets. Their source and rights must be confirmed before including them in any future CC BY 4.0 or dual-license scope.</p>
+<p>The playground archive contained 219 entries under <code>SneppX_ALG/</code> and no <code>LICENSE</code> or <code>COPYING</code> entry. Because the archive is downloaded by the public browser playground, that omitted the MIT notice from this source-code distribution. The archive now includes both root MIT notice files (221 entries total), and a regression test checks ZIP integrity, safe member paths, and exact notice parity with the repository files.</p>
 <h2 id="package-and-dependency-declarations-inspected">Package and dependency declarations inspected<a class="headerlink" href="#package-and-dependency-declarations-inspected" title="Permanent link">&para;</a></h2>
 <p>The following package manifests identify MIT for their own project package:</p>
 <table>
@@ -5400,11 +5443,12 @@
 <ul class="task-list">
 <li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled checked/><span class="task-list-indicator"></span></label> Use SNEPPX as the sole project and copyright identity in current repository files and notices.</li>
 <li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled checked/><span class="task-list-indicator"></span></label> Record Ammar [SNEPPX]'s 2026-12-02 confirmation of ownership of all original SneppX-ALG code and documentation, including material created before the SNEPPX identity was adopted.</li>
-<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Review the full Git history and source-level authorship for code and documentation, including the three Claude co-authored commits and any generated/copied contributions.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled checked/><span class="task-list-indicator"></span></label> Review all 2,975 GitHub commit records and inspect the three Claude co-authored commit diffs; source-level provenance of imported/generated assets remains a separate open item.</li>
 <li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled checked/><span class="task-list-indicator"></span></label> Generate Python and Rust direct/transitive SBOMs and Python license/notice inventories for the recorded Linux/Python 3.11 snapshot.</li>
 <li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Review the optional LGPL dependencies, NVIDIA proprietary components, and the unresolved <code>cuda-toolkit</code> license record before distributing affected environments.</li>
 <li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Resolve the unpinned Conda recipe and audit Windows/macOS and Python 3.9-specific dependency resolutions.</li>
-<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Review generated assets, examples, copied snippets, model files, and any future bundled third-party materials.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled checked/><span class="task-list-indicator"></span></label> Add both MIT notices to the browser playground source archive and validate its integrity, member paths, and notice parity in CI.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Confirm the source and rights for the two social-preview images and the project logo; Git author metadata is not sufficient proof. Review any other generated/copied assets, examples, snippets, or model files before relicensing.</li>
 <li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled checked/><span class="task-list-indicator"></span></label> Verify that source distributions and wheels include both license notices in all three Python distribution roots.</li>
 <li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Only after the above, decide whether to enable MIT OR Apache-2.0 for code and CC BY 4.0 for documentation, and obtain any required explicit permissions.</li>
 </ul>
