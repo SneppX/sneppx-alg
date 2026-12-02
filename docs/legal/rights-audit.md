@@ -59,6 +59,8 @@ The three commits attributed to `claude` contain `Co-Authored-By: Claude Sonnet 
 
 The inspected diffs do not modify C, C++, Python, or Rust implementation files. They do include documentation, README, build/site metadata, and repository-support changes. The Git history records this AI-assisted provenance; it does not by itself establish copyright status or interpret the provider's terms. The owner confirmation covers the owner's representation about original project material, but it does not grant rights to third-party material.
 
+Anthropic's published Consumer Terms of Service effective 2025-10-08 state that, subject to compliance and to the extent permitted by applicable law, Anthropic assigns the user its right, title, and interest (if any) in generated Outputs. The official [Anthropic Legal Center](https://www.anthropic.com/legal) identifies the applicable consumer and commercial terms. This is relevant contractual evidence for the three Claude-attributed commits, all dated after that effective date, but the repository does not record which Claude service/contract or account terms applied to each session. The assignment does not establish that an output is copyrightable, original, free of third-party material, or that all prompts and source material were owned by the user. Preserve the AI-assistance disclosure and keep third-party similarity/source review open. See the [Consumer Terms of Service](https://assets.claude.com/ed7f1f94a2ecb7657fb4be5af6f66c66b38fb148.pdf).
+
 The paginated scan covers GitHub commit metadata, not work submitted outside GitHub, and does not prove the provenance of every generated/copied file or asset. Source-level and asset provenance checks therefore remain separate clearance items.
 
 ## Repository asset inventory
