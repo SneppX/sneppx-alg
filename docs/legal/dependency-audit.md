@@ -35,7 +35,7 @@ No Rust dependency component in this snapshot lacked license metadata.
 The root and bindings reports include all declared extras, not just the core runtime set.
 
 - `CairoSVG 2.9.1` is LGPL-3.0-or-later and arrives through the documentation/imaging extra. It is optional documentation tooling, not part of the base runtime package.
-- `SciPy 1.17.1` is BSD-3-Clause; its distribution license text also carries a notice for bundled `libquadmath` under LGPL-2.1-or-later. SciPy is in the development extra, not the base runtime dependency set.
+- `SciPy 1.17.1` is BSD-3-Clause; its generic distribution license text lists `libquadmath` under LGPL-2.1-or-later as a library that may be bundled depending on the build. The license file alone does not prove that this exact wheel contains `libquadmath`; inspect the wheel contents before redistributing it. SciPy is in the development extra, not the base runtime dependency set.
 - `python-dateutil` reports a generic “Dual License” field, but its bundled license text and classifiers identify Apache-2.0 and BSD-3-Clause. It is not an unresolved license record.
 
 These upstream terms remain attached to those dependencies. Do not copy or bundle their code or binary assets as if they were covered by SneppX-ALG's MIT license.
