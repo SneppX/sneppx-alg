@@ -253,13 +253,12 @@ jobs:
           fi
           echo "PRODUCT_PY=$PRODUCT_PY" >> "$GITHUB_ENV"
           "$PRODUCT_PY" -m pip install --upgrade pip setuptools wheel
-          if "$PRODUCT_PY" -c 'import sys; raise SystemExit(0 if sys.version_info < (3, 11) else 1)'; then
-            "$PRODUCT_PY" -m pip install --disable-pip-version-check "tomli==2.2.1"
+          if python -c 'import sys; raise SystemExit(0 if sys.version_info < (3, 11) else 1)'; then
+            python -m pip install --disable-pip-version-check "tomli==2.2.1"
           fi
-          "$PRODUCT_PY" - "$PROJECT_PATH/pyproject.toml" <<'PY'
+          PRODUCT_PY="$PRODUCT_PY" python - "$PROJECT_PATH/pyproject.toml" <<'PY'
           import os
           import subprocess
-          import sys
           from pathlib import Path
 
           try:
@@ -275,7 +274,7 @@ jobs:
 
           print(f"Resolving {len(dependencies)} core dependencies from {manifest}")
           subprocess.check_call(
-              [sys.executable, "-m", "pip", "install", *dependencies]
+              [os.environ["PRODUCT_PY"], "-m", "pip", "install", *dependencies]
           )
           PY
           "$PRODUCT_PY" -m pip check
@@ -311,7 +310,7 @@ jobs:
             exit 2
           fi
           printf '%s\n' "$audit_status" > pip-audit-exit-code.txt
-          pip-licenses --python "$PRODUCT_PY" --from all --format=json \
+          pip-licenses --python "$PRODUCT_PY" --from all --with-system --format=json \
             --with-license-file --with-notice-file --output-file python-licenses.json
           python - <<'PY'
           import json
@@ -320,6 +319,13 @@ jobs:
 
           def canonicalize(name):
               return re.sub(r"[-_.]+", "-", name).lower()
+
+          def effective_license(row):
+              for field in ("License-Expression", "License-Metadata", "License-Classifier"):
+                  value = str(row.get(field) or "").strip()
+                  if value and value.upper() not in {"UNKNOWN", "UNKNOWN LICENSE", "NOASSERTION"}:
+                      return value
+              return "UNKNOWN"
 
           vulnerabilities = json.loads(
               Path("python-vulnerabilities.json").read_text(encoding="utf-8")
@@ -335,19 +341,27 @@ jobs:
 
           malformed = [
               row for row in licenses
-              if not all(str(row.get(field, "")).strip() for field in ("Name", "Version", "License"))
+              if not str(row.get("Name", "")).strip() or not str(row.get("Version", "")).strip()
           ]
           unknown = [
-              row for row in licenses
-              if str(row.get("License", "")).strip().upper()
-              in {"UNKNOWN", "UNKNOWN LICENSE", "NOASSERTION"}
+              row.get("Name", "<unknown>")
+              for row in licenses
+              if effective_license(row) == "UNKNOWN"
           ]
-          expected = {
-              canonicalize(line.split("==", 1)[0].strip())
-              for line in Path("resolved-requirements.txt").read_text(encoding="utf-8").splitlines()
-              if "==" in line and not line.lstrip().startswith("#")
-          }
-          actual = {canonicalize(row["Name"]) for row in licenses}
+          expected = set()
+          for line in Path("resolved-requirements.txt").read_text(encoding="utf-8").splitlines():
+              line = line.strip()
+              if not line or line.startswith("#"):
+                  continue
+              if "==" in line:
+                  name = line.split("==", 1)[0].strip()
+              elif " @ " in line:
+                  name = line.split(" @ ", 1)[0].strip()
+              else:
+                  continue
+              expected.add(canonicalize(name))
+
+          actual = {canonicalize(row["Name"]) for row in licenses if row.get("Name")}
           missing = sorted(expected - actual)
           unexpected = sorted(actual - expected)
 
@@ -359,7 +373,7 @@ jobs:
           if malformed:
               raise SystemExit(f"Malformed license rows: {[row.get('Name') for row in malformed]}")
           if unknown:
-              raise SystemExit(f"Unknown license metadata: {[row.get('Name') for row in unknown]}")
+              raise SystemExit(f"Unknown license metadata: {unknown}")
           if missing or unexpected:
               raise SystemExit(
                   f"License inventory does not match the resolved project environment; "
