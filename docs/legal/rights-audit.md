@@ -138,8 +138,12 @@ The CI workflow at .github/workflows/dependency-sbom.yml generates Python and Ru
 - [x] Review all 2,975 GitHub commit records and inspect the three Claude co-authored commit diffs; source-level provenance of imported/generated assets remains a separate open item.
 - [x] Generate Python and Rust direct/transitive SBOMs and Python license/notice inventories for the recorded Linux/Python 3.11 snapshot.
 - [x] Identify and pin the NIST ACVP test-vector source, add the required NIST attribution/modification notice, and distinguish official vectors from project self-parity seeds.
-- [ ] Complete the exact-artifact license/notice review for optional LGPL dependencies and all 15 NVIDIA-branded GPU wheels; retain the CUDA Toolkit EULA and each SDK's applicable distribution restrictions. Do not redistribute the combined GPU environment until this mapping is complete.
-- [ ] Replace or formally retire the non-reproducible Conda template (version/hash/build variants are unresolved and CUDA is forced on); complete Windows/macOS and Python 3.9/3.12 core dependency-resolution checks.
+- [x] Extract and review the exact NVIDIA package versions and license-file texts from the pinned Model Hub CI artifact: 12 wheels carry NVIDIA EULA/SDK terms; CCCL, NCCL, and NVTX have open-source license text that conflicts with their proprietary metadata expressions.
+- [ ] Resolve the CCCL/NCCL/NVTX metadata-versus-license-file conflicts and complete a legal review of redistribution rights under the exact NVIDIA EULAs. Keep the GPU extra optional and do not redistribute its combined environment until cleared.
+- [x] Identify CairoSVG 2.9.1 as LGPL-3.0-or-later in the optional documentation/imaging extra and record SciPy 1.17.1's BSD license plus its conditional libquadmath LGPL-2.1-or-later notice in the optional development extra.
+- [ ] Confirm whether any release or installable bundle actually includes those optional LGPL dependencies; if so, preserve required notices and satisfy applicable LGPL obligations.
+- [x] Document the Conda recipe as a blocked, non-publishable reference template; its source hash, version, build/host pins, and CUDA variants are not reproducible.
+- [ ] Before advertising Conda support, either replace the template with a pinned, tested feedstock or formally remove the unsupported path. Complete Windows/macOS and Python 3.9/3.12 core dependency-resolution checks.
 - [x] Add both MIT notices to the browser playground source archive and validate its integrity, member paths, and notice parity in CI.
 - [ ] Confirm the source and rights for `.github/social-preview.png`, `docs/assets/social-preview.png`, and `docs/logo.jpeg`; Git author metadata is not sufficient proof. Review any other generated/copied assets, examples, snippets, or model files before relicensing.
 - [x] Verify that source distributions and wheels include both license notices in all three Python distribution roots.
