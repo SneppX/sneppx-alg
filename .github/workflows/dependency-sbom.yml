@@ -49,7 +49,7 @@ jobs:
           python -m venv "$RUNNER_TEMP/product-env"
           PY="$RUNNER_TEMP/product-env/bin/python"
           "$PY" -m pip install --upgrade pip
-          "$PY" -m pip install "${PROJECT_PATH}[${EXTRAS}]"
+          "$PY" -m pip install --editable "${PROJECT_PATH}[${EXTRAS}]"
 
       - name: Install isolated audit tools
         run: |
@@ -64,7 +64,7 @@ jobs:
           SITE_PACKAGES="$("$PY" -c 'import site; print(site.getsitepackages()[0])')"
 
           set +e
-          pip-audit --strict --path "$SITE_PACKAGES" --format cyclonedx-json --output "$OUT/python.cdx.json"
+          pip-audit --strict --skip-editable --path "$SITE_PACKAGES" --format cyclonedx-json --output "$OUT/python.cdx.json"
           audit_status=$?
           set -e
           if [ "$audit_status" -gt 1 ]; then
