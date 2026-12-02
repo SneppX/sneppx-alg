@@ -29,6 +29,6 @@ The NIST ACVP project's published licensing terms state that its data was develo
 
 The NIST terms require users to acknowledge NIST as the source. Modified works should carry a notice stating that they were changed and should note the date and nature of the changes. This repository therefore preserves the upstream source reference, commit, selection scope, and transformation description above.
 
-The upstream material is provided "AS IS", without warranties. The NIST terms and source repository notices govern this data; the SneppX-ALG MIT license does not replace or relicense it.
+The upstream material is provided "AS IS", without warranties. The NIST terms and source repository notices govern this data; the SneppX-ALG MIT license does not replace or relicense it. The NIST licensing statement also notes collaboration with third-party contributors and grants rights only to the extent NIST may hold copyright outside the United States. This notice records the published NIST terms; it is not independent proof that every possible third-party contribution is covered by NIST's grant. Any separately identified third-party material requires its own rights review.
 
 **Attribution:** National Institute of Standards and Technology (NIST), Automated Cryptographic Validation Protocol (ACVP), sample test-vector data, source revision `c719d09ba78c58c8a2083f0967c23fafb2e088bc`. Selected and structurally adapted for SneppX-ALG tests on 2026-12-02.
