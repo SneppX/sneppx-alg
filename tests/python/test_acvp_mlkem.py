@@ -101,8 +101,8 @@ def test_mlkem_roundtrip_seed_vectors_run_without_crash(crypto):
 
 
 def test_mlkem_roundtrip_interop_report(crypto):
-    vecs = _encaps_decaps_vectors()
-    report = kat.interop_report(crypto, vecs, kat.run_mlkem_encaps_decaps_roundtrip)
+    vecs = _roundtrip_vectors()
+    report = kat.interop_report(crypto, vecs, kat.run_mlkem_self_roundtrip)
     assert report["skipped"] == 0
     assert report["total"] == len(vecs)
     assert (
