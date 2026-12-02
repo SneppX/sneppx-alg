@@ -2156,6 +2156,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#fixture-provenance-correction-2026-12-02" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Fixture provenance correction (2026-12-02)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#bit-level-vector-policy-why-sha3-256-subset-is-byte-aligned" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -5112,6 +5123,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#fixture-provenance-correction-2026-12-02" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Fixture provenance correction (2026-12-02)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#bit-level-vector-policy-why-sha3-256-subset-is-byte-aligned" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -5172,7 +5194,7 @@
 
 <h1 id="post-quantum-crypto-known-answer-testing-pqc-kat-status-and-write-up">Post-Quantum Crypto Known-Answer Testing (PQC KAT) — status and write-up<a class="headerlink" href="#post-quantum-crypto-known-answer-testing-pqc-kat-status-and-write-up" title="Permanent link">&para;</a></h1>
 <blockquote>
-<p>2026-11-13 update. Companion to issue <strong>#16</strong> (official NIST ACVP vector
+<p>2026-12-02 update. Companion to issue <strong>#16</strong> (official NIST ACVP vector
 harness) in the SneppX/sneppx-alg tracker. The deterministic RNG used by
 seeded key-generation tests is now compiled only into explicit test builds.</p>
 </blockquote>
@@ -5198,24 +5220,37 @@ crypto backend (<code>_SNEPPX_c.crypto</code>), plus vendored official vectors:
 <tr>
 <td><code>tests/python/test_acvp_mlkem.py</code></td>
 <td>conditional</td>
-<td>Deterministic keyGen and encaps/decaps tests require a test-only extension built with <code>SNEPPX_ENABLE_TEST_RNG=ON</code>; production builds skip this module. No FIPS validation is claimed.</td>
+<td>Official keyGen byte-comparison is explicitly skipped because the test RNG cannot inject both <code>d</code> and <code>z</code>; separate seeded C self-roundtrip checks remain. No FIPS validation is claimed.</td>
 </tr>
 <tr>
 <td><code>tests/python/test_acvp_slhdsa.py</code></td>
 <td>conditional</td>
-<td>Signature-verification vectors and C roundtrip/tamper tests; seeded determinism requires a test-only build. KeyGen vectors are explicitly skipped because they provide no reproducible entropy input accepted by the current C API.</td>
+<td>Twelve official signature-verification samples (one per parameter set, empty context); nine invalid and three valid. Invalid signatures must be rejected; valid ones expose the known fixed-parameter mismatch. KeyGen byte-comparison is skipped because the API cannot inject all three NIST seed inputs.</td>
 </tr>
 <tr>
 <td><code>tests/python/test_acvp_mldsa.py</code></td>
 <td>conditional</td>
-<td>Signature-verification and roundtrip/tamper tests; deterministic keyGen vectors require a test-only extension built with <code>SNEPPX_ENABLE_TEST_RNG=ON</code>.</td>
+<td>Four official invalid signature-verification samples with empty context; all must be rejected. C roundtrip/tamper tests remain. KeyGen byte-comparison requires a test-only extension.</td>
 </tr>
 </tbody>
 </table>
+<h2 id="fixture-provenance-correction-2026-12-02">Fixture provenance correction (2026-12-02)<a class="headerlink" href="#fixture-provenance-correction-2026-12-02" title="Permanent link">&para;</a></h2>
+<p>A source-by-source comparison found that several earlier files labelled as
+official NIST ACVP vectors did not match the cited upstream records and
+contained synthetic placeholder values. Those current-tree fixtures were
+replaced with subsets reconstructed from the pinned NIST <code>prompt.json</code> and
+<code>expectedResults.json</code> files, joined by test-group and test IDs. The SHA3-256
+subset was verified against upstream expected digests. ML-KEM self-roundtrip
+seeds are now stored separately and explicitly are not NIST encap/decap KATs.
+The earlier incorrect files remain only in Git history; they are no longer
+part of the current source tree.</p>
 <p>Vector provenance: <code>usnistgov/ACVP-Server</code> <code>gen-val/json-files/</code> sample
-vector sets (NIST, public domain): <code>SHA3-256-2.0</code>, <code>ML-KEM-keyGen-FIPS203</code>,
-<code>ML-KEM-encapsDecaps-FIPS203</code>, <code>ML-DSA-sigVer-FIPS204</code>, <code>ML-DSA-keyGen-FIPS204</code>,
-<code>SLH-DSA-sigVer-FIPS205</code>, <code>SLH-DSA-keyGen-FIPS205</code>.</p>
+sets pinned to commit <code>c719d09ba78c58c8a2083f0967c23fafb2e088bc</code>.
+Exact source paths, selection scope, and NIST attribution terms are recorded
+in <code>tests/data/acvp/NOTICE.md</code> and each fixture's metadata. The ML-KEM
+roundtrip seed file is project self-parity data derived from official
+keyGen prompt seeds; it is not an official NIST encapsulation/decapsulation
+expected-result set.</p>
 <h2 id="bit-level-vector-policy-why-sha3-256-subset-is-byte-aligned">Bit-level vector policy (why SHA3-256 subset is byte-aligned)<a class="headerlink" href="#bit-level-vector-policy-why-sha3-256-subset-is-byte-aligned" title="Permanent link">&para;</a></h2>
 <p>ACVP <code>msg</code> values are <strong>bit strings</strong> (<code>len</code> counts <em>bits</em>, final nibble
 zero-padded). The finalized SHA-3 approved function pads <em>after the last
@@ -5225,8 +5260,8 @@ Keccak Team's <code>ShortMsgKAT_SHA3-256.txt</code> bit-level digests (verified 
 the published XKCP test-vector file).</p>
 <p>Neither the C byte-string API nor Python <code>hashlib</code> can absorb bit-level
 messages, so we vendor <strong>byte-aligned (<code>len % 8 == 0</code>) vectors only</strong> for
-autonomous testing. ML-DSA/SLH-DSA sigVer messages are all byte-aligned
-(or have no <code>msgLen</code>), so their full sets are vendored.</p>
+autonomous testing. The selected ML-DSA and SLH-DSA sigVer cases are byte-aligned and restricted
+to external, pure-prehash, empty-context vectors supported by the current C API.</p>
 <p>Verifying bit-level KATs would require a bit-length sponge API on the C
 side; that is the documented follow-up.</p>
 <h2 id="honest-interop-report">Honest interop report<a class="headerlink" href="#honest-interop-report" title="Permanent link">&para;</a></h2>
@@ -5234,27 +5269,30 @@ side; that is the documented follow-up.</p>
 decisions against NIST's <code>testPassed</code> flags.</p>
 <ul>
 <li><strong>SHA3-256</strong>: 100 % KAT agreement (C digest == NIST <code>md</code> == <code>hashlib</code>
-  on all vendored vectors).</li>
-<li><strong>ML-KEM (Kyber)</strong>: deterministic keygen and encaps/decaps KATs require
-  the test-only RNG hook. That hook is not compiled into production builds.
-  Keygen agreement is measured byte-for-byte against NIST <code>ek</code>/<code>dk</code>; the
-  implementation remains experimental and is not FIPS validated.</li>
-<li><strong>ML-DSA &amp; SLH-DSA</strong>: invalid foreign signatures are rejected, but valid
-  finalized FIPS signatures are not fully interoperable with the current C
-  wire formats. These implementations remain experimental.</li>
+  on all 40 vendored byte-aligned vectors).</li>
+<li><strong>ML-KEM (Kyber)</strong>: official keyGen byte-comparison is skipped because the
+  test RNG accepts one seed but FIPS 203 requires independent <code>d</code> and <code>z</code>.
+  The <code>mlkem_roundtrip_seeds.json</code> suite is project self-parity, not an ACVP
+  encapsulation/decapsulation KAT. The implementation is not FIPS validated.</li>
+<li><strong>ML-DSA</strong>: four supported NIST-invalid, empty-context signatures are all
+  rejected. The subset excludes contexts and pre-hash cases the API cannot
+  currently pass to the verifier.</li>
+<li><strong>SLH-DSA</strong>: nine NIST-invalid samples are rejected; three valid samples
+  expose the known fixed-parameter mismatch. The implementation remains
+  experimental and is not FIPS validated.</li>
 </ul>
 <p>Keygen coverage:</p>
 <ul>
-<li><strong>ML-KEM keyGen</strong>: <code>run_mlkem_keygen()</code> seeds the C test RNG with each
-  vector's <code>d</code> value and compares <code>ek</code>/<code>dk</code> byte-for-byte against FIPS 203
-  expected values.</li>
+<li><strong>ML-KEM keyGen</strong>: byte comparison is explicitly skipped until the test
+  RNG can inject both FIPS 203 seed inputs (<code>d</code> and <code>z</code>). A <code>d</code>-only
+  comparison would not be a valid NIST KAT.</li>
 <li><strong>ML-DSA keyGen</strong>: <code>run_mldsa_keygen()</code> seeds the C test RNG with each
-  vector's <code>seed</code> value and compares <code>pk</code>/<code>sk</code> against FIPS 204 expected
-  values.</li>
-<li><strong>SLH-DSA keyGen</strong>: explicitly marked unsupported by the harness because
-  the vendored sample set does not provide reproducible entropy inputs that
-  can be passed to the current key-generation API. Those vectors are counted
-  as skipped, not as successful interoperability.</li>
+  vector's official <code>seed</code> value and compares <code>pk</code>/<code>sk</code> against FIPS 204
+  expected values. The implementation remains experimental.</li>
+<li><strong>SLH-DSA keyGen</strong>: explicitly marked unsupported because the current API
+  cannot accept the three independent NIST seed inputs (<code>skSeed</code>, <code>skPrf</code>,
+  and <code>pkSeed</code>). Those vectors are counted as skipped, not as successful
+  interoperability.</li>
 </ul>
 <p>The harness reports unsupported suites as skipped. It is a regression and
 interoperability tool, not a FIPS validation certificate. No invalid signature
