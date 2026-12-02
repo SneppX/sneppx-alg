@@ -388,7 +388,7 @@ def interop_report(
 def run_all_pqc_kats(crypto: Any) -> Dict[str, Any]:
     """Run every PQC KAT suite and return an aggregate interop report.
 
-    Returns ``{"sha3_256", "mlkem_keygen", "mlkem_encaps_decaps",
+    Returns ``{"sha3_256", "mlkem_keygen", "mlkem_roundtrip",
     "mldsa_sigver", "mldsa_keygen", "slhdsa_sigver", "slhdsa_keygen",
     "overall"}`` where each entry is an ``interop_report()`` dict and
     ``overall`` is the merged report across all suites.
