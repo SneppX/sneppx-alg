@@ -42,25 +42,38 @@ These upstream terms remain attached to those dependencies. Do not copy or bundl
 
 ## Model Hub PyTorch extra
 
-The Model Hub's `torch` extra is separate from its `full` extra. Installing the audited `full,torch` set resolved PyTorch 2.15.0 and 15 NVIDIA-branded GPU components. The captured Python license inventory is not sufficient to establish one uniform license for every exact wheel: source-repository licenses, SDK EULAs, and wheel-level distribution terms must be checked independently. Treat every NVIDIA-branded wheel as restricted pending that exact-artifact review; do not assume it is covered by SneppX-ALG's MIT license:
+The Model Hub's `torch` extra is separate from its `full` extra. Installing the audited `full,torch` set resolved PyTorch 2.15.0 and 15 NVIDIA-branded GPU distributions. The exact versions and license-file contents below were read from the `python-licenses.json` file in GitHub Actions run `46861699426`, artifact `dependency-audit-python-model-hub` (artifact ID `15594366851`).
 
-- `nvidia-cublas`
-- `nvidia-cuda-cccl`
-- `nvidia-cuda-cupti`
-- `nvidia-cuda-nvrtc`
-- `nvidia-cuda-runtime`
-- `nvidia-cudnn-cu13`
-- `nvidia-cufft`
-- `nvidia-cufile`
-- `nvidia-cusolver`
-- `nvidia-cusparse`
-- `nvidia-cusparselt-cu13`
-- `nvidia-nccl-cu13`
-- `nvidia-nvjitlink`
-- `nvidia-nvshmem-cu13`
-- `nvidia-nvtx`
+**Twelve distributions include NVIDIA EULA/SDK terms in their captured license files:**
 
-The additional `cuda-toolkit 13.2.2` distribution exposes no license metadata or license text in the captured report. This is an unresolved package-metadata field, not proof that the underlying toolkit is unlicensed. The official [CUDA Toolkit 13.2 EULA](https://docs.nvidia.com/cuda/archive/13.2.0/eula/index.html) applies to the toolkit; its Attachment A identifies specific redistributable files and conditions, rather than granting blanket redistribution of every CUDA-related wheel. The [cuDNN SDK supplement](https://docs.nvidia.com/deeplearning/cudnn/latest/reference/eula.html) limits ordinary SDK redistribution to specified runtime `.so` and `.dll` files, subject to the agreement. The [NCCL source repository](https://github.com/NVIDIA/nccl) publishes BSD-licensed source, while NVIDIA's separately distributed NCCL SDK also has an [SDK license agreement](https://docs.nvidia.com/deeplearning/nccl/sla/index.html). The [NVSHMEM source repository](https://github.com/NVIDIA/nvshmem) publishes Apache-2.0 source, while NVIDIA's SDK distribution has its own [software license agreement](https://docs.nvidia.com/nvshmem/archives/nvshmem-241/pdf/NVSHMEM-SLA.pdf). These distinctions mean the exact wheel payloads and their notices must be mapped to the governing terms before redistribution; do not infer wheel rights from a source repository license. The PyTorch extra is optional and is not bundled into SneppX-ALG's own wheel by this audit. Do not advertise the combined GPU environment as MIT-only or entirely open source. The Model Hub README now documents a CPU-only installation route using the official PyTorch selector and a runtime check that `torch.version.cuda` is `None`; this route deliberately avoids claiming that the generic `torch` extra is CPU-only.
+| Distribution | Resolved version | Captured license evidence |
+|---|---:|---|
+| `nvidia-cublas` | 13.4.1.3 | NVIDIA End User License Agreement |
+| `nvidia-cuda-cupti` | 13.2.86 | NVIDIA End User License Agreement |
+| `nvidia-cuda-nvrtc` | 13.2.86 | NVIDIA End User License Agreement |
+| `nvidia-cuda-runtime` | 13.2.86 | NVIDIA End User License Agreement |
+| `nvidia-cudnn-cu13` | 9.26.0.51 | NVIDIA Software Development Kit license agreement |
+| `nvidia-cufft` | 12.2.0.57 | NVIDIA End User License Agreement |
+| `nvidia-cufile` | 1.17.1.22 | NVIDIA End User License Agreement |
+| `nvidia-cusolver` | 12.2.0.11 | NVIDIA End User License Agreement |
+| `nvidia-cusparse` | 12.7.10.12 | NVIDIA End User License Agreement |
+| `nvidia-cusparselt-cu13` | 0.8.1 | NVIDIA Software Development Kit license agreement; metadata says `NVIDIA Proprietary Software` |
+| `nvidia-nvjitlink` | 13.5.37 | NVIDIA End User License Agreement |
+| `nvidia-nvshmem-cu13` | 3.7.2 | NVIDIA End User License Agreement |
+
+These agreements restrict use and redistribution to the specific rights and distributable portions described in each agreement. The captured SDK agreement text states that it may only be accepted by an adult of legal age of majority in the country of use. Do not accept, bundle, or redistribute these SDK components on the assumption that the SneppX-ALG MIT license covers them. The CUDA Toolkit 13.2 EULA's Attachment A similarly identifies specific redistributable files and conditions; it is not a blanket redistribution grant for every CUDA-related wheel. The [cuDNN SDK supplement](https://docs.nvidia.com/deeplearning/cudnn/latest/reference/eula.html) has its own runtime redistribution restrictions.
+
+**Three additional distributions have open-source license texts but conflicting NVIDIA proprietary metadata expressions:**
+
+| Distribution | Resolved version | Captured license-file text | Metadata discrepancy |
+|---|---:|---|---|
+| `nvidia-cuda-cccl` | 13.3.5.0.6 | Apache-2.0, LLVM exception, and BSD notices for included components | `LicenseRef-NVIDIA-Proprietary` |
+| `nvidia-nccl-cu13` | 2.30.7 | BSD-style source/binary redistribution terms | `LicenseRef-NVIDIA-Proprietary` |
+| `nvidia-nvtx` | 13.2.86 | Apache-2.0 with LLVM exception | `LicenseRef-NVIDIA-Proprietary` |
+
+The license-file text and the package metadata disagree for these three wheels. The [NCCL source repository](https://github.com/NVIDIA/nccl) and [CCCL source repository](https://github.com/NVIDIA/cccl) publish open-source component licenses, but this audit does not assume that a source-repository license overrides wheel metadata or covers every bundled binary. Preserve the captured license texts and notices, and resolve the metadata conflict against NVIDIA's exact package release terms before redistributing these wheels.
+
+The additional `cuda-toolkit 13.2.2` distribution exposes `UNKNOWN` for its license expression, metadata, and license text in the same artifact. This is an unresolved package-metadata field, not proof that the underlying toolkit is unlicensed. The official [CUDA Toolkit 13.2 EULA](https://docs.nvidia.com/cuda/archive/13.2.0/eula/index.html) applies to the toolkit. The PyTorch extra is optional and is not bundled into SneppX-ALG's own wheel by this audit. Do not advertise the combined GPU environment as MIT-only or entirely open source. The Model Hub README now documents a CPU-only installation route using the official PyTorch selector and a runtime check that `torch.version.cuda` is `None`; this route deliberately avoids claiming that the generic `torch` extra is CPU-only.
 
 ## Native and Conda build inputs
 
