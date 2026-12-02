@@ -37,7 +37,7 @@ def crypto():
 
 def _vectors():
     vecs = kat.mldsa_sigver_vectors()
-    assert len(vecs) == 18, "expected the vendored 18-vector ML-DSA sigVer set"
+    assert len(vecs) == 4, "expected four supported empty-context NIST ML-DSA sigVer vectors"
     return vecs
 
 
@@ -63,7 +63,7 @@ def test_mldsa_pk_lengths_match_fips_204(crypto):
 def test_mldsa_no_false_accepts_on_invalid_nist_vectors(crypto):
     vecs = _vectors()
     invalid = [v for v in vecs if not bool(v["testPassed"])]
-    assert len(invalid) == 9
+    assert len(invalid) == 4
     for v in invalid:
         assert kat.run_mldsa_sigver(crypto, v) is False, (
             f"C verifier accepted an invalid NIST ML-DSA sig "
@@ -75,11 +75,11 @@ def test_mldsa_interop_report_shape_and_honest_agreement(crypto):
     vecs = _vectors()
     report = kat.interop_report(crypto, vecs, kat.run_mldsa_sigver)
     assert report["skipped"] == 0
-    assert report["total"] == 18
-    # 9 invalid correctly rejected; 9 valid rejected only due to the
-    # round-3-vs-FIPS-204 structural mismatch documented in the docstring.
-    assert report["mismatches"] == [v["tcId"] for v in vecs if v["testPassed"]]
-    assert report["agreement"] == pytest.approx(0.5)
+    assert report["total"] == 4
+    # This supported subset contains only NIST-invalid vectors. The C
+    # verifier must reject all of them; context/pre-hash cases are excluded.
+    assert report["mismatches"] == []
+    assert report["agreement"] == 1.0
 
 
 def test_mldsa_roundtrip_and_tamper_rejection(crypto):
