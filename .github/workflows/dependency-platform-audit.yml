@@ -1,0 +1,199 @@
+name: Cross-platform Python dependency audit
+
+on:
+  push:
+    branches: [main, "validation/**"]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  platform-python-dependencies:
+    name: Python dependency inventory — ${{ matrix.label }}
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - label: root-windows-py311
+            os: windows-latest
+            python: "3.11"
+            project_path: .
+            extras: dev,hf,serve,docs
+          - label: bindings-windows-py311
+            os: windows-latest
+            python: "3.11"
+            project_path: ./bindings/python
+            extras: dev,hf,serve,docs
+          - label: model-hub-windows-py311
+            os: windows-latest
+            python: "3.11"
+            project_path: ./model_hub
+            extras: full,torch
+          - label: root-macos-py311
+            os: macos-latest
+            python: "3.11"
+            project_path: .
+            extras: dev,hf,serve,docs
+          - label: bindings-macos-py311
+            os: macos-latest
+            python: "3.11"
+            project_path: ./bindings/python
+            extras: dev,hf,serve,docs
+          - label: model-hub-macos-py311
+            os: macos-latest
+            python: "3.11"
+            project_path: ./model_hub
+            extras: full,torch
+          - label: root-linux-py39
+            os: ubuntu-latest
+            python: "3.9"
+            project_path: .
+            extras: dev,hf,serve,docs
+          - label: bindings-linux-py39
+            os: ubuntu-latest
+            python: "3.9"
+            project_path: ./bindings/python
+            extras: dev,hf,serve,docs
+          - label: model-hub-linux-py39
+            os: ubuntu-latest
+            python: "3.9"
+            project_path: ./model_hub
+            extras: full,torch
+    defaults:
+      run:
+        shell: pwsh
+    steps:
+      - name: Check out source
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+
+      - name: Set up Python
+        uses: actions/setup-python@e797f83bcb11b83ae66e0230d6156d7c80228e7c
+        with:
+          python-version: ${{ matrix.python }}
+          cache: pip
+
+      - name: Resolve and install the platform-specific dependency graph
+        env:
+          PROJECT_PATH: ${{ matrix.project_path }}
+          EXTRAS: ${{ matrix.extras }}
+        run: |
+          $ErrorActionPreference = "Stop"
+          $out = Join-Path $env:RUNNER_TEMP "dependency-platform"
+          New-Item -ItemType Directory -Force -Path $out | Out-Null
+          $venv = Join-Path $env:RUNNER_TEMP "product-env"
+          python -m venv $venv
+          if ($IsWindows) {
+            $PY = Join-Path $venv "Scripts/python.exe"
+          } else {
+            $PY = Join-Path $venv "bin/python"
+          }
+          & $PY -m pip install --upgrade pip setuptools wheel
+          if ($LASTEXITCODE -ne 0) { throw "Failed to prepare the product environment" }
+
+          $spec = "$($env:PROJECT_PATH)[$($env:EXTRAS)]"
+          $report = Join-Path $out "resolution-report.json"
+          & $PY -m pip install --dry-run --ignore-installed --report $report $spec
+          if ($LASTEXITCODE -ne 0) { throw "Dependency resolution failed for $spec" }
+
+          $resolvedReport = Get-Content -Raw $report | ConvertFrom-Json
+          $requirements = @(
+            foreach ($item in $resolvedReport.install) {
+              $url = [string]$item.download_info.url
+              if (-not $url.StartsWith("file:", [System.StringComparison]::OrdinalIgnoreCase)) {
+                "$($item.metadata.name)==$($item.metadata.version)"
+              }
+            }
+          ) | Sort-Object -Unique
+          if ($requirements.Count -eq 0) { throw "Dependency resolver produced no third-party requirements" }
+
+          $requirementsPath = Join-Path $out "resolved-requirements.txt"
+          [System.IO.File]::WriteAllLines($requirementsPath, $requirements, [System.Text.UTF8Encoding]::new($false))
+          & $PY -m pip install --disable-pip-version-check --no-input --requirement $requirementsPath
+          if ($LASTEXITCODE -ne 0) { throw "Installing the resolved dependency graph failed" }
+
+          & $PY -m pip freeze --all --exclude-editable | Set-Content -Path (Join-Path $out "installed-requirements.txt") -Encoding utf8
+          if ($LASTEXITCODE -ne 0) { throw "Could not freeze the installed environment" }
+
+      - name: Install isolated audit tools
+        run: |
+          python -m pip install --disable-pip-version-check "pip-audit==2.10.1" "pip-licenses==5.5.4" "cyclonedx-bom==8.0.1"
+          if ($LASTEXITCODE -ne 0) { throw "Installing dependency audit tools failed" }
+
+      - name: Generate platform SBOM, vulnerability, and license reports
+        run: |
+          $ErrorActionPreference = "Stop"
+          $out = Join-Path $env:RUNNER_TEMP "dependency-platform"
+          $venv = Join-Path $env:RUNNER_TEMP "product-env"
+          if ($IsWindows) { $PY = Join-Path $venv "Scripts/python.exe" } else { $PY = Join-Path $venv "bin/python" }
+
+          $sbom = Join-Path $out "python.cdx.json"
+          cyclonedx-py environment $PY --spec-version 1.7 --output-format JSON --output-file $sbom --gather-license-texts
+          if ($LASTEXITCODE -ne 0) { throw "CycloneDX generation failed" }
+
+          $vulnerabilities = Join-Path $out "python-vulnerabilities.json"
+          pip-audit --strict --no-deps --requirement (Join-Path $out "resolved-requirements.txt") --format json --output $vulnerabilities
+          $auditStatus = $LASTEXITCODE
+          if ($auditStatus -gt 1) { throw "pip-audit operational failure: $auditStatus" }
+          Set-Content -Path (Join-Path $out "pip-audit-exit-code.txt") -Value $auditStatus -Encoding ascii
+
+          $licenses = Join-Path $out "python-licenses.json"
+          pip-licenses --python $PY --from all --with-system --format json --with-license-file --with-notice-file --output-file $licenses
+          if ($LASTEXITCODE -ne 0) { throw "License inventory generation failed" }
+
+          $validator = @'
+          import json
+          import re
+          import sys
+          from pathlib import Path
+
+          sbom = json.loads(Path(sys.argv[1]).read_text(encoding="utf-8"))
+          vulnerabilities = json.loads(Path(sys.argv[2]).read_text(encoding="utf-8"))
+          licenses = json.loads(Path(sys.argv[3]).read_text(encoding="utf-8"))
+          requirements = Path(sys.argv[4]).read_text(encoding="utf-8").splitlines()
+          components = sbom.get("components", [])
+          if sbom.get("bomFormat") != "CycloneDX" or not components:
+              raise SystemExit("CycloneDX SBOM is missing or malformed")
+          normalize = lambda value: re.sub(r"[-_.]+", "-", value).lower()
+          required = {normalize(line.split("==", 1)[0]) for line in requirements if "==" in line}
+          present = {normalize(item["name"]) for item in components if item.get("name")}
+          missing = sorted(required - present)
+          if missing:
+              raise SystemExit(f"SBOM omitted resolved packages: {', '.join(missing)}")
+          if not isinstance(vulnerabilities, dict) or not isinstance(licenses, list) or not licenses:
+              raise SystemExit("Vulnerability or license inventory is malformed")
+          def effective_license(item):
+              for field in ("License-Expression", "License-Metadata", "License-Classifier"):
+                  value = str(item.get(field) or "").strip()
+                  if value and value.upper() not in {"UNKNOWN", "UNKNOWN LICENSE"}:
+                      return value
+              return "UNKNOWN"
+          unknown = [item.get("Name", "<unknown>") for item in licenses if effective_license(item) == "UNKNOWN"]
+          vulns = sum(len(item.get("vulns", [])) for item in vulnerabilities.get("dependencies", []))
+          print(f"Resolved third-party packages: {len(required)}")
+          print(f"CycloneDX components: {len(components)}")
+          print(f"License inventory rows: {len(licenses)}")
+          print(f"Unknown license metadata rows: {len(unknown)}")
+          print(f"Known vulnerability records: {vulns}")
+          for name in unknown:
+              print(f"REVIEW REQUIRED: {name}")
+          '@
+          $validatorPath = Join-Path $out "validate_reports.py"
+          Set-Content -Path $validatorPath -Value $validator -Encoding utf8
+          python $validatorPath $sbom $vulnerabilities $licenses (Join-Path $out "resolved-requirements.txt")
+          if ($LASTEXITCODE -ne 0) { throw "Platform audit report validation failed" }
+
+      - name: Upload platform dependency audit artifacts
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: dependency-audit-platform-${{ matrix.label }}
+          path: ${{ runner.temp }}/dependency-platform/
+          if-no-files-found: error
+          retention-days: 30
