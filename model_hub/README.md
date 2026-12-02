@@ -14,6 +14,18 @@ python -m pip install .
 
 The optional dependency groups enable serving, CLI, Hugging Face, and PyTorch integrations. Install only the extras required by your deployment.
 
+### CPU-only PyTorch
+
+The `torch` extra is optional and may resolve NVIDIA CUDA packages on platforms where the selected PyTorch wheel includes them. If you do not need CUDA, install the Model Hub base package without `[torch]`, then use the official [PyTorch installation selector](https://pytorch.org/get-started/locally/) and select the CPU compute platform for your operating system.
+
+Verify the installed build before using it:
+
+```bash
+python -c "import torch; assert torch.version.cuda is None; print(torch.__version__)"
+```
+
+Do not assume that the Model Hub's `torch` extra is CPU-only. The exact PyTorch wheel and its transitive components are selected by the configured package index and platform.
+
 ## CLI
 
 ```bash
