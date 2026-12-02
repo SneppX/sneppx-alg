@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Verify that LICENSE and COPYING are present in every wheel and sdist."""
+"""Verify distribution notices and safe, positive-only source manifests."""
 
 from __future__ import annotations
 
@@ -9,6 +9,46 @@ import zipfile
 from pathlib import Path, PurePosixPath
 
 LICENSE_NAMES = ("LICENSE", "COPYING")
+FORBIDDEN_MANIFEST_DIRECTIVES = {
+    "exclude",
+    "global-exclude",
+    "recursive-exclude",
+    "prune",
+}
+FORBIDDEN_SDIST_PARTS = {
+    ".git",
+    ".pytest_cache",
+    "__pycache__",
+    "build",
+    "build_bench",
+    "build_check",
+    "build_py",
+    "build_test",
+    "target",
+}
+
+
+def validate_manifest_policy() -> list[str]:
+    errors = []
+    manifests = sorted(Path(".").rglob("MANIFEST.in"))
+    if not manifests:
+        return ["No MANIFEST.in found to validate."]
+
+    for manifest in manifests:
+        for line_number, line in enumerate(
+            manifest.read_text(encoding="utf-8").splitlines(), start=1
+        ):
+            directive_line = line.partition("#")[0].strip()
+            if not directive_line:
+                continue
+            directive = directive_line.split(maxsplit=1)[0].lower()
+            if directive in FORBIDDEN_MANIFEST_DIRECTIVES:
+                errors.append(
+                    f"{manifest}:{line_number}: {directive} is forbidden; "
+                    "use positive inclusion rules and keep generated files "
+                    "outside the source tree."
+                )
+    return errors
 
 
 def validate_wheel(path: Path) -> list[str]:
@@ -25,7 +65,19 @@ def validate_wheel(path: Path) -> list[str]:
 def validate_sdist(path: Path) -> list[str]:
     errors = []
     with tarfile.open(path, "r:gz") as archive:
-        names = [member.name for member in archive.getmembers() if member.isfile()]
+        members = archive.getmembers()
+        names = [member.name for member in members if member.isfile()]
+
+    for member in members:
+        forbidden = sorted(
+            set(PurePosixPath(member.name).parts) & FORBIDDEN_SDIST_PARTS
+        )
+        if forbidden:
+            errors.append(
+                f"{path.name}: contains generated or VCS path {member.name!r} "
+                f"(matched {', '.join(forbidden)})"
+            )
+
     for license_name in LICENSE_NAMES:
         roots = [
             name
@@ -57,21 +109,22 @@ def main() -> int:
         )
         return 1
 
-    errors = []
+    errors = validate_manifest_policy()
     for wheel in wheels:
         errors.extend(validate_wheel(wheel))
     for sdist in sdists:
         errors.extend(validate_sdist(sdist))
 
     if errors:
-        print("Distribution license-file validation failed:", file=sys.stderr)
+        print("Distribution and manifest validation failed:", file=sys.stderr)
         for error in errors:
             print(f"- {error}", file=sys.stderr)
         return 1
 
     print(
         f"Verified LICENSE and COPYING in {len(wheels)} wheel(s) "
-        f"and {len(sdists)} sdist(s)."
+        f"and {len(sdists)} sdist(s); manifests use positive inclusion rules "
+        "and sdists contain no generated build/VCS directories."
     )
     return 0
 

@@ -1,0 +1,201 @@
+name: Dependency SBOM and license inventory
+
+on:
+  push:
+    branches: [main, "validation/**"]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  python-dependencies:
+    name: Python dependency inventory — ${{ matrix.label }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - label: repository-root
+            project_path: .
+            extras: dev,hf,serve,docs
+          - label: python-bindings
+            project_path: ./bindings/python
+            extras: dev,hf,serve,docs
+          - label: model-hub
+            project_path: ./model_hub
+            extras: full,torch
+    steps:
+      - name: Check out source
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+
+      - name: Set up Python
+        uses: actions/setup-python@e797f83bcb11b83ae66e0230d6156d7c80228e7c
+        with:
+          python-version: "3.11"
+          cache: pip
+
+      - name: Install the complete declared Python extra set
+        env:
+          PROJECT_PATH: ${{ matrix.project_path }}
+          EXTRAS: ${{ matrix.extras }}
+        run: |
+          set -euo pipefail
+          python -m venv "$RUNNER_TEMP/product-env"
+          PY="$RUNNER_TEMP/product-env/bin/python"
+          "$PY" -m pip install --upgrade pip setuptools wheel
+          "$PY" -m pip install --editable "${PROJECT_PATH}[${EXTRAS}]"
+
+      - name: Install isolated audit tools
+        run: |
+          python -m pip install --disable-pip-version-check "pip-audit==2.10.1" "pip-licenses==5.5.4" "cyclonedx-bom==8.0.1"
+
+      - name: Generate Python CycloneDX SBOM and license inventory
+        run: |
+          set -euo pipefail
+          OUT="$RUNNER_TEMP/dependency-audit"
+          mkdir -p "$OUT"
+          PY="$RUNNER_TEMP/product-env/bin/python"
+          "$PY" -m pip freeze --all --exclude-editable > "$OUT/resolved-requirements.txt"
+
+          cyclonedx-py environment "$PY" --spec-version 1.7 --output-format JSON --output-file "$OUT/python.cdx.json" --gather-license-texts
+
+          set +e
+          pip-audit --strict --no-deps --requirement "$OUT/resolved-requirements.txt" --format json --output "$OUT/python-vulnerabilities.json"
+          audit_status=$?
+          set -e
+          if [ "$audit_status" -gt 1 ]; then
+            echo "pip-audit failed with operational error: $audit_status"
+            exit "$audit_status"
+          fi
+          printf '%s\n' "$audit_status" > "$OUT/pip-audit-exit-code.txt"
+          pip-licenses --python "$PY" --from all --with-system --format json --with-license-file --with-notice-file --output-file "$OUT/python-licenses.json"
+
+          test -s "$OUT/python.cdx.json"
+          test -s "$OUT/python-vulnerabilities.json"
+          test -s "$OUT/python-licenses.json"
+          "$PY" - "$OUT/python.cdx.json" "$OUT/python-vulnerabilities.json" "$OUT/python-licenses.json" "$OUT/resolved-requirements.txt" <<'PY'
+          import json
+          import sys
+          from pathlib import Path
+
+          import re
+
+          bom = json.loads(Path(sys.argv[1]).read_text(encoding="utf-8"))
+          components = bom.get("components", [])
+          if not components:
+              raise SystemExit("CycloneDX SBOM contains no dependency components")
+          normalize = lambda name: re.sub(r"[-_.]+", "-", name).lower()
+          resolved_names = {
+              normalize(line.split("==", 1)[0])
+              for line in Path(sys.argv[4]).read_text(encoding="utf-8").splitlines()
+              if "==" in line
+          }
+          bom_names = {normalize(item["name"]) for item in components if item.get("name")}
+          missing = sorted(resolved_names - bom_names)
+          if missing:
+              raise SystemExit(f"CycloneDX SBOM omitted resolved packages: {', '.join(missing)}")
+          vulnerabilities = json.loads(Path(sys.argv[2]).read_text(encoding="utf-8"))
+          if not isinstance(vulnerabilities, dict):
+              raise SystemExit("pip-audit vulnerability report is malformed")
+          report = json.loads(Path(sys.argv[3]).read_text(encoding="utf-8"))
+          if not isinstance(report, list) or not report:
+              raise SystemExit("License inventory is empty or malformed")
+          print(f"CycloneDX components: {len(components)}")
+          print(f"Resolved third-party packages: {len(resolved_names)}")
+          print(f"Vulnerability records: {sum(len(item.get('vulns', [])) for item in vulnerabilities.get('dependencies', []))}")
+          def effective_license(item):
+              for field in ("License-Expression", "License-Metadata", "License-Classifier"):
+                  value = str(item.get(field) or "").strip()
+                  if value and value.upper() not in {"UNKNOWN", "UNKNOWN LICENSE"}:
+                      return value
+              return "UNKNOWN"
+
+          unknown = [item.get("Name", "<unknown>") for item in report if effective_license(item) == "UNKNOWN"]
+          print(f"Packages inventoried: {len(report)}")
+          print(f"Packages with no license metadata: {len(unknown)}")
+          for name in unknown:
+              print(f"REVIEW REQUIRED: {name}")
+          PY
+
+      - name: Upload Python SBOM and license inventory
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: dependency-audit-python-${{ matrix.label }}
+          path: ${{ runner.temp }}/dependency-audit/
+          if-no-files-found: error
+          retention-days: 30
+
+  rust-dependencies:
+    name: Rust workspace SBOM
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - name: Check out source
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+
+      - name: Install stable Rust toolchain
+        run: |
+          rustup toolchain install stable --profile minimal
+          rustup default stable
+          cargo --version
+          rustc --version
+
+      - name: Resolve and lock the complete workspace dependency graph
+        run: |
+          set -euo pipefail
+          cargo generate-lockfile
+          cargo metadata --format-version 1 --locked > "$RUNNER_TEMP/cargo-metadata.json"
+
+      - name: Generate CycloneDX SBOMs
+        run: |
+          set -euo pipefail
+          cargo install cargo-cyclonedx --version 0.5.10 --locked
+          cargo cyclonedx --format json --spec-version 1.6 --all-features
+          OUT="$RUNNER_TEMP/dependency-audit-rust"
+          mkdir -p "$OUT"
+          find . -maxdepth 6 -type f -name 'neural-core-*.cdx.json' -not -path './target/*' -print
+          find . -maxdepth 6 -type f -name 'neural-core-*.cdx.json' -not -path './target/*' -exec cp --parents {} "$OUT" \;
+          cp "$RUNNER_TEMP/cargo-metadata.json" "$OUT/"
+          cp Cargo.lock "$OUT/"
+          printf '%s\n' "$GITHUB_SHA" > "$OUT/source-commit.txt"
+          python - "$OUT" <<'PY'
+          import json
+          import sys
+          from pathlib import Path
+
+          root = Path(sys.argv[1])
+          expected = {
+              "neural-core-algo.cdx.json": "neural-core-algo",
+              "neural-core-distributed.cdx.json": "neural-core-distributed",
+          }
+          for filename, package_name in expected.items():
+              matches = list(root.rglob(filename))
+              if len(matches) != 1:
+                  raise SystemExit(f"Expected exactly one {filename}, found {len(matches)}")
+              path = matches[0]
+              bom = json.loads(path.read_text(encoding="utf-8"))
+              component = bom.get("metadata", {}).get("component", {})
+              if bom.get("bomFormat") != "CycloneDX" or component.get("name") != package_name:
+                  raise SystemExit(f"Invalid Rust SBOM root component: {path}")
+              if package_name == "neural-core-distributed" and not bom.get("components"):
+                  raise SystemExit(f"Distributed crate SBOM has no dependency components: {path}")
+              print(f"{path}: {len(bom.get('components', []))} dependencies")
+          PY
+
+      - name: Upload Rust SBOM and resolved metadata
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: dependency-audit-rust
+          path: ${{ runner.temp }}/dependency-audit-rust/
+          if-no-files-found: error
+          retention-days: 30
