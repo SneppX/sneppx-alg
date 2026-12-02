@@ -77,7 +77,7 @@ Several components in the resolved set have separate license agreements and must
 Primary references checked on 2026-12-02:
 - [CUDA Toolkit 13.2 EULA](https://docs.nvidia.com/cuda/archive/13.2.0/eula/index.html)
 - [cuDNN Software License Agreement](https://docs.nvidia.com/cudnn/reference/eula/)
-- [NCCL Software License Agreement](https://docs.nvidia.com/deeplearning/nccl/sla/index.html) and [NCCL BSD License](https://docs.nvidia.com/deeplearning/nccl/)
+- [NCCL Software License Agreement](https://docs.nvidia.com/deeplearning/nccl/sla/index.html) and [NCCL BSD License](https://docs.nvidia.com/deeplearning/nccl/bsd/index.html)
 - [NVSHMEM Software License Agreement](https://docs.nvidia.com/nvshmem/archives/nvshmem-241/pdf/NVSHMEM-SLA.pdf)
 - [Current nvidia-cuda-cccl PyPI metadata](https://pypi.org/project/nvidia-cuda-cccl/), [deprecated nvidia-cuda-cccl-cu13 metadata](https://pypi.org/project/nvidia-cuda-cccl-cu13/), [nvidia-cublas metadata](https://pypi.org/project/nvidia-cublas/), and [nvidia-cusparse metadata](https://pypi.org/project/nvidia-cusparse/).
 
