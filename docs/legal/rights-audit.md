@@ -14,7 +14,7 @@ This is a repository evidence review, not a legal opinion. It deliberately disti
 ## Executive findings
 
 1. The declared project license remains MIT across the inspected package metadata.
-2. Current license notices use the SNEPPX identity and retain MIT terms, but their copyright year ranges differ.
+2. Current license notices use the SNEPPX identity, retain MIT terms, and have matching 2024–2026 copyright ranges in the inspected root and nested copies.
 3. `CONTRIBUTING.md` grants contributions under MIT. No CLA or copyright assignment was found in the inspected contribution process.
 4. A direct/transitive Python and Rust SBOM snapshot now exists, alongside a Python license/notice inventory. Manual compatibility review is still open for optional LGPL and NVIDIA components, the Conda recipe, and contributor provenance.
 5. **No license change was made.** MIT remains the only declared project license.
@@ -39,15 +39,21 @@ This is a repository evidence review, not a legal opinion. It deliberately disti
 
 ## Contributor and authorship review
 
-The latest 100 commit records at the 2026-12-01 snapshot identify three GitHub author categories:
+The complete GitHub commit-list pagination returned 3,000 commit records across 30 pages (the next page was empty) at the 2026-12-02 review. The GitHub author fields group those records as follows:
 
-- `ammar49-cyber`: 86 commits
+- `ammar49-cyber`: 2,603 commits
+- `ARIX-Algo`: 338 commits
+- `github-actions[bot]`: 32 commits
+- `Ammar`: 18 commits
 - `claude`: 3 commits
-- `github-actions[bot]`: 11 commits
+- `dependabot[bot]`: 3 commits
+- `SNEPPX Algo`: 3 commits
+
+The owner has confirmed that all original SneppX-ALG code and documentation, including material created before adopting the SNEPPX identity, are owned by them. The historical `ARIX-Algo`, `Ammar`, and `SNEPPX Algo` author strings are therefore recorded as historical Git metadata, not treated as independent evidence of another rights holder. The bot and AI-assisted records remain distinct from ordinary human-authored commit attribution. Commit metadata does not prove the authorship or rights status of every individual file.
 
 The three recent `claude` commits include explicit `Co-Authored-By: Claude Sonnet 5.5` trailers and session references. The inspected diffs cover README content and links, `.gitignore`/generated proof-file cleanup, a profiling tutorial link correction, SEO descriptions across documentation pages, technical explainers for matmul/Conv2d/autograd/optimizers, status clarifications on roadmap/vision/distributed/compliance/serving pages, and an audit blog post. The inspected diffs did not show third-party code being copied into the repository or a change to the project's license terms. These commits are AI-assisted authorship/provenance signals; they do not independently establish copyrightability, provider-term compliance, or rights in any embedded third-party content. The owner has confirmed ownership of original project code and documentation, but source-level review of all generated/copied content and any third-party material remains necessary before relicensing. Automation commits are not treated as human copyright ownership. GitHub author fields, commit signatures, co-author trailers, and the current `AUTHORS` file are useful provenance signals, but none alone establishes the legal identity or rights of every contributor.
 
-The review did not establish a complete contributor list across the entire repository history, external contributions made outside GitHub, or the provenance of every generated/copied file. Those remain open checks.
+The commit-list metadata was reviewed across all 3,000 records returned by GitHub. This does not reveal contributions made outside the repository, establish the legal identity behind every historical author string, or prove the provenance of every generated/copied file. Those source-level and external-contribution checks remain open.
 
 ## Package and dependency declarations inspected
 
