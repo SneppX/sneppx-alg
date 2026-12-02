@@ -61,7 +61,7 @@ jobs:
           OUT="$RUNNER_TEMP/dependency-audit"
           mkdir -p "$OUT"
           PY="$RUNNER_TEMP/product-env/bin/python"
-          "$PY" -m pip freeze --exclude-editable > "$OUT/resolved-requirements.txt"
+          "$PY" -m pip freeze --all --exclude-editable > "$OUT/resolved-requirements.txt"
 
           cyclonedx-py environment "$PY" --spec-version 1.7 --output-format JSON --output-file "$OUT/python.cdx.json" --gather-license-texts
 
@@ -74,7 +74,7 @@ jobs:
             exit "$audit_status"
           fi
           printf '%s\n' "$audit_status" > "$OUT/pip-audit-exit-code.txt"
-          pip-licenses --python "$PY" --from all --format json --with-license-file --with-notice-file --output-file "$OUT/python-licenses.json"
+          pip-licenses --python "$PY" --from all --with-system --format json --with-license-file --with-notice-file --output-file "$OUT/python-licenses.json"
 
           test -s "$OUT/python.cdx.json"
           test -s "$OUT/python-vulnerabilities.json"
@@ -159,12 +159,18 @@ jobs:
         run: |
           set -euo pipefail
           cargo install cargo-cyclonedx --version 0.5.10 --locked
-          cargo cyclonedx --manifest-path lib/rust/Cargo.toml --format json --spec-version 1.6 --all-features
-          cargo cyclonedx --manifest-path net/distributed/Cargo.toml --format json --spec-version 1.6 --all-features
+          (
+            cd lib/rust
+            cargo cyclonedx --format json --spec-version 1.6 --all-features --override-filename neural-core-algo
+          )
+          (
+            cd net/distributed
+            cargo cyclonedx --format json --spec-version 1.6 --all-features --override-filename neural-core-distributed
+          )
           OUT="$RUNNER_TEMP/dependency-audit-rust"
           mkdir -p "$OUT"
-          find . -maxdepth 6 -type f -name 'bom.cdx.json' -not -path './target/*' -print
-          find . -maxdepth 6 -type f -name 'bom.cdx.json' -not -path './target/*' -exec cp --parents {} "$OUT" \;
+          find . -maxdepth 6 -type f -name 'neural-core-*.cdx.json' -not -path './target/*' -print
+          find . -maxdepth 6 -type f -name 'neural-core-*.cdx.json' -not -path './target/*' -exec cp --parents {} "$OUT" \;
           cp "$RUNNER_TEMP/cargo-metadata.json" "$OUT/"
           cp Cargo.lock "$OUT/"
           printf '%s\n' "$GITHUB_SHA" > "$OUT/source-commit.txt"
@@ -175,13 +181,14 @@ jobs:
 
           root = Path(sys.argv[1])
           expected = {
-              "lib/rust/bom.cdx.json": "neural-core-algo",
-              "net/distributed/bom.cdx.json": "neural-core-distributed",
+              "neural-core-algo.cdx.json": "neural-core-algo",
+              "neural-core-distributed.cdx.json": "neural-core-distributed",
           }
-          for relative_path, package_name in expected.items():
-              path = root / relative_path
-              if not path.is_file():
-                  raise SystemExit(f"Missing Rust SBOM: {path}")
+          for filename, package_name in expected.items():
+              matches = list(root.rglob(filename))
+              if len(matches) != 1:
+                  raise SystemExit(f"Expected exactly one {filename}, found {len(matches)}")
+              path = matches[0]
               bom = json.loads(path.read_text(encoding="utf-8"))
               component = bom.get("metadata", {}).get("component", {})
               if bom.get("bomFormat") != "CycloneDX" or component.get("name") != package_name:
