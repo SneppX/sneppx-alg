@@ -23,6 +23,18 @@ Test suites (availability depends on build configuration):
 | `tests/python/test_acvp_slhdsa.py` | conditional | Twelve official signature-verification samples (one per parameter set, empty context); nine invalid and three valid. Invalid signatures must be rejected; valid ones expose the known fixed-parameter mismatch. KeyGen byte-comparison is skipped because the API cannot inject all three NIST seed inputs. |
 | `tests/python/test_acvp_mldsa.py` | conditional | Four official invalid signature-verification samples with empty context; all must be rejected. C roundtrip/tamper tests remain. KeyGen byte-comparison requires a test-only extension. |
 
+## Fixture provenance correction (2026-12-02)
+
+A source-by-source comparison found that several earlier files labelled as
+official NIST ACVP vectors did not match the cited upstream records and
+contained synthetic placeholder values. Those current-tree fixtures were
+replaced with subsets reconstructed from the pinned NIST `prompt.json` and
+`expectedResults.json` files, joined by test-group and test IDs. The SHA3-256
+subset was verified against upstream expected digests. ML-KEM self-roundtrip
+seeds are now stored separately and explicitly are not NIST encap/decap KATs.
+The earlier incorrect files remain only in Git history; they are no longer
+part of the current source tree.
+
 Vector provenance: `usnistgov/ACVP-Server` `gen-val/json-files/` sample
 sets pinned to commit `c719d09ba78c58c8a2083f0967c23fafb2e088bc`.
 Exact source paths, selection scope, and NIST attribution terms are recorded
