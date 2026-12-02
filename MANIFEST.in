@@ -25,14 +25,5 @@ recursive-include docs *.md *.rst *.jpeg *.jpg *.png *.svg
 # Include native extensions
 global-include *.pyd *.so *.dylib *.dll
 
-# Exclude build directories
-prune build
-prune build_py
-prune build_bench
-prune build_check
-prune build_py
-prune build_test
-prune target
-prune .git
-prune .pytest_cache
-prune __pycache__
+# Positive inclusion rules only. Do not add prune/exclude directives;
+# package validation enforces this to avoid vulnerable setuptools manifest paths.

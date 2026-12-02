@@ -4,21 +4,20 @@ description: "Evidence-based review of SneppX-ALG license files, contribution te
 
 # Copyright and licensing review
 
-**Review date:** 2026-12-01
+**Review date:** 2026-12-02
 **Repository:** [SneppX/sneppx-alg](https://github.com/SneppX/sneppx-alg)
-**Reviewed main commit:** `fc321517de75f7034163f64cd54f799211a48000`
+**Reviewed main commit:** `2c6d5a59b98a4cce99968aaaf466de2a68dc1996`
 **Status:** Baseline audit recorded; additional-license clearance is not complete.
 
 This is a repository evidence review, not a legal opinion. It deliberately distinguishes what the repository proves from what still needs confirmation.
 
 ## Executive findings
 
-1. The declared project license is MIT across the inspected package and citation metadata.
-2. The root `LICENSE` and `COPYING` files contain the same MIT terms and now use the SNEPPX copyright identity.
-3. The `LICENSE` and `COPYING` files now use the single SNEPPX copyright identity. The MIT license terms remain unchanged.
-4. `CONTRIBUTING.md` grants contributions under MIT. No CLA or copyright assignment was found in the inspected contribution process. That is not sufficient evidence to add Apache-2.0 or CC BY 4.0 to existing contributions.
-5. Package metadata consistently says MIT, but the repository has multiple independently packaged components and third-party dependencies. A complete third-party license and notice inventory remains necessary.
-6. **No license change was made.** MIT remains the only declared project license.
+1. The declared project license remains MIT across the inspected package metadata.
+2. Current license notices use the SNEPPX identity and retain MIT terms, but their copyright year ranges differ.
+3. `CONTRIBUTING.md` grants contributions under MIT. No CLA or copyright assignment was found in the inspected contribution process.
+4. A direct/transitive Python and Rust SBOM snapshot now exists, alongside a Python license/notice inventory. Manual compatibility review is still open for optional LGPL and NVIDIA components, the Conda recipe, and contributor provenance.
+5. **No license change was made.** MIT remains the only declared project license.
 
 ## License-file history
 
@@ -29,6 +28,8 @@ This is a repository evidence review, not a legal opinion. It deliberately disti
 | `LICENSE` update, `20e38c518939992af7fc43c548ead7aa7462ee9f`, 2026-07-10 | Updated the copyright notice and year range; current notices use the SNEPPX identity. |
 | Current `AUTHORS` | Names Ammar [SNEPPX] as lead maintainer and refers readers to `CONTRIBUTORS.md`. |
 | Current `CONTRIBUTORS.md` | Lists the SNEPPX account as the core maintainer; it is not a complete copyright assignment or contributor license record. |
+
+**Current notice discrepancy:** the root `LICENSE` says `Copyright (c) 2024-2026 Ammar [SNEPPX]`, while `COPYING` says `Copyright (c) 2026 Ammar [SNEPPX]`. Both contain the same MIT terms and the same identity; the corresponding files in `bindings/python` and `model_hub` are byte-identical copies of their root counterparts. No year range has been changed. The 2024 start year and the legal scope of ownership still require confirmation.
 
 **Project identity decision recorded (2026-12-01):** SNEPPX is the sole project and copyright identity used in current repository files and notices. This naming decision does not establish rights to third-party material, co-authored contributions, employer-owned work, or generated/copied assets.
 
@@ -57,7 +58,7 @@ The following package manifests identify MIT for their own project package:
 
 The CMake configuration fetches **pybind11 v2.12.0** for Python bindings and **GoogleTest v1.14.0** for tests when system packages are unavailable.
 
-The current recursive Git tree contains 1,987 entries. It includes eight package/build metadata files: the root and nested Python `pyproject.toml` files, the Python `setup.py` shim, the root and two nested Cargo manifests, and the Conda `meta.yaml` recipe. CMake build definitions are additional dependency/build inputs. No committed dependency lockfiles or obvious `vendor`, `third_party`, or `external` directories were found; the root `LICENSE` and `COPYING` are copied byte-for-byte into the independent `bindings/python` and `model_hub` build roots so each distribution can carry both notices. Consequently, transitive dependency versions and licenses are not fixed by committed lockfiles. The inventory utility now discovers nested license files and dependency/build manifests, including `CMakeLists.txt` and Conda `meta.yaml`; its regression test covers nested Python, Conda, CMake, and third-party license paths. The utility remains a source-header and path inventory, not a dependency resolver or SBOM generator. The wheel and sdist validation workflow now verifies that both notices appear in all three Python distribution roots. A complete scan of exact resolved transitive dependency artifacts has not been executed in this remote-only review. GitHub code search did not find project SPDX headers beyond the inventory utility and its tests; that search is not exhaustive.
+The current recursive Git tree contains 1,987 entries at the 2026-12-01 snapshot. It includes the root and nested Python `pyproject.toml` files, the Python `setup.py` shim, the root and two nested Cargo manifests, the Conda `meta.yaml` recipe, and CMake build definitions. No committed dependency lockfiles or obvious `vendor`, `third_party`, or `external` directories were found. The CI audit now captures resolved Python requirements, Python CycloneDX SBOMs, Python license/notice inventories, per-crate Rust CycloneDX SBOMs, Cargo metadata, and the generated `Cargo.lock` as run artifacts. These artifacts are not committed lockfiles. The source inventory utility remains a path/header inventory, not an SBOM generator. The Python wheel and sdist validation checks both notices in all three Python distribution roots. GitHub code search did not find project SPDX headers beyond the inventory utility and its tests; that search is not exhaustive.
 
 **Result:** package declarations are internally aligned on MIT, but the dependency and bundled-content audit is preliminary, not a completed SBOM or legal compatibility certification.
 
@@ -93,17 +94,18 @@ This is a design specification, not an operative agreement. It must receive qual
 
 ## Dependency inventory implementation
 
-The CI workflow at .github/workflows/dependency-sbom.yml now resolves the three Python package roots with their declared extras and the Rust workspace, then uploads CycloneDX SBOMs and Python license/notice inventories as run artifacts. The review procedure and limitations are documented in dependency-audit.md. This is evidence generation, not an automatic legal compatibility decision: unknown license metadata, native CMake/Conda build inputs, bundled assets, and source-level provenance still require human review.
+The CI workflow at .github/workflows/dependency-sbom.yml generates Python and Rust SBOMs and license/notice artifacts. The 2026-12-02 snapshot found 80 resolved distributions each for the repository root and standalone bindings (zero unknown license fields and zero reported vulnerabilities), and 72 resolved distributions for Model Hub with `full,torch` extras (one unknown license record for `cuda-toolkit 13.2.2`, zero reported vulnerabilities). The Model Hub torch extra also resolved 15 NVIDIA components with proprietary license terms. The Rust distributed crate resolved 32 dependencies with license expressions present for all 32. pybind11 2.12.0 and GoogleTest 1.14.0 were verified as BSD-3-Clause build/test inputs. The detailed counts, scope, and limitations are recorded in dependency-audit.md. These reports do not settle legal ownership, approve NVIDIA terms, resolve the Conda template, or authorize relicensing.
 
 ## Remaining clearance checklist
 
 - [x] Use SNEPPX as the sole project and copyright identity in current repository files and notices.
-- [ ] Confirm that no unrecorded contributors or external contractors own rights in material intended to be relicensed.
-- [ ] Review the full Git history and source-level authorship for code and documentation, including the scope of AI-assisted/generated contributions.
-- [ ] Run the repository license inventory against a complete checkout and review flagged source headers.
-- [ ] Generate a complete direct and transitive dependency SBOM; verify each upstream license and required notice.
+- [ ] Confirm that Ammar [SNEPPX] owns all original code and documentation intended to remain under the project license, including material created before the SNEPPX identity was adopted.
+- [ ] Review the full Git history and source-level authorship for code and documentation, including the three Claude co-authored commits and any generated/copied contributions.
+- [x] Generate Python and Rust direct/transitive SBOMs and Python license/notice inventories for the recorded Linux/Python 3.11 snapshot.
+- [ ] Review the optional LGPL dependencies, NVIDIA proprietary components, and the unresolved `cuda-toolkit` license record before distributing affected environments.
+- [ ] Resolve the unpinned Conda recipe and audit Windows/macOS and Python 3.9-specific dependency resolutions.
 - [ ] Review generated assets, examples, copied snippets, model files, and any future bundled third-party materials.
-- [x] Verify that source distributions and wheels include the correct license and notice files (validated by the Phase 1 package-artifact workflow).
+- [x] Verify that source distributions and wheels include both license notices in all three Python distribution roots.
 - [ ] Only after the above, decide whether to enable MIT OR Apache-2.0 for code and CC BY 4.0 for documentation, and obtain any required explicit permissions.
 
 ## Conclusion
