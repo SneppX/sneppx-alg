@@ -17,7 +17,7 @@ The Python inventory ran on Ubuntu with CPython 3.11. The workflow resolves each
 | Standalone Python bindings | 80 | 81 | 81 | 0 | 0 |
 | Model Hub with `full,torch` extras | 72 | 73 | 73 | 1 | 0 |
 
-The root and standalone bindings resolved to the same dependency set. The package counts include three Python environment/build tools (`pip`, `setuptools`, and `wheel`); the extra CycloneDX component in each report is the first-party distribution itself. The Model Hub report's one unresolved license record is `cuda-toolkit 13.2.2`.
+The root and standalone bindings resolved to the same dependency set. The package counts include three Python environment/build tools (`pip`, `setuptools`, and `wheel`); the extra CycloneDX component in each report is the first-party distribution itself. The Model Hub report's one unresolved license-metadata record is `cuda-toolkit 13.2.2`. PyPI identifies this as an NVIDIA-owned meta-package that contains no software itself and installs other CUDA packages; the PyPI record does not expose a license field. The governing NVIDIA CUDA Toolkit 13.2 EULA has been identified, but this does not complete component-by-component redistribution review.
 
 The Python scan is a Linux/Python 3.11 snapshot. It does not yet establish that Windows, macOS, or Python 3.9 resolve identical platform-specific dependency sets.
 
@@ -60,7 +60,28 @@ The Model Hub's `torch` extra is separate from its `full` extra. Installing the 
 - `nvidia-nvshmem-cu13`
 - `nvidia-nvtx`
 
-The additional `cuda-toolkit 13.2.2` distribution exposes no license metadata or license text in the captured report and remains unresolved. The PyTorch extra is optional; the project itself does not relicense these components. Do not advertise the combined GPU environment as an MIT-only or entirely open-source dependency bundle, and do not redistribute NVIDIA components without reviewing their upstream terms. A CPU-only PyTorch installation path should be documented separately if the project wants to avoid these NVIDIA packages by default.
+The additional `cuda-toolkit 13.2.2` distribution exposes no license metadata or license text in the captured report. PyPI describes it as an NVIDIA-owned meta-package with no software of its own that installs CUDA components. The official [CUDA Toolkit 13.2 EULA](https://docs.nvidia.com/cuda/archive/13.2.0/eula/index.html) governs the toolkit, but does not provide an SPDX expression for this meta-package.
+
+### Package-specific NVIDIA license review
+
+The CUDA Toolkit EULA permits use of the SDK to develop and test applications released under OSI-approved licenses, but its redistribution grant is limited to the files enumerated in Attachment A and is subject to additional conditions. Attachment A names specific CUDA Runtime, cuFFT, cuBLAS, cuSPARSE, cuSOLVER, cuRAND, NPP, nvJPEG, NVRTC/NVVM, JIT-linking, CUPTI, NVTX, cuFile and related files. It is not a blanket redistribution grant for every NVIDIA Python wheel or every library installed by the `torch` extra.
+
+Several components in the resolved set have separate license agreements and must not be treated as covered automatically by the CUDA Toolkit Attachment A:
+
+- **cuDNN:** NVIDIA publishes a separate cuDNN SDK license agreement. Distribution is limited to portions and conditions identified by that agreement; the CUDA Toolkit list alone is insufficient.
+- **NCCL:** NVIDIA publishes a separate NCCL Software License Agreement and a separate BSD license for the open-sourced portion. The existence of the BSD notice does not make the entire NCCL binary wheel BSD-licensed.
+- **NVSHMEM:** NVIDIA publishes a separate NVSHMEM Software License Agreement. Its terms govern NVSHMEM, including its own distribution grant and third-party notices.
+- **CCCL:** the current PyPI project `nvidia-cuda-cccl` reports `LicenseRef-NVIDIA-Proprietary`. The archived, deprecated `nvidia-cuda-cccl-cu13` project reports Apache-2.0; that metadata must not be carried over to the differently named current package.
+- **Other current NVIDIA runtime wheels:** current PyPI records for packages such as `nvidia-cublas` and `nvidia-cusparse` report `LicenseRef-NVIDIA-Proprietary`. Historical `*-cu13` placeholder packages may have different metadata and are not authoritative for the renamed current packages.
+
+Primary references checked on 2026-12-02:
+- [CUDA Toolkit 13.2 EULA](https://docs.nvidia.com/cuda/archive/13.2.0/eula/index.html)
+- [cuDNN Software License Agreement](https://docs.nvidia.com/cudnn/reference/eula/)
+- [NCCL Software License Agreement](https://docs.nvidia.com/deeplearning/nccl/sla/index.html) and [NCCL BSD License](https://docs.nvidia.com/deeplearning/nccl/)
+- [NVSHMEM Software License Agreement](https://docs.nvidia.com/nvshmem/archives/nvshmem-241/pdf/NVSHMEM-SLA.pdf)
+- [Current nvidia-cuda-cccl PyPI metadata](https://pypi.org/project/nvidia-cuda-cccl/), [deprecated nvidia-cuda-cccl-cu13 metadata](https://pypi.org/project/nvidia-cuda-cccl-cu13/), [nvidia-cublas metadata](https://pypi.org/project/nvidia-cublas/), and [nvidia-cusparse metadata](https://pypi.org/project/nvidia-cusparse/).
+
+This source review identifies the relevant governing agreements and several proprietary metadata declarations; it does not complete a package-by-package mapping of each exact resolved wheel version, its embedded notices, and the files it contains. That mapping remains a release blocker for any redistributed GPU environment. The PyTorch extra is optional; the project itself does not relicense these components. Do not advertise the combined GPU environment as MIT-only or entirely open source, and do not redistribute NVIDIA components without completing that mapping. A CPU-only PyTorch installation path should be documented separately if the project wants to avoid these NVIDIA packages by default.
 
 ## Native and Conda build inputs
 
@@ -73,7 +94,7 @@ The current CMake configuration fetches these exact versions when suitable syste
 
 These are build/test inputs, not runtime dependencies of the Python package. Their upstream notices must remain with any distribution that bundles them.
 
-`conda-forge-recipe/meta.yaml` is a recipe template, not a published Conda feedstock. Its build requirements are not pinned to a resolved environment and are not represented by the Python or Cargo SBOMs. The Conda path remains an outstanding inventory item.
+`conda-forge-recipe/meta.yaml` is explicitly a reference template, not a published Conda feedstock. It is not a reproducible or build-ready recipe: the source hash is an unresolved `{{ sha256 }}` template variable, its declared version is stale relative to the current project package version, build/host requirements are not pinned to a resolved environment, and CUDA is forced on through recipe settings. It is not represented by the Python or Cargo SBOMs. Keep this path blocked; do not publish or build it until a real feedstock pins a real source archive hash, validates supported platform variants, and records resolved build/host/run dependencies.
 
 ## Setuptools advisory and source-manifest mitigation
 
