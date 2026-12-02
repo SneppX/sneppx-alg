@@ -67,17 +67,28 @@ jobs:
           PY="$RUNNER_TEMP/product-env/bin/python"
           SITE_PACKAGES="$("$PY" -c 'import site; print(site.getsitepackages()[0])')"
 
-          pip-audit --dry-run --path "$SITE_PACKAGES" --format cyclonedx-json --output "$OUT/python.cdx.json"
+          set +e
+          pip-audit --strict --path "$SITE_PACKAGES" --format cyclonedx-json --output "$OUT/python.cdx.json"
+          audit_status=$?
+          set -e
+          if [ "$audit_status" -gt 1 ]; then
+            echo "pip-audit failed with operational error: $audit_status"
+            exit "$audit_status"
+          fi
+          printf '%s\n' "$audit_status" > "$OUT/pip-audit-exit-code.txt"
           pip-licenses --python "$PY" --from all --format json --with-license-file --with-notice-file --output-file "$OUT/python-licenses.json"
 
           test -s "$OUT/python.cdx.json"
           test -s "$OUT/python-licenses.json"
-          "$PY" - "$OUT/python-licenses.json" <<'PY'
+          "$PY" - "$OUT/python.cdx.json" "$OUT/python-licenses.json" <<'PY'
           import json
           import sys
           from pathlib import Path
 
-          report = json.loads(Path(sys.argv[1]).read_text(encoding="utf-8"))
+          bom = json.loads(Path(sys.argv[1]).read_text(encoding="utf-8"))
+          if not bom.get("components"):
+              raise SystemExit("CycloneDX SBOM contains no dependency components")
+          report = json.loads(Path(sys.argv[2]).read_text(encoding="utf-8"))
           if not isinstance(report, list) or not report:
               raise SystemExit("License inventory is empty or malformed")
           unknown = [
