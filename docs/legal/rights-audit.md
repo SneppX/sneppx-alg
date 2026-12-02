@@ -139,7 +139,8 @@ The CI workflow at .github/workflows/dependency-sbom.yml generates Python and Ru
 - [x] Generate Python and Rust direct/transitive SBOMs and Python license/notice inventories for the recorded Linux/Python 3.11 snapshot.
 - [x] Identify and pin the NIST ACVP test-vector source, add the required NIST attribution/modification notice, and distinguish official vectors from project self-parity seeds.
 - [x] Extract and review the exact NVIDIA package versions and license-file texts from the pinned Model Hub CI artifact: 12 wheels carry NVIDIA EULA/SDK terms; CCCL, NCCL, and NVTX have open-source license text that conflicts with their proprietary metadata expressions.
-- [ ] Resolve the CCCL/NCCL/NVTX metadata-versus-license-file conflicts and complete a legal review of redistribution rights under the exact NVIDIA EULAs. Keep the GPU extra optional and do not redistribute its combined environment until cleared.
+- [x] Verify that the current `sneppx-hub` wheel/sdist does not bundle the 15 NVIDIA distributions; they are resolved separately only when users install the optional `torch` extra.
+- [ ] Resolve the CCCL/NCCL/NVTX metadata-versus-license-file conflicts and complete a legal review of redistribution rights under the exact NVIDIA EULAs before bundling or redistributing a GPU environment. Keep the GPU extra optional.
 - [x] Identify CairoSVG 2.9.1 as LGPL-3.0-or-later in the optional documentation/imaging extra and record SciPy 1.17.1's BSD license plus its conditional libquadmath LGPL-2.1-or-later notice in the optional development extra.
 - [x] Verify that the current Python wheels/sdists declare these as separately installed dependencies and do not bundle CairoSVG, SciPy, or libquadmath. Reassess if future installers or binary bundles vendor dependencies.
 - [x] Document the Conda recipe as a blocked, non-publishable reference template; its source hash, version, build/host pins, and CUDA variants are not reproducible.
