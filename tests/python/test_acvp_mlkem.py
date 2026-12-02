@@ -74,13 +74,13 @@ def test_mlkem_interop_report(crypto):
     assert report["mismatches"] == []
 
 
-# ML-KEM encaps/decaps KAT vector coverage ---------------------------------------
+# ML-KEM project self-roundtrip seed coverage -----------------------------------
 
 
 def _roundtrip_vectors():
     doc = kat.load_kat("mlkem_roundtrip_seeds.json")
     vecs = doc["vectors"]
-    assert vecs, "expected ML-KEM encaps/decaps KAT vectors"
+    assert vecs, "expected ML-KEM self-roundtrip seed vectors"
     return vecs
 
 
