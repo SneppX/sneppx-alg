@@ -4,7 +4,7 @@ description: "Post-quantum cryptography known-answer test status for SneppX-ALG:
 
 # Post-Quantum Crypto Known-Answer Testing (PQC KAT) — status and write-up
 
- > 2026-11-13 update. Companion to issue **#16** (official NIST ACVP vector
+ > 2026-12-02 update. Companion to issue **#16** (official NIST ACVP vector
 > harness) in the SneppX/sneppx-alg tracker. The deterministic RNG used by
 > seeded key-generation tests is now compiled only into explicit test builds.
 
@@ -19,14 +19,17 @@ Test suites (availability depends on build configuration):
 | suite | tests | what it proves |
 |---|---|---|
 | `tests/python/test_acvp_sha3.py` | 4 | **C `sha3_256` == NIST official KATs** (40 byte-aligned SHA3-256 AFT vectors from `SHA3-256-2.0`), C==hashlib on the same messages, FIPS 202 empty-string KAT |
-| `tests/python/test_acvp_mlkem.py` | conditional | Deterministic keyGen and encaps/decaps tests require a test-only extension built with `SNEPPX_ENABLE_TEST_RNG=ON`; production builds skip this module. No FIPS validation is claimed. |
-| `tests/python/test_acvp_slhdsa.py` | conditional | Signature-verification vectors and C roundtrip/tamper tests; seeded determinism requires a test-only build. KeyGen vectors are explicitly skipped because they provide no reproducible entropy input accepted by the current C API. |
-| `tests/python/test_acvp_mldsa.py` | conditional | Signature-verification and roundtrip/tamper tests; deterministic keyGen vectors require a test-only extension built with `SNEPPX_ENABLE_TEST_RNG=ON`. |
+| `tests/python/test_acvp_mlkem.py` | conditional | Official keyGen byte-comparison is explicitly skipped because the test RNG cannot inject both `d` and `z`; separate seeded C self-roundtrip checks remain. No FIPS validation is claimed. |
+| `tests/python/test_acvp_slhdsa.py` | conditional | Twelve official signature-verification samples (one per parameter set, empty context); nine invalid and three valid. Invalid signatures must be rejected; valid ones expose the known fixed-parameter mismatch. KeyGen byte-comparison is skipped because the API cannot inject all three NIST seed inputs. |
+| `tests/python/test_acvp_mldsa.py` | conditional | Four official invalid signature-verification samples with empty context; all must be rejected. C roundtrip/tamper tests remain. KeyGen byte-comparison requires a test-only extension. |
 
 Vector provenance: `usnistgov/ACVP-Server` `gen-val/json-files/` sample
-vector sets (NIST, public domain): `SHA3-256-2.0`, `ML-KEM-keyGen-FIPS203`,
-`ML-KEM-encapsDecaps-FIPS203`, `ML-DSA-sigVer-FIPS204`, `ML-DSA-keyGen-FIPS204`,
-`SLH-DSA-sigVer-FIPS205`, `SLH-DSA-keyGen-FIPS205`.
+sets pinned to commit `c719d09ba78c58c8a2083f0967c23fafb2e088bc`.
+Exact source paths, selection scope, and NIST attribution terms are recorded
+in `tests/data/acvp/NOTICE.md` and each fixture's metadata. The ML-KEM
+roundtrip seed file is project self-parity data derived from official
+keyGen prompt seeds; it is not an official NIST encapsulation/decapsulation
+expected-result set.
 
 ## Bit-level vector policy (why SHA3-256 subset is byte-aligned)
 
@@ -39,8 +42,8 @@ the published XKCP test-vector file).
 
 Neither the C byte-string API nor Python `hashlib` can absorb bit-level
 messages, so we vendor **byte-aligned (`len % 8 == 0`) vectors only** for
-autonomous testing. ML-DSA/SLH-DSA sigVer messages are all byte-aligned
-(or have no `msgLen`), so their full sets are vendored.
+autonomous testing. The selected ML-DSA and SLH-DSA sigVer cases are byte-aligned and restricted
+to external, pure-prehash, empty-context vectors supported by the current C API.
 
 Verifying bit-level KATs would require a bit-length sponge API on the C
 side; that is the documented follow-up.
@@ -51,27 +54,30 @@ side; that is the documented follow-up.
 decisions against NIST's `testPassed` flags.
 
 - **SHA3-256**: 100 % KAT agreement (C digest == NIST `md` == `hashlib`
-  on all vendored vectors).
-- **ML-KEM (Kyber)**: deterministic keygen and encaps/decaps KATs require
-  the test-only RNG hook. That hook is not compiled into production builds.
-  Keygen agreement is measured byte-for-byte against NIST `ek`/`dk`; the
-  implementation remains experimental and is not FIPS validated.
-- **ML-DSA & SLH-DSA**: invalid foreign signatures are rejected, but valid
-  finalized FIPS signatures are not fully interoperable with the current C
-  wire formats. These implementations remain experimental.
+  on all 40 vendored byte-aligned vectors).
+- **ML-KEM (Kyber)**: official keyGen byte-comparison is skipped because the
+  test RNG accepts one seed but FIPS 203 requires independent `d` and `z`.
+  The separate ML-KEM roundtrip suite is project self-parity, not an ACVP
+  encapsulation/decapsulation KAT. The implementation is not FIPS validated.
+- **ML-DSA**: four supported NIST-invalid, empty-context signatures are all
+  rejected. The subset excludes contexts and pre-hash cases the API cannot
+  currently pass to the verifier.
+- **SLH-DSA**: nine NIST-invalid samples are rejected; three valid samples
+  expose the known fixed-parameter mismatch. The implementation remains
+  experimental and is not FIPS validated.
 
 Keygen coverage:
 
-- **ML-KEM keyGen**: `run_mlkem_keygen()` seeds the C test RNG with each
-  vector's `d` value and compares `ek`/`dk` byte-for-byte against FIPS 203
-  expected values.
+- **ML-KEM keyGen**: byte comparison is explicitly skipped until the test
+  RNG can inject both FIPS 203 seed inputs (`d` and `z`). A `d`-only
+  comparison would not be a valid NIST KAT.
 - **ML-DSA keyGen**: `run_mldsa_keygen()` seeds the C test RNG with each
-  vector's `seed` value and compares `pk`/`sk` against FIPS 204 expected
-  values.
-- **SLH-DSA keyGen**: explicitly marked unsupported by the harness because
-  the vendored sample set does not provide reproducible entropy inputs that
-  can be passed to the current key-generation API. Those vectors are counted
-  as skipped, not as successful interoperability.
+  vector's official `seed` value and compares `pk`/`sk` against FIPS 204
+  expected values. The implementation remains experimental.
+- **SLH-DSA keyGen**: explicitly marked unsupported because the current API
+  cannot accept the three independent NIST seed inputs (`skSeed`, `skPrf`,
+  and `pkSeed`). Those vectors are counted as skipped, not as successful
+  interoperability.
 
 The harness reports unsupported suites as skipped. It is a regression and
 interoperability tool, not a FIPS validation certificate. No invalid signature
