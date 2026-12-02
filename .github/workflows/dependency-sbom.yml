@@ -1,0 +1,146 @@
+name: Dependency SBOM and license inventory
+
+on:
+  push:
+    branches: [main, "validation/**"]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: dependency-audit-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  python-dependencies:
+    name: Python dependency inventory — ${{ matrix.label }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - label: repository-root
+            project_path: .
+            extras: dev,hf,serve,docs
+          - label: python-bindings
+            project_path: bindings/python
+            extras: dev,hf,serve,docs
+          - label: model-hub
+            project_path: model_hub
+            extras: full,torch
+    steps:
+      - name: Check out source
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+
+      - name: Set up Python
+        uses: actions/setup-python@e797f83bcb11b83ae66e0230d6156d7c80228e7c
+        with:
+          python-version: "3.11"
+          cache: pip
+
+      - name: Install the complete declared Python extra set
+        env:
+          PROJECT_PATH: ${{ matrix.project_path }}
+          EXTRAS: ${{ matrix.extras }}
+        run: |
+          set -euo pipefail
+          python -m venv "$RUNNER_TEMP/product-env"
+          PY="$RUNNER_TEMP/product-env/bin/python"
+          "$PY" -m pip install --upgrade pip
+          "$PY" -m pip install "${PROJECT_PATH}[${EXTRAS}]"
+
+      - name: Install isolated audit tools
+        run: |
+          python -m pip install --disable-pip-version-check "pip-audit==2.10.1" "pip-licenses==5.5.4"
+
+      - name: Generate Python CycloneDX SBOM and license inventory
+        run: |
+          set -euo pipefail
+          OUT="$RUNNER_TEMP/dependency-audit"
+          mkdir -p "$OUT"
+          PY="$RUNNER_TEMP/product-env/bin/python"
+          SITE_PACKAGES="$("$PY" -c 'import site; print(site.getsitepackages()[0])')"
+
+          pip-audit --dry-run --path "$SITE_PACKAGES" --format cyclonedx-json --output "$OUT/python.cdx.json"
+          pip-licenses --python "$PY" --from all --format json --with-license-file --with-notice-file --output-file "$OUT/python-licenses.json"
+
+          test -s "$OUT/python.cdx.json"
+          test -s "$OUT/python-licenses.json"
+          "$PY" - "$OUT/python-licenses.json" <<'PY'
+          import json
+          import sys
+          from pathlib import Path
+
+          report = json.loads(Path(sys.argv[1]).read_text(encoding="utf-8"))
+          if not isinstance(report, list) or not report:
+              raise SystemExit("License inventory is empty or malformed")
+          unknown = [
+              item.get("Name", item.get("name", "<unknown>"))
+              for item in report
+              if str(item.get("License", item.get("license", ""))).strip().lower()
+              in {"", "unknown", "unknown license"}
+          ]
+          print(f"Packages inventoried: {len(report)}")
+          print(f"Packages with unknown license metadata: {len(unknown)}")
+          for name in unknown:
+              print(f"REVIEW REQUIRED: {name}")
+          PY
+
+      - name: Upload Python SBOM and license inventory
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: dependency-audit-python-${{ matrix.label }}
+          path: ${{ runner.temp }}/dependency-audit/
+          if-no-files-found: error
+          retention-days: 30
+
+  rust-dependencies:
+    name: Rust workspace SBOM
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - name: Check out source
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+
+      - name: Install stable Rust toolchain
+        run: |
+          rustup toolchain install stable --profile minimal
+          rustup default stable
+          cargo --version
+          rustc --version
+
+      - name: Resolve and lock the complete workspace dependency graph
+        run: |
+          set -euo pipefail
+          cargo generate-lockfile
+          cargo metadata --format-version 1 --locked > "$RUNNER_TEMP/cargo-metadata.json"
+
+      - name: Generate CycloneDX SBOMs
+        run: |
+          set -euo pipefail
+          cargo install cargo-cyclonedx --version 0.5.9 --locked
+          cargo cyclonedx --format json
+          OUT="$RUNNER_TEMP/dependency-audit-rust"
+          mkdir -p "$OUT"
+          find . -maxdepth 5 -type f \( -name 'bom.json' -o -name 'bom.cdx.json' \) -not -path './target/*' -print
+          find . -maxdepth 5 -type f \( -name 'bom.json' -o -name 'bom.cdx.json' \) -not -path './target/*' -exec cp --parents {} "$OUT" \;
+          cp "$RUNNER_TEMP/cargo-metadata.json" "$OUT/"
+          test -n "$(find "$OUT" -type f -name '*.json' -print -quit)"
+
+      - name: Upload Rust SBOM and resolved metadata
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: dependency-audit-rust
+          path: ${{ runner.temp }}/dependency-audit-rust/
+          if-no-files-found: error
+          retention-days: 30
