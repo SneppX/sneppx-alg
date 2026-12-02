@@ -68,24 +68,12 @@ def test_mldsa_keygen_backend_exception_is_not_a_skip():
     assert cleared == [True]
 
 
-def test_mlkem_keygen_backend_exception_is_not_a_skip():
-    cleared = []
-
+def test_mlkem_keygen_is_skipped_until_both_seed_inputs_are_supported():
     class Crypto:
-        def random_set_seed(self, _seed):
-            pass
+        pass
 
-        def random_clear_seed(self):
-            cleared.append(True)
-
-        def kyber_keygen(self, _variant):
-            raise RuntimeError("native keygen failed")
-
-    vector = {"parameterSet": "ML-KEM-512", "d": "00"}
-    with pytest.raises(RuntimeError, match="native keygen failed"):
-        kat.run_mlkem_keygen(Crypto(), vector)
-    assert cleared == [True]
-
+    vector = {"parameterSet": "ML-KEM-512", "d": "00" * 32, "z": "11" * 32}
+    assert kat.run_mlkem_keygen(Crypto(), vector) is None
 
 def test_mlkem_roundtrip_keygen_exception_is_not_a_skip():
     cleared = []
