@@ -1,0 +1,44 @@
+{
+  "source": "Project self-parity cases derived from d inputs in usnistgov/ACVP-Server@c719d09ba78c58c8a2083f0967c23fafb2e088bc ML-KEM keyGen prompt.json; not NIST encapsulation/decapsulation expected-result vectors",
+  "source_commit": "c719d09ba78c58c8a2083f0967c23fafb2e088bc",
+  "algorithm": "ML-KEM self-roundtrip",
+  "count": 6,
+  "vectors": [
+    {
+      "tgId": 1,
+      "tcId": 1,
+      "parameterSet": "ML-KEM-512",
+      "d": "65C47C5081A788044013AEBD3F969BB255F31333E028C5EA76AEB049BA086A67"
+    },
+    {
+      "tgId": 1,
+      "tcId": 2,
+      "parameterSet": "ML-KEM-512",
+      "d": "BE84925F8E96F6E4899257144FF7336F9C1E6C12366BC64C17683F13459A6D7B"
+    },
+    {
+      "tgId": 2,
+      "tcId": 26,
+      "parameterSet": "ML-KEM-768",
+      "d": "662F991D44C84D2580DD89393968EC2DDD33B905195C3596EC5293CD714F78CB"
+    },
+    {
+      "tgId": 2,
+      "tcId": 27,
+      "parameterSet": "ML-KEM-768",
+      "d": "114F6E375C8201CC037E3CE2D216CF42F6A7735C4658375FE5AC3C697D487073"
+    },
+    {
+      "tgId": 3,
+      "tcId": 51,
+      "parameterSet": "ML-KEM-1024",
+      "d": "7C8871D318C2C067887104C7E51C86D10F91CE1EBBFDC1C05584468E878D1114"
+    },
+    {
+      "tgId": 3,
+      "tcId": 52,
+      "parameterSet": "ML-KEM-1024",
+      "d": "CD659C44257FFB2ED8A6E6B6870913318190CDCE705CB1ED4DE7CA4464A566BD"
+    }
+  ]
+}

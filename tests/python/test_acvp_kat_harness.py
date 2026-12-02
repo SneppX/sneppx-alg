@@ -68,23 +68,12 @@ def test_mldsa_keygen_backend_exception_is_not_a_skip():
     assert cleared == [True]
 
 
-def test_mlkem_keygen_backend_exception_is_not_a_skip():
-    cleared = []
-
+def test_mlkem_keygen_is_skipped_until_both_seed_inputs_are_supported():
     class Crypto:
-        def random_set_seed(self, _seed):
-            pass
+        pass
 
-        def random_clear_seed(self):
-            cleared.append(True)
-
-        def kyber_keygen(self, _variant):
-            raise RuntimeError("native keygen failed")
-
-    vector = {"parameterSet": "ML-KEM-512", "d": "00"}
-    with pytest.raises(RuntimeError, match="native keygen failed"):
-        kat.run_mlkem_keygen(Crypto(), vector)
-    assert cleared == [True]
+    vector = {"parameterSet": "ML-KEM-512", "d": "00" * 32, "z": "11" * 32}
+    assert kat.run_mlkem_keygen(Crypto(), vector) is None
 
 
 def test_mlkem_roundtrip_keygen_exception_is_not_a_skip():
@@ -102,7 +91,7 @@ def test_mlkem_roundtrip_keygen_exception_is_not_a_skip():
 
     vector = {"parameterSet": "ML-KEM-512", "d": "00"}
     with pytest.raises(RuntimeError, match="native keygen failed"):
-        kat.run_mlkem_encaps_decaps_roundtrip(Crypto(), vector)
+        kat.run_mlkem_self_roundtrip(Crypto(), vector)
     assert cleared == [True]
 
 
@@ -127,3 +116,46 @@ def test_sha3_kat_runner_rejects_missing_expected_digest():
 
     with pytest.raises(ValueError, match="expected md digest"):
         kat.run_sha3_256_kat(Crypto(), {"msg": "00", "len": 8})
+
+
+def test_acvp_fixtures_pin_nist_sources_and_distinguish_project_data():
+    pinned = "c719d09ba78c58c8a2083f0967c23fafb2e088bc"
+    official_counts = {
+        "sha3_256_kat.json": 40,
+        "mldsa_keygen_kat.json": 3,
+        "mldsa_sigver_kat.json": 4,
+        "mlkem_keygen_kat.json": 3,
+        "slhdsa_keygen_kat.json": 12,
+        "slhdsa_sigver_kat.json": 12,
+    }
+    docs = {}
+    for name, expected_count in official_counts.items():
+        doc = kat.load_kat(name)
+        docs[name] = doc
+        assert doc["source_commit"] == pinned, name
+        assert doc["source"].startswith("usnistgov/ACVP-Server@"), name
+        assert doc["count"] == len(doc["vectors"]) == expected_count, name
+
+    assert docs["mldsa_keygen_kat.json"]["vectors"][0]["seed"].startswith(
+        "0B12FA1C4D28BC2E"
+    )
+    assert docs["mlkem_keygen_kat.json"]["vectors"][0]["d"].startswith(
+        "65C47C5081A78804"
+    )
+    assert docs["slhdsa_keygen_kat.json"]["vectors"][0]["skSeed"].startswith(
+        "1010A04FBDBBE331"
+    )
+    assert all(
+        not vector["testPassed"] for vector in docs["mldsa_sigver_kat.json"]["vectors"]
+    )
+    slh_results = [
+        vector["testPassed"] for vector in docs["slhdsa_sigver_kat.json"]["vectors"]
+    ]
+    assert slh_results.count(False) == 9
+    assert slh_results.count(True) == 3
+
+    roundtrip = kat.load_kat("mlkem_roundtrip_seeds.json")
+    assert roundtrip["algorithm"] == "ML-KEM self-roundtrip"
+    assert "not NIST encapsulation/decapsulation" in roundtrip["source"]
+    assert roundtrip["source_commit"] == pinned
+    assert roundtrip["count"] == len(roundtrip["vectors"]) == 6

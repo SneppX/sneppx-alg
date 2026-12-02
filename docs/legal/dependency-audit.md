@@ -21,6 +21,10 @@ The root and standalone bindings resolved to the same dependency set. The packag
 
 The Python scan is a Linux/Python 3.11 snapshot. It does not yet establish that Windows, macOS, or Python 3.9 resolve identical platform-specific dependency sets.
 
+## Cross-platform core dependency follow-up
+
+The workflow now includes a 3-operating-system × 2-Python-version × 3-distribution-root matrix: Ubuntu, Windows, and macOS; CPython 3.9 and 3.12; repository root, standalone bindings, and Model Hub. Each job resolves and installs the package's core dependencies, runs `pip check` and `pip-audit`, and captures a platform-specific license inventory. This matrix does not install optional extras such as docs/imaging or PyTorch; those remain separately inventoried in the Linux/Python 3.11 audit above. The matrix was added to the validation branch on 2026-12-02; its GitHub Actions results must pass before the cross-platform check can be marked complete. The workflow uses `pip-audit 2.9.0` on Python 3.9 and `2.10.1` on Python 3.12 because `2.10.0` raised the minimum supported Python version to 3.10. It passes `--skip-editable` so the first-party editable project is excluded from PyPI vulnerability lookup while its installed third-party dependencies remain in scope. The job fails if the audit tool does not produce a valid JSON report.
+
 ## Rust inventory
 
 The workflow generates separate CycloneDX 1.6 files for both Rust workspace packages and retains the generated `Cargo.lock` and Cargo metadata in the same CI artifact.
@@ -35,32 +39,45 @@ No Rust dependency component in this snapshot lacked license metadata.
 The root and bindings reports include all declared extras, not just the core runtime set.
 
 - `CairoSVG 2.9.1` is LGPL-3.0-or-later and arrives through the documentation/imaging extra. It is optional documentation tooling, not part of the base runtime package.
-- `SciPy 1.17.1` is BSD-3-Clause; its distribution license text also carries a notice for bundled `libquadmath` under LGPL-2.1-or-later. SciPy is in the development extra, not the base runtime dependency set.
+- `SciPy 1.17.1` is BSD-3-Clause; its generic distribution license text lists `libquadmath` under LGPL-2.1-or-later as a library that may be bundled depending on the build. The license file alone does not prove that this exact wheel contains `libquadmath`; inspect the wheel contents before redistributing it. SciPy is in the development extra, not the base runtime dependency set.
 - `python-dateutil` reports a generic “Dual License” field, but its bundled license text and classifiers identify Apache-2.0 and BSD-3-Clause. It is not an unresolved license record.
 
-These upstream terms remain attached to those dependencies. Do not copy or bundle their code or binary assets as if they were covered by SneppX-ALG's MIT license.
+These upstream terms remain attached to those dependencies. The current project wheel/sdist manifests declare these packages as separate dependencies; they do not vendor or bundle CairoSVG, SciPy, or their libraries. The root `MANIFEST.in` includes project source, documentation, and test Python files, not installed dependency wheels. Do not copy or bundle their code or binary assets as if they were covered by SneppX-ALG's MIT license. Reassess this if a future installer, Conda package, container, or binary bundle vendors dependencies.
 
 ## Model Hub PyTorch extra
 
-The Model Hub's `torch` extra is separate from its `full` extra. Installing the audited `full,torch` set resolved PyTorch 2.15.0 and 15 NVIDIA-branded CUDA components with proprietary NVIDIA license terms:
+The Model Hub's `torch` extra is separate from its `full` extra. Installing the audited `full,torch` set resolved PyTorch 2.15.0 and 15 NVIDIA-branded GPU distributions. The exact versions and license-file contents below were read from the `python-licenses.json` file in GitHub Actions run `46861699426`, artifact `dependency-audit-python-model-hub` (artifact ID `15594366851`). The same inventory records PyTorch 2.15.0 with a multi-license expression (`Apache-2.0`, `Apache-2.0 WITH LLVM-exception`, `BSD-2-Clause`, `BSD-3-Clause`, `BSL-1.0`, `ISC`, `MIT`, and `Zlib`) and a bundled third-party notice file. Triton 3.9.0 is MIT; `cuda-bindings` 13.5.0 and `cuda-pathfinder` 1.9.1 are Apache-2.0. These CUDA-related Python packages are not all under one license; preserve each distribution's own license and notice files.
 
-- `nvidia-cublas`
-- `nvidia-cuda-cccl`
-- `nvidia-cuda-cupti`
-- `nvidia-cuda-nvrtc`
-- `nvidia-cuda-runtime`
-- `nvidia-cudnn-cu13`
-- `nvidia-cufft`
-- `nvidia-cufile`
-- `nvidia-cusolver`
-- `nvidia-cusparse`
-- `nvidia-cusparselt-cu13`
-- `nvidia-nccl-cu13`
-- `nvidia-nvjitlink`
-- `nvidia-nvshmem-cu13`
-- `nvidia-nvtx`
+**Twelve distributions include NVIDIA EULA/SDK terms in their captured license files:**
 
-The additional `cuda-toolkit 13.2.2` distribution exposes no license metadata or license text in the captured report. PyPI describes it as a meta-package with no software of its own that installs NVIDIA CUDA components; its package owner is NVIDIA. The official [CUDA Toolkit 13.2 EULA](https://docs.nvidia.com/cuda/archive/13.2.0/eula/index.html) applies to the toolkit and limits redistribution to specified portions incorporated in qualifying object-code applications. The [PyPI package record](https://pypi.org/project/cuda-toolkit/13.2.2/) and EULA identify the governing source, but the exact 15 resolved NVIDIA distributions still need to be mapped against the EULA's redistributable component list and any component-specific notices before redistribution. Attachment A names particular CUDA Runtime, cuFFT, cuBLAS, cuSPARSE, cuSOLVER, cuRAND, NPP, cuFile, CUPTI, NVTX, NVRTC, NVVM, and JIT-linking files; it is not a blanket grant for every NVIDIA Python wheel. The audited set also includes cuDNN, cuSPARSELt, NCCL, and NVSHMEM packages that require their own applicable terms to be identified. CCCL/Thrust and bundled third-party components must retain their separate notices. Keep the unknown SPDX/license-metadata field flagged; do not label the combined GPU environment MIT-only or entirely open source. The PyTorch extra is optional and is not bundled into SneppX-ALG's own wheel by this audit. A CPU-only PyTorch installation path should be documented separately if the project wants to avoid these NVIDIA packages by default.
+| Distribution | Resolved version | Captured license evidence |
+|---|---:|---|
+| `nvidia-cublas` | 13.4.1.3 | NVIDIA End User License Agreement |
+| `nvidia-cuda-cupti` | 13.2.86 | NVIDIA End User License Agreement |
+| `nvidia-cuda-nvrtc` | 13.2.86 | NVIDIA End User License Agreement |
+| `nvidia-cuda-runtime` | 13.2.86 | NVIDIA End User License Agreement |
+| `nvidia-cudnn-cu13` | 9.26.0.51 | NVIDIA Software Development Kit license agreement |
+| `nvidia-cufft` | 12.2.0.57 | NVIDIA End User License Agreement |
+| `nvidia-cufile` | 1.17.1.22 | NVIDIA End User License Agreement |
+| `nvidia-cusolver` | 12.2.0.11 | NVIDIA End User License Agreement |
+| `nvidia-cusparse` | 12.7.10.12 | NVIDIA End User License Agreement |
+| `nvidia-cusparselt-cu13` | 0.8.1 | NVIDIA Software Development Kit license agreement; metadata says `NVIDIA Proprietary Software` |
+| `nvidia-nvjitlink` | 13.5.37 | NVIDIA End User License Agreement |
+| `nvidia-nvshmem-cu13` | 3.7.2 | NVIDIA End User License Agreement |
+
+These agreements restrict use and redistribution to the specific rights and distributable portions described in each agreement. The captured SDK agreement text states that it may only be accepted by an adult of legal age of majority in the country of use. Do not accept, bundle, or redistribute these SDK components on the assumption that the SneppX-ALG MIT license covers them. The CUDA Toolkit 13.2 EULA's Attachment A similarly identifies specific redistributable files and conditions; it is not a blanket redistribution grant for every CUDA-related wheel. The [cuDNN SDK supplement](https://docs.nvidia.com/deeplearning/cudnn/latest/reference/eula.html) has its own runtime redistribution restrictions.
+
+**Three additional distributions have open-source license texts but conflicting NVIDIA proprietary metadata expressions:**
+
+| Distribution | Resolved version | Captured license-file text | Metadata discrepancy |
+|---|---:|---|---|
+| `nvidia-cuda-cccl` | 13.3.5.0.6 | Apache-2.0, LLVM exception, and BSD notices for included components | `LicenseRef-NVIDIA-Proprietary` |
+| `nvidia-nccl-cu13` | 2.30.7 | BSD-style source/binary redistribution terms | `LicenseRef-NVIDIA-Proprietary` |
+| `nvidia-nvtx` | 13.2.86 | Apache-2.0 with LLVM exception | `LicenseRef-NVIDIA-Proprietary` |
+
+The license-file text and the package metadata disagree for these three wheels. The [NCCL source repository](https://github.com/NVIDIA/nccl) and [CCCL source repository](https://github.com/NVIDIA/cccl) publish open-source component licenses, but this audit does not assume that a source-repository license overrides wheel metadata or covers every bundled binary. Preserve the captured license texts and notices, and resolve the metadata conflict against NVIDIA's exact package release terms before redistributing these wheels.
+
+The additional `cuda-toolkit 13.2.2` distribution exposes `UNKNOWN` for its license expression, metadata, and license text in the same artifact. PyPI describes this package as a [meta-package containing no software that only installs other packages](https://pypi.org/project/cuda-toolkit/13.2.2/); the missing license field therefore belongs to the installer/meta-package, not to the component binaries listed above. The official [CUDA Toolkit 13.2 EULA](https://docs.nvidia.com/cuda/archive/13.2.0/eula/index.html) governs the toolkit content and its Attachment A identifies specific redistributable files and conditions. The component package license files remain the controlling evidence for the separately installed wheels. The PyTorch extra is optional and the NVIDIA distributions are installed separately by pip; they are not bundled into the `sneppx-hub` wheel/sdist by the current package manifest. Do not advertise the combined GPU environment as MIT-only or entirely open source. The Model Hub README now documents a CPU-only installation route using the official PyTorch selector and a runtime check that `torch.version.cuda` is `None`; this route deliberately avoids claiming that the generic `torch` extra is CPU-only.
 
 ## Native and Conda build inputs
 
