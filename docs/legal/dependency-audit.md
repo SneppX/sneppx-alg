@@ -21,6 +21,10 @@ The root and standalone bindings resolved to the same dependency set. The packag
 
 The Python scan is a Linux/Python 3.11 snapshot. It does not yet establish that Windows, macOS, or Python 3.9 resolve identical platform-specific dependency sets.
 
+## Cross-platform core dependency follow-up
+
+The workflow now includes a 3-operating-system × 2-Python-version × 3-distribution-root matrix: Ubuntu, Windows, and macOS; CPython 3.9 and 3.12; repository root, standalone bindings, and Model Hub. Each job resolves and installs the package's core dependencies, runs `pip check` and `pip-audit`, and captures a platform-specific license inventory. This matrix does not install optional extras such as docs/imaging or PyTorch; those remain separately inventoried in the Linux/Python 3.11 audit above. The matrix was added to the validation branch on 2026-12-02; its GitHub Actions results must pass before the cross-platform check can be marked complete.
+
 ## Rust inventory
 
 The workflow generates separate CycloneDX 1.6 files for both Rust workspace packages and retains the generated `Cargo.lock` and Cargo metadata in the same CI artifact.
