@@ -148,7 +148,7 @@ def test_acvp_fixtures_pin_nist_sources_and_distinguish_project_data():
     assert slh_results.count(False) == 9
     assert slh_results.count(True) == 3
 
-    roundtrip = kat.load_kat("mlkem_encaps_decaps_kat.json")
+    roundtrip = kat.load_kat("mlkem_roundtrip_seeds.json")
     assert roundtrip["algorithm"] == "ML-KEM self-roundtrip"
     assert "not NIST encapsulation/decapsulation" in roundtrip["source"]
     assert roundtrip["source_commit"] == pinned
