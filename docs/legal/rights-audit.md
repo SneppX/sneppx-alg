@@ -6,7 +6,7 @@ description: "Evidence-based review of SneppX-ALG license files, contribution te
 
 **Review date:** 2026-12-02
 **Repository:** [SneppX/sneppx-alg](https://github.com/SneppX/sneppx-alg)
-**Reviewed main commit:** `6e86e381dad3286c3239a872dd698ed15e830fd2`
+**Reviewed main commit:** `704b459fdf6605a04b3e0586daa423f86e180bbf`
 **Status:** Original-work ownership confirmation recorded; third-party dependency and provenance clearance is not complete.
 
 This is a repository evidence review, not a legal opinion. It deliberately distinguishes what the repository proves from what still needs confirmation.

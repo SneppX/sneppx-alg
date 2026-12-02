@@ -33,7 +33,9 @@ def crypto():
 
 def _vectors():
     vecs = kat.mldsa_sigver_vectors()
-    assert len(vecs) == 4, "expected four supported empty-context NIST ML-DSA sigVer vectors"
+    assert (
+        len(vecs) == 4
+    ), "expected four supported empty-context NIST ML-DSA sigVer vectors"
     return vecs
 
 

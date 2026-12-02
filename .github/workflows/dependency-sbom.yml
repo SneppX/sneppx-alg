@@ -53,7 +53,12 @@ jobs:
 
       - name: Install isolated audit tools
         run: |
-          python -m pip install --disable-pip-version-check "pip-audit==2.10.1" "pip-licenses==5.5.4" "cyclonedx-bom==8.0.1"
+          if python -c 'import sys; raise SystemExit(0 if sys.version_info < (3, 10) else 1)'; then
+            audit_version="2.9.0"
+          else
+            audit_version="2.10.1"
+          fi
+          python -m pip install --disable-pip-version-check "pip-audit==${audit_version}" "pip-licenses==5.5.4" "cyclonedx-bom==8.0.1"
 
       - name: Generate Python CycloneDX SBOM and license inventory
         run: |
@@ -248,12 +253,16 @@ jobs:
           set -euo pipefail
           python -m pip freeze --all > resolved-requirements.txt
           set +e
-          pip-audit --strict --format json --output python-vulnerabilities.json
+          pip-audit --strict --skip-editable --format json --output python-vulnerabilities.json
           audit_status=$?
           set -e
           if [ "$audit_status" -gt 1 ]; then
             echo "pip-audit failed with operational error: $audit_status"
             exit "$audit_status"
+          fi
+          if [ ! -s python-vulnerabilities.json ]; then
+            echo "pip-audit did not produce a vulnerability report"
+            exit 2
           fi
           printf '%s\\n' "$audit_status" > pip-audit-exit-code.txt
           pip-licenses --format=json --with-license-file --with-notice-file --output-file python-licenses.json

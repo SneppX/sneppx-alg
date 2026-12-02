@@ -75,6 +75,7 @@ def test_mlkem_keygen_is_skipped_until_both_seed_inputs_are_supported():
     vector = {"parameterSet": "ML-KEM-512", "d": "00" * 32, "z": "11" * 32}
     assert kat.run_mlkem_keygen(Crypto(), vector) is None
 
+
 def test_mlkem_roundtrip_keygen_exception_is_not_a_skip():
     cleared = []
 
@@ -116,6 +117,7 @@ def test_sha3_kat_runner_rejects_missing_expected_digest():
     with pytest.raises(ValueError, match="expected md digest"):
         kat.run_sha3_256_kat(Crypto(), {"msg": "00", "len": 8})
 
+
 def test_acvp_fixtures_pin_nist_sources_and_distinguish_project_data():
     pinned = "c719d09ba78c58c8a2083f0967c23fafb2e088bc"
     official_counts = {
@@ -143,8 +145,12 @@ def test_acvp_fixtures_pin_nist_sources_and_distinguish_project_data():
     assert docs["slhdsa_keygen_kat.json"]["vectors"][0]["skSeed"].startswith(
         "1010A04FBDBBE331"
     )
-    assert all(not vector["testPassed"] for vector in docs["mldsa_sigver_kat.json"]["vectors"])
-    slh_results = [vector["testPassed"] for vector in docs["slhdsa_sigver_kat.json"]["vectors"]]
+    assert all(
+        not vector["testPassed"] for vector in docs["mldsa_sigver_kat.json"]["vectors"]
+    )
+    slh_results = [
+        vector["testPassed"] for vector in docs["slhdsa_sigver_kat.json"]["vectors"]
+    ]
     assert slh_results.count(False) == 9
     assert slh_results.count(True) == 3
 

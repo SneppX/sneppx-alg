@@ -35,7 +35,9 @@ def crypto():
 
 def _vectors():
     vecs = kat.slhdsa_sigver_vectors()
-    assert len(vecs) == 12, "expected one empty-context NIST vector per SLH-DSA parameter set"
+    assert (
+        len(vecs) == 12
+    ), "expected one empty-context NIST vector per SLH-DSA parameter set"
     return vecs
 
 
