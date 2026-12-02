@@ -314,6 +314,7 @@ def run_mlkem_keygen(crypto: Any, vector: Dict[str, Any]) -> Optional[bool]:
     """
     return None
 
+
 def run_mlkem_encaps_decaps_roundtrip(crypto: Any, vector: Dict[str, Any]) -> bool:
     """Run an ML-KEM encaps/decaps roundtrip self-parity check.
 
