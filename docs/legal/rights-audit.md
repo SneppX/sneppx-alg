@@ -6,7 +6,7 @@ description: "Evidence-based review of SneppX-ALG license files, contribution te
 
 **Review date:** 2026-12-02
 **Repository:** [SneppX/sneppx-alg](https://github.com/SneppX/sneppx-alg)
-**Reviewed main commit:** `2c6d5a59b98a4cce99968aaaf466de2a68dc1996`
+**Reviewed main commit:** `6e86e381dad3286c3239a872dd698ed15e830fd2`
 **Status:** Original-work ownership confirmation recorded; third-party dependency and provenance clearance is not complete.
 
 This is a repository evidence review, not a legal opinion. It deliberately distinguishes what the repository proves from what still needs confirmation.
@@ -29,7 +29,7 @@ This is a repository evidence review, not a legal opinion. It deliberately disti
 | Current `AUTHORS` | Names Ammar [SNEPPX] as lead maintainer and refers readers to `CONTRIBUTORS.md`. |
 | Current `CONTRIBUTORS.md` | Lists the SNEPPX account as the core maintainer; it is not a complete copyright assignment or contributor license record. |
 
-**Current notice discrepancy:** the root `LICENSE` says `Copyright (c) 2024-2026 Ammar [SNEPPX]`, while `COPYING` says `Copyright (c) 2026 Ammar [SNEPPX]`. Both contain the same MIT terms and the same identity; the corresponding files in `bindings/python` and `model_hub` are byte-identical copies of their root counterparts. No year range has been changed. The 2024 start year and the legal scope of ownership still require confirmation.
+**Copyright notice consistency:** the root `LICENSE` notice is the canonical existing notice: `Copyright (c) 2024-2026 Ammar [SNEPPX]`. The root `COPYING` and the two nested `COPYING` files have now been aligned to that exact notice. All six root/nested `LICENSE` and `COPYING` files therefore carry identical MIT text and copyright years. The existing 2024 start year was preserved rather than independently inferred from repository history.
 
 **Project identity decision recorded (2026-12-01):** SNEPPX is the sole project and copyright identity used in current repository files and notices. This naming decision does not establish rights to third-party material, co-authored contributions, employer-owned work, or generated/copied assets.
 
@@ -39,15 +39,27 @@ This is a repository evidence review, not a legal opinion. It deliberately disti
 
 ## Contributor and authorship review
 
-The latest 100 commit records at the 2026-12-01 snapshot identify three GitHub author categories:
+A complete paginated GitHub commit-history scan was performed on 2026-12-02. It returned **2,975 commit records** across 30 non-empty pages; page 31 was empty. The earliest record is the initial repository commit `c3bf738a47b707a2d8facea4f4eea2079589db59` (2026-06-24), and the latest reviewed snapshot is `6e86e381dad3286c3239a872dd698ed15e830fd2`. The raw author labels and counts were:
 
-- `ammar49-cyber`: 86 commits
-- `claude`: 3 commits
-- `github-actions[bot]`: 11 commits
+- `ammar49-cyber`: 2,578
+- `ARIX-Algo`: 338
+- `Ammar`: 18
+- `SNEPPX Algo`: 3
+- `github-actions[bot]`: 32
+- `dependabot[bot]`: 3
+- `claude`: 3
 
-The three recent `claude` commits include explicit `Co-Authored-By: Claude Sonnet 5.5` trailers and session references; their diffs include README changes, support scripts, and documentation edits across multiple pages. This provenance does not establish a human rights holder or an additional-license grant. Before applying CC BY 4.0 to affected documentation, verify who supplied, selected, edited, and approved the material and review applicable provider terms. Automation commits are not treated as human copyright ownership. GitHub author fields, commit signatures, co-author trailers, and the current `AUTHORS` file are useful provenance signals, but none alone establishes the legal identity or rights of every contributor.
+These are GitHub API author labels, not independent proof that historical unlinked names identify the same legal person. Ammar [SNEPPX] has separately confirmed ownership of all original SneppX-ALG code and documentation, including material created before the SNEPPX identity was adopted. Automation accounts are not treated as human rights holders.
 
-The review did not establish a complete contributor list across the entire repository history, external contributions made outside GitHub, or the provenance of every generated/copied file. Those remain open checks.
+The three commits attributed to `claude` contain `Co-Authored-By: Claude Sonnet 5.5` trailers and session references:
+
+- `7a0a92fc5fc88224399c73f4fe51310680d25f9f`: documentation page metadata, docs content, `mkdocs.yml`, and the site override.
+- `1e010b88e12f971bd3b68f1e5dd5f824f8178f98`: documentation pages and a documentation blog post.
+- `f161291d14cacdb721c688040f5452b351938a1c`: README and tutorial edits, `.gitignore`, docs helper-script moves, an archived documentation snapshot, and removal of generated `proof.lean`.
+
+The inspected diffs do not modify C, C++, Python, or Rust implementation files. They do include documentation, README, build/site metadata, and repository-support changes. The Git history records this AI-assisted provenance; it does not by itself establish copyright status or interpret the provider's terms. The owner confirmation covers the owner's representation about original project material, but it does not grant rights to third-party material.
+
+The paginated scan covers GitHub commit metadata, not work submitted outside GitHub, and does not prove the provenance of every generated/copied file or asset. Source-level and asset provenance checks therefore remain separate clearance items.
 
 ## Package and dependency declarations inspected
 
@@ -104,7 +116,7 @@ The CI workflow at .github/workflows/dependency-sbom.yml generates Python and Ru
 
 - [x] Use SNEPPX as the sole project and copyright identity in current repository files and notices.
 - [x] Record Ammar [SNEPPX]'s 2026-12-02 confirmation of ownership of all original SneppX-ALG code and documentation, including material created before the SNEPPX identity was adopted.
-- [ ] Review the full Git history and source-level authorship for code and documentation, including the three Claude co-authored commits and any generated/copied contributions.
+- [x] Review all 2,975 GitHub commit records and inspect the three Claude co-authored commit diffs; source-level provenance of imported/generated assets remains a separate open item.
 - [x] Generate Python and Rust direct/transitive SBOMs and Python license/notice inventories for the recorded Linux/Python 3.11 snapshot.
 - [ ] Review the optional LGPL dependencies, NVIDIA proprietary components, and the unresolved `cuda-toolkit` license record before distributing affected environments.
 - [ ] Resolve the unpinned Conda recipe and audit Windows/macOS and Python 3.9-specific dependency resolutions.

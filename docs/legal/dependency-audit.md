@@ -17,7 +17,7 @@ The Python inventory ran on Ubuntu with CPython 3.11. The workflow resolves each
 | Standalone Python bindings | 80 | 81 | 81 | 0 | 0 |
 | Model Hub with `full,torch` extras | 72 | 73 | 73 | 1 | 0 |
 
-The root and standalone bindings resolved to the same dependency set. The package counts include three Python environment/build tools (`pip`, `setuptools`, and `wheel`); the extra CycloneDX component in each report is the first-party distribution itself. The Model Hub report's one unresolved license record is `cuda-toolkit 13.2.2`.
+The root and standalone bindings resolved to the same dependency set. The package counts include three Python environment/build tools (`pip`, `setuptools`, and `wheel`); the extra CycloneDX component in each report is the first-party distribution itself. The Model Hub report's one unresolved license-metadata record is `cuda-toolkit 13.2.2`. PyPI identifies this as an NVIDIA-owned meta-package that contains no software itself and installs other CUDA packages; the PyPI record does not expose a license field. The governing NVIDIA CUDA Toolkit 13.2 EULA has been identified, but this does not complete component-by-component redistribution review.
 
 The Python scan is a Linux/Python 3.11 snapshot. It does not yet establish that Windows, macOS, or Python 3.9 resolve identical platform-specific dependency sets.
 
@@ -60,7 +60,7 @@ The Model Hub's `torch` extra is separate from its `full` extra. Installing the 
 - `nvidia-nvshmem-cu13`
 - `nvidia-nvtx`
 
-The additional `cuda-toolkit 13.2.2` distribution exposes no license metadata or license text in the captured report and remains unresolved. The PyTorch extra is optional; the project itself does not relicense these components. Do not advertise the combined GPU environment as an MIT-only or entirely open-source dependency bundle, and do not redistribute NVIDIA components without reviewing their upstream terms. A CPU-only PyTorch installation path should be documented separately if the project wants to avoid these NVIDIA packages by default.
+The additional `cuda-toolkit 13.2.2` distribution exposes no license metadata or license text in the captured report. PyPI describes it as a meta-package with no software of its own that installs NVIDIA CUDA components; its package owner is NVIDIA. The official [CUDA Toolkit 13.2 EULA](https://docs.nvidia.com/cuda/archive/13.2.0/eula/index.html) applies to the toolkit and limits redistribution to specified portions incorporated in qualifying object-code applications. The [PyPI package record](https://pypi.org/project/cuda-toolkit/13.2.2/) and EULA identify the governing source, but the exact 15 resolved NVIDIA distributions still need to be mapped against the EULA's redistributable component list and any component-specific notices before redistribution. Keep the unknown SPDX/license-metadata field flagged; do not label the combined GPU environment MIT-only or entirely open source. The PyTorch extra is optional and is not bundled into SneppX-ALG's own wheel by this audit. A CPU-only PyTorch installation path should be documented separately if the project wants to avoid these NVIDIA packages by default.
 
 ## Native and Conda build inputs
 
@@ -73,7 +73,7 @@ The current CMake configuration fetches these exact versions when suitable syste
 
 These are build/test inputs, not runtime dependencies of the Python package. Their upstream notices must remain with any distribution that bundles them.
 
-`conda-forge-recipe/meta.yaml` is a recipe template, not a published Conda feedstock. Its build requirements are not pinned to a resolved environment and are not represented by the Python or Cargo SBOMs. The Conda path remains an outstanding inventory item.
+`conda-forge-recipe/meta.yaml` is explicitly a recipe template, not a published Conda feedstock. It is not ready to publish or build as a reproducible feedstock: the source hash is an unresolved `{{ sha256 }}` template variable, the build/host requirements are not pinned to a resolved environment, and CUDA is forced on through recipe settings. It is not represented by the Python or Cargo SBOMs. Keep the Conda path blocked until a real feedstock pins the source archive hash, supported variants, and resolved build/host/run dependencies.
 
 ## Setuptools advisory and source-manifest mitigation
 
