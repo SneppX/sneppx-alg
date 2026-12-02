@@ -1,21 +1,10 @@
 """NIST ML-KEM keyGen vectors and C Kyber self-parity checks.
 
-Vendored set: tests/data/acvp/mlkem_keygen_kat.json (3 keygen samples across
-ML-KEM-512/768/1024 — FIPS 203).
-
-Honest interop scope (2026-10): the C ``kyber_*`` implementation is a
-round-3-era Kyber/ML-KEM.  The ACVP keygen vectors provide independent ``d`` and ``z`` inputs. The
+The official keyGen vectors provide independent ``d`` and ``z`` inputs. The
 current test RNG accepts only one 32-byte seed, so byte-for-byte FIPS 203
 keyGen comparison is explicitly skipped until both inputs can be injected.
-The separate self-parity test still verifies that the C implementation can
-keygen, encapsulate, and decapsulate consistently.
-
-What CAN be positively asserted regardless of byte-compatibility:
-
-1. every vector maps by parameter set to a C variant and runs without crashing;
-2. public-key / secret-key lengths match FIPS 203 sizes for each variant;
-3. C-level self-parity: keygen -> encaps -> decaps recovers the shared secret;
-4. if seeded keygen reproduces NIST ek/dk byte-for-byte, agreement is 1.0.
+The separate self-parity tests verify that the C implementation can keygen,
+encapsulate, and decapsulate consistently; they are not NIST encap/decap KATs.
 """
 
 import pytest
