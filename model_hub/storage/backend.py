@@ -115,7 +115,6 @@ class LocalStorageBackend(StorageBackend):
     """Local filesystem storage backend."""
 
     def __init__(self, config: StorageConfig):
-        _require_s3_python_support()
         self._config = config
         self._lfs_threshold = config.lfs_threshold
         self._base = config.base_path
@@ -257,10 +256,12 @@ def _require_s3_python_support(python_version=None):
             "Use local storage or upgrade Python."
         )
 
+
 class S3StorageBackend(StorageBackend):
     """S3 / MinIO compatible storage backend."""
 
     def __init__(self, config: StorageConfig):
+        _require_s3_python_support()
         self._config = config
         self._lfs_threshold = config.lfs_threshold
         self._bucket = config.bucket_name or "sneppx-models"
