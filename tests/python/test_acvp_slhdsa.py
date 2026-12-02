@@ -1,20 +1,17 @@
-"""Official NIST SLH-DSA sigVer sample vectors vs the C SPHINCS+ verifier.
+"""NIST SLH-DSA signature-verification sample subset vs the C verifier.
 
-Vendored set: tests/data/acvp/slhdsa_sigver_kat.json (12 valid + 12 invalid
-sigVer samples covering all 12 SLH-DSA parameter sets — FIPS 205).
+Vendored set: one official NIST external/pure-prehash vector with empty
+context per each of the 12 parameter sets. The subset contains nine invalid
+and three valid signatures. Context/pre-hash cases are excluded because the
+current C API does not accept those inputs.
 
-Honest interop scope (2026-10): the C ``sphincs_*`` implementation is a
-round-3-era SPHINCS+ with a fixed single parameter set (sig = 14592 bytes,
-pk = 32 e sk = 64 bytes), which is structurally adjacent to but NOT
-byte-compatible with finalized FIPS 205 (SLH-DSA-128f valid signatures are
-17088 bytes, 128s are 7856, ...).  Therefore NIST's *valid* signatures cannot
-verify verbatim; what CAN be positively asserted, and what these tests check:
-
-1. every vector runs through the C verifier without crashing;
-2. zero false accepts — all 12 NIST-``testPassed=false`` (invalid/tampered)
-   vectors are rejected by the C verifier;
-3. C-level self-parity: C sign -> C verify accepts, tampering is rejected;
-4. seeded-deterministic key generation.
+The C ``sphincs_*`` implementation is a pre-FIPS SPHINCS+ variant with a
+fixed parameter set and is not byte-compatible with finalized FIPS 205.
+Tests require all nine invalid vectors to be rejected; the three valid
+vectors are expected to mismatch the current fixed implementation. Separate
+C sign/verify roundtrip and tamper tests exercise self-parity only.
+NIST keyGen output vectors are retained for provenance, but byte comparison
+is skipped because the current API cannot accept all three NIST seed inputs.
 """
 
 import pytest
