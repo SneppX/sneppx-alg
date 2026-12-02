@@ -91,6 +91,10 @@ This is a design specification, not an operative agreement. It must receive qual
 - Require third-party provenance and license information for new copied or adapted material.
 - Publish this review and the licensing policy in the documentation.
 
+## Dependency inventory implementation
+
+The CI workflow at .github/workflows/dependency-sbom.yml now resolves the three Python package roots with their declared extras and the Rust workspace, then uploads CycloneDX SBOMs and Python license/notice inventories as run artifacts. The review procedure and limitations are documented in dependency-audit.md. This is evidence generation, not an automatic legal compatibility decision: unknown license metadata, native CMake/Conda build inputs, bundled assets, and source-level provenance still require human review.
+
 ## Remaining clearance checklist
 
 - [x] Use SNEPPX as the sole project and copyright identity in current repository files and notices.
