@@ -158,14 +158,29 @@ jobs:
       - name: Generate CycloneDX SBOMs
         run: |
           set -euo pipefail
-          cargo install cargo-cyclonedx --version 0.5.9 --locked
-          cargo cyclonedx --format json
+          cargo install cargo-cyclonedx --version 0.5.10 --locked
+          cargo cyclonedx --manifest-path lib/rust/Cargo.toml --format json --spec-version 1.6 --all-features
+          cargo cyclonedx --manifest-path net/distributed/Cargo.toml --format json --spec-version 1.6 --all-features
           OUT="$RUNNER_TEMP/dependency-audit-rust"
           mkdir -p "$OUT"
-          find . -maxdepth 5 -type f \( -name 'bom.json' -o -name 'bom.cdx.json' \) -not -path './target/*' -print
-          find . -maxdepth 5 -type f \( -name 'bom.json' -o -name 'bom.cdx.json' \) -not -path './target/*' -exec cp --parents {} "$OUT" \;
+          find . -maxdepth 6 -type f -name 'bom.cdx.json' -not -path './target/*' -print
+          find . -maxdepth 6 -type f -name 'bom.cdx.json' -not -path './target/*' -exec cp --parents {} "$OUT" \;
           cp "$RUNNER_TEMP/cargo-metadata.json" "$OUT/"
-          test -n "$(find "$OUT" -type f -name '*.json' -print -quit)"
+          python - "$OUT" <<'PY'
+          import json
+          import sys
+          from pathlib import Path
+
+          root = Path(sys.argv[1])
+          boms = sorted(root.rglob("bom.cdx.json"))
+          if len(boms) != 2:
+              raise SystemExit(f"Expected 2 Rust crate SBOMs, found {len(boms)}")
+          for path in boms:
+              bom = json.loads(path.read_text(encoding="utf-8"))
+              if bom.get("bomFormat") != "CycloneDX" or not bom.get("components"):
+                  raise SystemExit(f"Invalid or empty Rust SBOM: {path}")
+              print(f"{path}: {len(bom['components'])} components")
+          PY
 
       - name: Upload Rust SBOM and resolved metadata
         if: always()
