@@ -1,6 +1,6 @@
 """ACVP / NIST known-answer-test (KAT) harness helpers.
 
-Loads official NIST sample vector sets (vendored under ``tests/data/acvp/``)
+Loads pinned NIST ACVP sample subsets and project self-parity seeds (``tests/data/acvp/``)
 and adapters that run them against the C crypto implementations exposed by
 the ``_SNEPPX_c`` extension.
 
@@ -315,7 +315,7 @@ def run_mlkem_keygen(crypto: Any, vector: Dict[str, Any]) -> Optional[bool]:
     return None
 
 
-def run_mlkem_encaps_decaps_roundtrip(crypto: Any, vector: Dict[str, Any]) -> bool:
+def run_mlkem_self_roundtrip(crypto: Any, vector: Dict[str, Any]) -> bool:
     """Run an ML-KEM encaps/decaps roundtrip self-parity check.
 
     Generates a fresh keypair, encapsulates to it, then decapsulates and
@@ -398,8 +398,8 @@ def run_all_pqc_kats(crypto: Any) -> Dict[str, Any]:
         "sha3_256": (sha3_256_vectors(), run_sha3_256_kat),
         "mlkem_keygen": (mlkem_keygen_vectors(), run_mlkem_keygen),
         "mlkem_roundtrip": (
-            load_kat("mlkem_encaps_decaps_kat.json")["vectors"],
-            run_mlkem_encaps_decaps_roundtrip,
+            load_kat("mlkem_roundtrip_seeds.json")["vectors"],
+            run_mlkem_self_roundtrip,
         ),
         "mldsa_sigver": (mldsa_sigver_vectors(), run_mldsa_sigver),
         "mldsa_keygen": (mldsa_keygen_vectors(), run_mldsa_keygen),
@@ -455,7 +455,7 @@ __all__ = [
     "mlkem_keygen_vectors",
     "ml_kem_variant_for_parameter_set",
     "run_mlkem_keygen",
-    "run_mlkem_encaps_decaps_roundtrip",
+    "run_mlkem_self_roundtrip",
     "interop_report",
     "run_all_pqc_kats",
 ]
