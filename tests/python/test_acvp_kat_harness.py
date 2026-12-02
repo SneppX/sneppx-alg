@@ -90,7 +90,7 @@ def test_mlkem_roundtrip_keygen_exception_is_not_a_skip():
 
     vector = {"parameterSet": "ML-KEM-512", "d": "00"}
     with pytest.raises(RuntimeError, match="native keygen failed"):
-        kat.run_mlkem_encaps_decaps_roundtrip(Crypto(), vector)
+        kat.run_mlkem_self_roundtrip(Crypto(), vector)
     assert cleared == [True]
 
 
