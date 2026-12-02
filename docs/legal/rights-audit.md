@@ -56,11 +56,11 @@ The following package manifests identify MIT for their own project package:
 | `model_hub/pyproject.toml` | MIT; NumPy, Pydantic, Boto3; optional FastAPI, Uvicorn, Click, Requests, Rich, Hugging Face, and PyTorch |
 | Root `Cargo.toml`, `lib/rust/Cargo.toml`, `net/distributed/Cargo.toml` | MIT; distributed crate declares Tokio, libc, rand, serde, serde_json, and bincode |
 
-The CMake configuration fetches **pybind11 v2.12.0** for Python bindings and **GoogleTest v1.14.0** for tests when system packages are unavailable.
+The CMake configuration fetches **pybind11 v2.12.0 (BSD-3-Clause)** for Python bindings and **GoogleTest v1.14.0 (BSD-3-Clause)** for tests when system packages are unavailable. Both are build/test inputs, not Python runtime dependencies.
 
 The current recursive Git tree contains 1,987 entries at the 2026-12-01 snapshot. It includes the root and nested Python `pyproject.toml` files, the Python `setup.py` shim, the root and two nested Cargo manifests, the Conda `meta.yaml` recipe, and CMake build definitions. No committed dependency lockfiles or obvious `vendor`, `third_party`, or `external` directories were found. The CI audit now captures resolved Python requirements, Python CycloneDX SBOMs, Python license/notice inventories, per-crate Rust CycloneDX SBOMs, Cargo metadata, and the generated `Cargo.lock` as run artifacts. These artifacts are not committed lockfiles. The source inventory utility remains a path/header inventory, not an SBOM generator. The Python wheel and sdist validation checks both notices in all three Python distribution roots. GitHub code search did not find project SPDX headers beyond the inventory utility and its tests; that search is not exhaustive.
 
-**Result:** package declarations are internally aligned on MIT, but the dependency and bundled-content audit is preliminary, not a completed SBOM or legal compatibility certification.
+**Result:** package declarations are internally aligned on MIT, and direct/transitive Python and Rust SBOMs now exist for the recorded Linux/Python 3.11 snapshot. Legal compatibility is not cleared: the optional Model Hub torch extra pulls proprietary NVIDIA components, one CUDA toolkit license remains unknown, optional docs/dev dependencies carry LGPL notices, the Conda recipe is unresolved, and contributor ownership/provenance remains open.
 
 ## Contribution terms
 

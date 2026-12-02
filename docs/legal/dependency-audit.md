@@ -4,10 +4,10 @@ This is a technical inventory and license-review record, not a legal opinion or 
 
 ## Evidence snapshot
 
-**Snapshot date:** 2026-12-02  
-**Source commit:** `46f4449a7f86c6882dd8e1d4ecc79be9c4eb8332`  
-**GitHub Actions run:** `46861699426`  
-**Validation:** all eight workflows associated with the snapshot passed.
+- **Snapshot date:** 2026-12-02
+- **Source commit:** `46f4449a7f86c6882dd8e1d4ecc79be9c4eb8332`
+- **GitHub Actions run:** `46861699426`
+- **Validation:** all eight workflows associated with the snapshot passed.
 
 The Python inventory ran on Ubuntu with CPython 3.11. The workflow resolves each declared optional-extra set, writes a frozen requirements file, generates a CycloneDX SBOM from the installed environment, runs pip-audit, and captures package license and notice text with pip-licenses.
 
@@ -79,7 +79,7 @@ These are build/test inputs, not runtime dependencies of the Python package. The
 
 An initial environment scan found the runner's bootstrap `setuptools 79.0.1`, which was affected by two advisories. The audit workflow now upgrades `pip`, `setuptools`, and `wheel` before resolving the project; the verified Python 3.11 environment used `setuptools 84.2.1` and reported no known Python vulnerabilities.
 
-The project still supports Python 3.9. Setuptools 84.1.0 and later require Python 3.10 or newer, so raising the build-system minimum unconditionally would break Python 3.9 source builds. The PYSEC advisory's vulnerable path involves manifest exclusion/prune directives; the repository's `MANIFEST.in` is being changed to positive inclusion rules only, and the distribution validator now rejects `exclude`, `global-exclude`, `recursive-exclude`, and `prune` directives. The separate Windows advisory involves the deprecated `setup_requires` path; no `setup_requires` declaration is present. This is a mitigation of the affected project paths, not a blanket claim that every older setuptools release is safe.
+The project still supports Python 3.9. Setuptools 84.1.0 and later require Python 3.10 or newer, so raising the build-system minimum unconditionally would break Python 3.9 source builds. The PYSEC advisory's vulnerable path involves manifest exclusion/prune directives; the repository's `MANIFEST.in` now uses positive inclusion rules only, and the distribution validator rejects `exclude`, `global-exclude`, `recursive-exclude`, and `prune` directives. The separate Windows advisory involves the deprecated `setup_requires` path; no `setup_requires` declaration is present. This is a mitigation of the affected project paths, not a blanket claim that every older setuptools release is safe.
 
 ## Artifact review requirements
 
