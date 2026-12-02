@@ -206,13 +206,13 @@ jobs:
           retention-days: 30
 
   python-platform-compatibility:
-    name: Python core compatibility — ${{ matrix.project.label }} / ${{ matrix.python-version }} / ${{ matrix.os }}
-    runs-on: ${{ matrix.os }}
+    name: Python core compatibility — ${ matrix.project.label }} / ${ matrix.python-version }} / ${ matrix.os }}
+    runs-on: ${ matrix.os }}
     timeout-minutes: 45
     strategy:
       fail-fast: false
       matrix:
-        os: [ubuntu-latest, windows-latest, macos-latest]
+        os: [ubuntu-24.04, windows-2022, macos-14]
         python-version: ["3.9", "3.12"]
         project:
           - label: repository-root
@@ -230,30 +230,64 @@ jobs:
       - name: Set up Python
         uses: actions/setup-python@e797f83bcb11b83ae66e0230d6156d7c80228e7c
         with:
-          python-version: ${{ matrix.python-version }}
+          python-version: ${ matrix.python-version }}
           cache: pip
+          cache-dependency-path: ${ matrix.project.project_path }}/pyproject.toml
 
-      - name: Resolve core dependencies
+      - name: Resolve declared core dependencies
         env:
-          PROJECT_PATH: ${{ matrix.project.project_path }}
+          PROJECT_PATH: ${ matrix.project.project_path }}
         shell: bash
         run: |
           set -euo pipefail
           python -m pip install --upgrade pip setuptools wheel
-          python -m pip install --editable "$PROJECT_PATH"
+          if python -c 'import sys; raise SystemExit(0 if sys.version_info < (3, 11) else 1)'; then
+            python -m pip install --disable-pip-version-check "tomli==2.2.1"
+          fi
+          python - "$PROJECT_PATH/pyproject.toml" <<'PY'
+          import os
+          import subprocess
+          import sys
+          from pathlib import Path
+
+          try:
+              import tomllib
+          except ModuleNotFoundError:
+              import tomli as tomllib
+
+          manifest = Path(os.environ["PROJECT_PATH"]) / "pyproject.toml"
+          metadata = tomllib.loads(manifest.read_text(encoding="utf-8"))
+          dependencies = metadata.get("project", {}).get("dependencies", [])
+          if not dependencies:
+              raise SystemExit(f"No core dependencies declared in {manifest}")
+
+          print(f"Resolving {len(dependencies)} core dependencies from {manifest}")
+          subprocess.check_call(
+              [sys.executable, "-m", "pip", "install", *dependencies]
+          )
+          PY
           python -m pip check
+          python -m pip freeze --all > resolved-requirements.txt
 
       - name: Install audit tools
+        shell: bash
         run: |
-          python -m pip install --disable-pip-version-check "pip-audit==2.10.1" "pip-licenses==5.5.4"
+          set -euo pipefail
+          if python -c 'import sys; raise SystemExit(0 if sys.version_info < (3, 10) else 1)'; then
+            audit_version="2.9.0"
+          else
+            audit_version="2.10.1"
+          fi
+          python -m pip install --disable-pip-version-check \
+            "pip-audit==${audit_version}" "pip-licenses==5.5.4"
 
       - name: Capture platform-specific dependency and license inventory
         shell: bash
         run: |
           set -euo pipefail
-          python -m pip freeze --all > resolved-requirements.txt
           set +e
-          pip-audit --strict --skip-editable --format json --output python-vulnerabilities.json
+          pip-audit --strict --no-deps --requirement resolved-requirements.txt \
+            --format json --output python-vulnerabilities.json
           audit_status=$?
           set -e
           if [ "$audit_status" -gt 1 ]; then
@@ -264,8 +298,9 @@ jobs:
             echo "pip-audit did not produce a vulnerability report"
             exit 2
           fi
-          printf '%s\\n' "$audit_status" > pip-audit-exit-code.txt
-          pip-licenses --format=json --with-license-file --with-notice-file --output-file python-licenses.json
+          printf '%s\n' "$audit_status" > pip-audit-exit-code.txt
+          pip-licenses --format=json --with-license-file --with-notice-file \
+            --output-file python-licenses.json
           python - <<'PY'
           import json
           from pathlib import Path
@@ -283,7 +318,7 @@ jobs:
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
-          name: dependency-audit-platform-${{ matrix.project.label }}-${{ matrix.python-version }}-${{ matrix.os }}
+          name: dependency-audit-platform-${ matrix.project.label }}-${ matrix.python-version }}-${ matrix.os }}
           path: |
             resolved-requirements.txt
             python-vulnerabilities.json
