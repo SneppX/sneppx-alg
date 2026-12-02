@@ -42,7 +42,7 @@ This is a repository evidence review, not a legal opinion. It deliberately disti
 A complete paginated GitHub commit-history scan was performed on 2026-12-02. It returned **2,975 commit records** across 30 non-empty pages; page 31 was empty. The earliest record is the initial repository commit `c3bf738a47b707a2d8facea4f4eea2079589db59` (2026-06-24), and the latest reviewed snapshot is `6e86e381dad3286c3239a872dd698ed15e830fd2`. The raw author labels and counts were:
 
 - `ammar49-cyber`: 2,578
-- `ARIX-Algo`: 338
+- `legacy pre-SNEPPX Git author label`: 338
 - `Ammar`: 18
 - `SNEPPX Algo`: 3
 - `github-actions[bot]`: 32
@@ -69,7 +69,7 @@ The recursive Git tree at the reviewed snapshot contained 1,989 entries and four
 
 - `.github/social-preview.png`, added in commit `41e888ff58ea306d32a35547842e8ceb6fd75603` under the `ammar49-cyber` GitHub author identity.
 - `docs/assets/social-preview.png`, added in commit `a3238cf55af129f7dfe68d73ed8e073455c18fb5` under the `ammar49-cyber` GitHub author identity.
-- `docs/logo.jpeg`, added in commit `94980a06e2ffe1242a659b7fdc8a58f24ab37854` with the historical author label `ARIX-Algo`.
+- `docs/logo.jpeg`, added in commit `94980a06e2ffe1242a659b7fdc8a58f24ab37854` with a legacy pre-SNEPPX Git author label.
 - `docs/assets/sneppx_py.zip`, the pure-Python source archive used by the browser playground.
 
 The Git author fields for the three image assets are provenance signals, not proof of copyright ownership or the absence of third-party artwork. The owner's confirmation above expressly covers original code and documentation, not these visual assets. Their source and rights must be confirmed before including them in any future CC BY 4.0 or dual-license scope.
