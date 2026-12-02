@@ -1,49 +1,44 @@
 {
-  "source": "usnistgov/ACVP-Server gen-val/json-files/ML-KEM-encapsDecaps-FIPS203 (NIST, public domain)",
-  "algorithm": "ML-KEM-encapsDecaps-FIPS203",
+  "source": "Project self-parity cases derived from d inputs in usnistgov/ACVP-Server@c719d09ba78c58c8a2083f0967c23fafb2e088bc ML-KEM keyGen prompt.json; not NIST encapsulation/decapsulation expected-result vectors",
+  "source_commit": "c719d09ba78c58c8a2083f0967c23fafb2e088bc",
+  "algorithm": "ML-KEM self-roundtrip",
   "count": 6,
   "vectors": [
     {
       "tgId": 1,
       "tcId": 1,
       "parameterSet": "ML-KEM-512",
-      "d": "47B893474672BA92E4B12EE44FB32953AF8E8503B5FB471D1614FB8A021A660A",
-      "testPassed": true
+      "d": "65C47C5081A788044013AEBD3F969BB255F31333E028C5EA76AEB049BA086A67"
     },
     {
       "tgId": 1,
       "tcId": 2,
       "parameterSet": "ML-KEM-512",
-      "d": "A1B2C3D4E5F60718293A4B5C6D7E8F90123456789ABCDEF0123456789ABCDEF0",
-      "testPassed": true
+      "d": "BE84925F8E96F6E4899257144FF7336F9C1E6C12366BC64C17683F13459A6D7B"
     },
     {
       "tgId": 2,
-      "tcId": 3,
+      "tcId": 26,
       "parameterSet": "ML-KEM-768",
-      "d": "E582B7D75E6C80B05AE392A1FC9F7153B12390FD99930368CC67A768BAEBC8A0",
-      "testPassed": true
+      "d": "662F991D44C84D2580DD89393968EC2DDD33B905195C3596EC5293CD714F78CB"
     },
     {
       "tgId": 2,
-      "tcId": 4,
+      "tcId": 27,
       "parameterSet": "ML-KEM-768",
-      "d": "112233445566778899AABBCCDDEEFF00112233445566778899AABBCCDDEEFF00",
-      "testPassed": true
+      "d": "114F6E375C8201CC037E3CE2D216CF42F6A7735C4658375FE5AC3C697D487073"
     },
     {
       "tgId": 3,
-      "tcId": 5,
+      "tcId": 51,
       "parameterSet": "ML-KEM-1024",
-      "d": "F3A706FAF090C03DB506863AB0B20BD8A1627956318E88C67EB875E8E7266009",
-      "testPassed": true
+      "d": "7C8871D318C2C067887104C7E51C86D10F91CE1EBBFDC1C05584468E878D1114"
     },
     {
       "tgId": 3,
-      "tcId": 6,
+      "tcId": 52,
       "parameterSet": "ML-KEM-1024",
-      "d": "DEADBEEFCAFEBABE1234567890ABCDEF1234567890ABCDEF1234567890ABCDEF",
-      "testPassed": true
+      "d": "CD659C44257FFB2ED8A6E6B6870913318190CDCE705CB1ED4DE7CA4464A566BD"
     }
   ]
 }
