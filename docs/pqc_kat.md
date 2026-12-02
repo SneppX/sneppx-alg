@@ -57,7 +57,7 @@ decisions against NIST's `testPassed` flags.
   on all 40 vendored byte-aligned vectors).
 - **ML-KEM (Kyber)**: official keyGen byte-comparison is skipped because the
   test RNG accepts one seed but FIPS 203 requires independent `d` and `z`.
-  The separate ML-KEM roundtrip suite is project self-parity, not an ACVP
+  The `mlkem_roundtrip_seeds.json` suite is project self-parity, not an ACVP
   encapsulation/decapsulation KAT. The implementation is not FIPS validated.
 - **ML-DSA**: four supported NIST-invalid, empty-context signatures are all
   rejected. The subset excludes contexts and pre-hash cases the API cannot
