@@ -16,7 +16,7 @@ The optional dependency groups enable serving, CLI, Hugging Face, and PyTorch in
 
 ### CPU-only PyTorch
 
-The `torch` extra is optional and may resolve NVIDIA CUDA packages on platforms where the selected PyTorch wheel includes them. If you do not need CUDA, install the Model Hub base package without `[torch]`, then use the official [PyTorch installation selector](https://pytorch.org/get-started/locally/) and select the CPU compute platform for your operating system.
+The `torch` extra is optional and may resolve NVIDIA CUDA packages on platforms where the selected PyTorch wheel includes them. If you do not need CUDA, install the Model Hub base package without `[torch]`, then use the official [PyTorch installation selector](https://pytorch.org/get-started/locally/) and select the CPU compute platform for your operating system. The audited GPU dependency set includes NVIDIA SDK/EULA components; some terms require acceptance by an adult of legal age and restrict redistribution. Review the exact package license files and applicable agreements before installing or distributing the GPU environment.
 
 Verify the installed build before using it:
 
