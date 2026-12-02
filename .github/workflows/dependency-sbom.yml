@@ -53,7 +53,7 @@ jobs:
 
       - name: Install isolated audit tools
         run: |
-          python -m pip install --disable-pip-version-check "pip-audit==2.10.1" "pip-licenses==5.5.4"
+          python -m pip install --disable-pip-version-check "pip-audit==2.10.1" "pip-licenses==5.5.4" "cyclonedx-bom==8.0.1"
 
       - name: Generate Python CycloneDX SBOM and license inventory
         run: |
@@ -63,8 +63,10 @@ jobs:
           PY="$RUNNER_TEMP/product-env/bin/python"
           "$PY" -m pip freeze --exclude-editable > "$OUT/resolved-requirements.txt"
 
+          cyclonedx-py environment "$PY" --spec-version 1.7 --output-format JSON --output-file "$OUT/python.cdx.json" --gather-license-texts
+
           set +e
-          pip-audit --strict --no-deps --requirement "$OUT/resolved-requirements.txt" --format cyclonedx-json --output "$OUT/python.cdx.json"
+          pip-audit --strict --no-deps --requirement "$OUT/resolved-requirements.txt" --format json --output "$OUT/python-vulnerabilities.json"
           audit_status=$?
           set -e
           if [ "$audit_status" -gt 1 ]; then
@@ -75,18 +77,38 @@ jobs:
           pip-licenses --python "$PY" --from all --format json --with-license-file --with-notice-file --output-file "$OUT/python-licenses.json"
 
           test -s "$OUT/python.cdx.json"
+          test -s "$OUT/python-vulnerabilities.json"
           test -s "$OUT/python-licenses.json"
-          "$PY" - "$OUT/python.cdx.json" "$OUT/python-licenses.json" <<'PY'
+          "$PY" - "$OUT/python.cdx.json" "$OUT/python-vulnerabilities.json" "$OUT/python-licenses.json" "$OUT/resolved-requirements.txt" <<'PY'
           import json
           import sys
           from pathlib import Path
 
+          import re
+
           bom = json.loads(Path(sys.argv[1]).read_text(encoding="utf-8"))
-          if not bom.get("components"):
+          components = bom.get("components", [])
+          if not components:
               raise SystemExit("CycloneDX SBOM contains no dependency components")
-          report = json.loads(Path(sys.argv[2]).read_text(encoding="utf-8"))
+          normalize = lambda name: re.sub(r"[-_.]+", "-", name).lower()
+          resolved_names = {
+              normalize(line.split("==", 1)[0])
+              for line in Path(sys.argv[4]).read_text(encoding="utf-8").splitlines()
+              if "==" in line
+          }
+          bom_names = {normalize(item["name"]) for item in components if item.get("name")}
+          missing = sorted(resolved_names - bom_names)
+          if missing:
+              raise SystemExit(f"CycloneDX SBOM omitted resolved packages: {', '.join(missing)}")
+          vulnerabilities = json.loads(Path(sys.argv[2]).read_text(encoding="utf-8"))
+          if not isinstance(vulnerabilities, dict):
+              raise SystemExit("pip-audit vulnerability report is malformed")
+          report = json.loads(Path(sys.argv[3]).read_text(encoding="utf-8"))
           if not isinstance(report, list) or not report:
               raise SystemExit("License inventory is empty or malformed")
+          print(f"CycloneDX components: {len(components)}")
+          print(f"Resolved third-party packages: {len(resolved_names)}")
+          print(f"Vulnerability records: {sum(len(item.get('vulns', [])) for item in vulnerabilities.get('dependencies', []))}")
           def effective_license(item):
               for field in ("License-Expression", "License-Metadata", "License-Classifier"):
                   value = str(item.get(field) or "").strip()
