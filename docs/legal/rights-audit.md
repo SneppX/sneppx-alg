@@ -14,9 +14,9 @@ This is a repository evidence review, not a legal opinion. It deliberately disti
 ## Executive findings
 
 1. The declared project license remains MIT across the inspected package metadata.
-2. Current license notices use the SNEPPX identity and retain MIT terms, but their copyright year ranges differ.
+2. All six root and nested `LICENSE`/`COPYING` files contain identical MIT text and the same `Copyright (c) 2024-2026 Ammar [SNEPPX]` notice.
 3. `CONTRIBUTING.md` grants contributions under MIT. No CLA or copyright assignment was found in the inspected contribution process.
-4. A direct/transitive Python and Rust SBOM snapshot now exists, alongside a Python license/notice inventory. Manual compatibility review is still open for optional LGPL and NVIDIA components, the Conda recipe, and contributor provenance.
+4. A direct/transitive Python and Rust SBOM snapshot now exists, alongside a Python license/notice inventory. Manual compatibility and redistribution review remains open for optional LGPL dependencies and NVIDIA binary components; the Conda template is not reproducible, and image/logo asset provenance still needs rights-holder confirmation.
 5. **No license change was made.** MIT remains the only declared project license.
 
 ## License-file history
@@ -89,7 +89,7 @@ The CMake configuration fetches **pybind11 v2.12.0 (BSD-3-Clause)** for Python b
 
 The current recursive Git tree contains 1,987 entries at the 2026-12-01 snapshot. It includes the root and nested Python `pyproject.toml` files, the Python `setup.py` shim, the root and two nested Cargo manifests, the Conda `meta.yaml` recipe, and CMake build definitions. No committed dependency lockfiles or obvious `vendor`, `third_party`, or `external` directories were found. The CI audit now captures resolved Python requirements, Python CycloneDX SBOMs, Python license/notice inventories, per-crate Rust CycloneDX SBOMs, Cargo metadata, and the generated `Cargo.lock` as run artifacts. These artifacts are not committed lockfiles. The source inventory utility remains a path/header inventory, not an SBOM generator. The Python wheel and sdist validation checks both notices in all three Python distribution roots. GitHub code search did not find project SPDX headers beyond the inventory utility and its tests; that search is not exhaustive.
 
-**Result:** package declarations are internally aligned on MIT, and direct/transitive Python and Rust SBOMs now exist for the recorded Linux/Python 3.11 snapshot. Legal compatibility is not cleared: the optional Model Hub torch extra pulls proprietary NVIDIA components, one CUDA toolkit license remains unknown, optional docs/dev dependencies carry LGPL notices, the Conda recipe is unresolved, and contributor ownership/provenance remains open.
+**Result:** package declarations and all six project MIT notices are internally aligned, and direct/transitive Python and Rust SBOMs exist for the recorded Linux/Python 3.11 snapshot. Legal compatibility is not cleared: optional LGPL dependencies require notice/redistribution review; the Model Hub GPU extra contains NVIDIA SDK components whose exact wheel-level terms and redistribution permissions have not been mapped; the Conda recipe remains a non-reproducible template; and the source/rights for three image assets remain unconfirmed.
 
 ## Contribution terms
 
@@ -123,7 +123,7 @@ This is a design specification, not an operative agreement. It must receive qual
 
 ## Dependency inventory implementation
 
-The CI workflow at .github/workflows/dependency-sbom.yml generates Python and Rust SBOMs and license/notice artifacts. The 2026-12-02 snapshot found 80 resolved distributions each for the repository root and standalone bindings (zero unknown license fields and zero reported vulnerabilities), and 72 resolved distributions for Model Hub with `full,torch` extras (one unknown license record for `cuda-toolkit 13.2.2`, zero reported vulnerabilities). The Model Hub torch extra also resolved 15 NVIDIA components with proprietary license terms. The Rust distributed crate resolved 32 dependencies with license expressions present for all 32. pybind11 2.12.0 and GoogleTest 1.14.0 were verified as BSD-3-Clause build/test inputs. The detailed counts, scope, and limitations are recorded in dependency-audit.md. These reports do not settle legal ownership, approve NVIDIA terms, resolve the Conda template, or authorize relicensing.
+The CI workflow at .github/workflows/dependency-sbom.yml generates Python and Rust SBOMs and license/notice artifacts. The 2026-12-02 Linux/Python 3.11 snapshot found 80 resolved distributions each for the repository root and standalone bindings (zero unknown license fields and zero reported vulnerabilities), and 72 resolved distributions for Model Hub with `full,torch` extras (one unknown license-metadata record for `cuda-toolkit 13.2.2`, zero reported vulnerabilities). The Model Hub GPU extra resolved 15 NVIDIA-branded components. Their license treatment must be determined per exact wheel/artifact: NVIDIA SDK EULAs and open-source source-repository licenses are not interchangeable, and a source license does not automatically establish redistribution rights for a separately packaged binary wheel. The Rust distributed crate resolved 32 dependencies with license expressions present for all 32. pybind11 2.12.0 and GoogleTest 1.14.0 were verified as BSD-3-Clause build/test inputs. The detailed counts, scope, and limitations are recorded in dependency-audit.md. These reports do not settle legal ownership, approve NVIDIA terms, resolve the Conda template, or authorize relicensing.
 
 ## Remaining clearance checklist
 
@@ -131,10 +131,10 @@ The CI workflow at .github/workflows/dependency-sbom.yml generates Python and Ru
 - [x] Record Ammar [SNEPPX]'s 2026-12-02 confirmation of ownership of all original SneppX-ALG code and documentation, including material created before the SNEPPX identity was adopted.
 - [x] Review all 2,975 GitHub commit records and inspect the three Claude co-authored commit diffs; source-level provenance of imported/generated assets remains a separate open item.
 - [x] Generate Python and Rust direct/transitive SBOMs and Python license/notice inventories for the recorded Linux/Python 3.11 snapshot.
-- [ ] Review the optional LGPL dependencies, NVIDIA proprietary components, and the unresolved `cuda-toolkit` license record before distributing affected environments.
-- [ ] Resolve the unpinned Conda recipe and audit Windows/macOS and Python 3.9-specific dependency resolutions.
+- [ ] Complete the exact-artifact license/notice review for optional LGPL dependencies and all 15 NVIDIA-branded GPU wheels; retain the CUDA Toolkit EULA and each SDK's applicable distribution restrictions. Do not redistribute the combined GPU environment until this mapping is complete.
+- [ ] Replace or formally retire the non-reproducible Conda template (version/hash/build variants are unresolved and CUDA is forced on); complete Windows/macOS and Python 3.9/3.12 core dependency-resolution checks.
 - [x] Add both MIT notices to the browser playground source archive and validate its integrity, member paths, and notice parity in CI.
-- [ ] Confirm the source and rights for the two social-preview images and the project logo; Git author metadata is not sufficient proof. Review any other generated/copied assets, examples, snippets, or model files before relicensing.
+- [ ] Confirm the source and rights for `.github/social-preview.png`, `docs/assets/social-preview.png`, and `docs/logo.jpeg`; Git author metadata is not sufficient proof. Review any other generated/copied assets, examples, snippets, or model files before relicensing.
 - [x] Verify that source distributions and wheels include both license notices in all three Python distribution roots.
 - [ ] Only after the above, decide whether to enable MIT OR Apache-2.0 for code and CC BY 4.0 for documentation, and obtain any required explicit permissions.
 
