@@ -29,7 +29,7 @@ This is a repository evidence review, not a legal opinion. It deliberately disti
 | Current `AUTHORS` | Names Ammar [SNEPPX] as lead maintainer and refers readers to `CONTRIBUTORS.md`. |
 | Current `CONTRIBUTORS.md` | Lists the SNEPPX account as the core maintainer; it is not a complete copyright assignment or contributor license record. |
 
-**Copyright notice consistency:** the root `LICENSE` notice is the canonical existing notice: `Copyright (c) 2024-2026 Ammar [SNEPPX]`. The root `COPYING` and the two nested `COPYING` files have now been aligned to that exact notice. All six root/nested `LICENSE` and `COPYING` files therefore carry identical MIT text and copyright years. The existing 2024 start year was preserved rather than independently inferred from repository history.
+**Copyright notice consistency:** the root `LICENSE` notice is the canonical existing notice: `Copyright (c) 2024-2026 Ammar [SNEPPX]`. The root `COPYING` and the two nested `COPYING` files have now been aligned to that exact notice. All six root/nested `LICENSE` and `COPYING` files therefore carry identical MIT text and copyright years. The existing 2024 start year was preserved rather than independently inferred from repository history. The six files also resolve to the same Git blob SHA, `2cb1740039c0d468957a5da5295c1ff373fdb648`, confirming byte-for-byte identity.
 
 **Project identity decision recorded (2026-12-01):** SNEPPX is the sole project and copyright identity used in current repository files and notices. This naming decision does not establish rights to third-party material, co-authored contributions, employer-owned work, or generated/copied assets.
 
