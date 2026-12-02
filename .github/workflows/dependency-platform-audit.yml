@@ -184,7 +184,7 @@ jobs:
           if ($IsWindows) { $PY = Join-Path $venv "Scripts/python.exe" } else { $PY = Join-Path $venv "bin/python" }
 
           $sbom = Join-Path $out "python.cdx.json"
-          cyclonedx-py environment $PY --spec-version 1.7 --output-format JSON --output-file $sbom --gather-license-texts
+          cyclonedx-py environment $PY --spec-version 1.6 --output-format JSON --output-file $sbom --gather-license-texts
           if ($LASTEXITCODE -ne 0) { throw "CycloneDX generation failed" }
 
           $vulnerabilities = Join-Path $out "python-vulnerabilities.json"
