@@ -159,18 +159,11 @@ jobs:
         run: |
           set -euo pipefail
           cargo install cargo-cyclonedx --version 0.5.10 --locked
-          (
-            cd lib/rust
-            cargo cyclonedx --format json --spec-version 1.6 --all-features --override-filename neural-core-algo
-          )
-          (
-            cd net/distributed
-            cargo cyclonedx --format json --spec-version 1.6 --all-features --override-filename neural-core-distributed
-          )
+          cargo cyclonedx --format json --spec-version 1.6 --all-features
           OUT="$RUNNER_TEMP/dependency-audit-rust"
           mkdir -p "$OUT"
-          find . -maxdepth 6 -type f \( -name 'neural-core-algo*' -o -name 'neural-core-distributed*' \) -not -path './target/*' -print
-          find . -maxdepth 6 -type f \( -name 'neural-core-algo*' -o -name 'neural-core-distributed*' \) -not -path './target/*' -exec cp --parents {} "$OUT" \;
+          find . -maxdepth 6 -type f -name 'neural-core-*.cdx.json' -not -path './target/*' -print
+          find . -maxdepth 6 -type f -name 'neural-core-*.cdx.json' -not -path './target/*' -exec cp --parents {} "$OUT" \;
           cp "$RUNNER_TEMP/cargo-metadata.json" "$OUT/"
           cp Cargo.lock "$OUT/"
           printf '%s\n' "$GITHUB_SHA" > "$OUT/source-commit.txt"
@@ -181,16 +174,13 @@ jobs:
 
           root = Path(sys.argv[1])
           expected = {
-              "neural-core-algo": "neural-core-algo",
-              "neural-core-distributed": "neural-core-distributed",
+              "neural-core-algo.cdx.json": "neural-core-algo",
+              "neural-core-distributed.cdx.json": "neural-core-distributed",
           }
-          for filename_prefix, package_name in expected.items():
-              matches = [
-                  path for path in root.rglob("*")
-                  if path.is_file() and path.name.startswith(filename_prefix)
-              ]
+          for filename, package_name in expected.items():
+              matches = list(root.rglob(filename))
               if len(matches) != 1:
-                  raise SystemExit(f"Expected exactly one {filename_prefix} SBOM, found {len(matches)}")
+                  raise SystemExit(f"Expected exactly one {filename}, found {len(matches)}")
               path = matches[0]
               bom = json.loads(path.read_text(encoding="utf-8"))
               component = bom.get("metadata", {}).get("component", {})
