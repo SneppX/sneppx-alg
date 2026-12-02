@@ -61,10 +61,10 @@ jobs:
           OUT="$RUNNER_TEMP/dependency-audit"
           mkdir -p "$OUT"
           PY="$RUNNER_TEMP/product-env/bin/python"
-          SITE_PACKAGES="$("$PY" -c 'import site; print(site.getsitepackages()[0])')"
+          "$PY" -m pip freeze --exclude-editable > "$OUT/resolved-requirements.txt"
 
           set +e
-          pip-audit --strict --skip-editable --path "$SITE_PACKAGES" --format cyclonedx-json --output "$OUT/python.cdx.json"
+          pip-audit --strict --no-deps --requirement "$OUT/resolved-requirements.txt" --format cyclonedx-json --output "$OUT/python.cdx.json"
           audit_status=$?
           set -e
           if [ "$audit_status" -gt 1 ]; then
