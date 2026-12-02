@@ -69,7 +69,9 @@ def validate_sdist(path: Path) -> list[str]:
         names = [member.name for member in members if member.isfile()]
 
     for member in members:
-        forbidden = sorted(set(PurePosixPath(member.name).parts) & FORBIDDEN_SDIST_PARTS)
+        forbidden = sorted(
+            set(PurePosixPath(member.name).parts) & FORBIDDEN_SDIST_PARTS
+        )
         if forbidden:
             errors.append(
                 f"{path.name}: contains generated or VCS path {member.name!r} "
