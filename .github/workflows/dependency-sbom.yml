@@ -48,7 +48,7 @@ jobs:
           set -euo pipefail
           python -m venv "$RUNNER_TEMP/product-env"
           PY="$RUNNER_TEMP/product-env/bin/python"
-          "$PY" -m pip install --upgrade pip
+          "$PY" -m pip install --upgrade pip setuptools wheel
           "$PY" -m pip install --editable "${PROJECT_PATH}[${EXTRAS}]"
 
       - name: Install isolated audit tools
