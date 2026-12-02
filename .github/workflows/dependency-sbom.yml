@@ -206,8 +206,8 @@ jobs:
           retention-days: 30
 
   python-platform-compatibility:
-    name: Python core compatibility — ${ matrix.project.label }} / ${ matrix.python-version }} / ${ matrix.os }}
-    runs-on: ${ matrix.os }}
+    name: Python core compatibility — ${{ matrix.project.label }} / ${{ matrix.python-version }} / ${{ matrix.os }}
+    runs-on: ${{ matrix.os }}
     timeout-minutes: 45
     strategy:
       fail-fast: false
@@ -230,13 +230,13 @@ jobs:
       - name: Set up Python
         uses: actions/setup-python@e797f83bcb11b83ae66e0230d6156d7c80228e7c
         with:
-          python-version: ${ matrix.python-version }}
+          python-version: ${{ matrix.python-version }}
           cache: pip
-          cache-dependency-path: ${ matrix.project.project_path }}/pyproject.toml
+          cache-dependency-path: ${{ matrix.project.project_path }}/pyproject.toml
 
       - name: Resolve declared core dependencies
         env:
-          PROJECT_PATH: ${ matrix.project.project_path }}
+          PROJECT_PATH: ${{ matrix.project.project_path }}
         shell: bash
         run: |
           set -euo pipefail
@@ -318,7 +318,7 @@ jobs:
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
-          name: dependency-audit-platform-${ matrix.project.label }}-${ matrix.python-version }}-${ matrix.os }}
+          name: dependency-audit-platform-${{ matrix.project.label }}-${{ matrix.python-version }}-${{ matrix.os }}
           path: |
             resolved-requirements.txt
             python-vulnerabilities.json
