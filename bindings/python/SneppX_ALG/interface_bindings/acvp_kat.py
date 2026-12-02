@@ -304,34 +304,15 @@ def ml_kem_variant_for_parameter_set(parameter_set: str) -> Optional[int]:
 
 
 def run_mlkem_keygen(crypto: Any, vector: Dict[str, Any]) -> Optional[bool]:
-    """Run one ML-KEM keygen vector through the C kyber keygen.
+    """Mark FIPS 203 keyGen unsupported until both deterministic seeds are injectable.
 
-    Seeds the C test RNG with the vector's ``d`` value, calls
-    ``kyber_keygen(variant)``, and compares the resulting ``ek``/``dk``
-    against the NIST expected values.  Returns True on byte match, False on
-    mismatch, None if the parameter set is unsupported.
+    ACVP keyGen supplies independent ``d`` and ``z`` inputs. The current
+    test-only RNG hook accepts one 32-byte seed and expands it through a
+    SHA-512 hash chain, so it cannot reproduce the standard's two-input
+    deterministic key-generation procedure. Returning None is an explicit
+    skip; comparing output generated from only ``d`` would be a false KAT.
     """
-    _require_test_rng(crypto)
-    variant = ml_kem_variant_for_parameter_set(vector.get("parameterSet", ""))
-    if variant is None:
-        return None
-    pk_size, sk_size = _FIPS203_SIZES[variant]
-
-    # Seed the deterministic test RNG with the ACVP ``d`` seed.
-    crypto.random_set_seed(h2b(vector["d"]))
-    try:
-        pk, sk = crypto.kyber_keygen(variant)
-    finally:
-        crypto.random_clear_seed()
-
-    if len(pk) != pk_size or len(sk) != sk_size:
-        return False
-    expected_ek = h2b(vector["ek"]).upper()
-    expected_dk = h2b(vector["dk"]).upper()
-    if pk.hex().upper() != expected_ek or sk.hex().upper() != expected_dk:
-        return False
-    return True
-
+    return None
 
 def run_mlkem_encaps_decaps_roundtrip(crypto: Any, vector: Dict[str, Any]) -> bool:
     """Run an ML-KEM encaps/decaps roundtrip self-parity check.
@@ -415,7 +396,7 @@ def run_all_pqc_kats(crypto: Any) -> Dict[str, Any]:
     runners = {
         "sha3_256": (sha3_256_vectors(), run_sha3_256_kat),
         "mlkem_keygen": (mlkem_keygen_vectors(), run_mlkem_keygen),
-        "mlkem_encaps_decaps": (
+        "mlkem_roundtrip": (
             load_kat("mlkem_encaps_decaps_kat.json")["vectors"],
             run_mlkem_encaps_decaps_roundtrip,
         ),
