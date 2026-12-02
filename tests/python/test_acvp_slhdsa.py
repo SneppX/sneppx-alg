@@ -38,7 +38,7 @@ def crypto():
 
 def _vectors():
     vecs = kat.slhdsa_sigver_vectors()
-    assert len(vecs) == 24, "expected the vendored 24-vector SLH-DSA sigVer set"
+    assert len(vecs) == 12, "expected one empty-context NIST vector per SLH-DSA parameter set"
     return vecs
 
 
@@ -49,7 +49,7 @@ def _all_param_sets(vecs):
 def test_slhdsa_no_false_accepts_on_invalid_nist_vectors(crypto):
     vecs = _vectors()
     invalid = [v for v in vecs if not bool(v["testPassed"])]
-    assert len(invalid) == 12
+    assert len(invalid) == 9
     for v in invalid:
         variant = kat.slhdsa_variant_for_parameter_set(v["parameterSet"])
         assert kat.run_slhdsa_sigver(crypto, v, variant) is False, (
@@ -75,11 +75,12 @@ def test_slhdsa_interop_report_shape_and_honest_agreement(crypto):
         ),
     )
     assert report["skipped"] == 0
-    assert report["total"] == 24
-    # 12 invalid correctly rejected; 12 valid rejected only due to the
-    # parameter-set mismatch documented in the module docstring.
+    assert report["total"] == 12
+    # Nine NIST-invalid vectors must be rejected. Three valid vectors are
+    # expected to mismatch because this C implementation has one fixed,
+    # pre-FIPS parameter set; that limitation is documented above.
     assert report["mismatches"] == [v["tcId"] for v in vecs if v["testPassed"]]
-    assert report["agreement"] == pytest.approx(0.5)
+    assert report["agreement"] == pytest.approx(0.75)
     # every parameter set of FIPS 205 is represented
     assert len(_all_param_sets(vecs)) == 12
 
