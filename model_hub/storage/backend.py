@@ -9,6 +9,7 @@ from __future__ import annotations
 
 import os
 import shutil
+import sys
 from abc import ABC, abstractmethod
 from dataclasses import dataclass, field
 from typing import Any, Dict, List, Optional
@@ -114,6 +115,7 @@ class LocalStorageBackend(StorageBackend):
     """Local filesystem storage backend."""
 
     def __init__(self, config: StorageConfig):
+        _require_s3_python_support()
         self._config = config
         self._lfs_threshold = config.lfs_threshold
         self._base = config.base_path
@@ -247,6 +249,14 @@ class LocalStorageBackend(StorageBackend):
         return f"file://{path}"
 
 
+def _require_s3_python_support(python_version=None):
+    version = sys.version_info if python_version is None else python_version
+    if version < (3, 10):
+        raise RuntimeError(
+            "S3/MinIO storage requires Python >=3.10 to use a supported urllib3 2.x release. "
+            "Use local storage or upgrade Python."
+        )
+
 class S3StorageBackend(StorageBackend):
     """S3 / MinIO compatible storage backend."""
 
@@ -256,8 +266,14 @@ class S3StorageBackend(StorageBackend):
         self._bucket = config.bucket_name or "sneppx-models"
         self._endpoint = config.endpoint_url or "https://s3.amazonaws.com"
 
-        import boto3
-        from botocore.client import Config as BotoConfig
+        try:
+            import boto3
+            from botocore.client import Config as BotoConfig
+        except ImportError as exc:
+            raise RuntimeError(
+                "S3/MinIO storage requires the optional `s3` extra. "
+                "Install `sneppx-hub[s3]` on Python >=3.10."
+            ) from exc
 
         self._session = boto3.Session(
             aws_access_key_id=config.aws_access_key_id,

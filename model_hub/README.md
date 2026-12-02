@@ -14,6 +14,14 @@ python -m pip install .
 
 The optional dependency groups enable serving, CLI, Hugging Face, and PyTorch integrations. Install only the extras required by your deployment.
 
+S3/MinIO storage is provided by the separate `s3` extra and requires Python 3.10 or newer:
+
+```bash
+python -m pip install ".[s3]"
+```
+
+Python 3.9 remains supported for the base package and local storage. The S3 backend rejects Python 3.9 because the AWS SDK's supported dependency range there resolves to vulnerable urllib3 1.x releases.
+
 ### CPU-only PyTorch
 
 The `torch` extra is optional and may resolve NVIDIA CUDA packages on platforms where the selected PyTorch wheel includes them. If you do not need CUDA, install the Model Hub base package without `[torch]`, then use the official [PyTorch installation selector](https://pytorch.org/get-started/locally/) and select the CPU compute platform for your operating system. The audited GPU dependency set includes NVIDIA SDK/EULA components; some terms require acceptance by an adult of legal age and restrict redistribution. Review the exact package license files and applicable agreements before installing or distributing the GPU environment.

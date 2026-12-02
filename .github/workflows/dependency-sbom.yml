@@ -27,7 +27,7 @@ jobs:
             extras: dev,hf,serve,docs
           - label: model-hub
             project_path: ./model_hub
-            extras: full,torch
+            extras: full,torch,s3
     steps:
       - name: Check out source
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
@@ -127,6 +127,10 @@ jobs:
           for name in unknown:
               print(f"REVIEW REQUIRED: {name}")
           PY
+          if [ "$audit_status" -ne 0 ]; then
+            echo "pip-audit reported known vulnerabilities or failed; see the uploaded report"
+            exit "$audit_status"
+          fi
 
       - name: Upload Python SBOM and license inventory
         if: always()
@@ -212,7 +216,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [ubuntu-24.04, windows-2022, macos-14]
+        os: [ubuntu-24.04, windows-2022, macos-15]
         python-version: ["3.9", "3.12"]
         project:
           - label: repository-root
@@ -279,7 +283,11 @@ jobs:
             audit_version="2.10.1"
           fi
           python -m pip install --disable-pip-version-check \
-            "pip-audit==${audit_version}" "pip-licenses==5.5.4"
+            "pip-audit==${audit_version}" "pip-licenses==5.5.4" "pytest==8.4.2"
+
+      - name: Run Model Hub storage dependency tests
+        if: matrix.project.label == 'model-hub'
+        run: python -m pytest model_hub/tests/test_storage_optional_dependencies.py -q
 
       - name: Capture platform-specific dependency and license inventory
         shell: bash
@@ -313,6 +321,10 @@ jobs:
                   raise SystemExit("Vulnerability inventory is malformed")
           print("Platform-specific dependency, vulnerability, and license inventories validated.")
           PY
+          if [ "$audit_status" -ne 0 ]; then
+            echo "pip-audit reported known vulnerabilities or failed; see the uploaded report"
+            exit "$audit_status"
+          fi
 
       - name: Upload platform-specific audit
         if: always()
