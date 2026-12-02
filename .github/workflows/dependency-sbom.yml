@@ -199,3 +199,104 @@ jobs:
           path: ${{ runner.temp }}/dependency-audit-rust/
           if-no-files-found: error
           retention-days: 30
+
+  python-platform-resolution:
+    name: Python resolver — ${{ matrix.target.label }} — ${{ matrix.os }} — py${{ matrix.python }}
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest, macos-latest]
+        python: ["3.9", "3.11"]
+        target:
+          - label: repository-root
+            project_path: .
+            extras: dev,hf,serve,docs
+          - label: python-bindings
+            project_path: ./bindings/python
+            extras: dev,hf,serve,docs
+          - label: model-hub
+            project_path: ./model_hub
+            extras: full,torch
+    steps:
+      - name: Check out source
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+
+      - name: Set up Python
+        uses: actions/setup-python@e797f83bcb11b83ae66e0230d6156d7c80228e7c
+        with:
+          python-version: ${{ matrix.python }}
+
+      - name: Resolve declared dependency sets without installing packages
+        shell: bash
+        env:
+          PROJECT_PATH: ${{ matrix.target.project_path }}
+          EXTRAS: ${{ matrix.target.extras }}
+          REPORT_PATH: ${{ runner.temp }}/pip-resolution-report.json
+        run: |
+          set -euo pipefail
+          python -m pip install --disable-pip-version-check --upgrade "pip==25.3"
+          python - <<'PY'
+          import json
+          import os
+          import subprocess
+          import sys
+          from pathlib import Path
+
+          project = os.environ["PROJECT_PATH"]
+          extras = os.environ["EXTRAS"]
+          report_path = Path(os.environ["REPORT_PATH"])
+          requirement = f"{project}[{extras}]"
+          subprocess.run(
+              [
+                  sys.executable,
+                  "-m",
+                  "pip",
+                  "install",
+                  "--dry-run",
+                  "--ignore-installed",
+                  "--report",
+                  str(report_path),
+                  requirement,
+              ],
+              check=True,
+          )
+          report = json.loads(report_path.read_text(encoding="utf-8"))
+          installs = report.get("install", [])
+          if not installs:
+              raise SystemExit("pip resolver returned an empty install plan")
+          rows = sorted(
+              (
+                  item.get("metadata", {}).get("name", "<unknown>"),
+                  item.get("metadata", {}).get("version", "<unknown>"),
+              )
+              for item in installs
+          )
+          output = report_path.with_name("resolved-packages.txt")
+          output.write_text(
+              "".join(f"{name}=={version}\\n" for name, version in rows),
+              encoding="utf-8",
+          )
+          summary = Path(os.environ["GITHUB_STEP_SUMMARY"])
+          with summary.open("a", encoding="utf-8") as stream:
+              stream.write(
+                  f"### {requirement}\\n\\n"
+                  f"Resolved {len(rows)} distributions on "
+                  f"{sys.platform}, Python {sys.version.split()[0]}.\\n"
+              )
+          print(f"Resolved {len(rows)} distributions")
+          PY
+
+      - name: Upload platform resolution report
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: dependency-resolution-${{ matrix.os }}-py${{ matrix.python }}-${{ matrix.target.label }}
+          path: |
+            ${{ runner.temp }}/pip-resolution-report.json
+            ${{ runner.temp }}/resolved-packages.txt
+          if-no-files-found: ignore
+          retention-days: 30
