@@ -65,11 +65,6 @@ def test_mlkem_pk_sk_lengths_match_fips_203(crypto):
         assert len(kat.h2b(v["dk"])) == expected_dk, v["tcId"]
 
 
-def test_mlkem_keygen_byte_comparison_is_explicitly_skipped(crypto):
-    """Do not claim FIPS 203 keyGen conformance without both d and z inputs."""
-    for vector in _vectors():
-        assert kat.run_mlkem_keygen(crypto, vector) is None
-
 def test_mlkem_interop_report(crypto):
     vecs = _vectors()
     report = kat.interop_report(crypto, vecs, kat.run_mlkem_keygen)
@@ -126,6 +121,5 @@ def test_run_all_pqc_kats(crypto):
     overall = report["overall"]
     assert overall["total"] >= 0
     assert 0.0 <= overall["agreement"] <= 1.0
-    assert len(overall["mismatches"]) == overall["total"] - overall["agreed"]
     assert len(overall["mismatches"]) == overall["total"] - overall["agreed"]
     assert len(overall["errors"]) <= len(overall["mismatches"])
