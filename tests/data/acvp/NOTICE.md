@@ -6,7 +6,7 @@ This directory contains selected and structurally adapted test-vector data from 
 
 - ACVP server repository: https://github.com/usnistgov/ACVP-Server
 - Source revision used for the current fixtures: `c719d09ba78c58c8a2083f0967c23fafb2e088bc`
-- ACVP protocol and data licensing terms: https://github.com/usnistgov/ACVP#licensing-terms
+- ACVP protocol and data licensing terms: https://github.com/usnistgov/ACVP#licensing-terms (reviewed at `usnistgov/ACVP@019589be4b7e0e053374f8fcfeeef310f6b7ae1e`)
 - ACVP server license notice: https://github.com/usnistgov/ACVP-Server#license
 
 The JSON fixtures record their exact upstream path and source revision in each file's `source` and `source_commit` fields.
