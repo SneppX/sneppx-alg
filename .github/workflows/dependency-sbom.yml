@@ -10,10 +10,6 @@ on:
 permissions:
   contents: read
 
-concurrency:
-  group: dependency-audit-${{ github.ref }}
-  cancel-in-progress: true
-
 jobs:
   python-dependencies:
     name: Python dependency inventory — ${{ matrix.label }}
