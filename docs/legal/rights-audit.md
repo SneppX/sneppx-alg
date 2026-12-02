@@ -7,7 +7,7 @@ description: "Evidence-based review of SneppX-ALG license files, contribution te
 **Review date:** 2026-12-02
 **Repository:** [SneppX/sneppx-alg](https://github.com/SneppX/sneppx-alg)
 **Reviewed main commit:** `2c6d5a59b98a4cce99968aaaf466de2a68dc1996`
-**Status:** Baseline audit recorded; additional-license clearance is not complete.
+**Status:** Original-work ownership confirmation recorded; third-party dependency and provenance clearance is not complete.
 
 This is a repository evidence review, not a legal opinion. It deliberately distinguishes what the repository proves from what still needs confirmation.
 
@@ -32,6 +32,10 @@ This is a repository evidence review, not a legal opinion. It deliberately disti
 **Current notice discrepancy:** the root `LICENSE` says `Copyright (c) 2024-2026 Ammar [SNEPPX]`, while `COPYING` says `Copyright (c) 2026 Ammar [SNEPPX]`. Both contain the same MIT terms and the same identity; the corresponding files in `bindings/python` and `model_hub` are byte-identical copies of their root counterparts. No year range has been changed. The 2024 start year and the legal scope of ownership still require confirmation.
 
 **Project identity decision recorded (2026-12-01):** SNEPPX is the sole project and copyright identity used in current repository files and notices. This naming decision does not establish rights to third-party material, co-authored contributions, employer-owned work, or generated/copied assets.
+
+## Owner confirmation
+
+**Owner confirmation received:** 2026-12-02. Ammar [SNEPPX] confirms that they own all original SneppX-ALG code and documentation, including original material created before the SNEPPX identity was adopted. This records the owner's representation; it is not an independent legal verification and does not extend to third-party code, dependency packages, externally licensed assets, or contributions whose rights belong to another party.
 
 ## Contributor and authorship review
 
@@ -99,7 +103,7 @@ The CI workflow at .github/workflows/dependency-sbom.yml generates Python and Ru
 ## Remaining clearance checklist
 
 - [x] Use SNEPPX as the sole project and copyright identity in current repository files and notices.
-- [ ] Confirm that Ammar [SNEPPX] owns all original code and documentation intended to remain under the project license, including material created before the SNEPPX identity was adopted.
+- [x] Record Ammar [SNEPPX]'s 2026-12-02 confirmation of ownership of all original SneppX-ALG code and documentation, including material created before the SNEPPX identity was adopted.
 - [ ] Review the full Git history and source-level authorship for code and documentation, including the three Claude co-authored commits and any generated/copied contributions.
 - [x] Generate Python and Rust direct/transitive SBOMs and Python license/notice inventories for the recorded Linux/Python 3.11 snapshot.
 - [ ] Review the optional LGPL dependencies, NVIDIA proprietary components, and the unresolved `cuda-toolkit` license record before distributing affected environments.
