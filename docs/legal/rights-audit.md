@@ -141,7 +141,7 @@ The CI workflow at .github/workflows/dependency-sbom.yml generates Python and Ru
 - [x] Extract and review the exact NVIDIA package versions and license-file texts from the pinned Model Hub CI artifact: 12 wheels carry NVIDIA EULA/SDK terms; CCCL, NCCL, and NVTX have open-source license text that conflicts with their proprietary metadata expressions.
 - [ ] Resolve the CCCL/NCCL/NVTX metadata-versus-license-file conflicts and complete a legal review of redistribution rights under the exact NVIDIA EULAs. Keep the GPU extra optional and do not redistribute its combined environment until cleared.
 - [x] Identify CairoSVG 2.9.1 as LGPL-3.0-or-later in the optional documentation/imaging extra and record SciPy 1.17.1's BSD license plus its conditional libquadmath LGPL-2.1-or-later notice in the optional development extra.
-- [ ] Confirm whether any release or installable bundle actually includes those optional LGPL dependencies; if so, preserve required notices and satisfy applicable LGPL obligations.
+- [x] Verify that the current Python wheels/sdists declare these as separately installed dependencies and do not bundle CairoSVG, SciPy, or libquadmath. Reassess if future installers or binary bundles vendor dependencies.
 - [x] Document the Conda recipe as a blocked, non-publishable reference template; its source hash, version, build/host pins, and CUDA variants are not reproducible.
 - [ ] Before advertising Conda support, either replace the template with a pinned, tested feedstock or formally remove the unsupported path. Complete Windows/macOS and Python 3.9/3.12 core dependency-resolution checks.
 - [x] Add both MIT notices to the browser playground source archive and validate its integrity, member paths, and notice parity in CI.
