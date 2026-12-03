@@ -4,10 +4,10 @@ This is a technical inventory and license-review record, not a legal opinion or 
 
 ## Evidence snapshot
 
-- **Snapshot date:** 2026-12-02
-- **Source commit:** `46f4449a7f86c6882dd8e1d4ecc79be9c4eb8332`
-- **GitHub Actions run:** `46861699426`
-- **Validation:** all eight workflows associated with the snapshot passed.
+- **Snapshot date:** 2026-12-03
+- **Source commit:** `6c407ad946f2b099c326cf719f849837cc542faf`
+- **GitHub Actions run:** `46958584475` (`Dependency SBOM and license inventory`)
+- **Validation:** all 22 jobs in the SBOM workflow and all eight repository workflows associated with this `main` commit completed successfully.
 
 The Python inventory ran on Ubuntu with CPython 3.11. The workflow resolves each declared optional-extra set, writes a frozen requirements file, generates a CycloneDX SBOM from the installed environment, runs pip-audit, and captures package license and notice text with pip-licenses.
 
@@ -15,15 +15,15 @@ The Python inventory ran on Ubuntu with CPython 3.11. The workflow resolves each
 |---|---:|---:|---:|---:|---:|
 | Repository root | 80 | 81 | 81 | 0 | 0 |
 | Standalone Python bindings | 80 | 81 | 81 | 0 | 0 |
-| Model Hub with `full,torch` extras | 72 | 73 | 73 | 1 | 0 |
+| Model Hub with `full,torch,s3` extras | 72 | 73 | 73 | 1 | 0 |
 
 The root and standalone bindings resolved to the same dependency set. The package counts include three Python environment/build tools (`pip`, `setuptools`, and `wheel`); the extra CycloneDX component in each report is the first-party distribution itself. The Model Hub report's one unresolved license-metadata record is `cuda-toolkit 13.2.2`. PyPI identifies this as an NVIDIA-owned meta-package that contains no software itself and installs other CUDA packages; the PyPI record does not expose a license field. The governing NVIDIA CUDA Toolkit 13.2 EULA has been identified, but this does not complete component-by-component redistribution review.
 
-The Python scan is a Linux/Python 3.11 snapshot. It does not yet establish that Windows, macOS, or Python 3.9 resolve identical platform-specific dependency sets.
+The SBOM and full-extra inventory is a Linux/Python 3.11 snapshot. Platform-specific core dependency resolution is covered separately by the matrix below; it does not imply that optional extras resolve identically on every operating system.
 
 ## Cross-platform core dependency follow-up
 
-The workflow now includes a 3-operating-system × 2-Python-version × 3-distribution-root matrix: Ubuntu, Windows, and macOS; CPython 3.9 and 3.12; repository root, standalone bindings, and Model Hub. Each job resolves and installs the package's core dependencies, runs `pip check` and `pip-audit`, and captures a platform-specific license inventory. This matrix does not install optional extras such as docs/imaging or PyTorch; those remain separately inventoried in the Linux/Python 3.11 audit above. The matrix was added to the validation branch on 2026-12-02; its GitHub Actions results must pass before the cross-platform check can be marked complete. The workflow uses `pip-audit 2.9.0` on Python 3.9 and `2.10.1` on Python 3.12 because `2.10.0` raised the minimum supported Python version to 3.10. It passes `--skip-editable` so the first-party editable project is excluded from PyPI vulnerability lookup while its installed third-party dependencies remain in scope. The job fails if the audit tool does not produce a valid JSON report.
+The workflow includes a 3-operating-system × 2-Python-version × 3-distribution-root matrix: Ubuntu 24.04, Windows 2022, and macOS 15; CPython 3.9 and 3.12; repository root, standalone bindings, and Model Hub. Each of the 18 matrix jobs resolves and installs the package's core dependencies, runs `pip check` and `pip-audit`, and captures a platform-specific license inventory. All 18 matrix jobs passed in workflow run `46958584475` on `main` commit `6c407ad946f2b099c326cf719f849837cc542faf`. The matrix does not install optional extras such as docs/imaging or PyTorch; those remain separately inventoried in the Linux/Python 3.11 full-extra audit above. The workflow uses `pip-audit 2.9.0` on Python 3.9 and `2.10.1` on Python 3.12 because `2.10.0` raised the minimum supported Python version to 3.10. The audit runs against the frozen resolved requirements with dependency expansion disabled because the environment has already been fully resolved; the job fails if the tool does not produce a valid JSON report or reports known vulnerabilities.
 
 ## Rust inventory
 
@@ -46,7 +46,7 @@ These upstream terms remain attached to those dependencies. The current project 
 
 ## Model Hub PyTorch extra
 
-The Model Hub's `torch` extra is separate from its `full` extra. Installing the audited `full,torch` set resolved PyTorch 2.15.0 and 15 NVIDIA-branded GPU distributions. The exact versions and license-file contents below were read from the `python-licenses.json` file in GitHub Actions run `46861699426`, artifact `dependency-audit-python-model-hub` (artifact ID `15594366851`). The same inventory records PyTorch 2.15.0 with a multi-license expression (`Apache-2.0`, `Apache-2.0 WITH LLVM-exception`, `BSD-2-Clause`, `BSD-3-Clause`, `BSL-1.0`, `ISC`, `MIT`, and `Zlib`) and a bundled third-party notice file. Triton 3.9.0 is MIT; `cuda-bindings` 13.5.0 and `cuda-pathfinder` 1.9.1 are Apache-2.0. These CUDA-related Python packages are not all under one license; preserve each distribution's own license and notice files.
+The Model Hub's `torch` extra is separate from its `full` extra. Installing the audited `full,torch,s3` set resolved PyTorch 2.15.0 and 15 NVIDIA-branded GPU distributions. The exact versions and license-file contents below were read from the `python-licenses.json` file in GitHub Actions run `46861699426`, artifact `dependency-audit-python-model-hub` (artifact ID `15594366851`). The same inventory records PyTorch 2.15.0 with a multi-license expression (`Apache-2.0`, `Apache-2.0 WITH LLVM-exception`, `BSD-2-Clause`, `BSD-3-Clause`, `BSL-1.0`, `ISC`, `MIT`, and `Zlib`) and a bundled third-party notice file. Triton 3.9.0 is MIT; `cuda-bindings` 13.5.0 and `cuda-pathfinder` 1.9.1 are Apache-2.0. These CUDA-related Python packages are not all under one license; preserve each distribution's own license and notice files.
 
 **Twelve distributions include NVIDIA EULA/SDK terms in their captured license files:**
 
