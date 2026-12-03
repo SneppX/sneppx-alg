@@ -5,8 +5,8 @@ This is a technical inventory and license-review record, not a legal opinion or 
 ## Evidence snapshot
 
 - **Snapshot date:** 2026-12-03
-- **Source commit:** `6c407ad946f2b099c326cf719f849837cc542faf`
-- **GitHub Actions run:** `46958584475` (`Dependency SBOM and license inventory`)
+- **Source commit:** `44196d19d4af5659a9f41bdf6aa930c6b2a5c0ce`
+- **GitHub Actions run:** `47144282217` (`Dependency SBOM and license inventory`, attempt 2)
 - **Validation:** all 22 jobs in the SBOM workflow and all eight repository workflows associated with this `main` commit completed successfully.
 
 The Python inventory ran on Ubuntu with CPython 3.11. The workflow resolves each declared optional-extra set, writes a frozen requirements file, generates a CycloneDX SBOM from the installed environment, runs pip-audit, and captures package license and notice text with pip-licenses.
@@ -23,7 +23,7 @@ The SBOM and full-extra inventory is a Linux/Python 3.11 snapshot. Platform-spec
 
 ## Cross-platform core dependency follow-up
 
-The workflow includes a 3-operating-system × 2-Python-version × 3-distribution-root matrix: Ubuntu 24.04, Windows 2022, and macOS 15; CPython 3.9 and 3.12; repository root, standalone bindings, and Model Hub. Each of the 18 matrix jobs resolves and installs the package's core dependencies, runs `pip check` and `pip-audit`, and captures a platform-specific license inventory. All 18 matrix jobs passed in workflow run `46958584475` on `main` commit `6c407ad946f2b099c326cf719f849837cc542faf`. The matrix does not install optional extras such as docs/imaging or PyTorch; those remain separately inventoried in the Linux/Python 3.11 full-extra audit above. The workflow uses `pip-audit 2.9.0` on Python 3.9 and `2.10.1` on Python 3.12 because `2.10.0` raised the minimum supported Python version to 3.10. The audit runs against the frozen resolved requirements with dependency expansion disabled because the environment has already been fully resolved; the job fails if the tool does not produce a valid JSON report or reports known vulnerabilities.
+The workflow includes a 3-operating-system × 2-Python-version × 3-distribution-root matrix: Ubuntu 24.04, Windows 2022, and macOS 15; CPython 3.9 and 3.12; repository root, standalone bindings, and Model Hub. Each of the 18 matrix jobs resolves and installs the package's core dependencies, runs `pip check` and `pip-audit`, and captures a platform-specific license inventory. All 18 matrix jobs passed in workflow run `47144282217` (attempt 2) on `main` commit `44196d19d4af5659a9f41bdf6aa930c6b2a5c0ce`. The matrix does not install optional extras such as docs/imaging or PyTorch; those remain separately inventoried in the Linux/Python 3.11 full-extra audit above. The workflow uses `pip-audit 2.9.0` on Python 3.9 and `2.10.1` on Python 3.12 because `2.10.0` raised the minimum supported Python version to 3.10. The audit runs against the frozen resolved requirements with dependency expansion disabled because the environment has already been fully resolved; the job fails if the tool does not produce a valid JSON report or reports known vulnerabilities.
 
 ## Rust inventory
 
