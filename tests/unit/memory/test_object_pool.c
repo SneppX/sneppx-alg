@@ -31,6 +31,7 @@ int main(void)
     assert(SNEPPX_objpool_available(pool) == 1);
     assert(SNEPPX_objpool_acquire(pool) == a);
     assert(*a == 11);
+    assert(SNEPPX_objpool_release(pool, a) == 0);
     assert(SNEPPX_objpool_release(pool, b) == 0);
     assert(SNEPPX_objpool_release(pool, c) == 0);
     assert(SNEPPX_objpool_release(pool, &pool) == -1);

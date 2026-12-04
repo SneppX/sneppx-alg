@@ -1,11 +1,39 @@
 #include "multidimensional_tensor_engine.h"
 #include "polymorphic_memory_allocator.h"
 #include <float.h>
+#include <limits.h>
 #include <math.h>
 #include <stdint.h>
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
+
+/* The current reference NN kernels use flat contiguous NCL/NCHW indexing.
+ * Reject views and malformed storage until stride-aware kernels are available. */
+static int tensor_has_valid_contiguous_shape(const SNEPPXTensor* tensor, size_t min_ndim, size_t max_ndim)
+{
+    if (!tensor || !tensor->data || !tensor->shape || !tensor->strides || tensor->ndim < min_ndim ||
+        tensor->ndim > max_ndim || tensor->item_size == 0 || tensor->size == 0 || !SNEPPX_tensor_is_contiguous(tensor))
+        return 0;
+    size_t expected_size = 1;
+    for (size_t i = 0; i < tensor->ndim; ++i)
+    {
+        if (tensor->shape[i] == 0 || expected_size > SIZE_MAX / tensor->shape[i])
+            return 0;
+        expected_size *= tensor->shape[i];
+    }
+    if (expected_size != tensor->size)
+        return 0;
+    if (tensor->storage)
+    {
+        if (tensor->storage->num_bytes % tensor->item_size != 0)
+            return 0;
+        const size_t capacity = tensor->storage->num_bytes / tensor->item_size;
+        if (tensor->offset > capacity || expected_size > capacity - tensor->offset)
+            return 0;
+    }
+    return 1;
+}
 
 /*
  * SNEPPX - Tensor
@@ -3169,13 +3197,22 @@ float SNEPPX_tensor_det(const SNEPPXTensor* src)
  */
 SNEPPXTensor* SNEPPX_tensor_conv1d(const SNEPPXTensor* input, const SNEPPXTensor* kernel, size_t stride, size_t padding)
 {
-    if (!input || !kernel || stride == 0)
+    if (!tensor_has_valid_contiguous_shape(input, 3, 16) || !tensor_has_valid_contiguous_shape(kernel, 2, 3) ||
+        stride == 0 || (kernel->ndim != 2 && kernel->ndim != 3))
+        return NULL;
+    if (input->dtype != kernel->dtype || (input->dtype != SNEPPX_FLOAT32 && input->dtype != SNEPPX_FLOAT64))
+        return NULL;
+    const size_t expected_item_size = input->dtype == SNEPPX_FLOAT32 ? sizeof(float) : sizeof(double);
+    if (input->item_size != expected_item_size || kernel->item_size != expected_item_size)
         return NULL;
     size_t L = input->shape[input->ndim - 1];
     size_t K = kernel->shape[kernel->ndim - 1];
-    size_t out_len = (L + 2 * padding - K) / stride + 1;
-    if (out_len == 0)
+    if (padding > (SIZE_MAX - L) / 2)
         return NULL;
+    const size_t padded_length = L + 2 * padding;
+    if (padded_length > (size_t) INT_MAX || padded_length < K)
+        return NULL;
+    const size_t out_len = (padded_length - K) / stride + 1;
     size_t in_channels = input->shape[input->ndim - 2];
     /* torch conv1d weight layout is (C_out, C_in, K): the output-channel
      * count lives at shape[ndim-3] (or is absent for a (C_in, K) kernel). */
@@ -3269,14 +3306,24 @@ SNEPPXTensor* SNEPPX_tensor_conv1d(const SNEPPXTensor* input, const SNEPPXTensor
 SNEPPXTensor* SNEPPX_tensor_conv2d(const SNEPPXTensor* input, const SNEPPXTensor* kernel, size_t stride_h,
                                    size_t stride_w, size_t pad_h, size_t pad_w)
 {
-    if (!input || !kernel || stride_h == 0 || stride_w == 0)
+    if (!tensor_has_valid_contiguous_shape(input, 4, 16) || !tensor_has_valid_contiguous_shape(kernel, 3, 4) ||
+        stride_h == 0 || stride_w == 0 || (kernel->ndim != 3 && kernel->ndim != 4))
+        return NULL;
+    if (input->dtype != kernel->dtype || (input->dtype != SNEPPX_FLOAT32 && input->dtype != SNEPPX_FLOAT64))
+        return NULL;
+    const size_t expected_item_size = input->dtype == SNEPPX_FLOAT32 ? sizeof(float) : sizeof(double);
+    if (input->item_size != expected_item_size || kernel->item_size != expected_item_size)
         return NULL;
     size_t H = input->shape[input->ndim - 2], W = input->shape[input->ndim - 1];
     size_t KH = kernel->shape[kernel->ndim - 2], KW = kernel->shape[kernel->ndim - 1];
-    size_t out_h = (H + 2 * pad_h - KH) / stride_h + 1;
-    size_t out_w = (W + 2 * pad_w - KW) / stride_w + 1;
-    if (out_h == 0 || out_w == 0)
+    if (pad_h > (SIZE_MAX - H) / 2 || pad_w > (SIZE_MAX - W) / 2)
         return NULL;
+    const size_t padded_h = H + 2 * pad_h;
+    const size_t padded_w = W + 2 * pad_w;
+    if (padded_h > (size_t) INT_MAX || padded_w > (size_t) INT_MAX || padded_h < KH || padded_w < KW)
+        return NULL;
+    const size_t out_h = (padded_h - KH) / stride_h + 1;
+    const size_t out_w = (padded_w - KW) / stride_w + 1;
     size_t in_channels = input->shape[input->ndim - 3];
     /* torch conv2d weight layout is (C_out, C_in, KH, KW): the output-
      * channel count lives at shape[ndim-4] (absent for a (C_in, KH, KW)
@@ -3384,9 +3431,12 @@ SNEPPXTensor* SNEPPX_tensor_conv2d(const SNEPPXTensor* input, const SNEPPXTensor
  */
 SNEPPXTensor* SNEPPX_tensor_pool1d(const SNEPPXTensor* src, size_t kernel_size, size_t stride)
 {
-    if (!src || kernel_size == 0 || stride == 0)
+    if (!tensor_has_valid_contiguous_shape(src, 3, 16) || kernel_size == 0 || stride == 0 ||
+        src->dtype != SNEPPX_FLOAT32 || src->item_size != sizeof(float))
         return NULL;
     size_t L = src->shape[src->ndim - 1];
+    if (kernel_size > L)
+        return NULL;
     size_t out_len = (L - kernel_size) / stride + 1;
     if (out_len == 0)
         return NULL;
@@ -3432,9 +3482,12 @@ SNEPPXTensor* SNEPPX_tensor_pool1d(const SNEPPXTensor* src, size_t kernel_size, 
 SNEPPXTensor* SNEPPX_tensor_pool2d(const SNEPPXTensor* src, size_t kernel_h, size_t kernel_w, size_t stride_h,
                                    size_t stride_w)
 {
-    if (!src || kernel_h == 0 || kernel_w == 0 || stride_h == 0 || stride_w == 0)
+    if (!tensor_has_valid_contiguous_shape(src, 4, 16) || kernel_h == 0 || kernel_w == 0 || stride_h == 0 ||
+        stride_w == 0 || src->dtype != SNEPPX_FLOAT32 || src->item_size != sizeof(float))
         return NULL;
     size_t H = src->shape[src->ndim - 2], W = src->shape[src->ndim - 1];
+    if (kernel_h > H || kernel_w > W)
+        return NULL;
     size_t out_h = (H - kernel_h) / stride_h + 1;
     size_t out_w = (W - kernel_w) / stride_w + 1;
     if (out_h == 0 || out_w == 0)
@@ -4010,30 +4063,127 @@ SNEPPXTensor* SNEPPX_tensor_embedding(const SNEPPXTensor* weight, const SNEPPXTe
  */
 SNEPPXTensor* SNEPPX_tensor_cross_entropy(const SNEPPXTensor* pred, const SNEPPXTensor* target)
 {
-    if (!pred || !target)
+    if (!tensor_nn_is_valid_float32(pred) || !target || !target->data || !target->shape || !target->strides ||
+        pred->ndim < 2 || pred->size == 0 || target->size == 0)
         return NULL;
-    size_t n = pred->size / pred->shape[pred->ndim - 1];
-    size_t c = pred->shape[pred->ndim - 1];
-    size_t shape[] = {1};
-    SNEPPXTensor* result = SNEPPX_tensor_zeros(shape, 1, SNEPPX_FLOAT32);
-    if (!result)
+
+    const size_t classes = pred->shape[pred->ndim - 1];
+    if (classes == 0 || pred->size % classes != 0)
         return NULL;
-    float* pd = (float*) pred->data;
-    float* td = (float*) target->data;
-    float* rd = (float*) result->data;
-    float sum = 0.0f;
-    for (size_t i = 0; i < n; i++)
+    const size_t samples = pred->size / classes;
+    if (samples == 0)
+        return NULL;
+
+    const int index_target = target->ndim + 1 == pred->ndim && target->size == samples;
+    const int one_hot_target = target->ndim == pred->ndim && target->size == pred->size;
+    if (!index_target && !one_hot_target)
+        return NULL;
+    if (index_target)
     {
-        for (size_t j = 0; j < c; j++)
+        if (target->dtype != SNEPPX_FLOAT32 && target->dtype != SNEPPX_INT32 && target->dtype != SNEPPX_INT64)
+            return NULL;
+        for (size_t i = 0; i < target->ndim; ++i)
+            if (target->shape[i] != pred->shape[i])
+                return NULL;
+    }
+    else
+    {
+        if (target->dtype != SNEPPX_FLOAT32)
+            return NULL;
+        for (size_t i = 0; i < pred->ndim; ++i)
+            if (target->shape[i] != pred->shape[i])
+                return NULL;
+    }
+
+    SNEPPXTensor* p = SNEPPX_tensor_contiguous(pred);
+    SNEPPXTensor* t = SNEPPX_tensor_contiguous(target);
+    if (!p || !t)
+    {
+        SNEPPX_tensor_destroy(p);
+        SNEPPX_tensor_destroy(t);
+        return NULL;
+    }
+
+    const float* pd = (const float*) p->data;
+    double loss = 0.0;
+    for (size_t i = 0; i < samples; ++i)
+    {
+        double max_logit = -INFINITY;
+        for (size_t j = 0; j < classes; ++j)
         {
-            size_t idx = i * c + j;
-            sum -= td[idx] * logf(pd[idx] + 1e-10f);
+            const float logit = pd[i * classes + j];
+            if (!isfinite(logit))
+            {
+                SNEPPX_tensor_destroy(p);
+                SNEPPX_tensor_destroy(t);
+                return NULL;
+            }
+            if ((double) logit > max_logit)
+                max_logit = (double) logit;
+        }
+
+        double exp_sum = 0.0;
+        for (size_t j = 0; j < classes; ++j)
+            exp_sum += exp((double) pd[i * classes + j] - max_logit);
+        if (!isfinite(exp_sum) || exp_sum <= 0.0)
+        {
+            SNEPPX_tensor_destroy(p);
+            SNEPPX_tensor_destroy(t);
+            return NULL;
+        }
+        const double log_sum_exp = max_logit + log(exp_sum);
+
+        if (index_target)
+        {
+            size_t class_index = 0;
+            if (t->dtype == SNEPPX_FLOAT32)
+            {
+                const float label = ((const float*) t->data)[i];
+                if (!isfinite(label) || label < 0.0f || floorf(label) != label || (double) label >= (double) classes)
+                {
+                    SNEPPX_tensor_destroy(p);
+                    SNEPPX_tensor_destroy(t);
+                    return NULL;
+                }
+                class_index = (size_t) label;
+            }
+            else
+            {
+                class_index = read_index(t, i);
+                if (class_index >= classes)
+                {
+                    SNEPPX_tensor_destroy(p);
+                    SNEPPX_tensor_destroy(t);
+                    return NULL;
+                }
+            }
+            loss += log_sum_exp - (double) pd[i * classes + class_index];
+        }
+        else
+        {
+            const float* td = (const float*) t->data;
+            for (size_t j = 0; j < classes; ++j)
+            {
+                const float target_value = td[i * classes + j];
+                if (!isfinite(target_value) || target_value < 0.0f)
+                {
+                    SNEPPX_tensor_destroy(p);
+                    SNEPPX_tensor_destroy(t);
+                    return NULL;
+                }
+                loss += (double) target_value * (log_sum_exp - (double) pd[i * classes + j]);
+            }
         }
     }
-    rd[0] = sum / (float) n;
+
+    const size_t scalar_shape[] = {1};
+    SNEPPXTensor* result = SNEPPX_tensor_zeros(scalar_shape, 1, SNEPPX_FLOAT32);
+    if (result)
+        ((float*) result->data)[0] = (float) (loss / (double) samples);
+    SNEPPX_tensor_destroy(p);
+    SNEPPX_tensor_destroy(t);
     return result;
 }
-
 /**
  * @brief Perform Tensor Mse Loss.
  *

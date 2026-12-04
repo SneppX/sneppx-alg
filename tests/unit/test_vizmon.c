@@ -8,6 +8,7 @@
 #include "neural_core/vizmon.h"
 #include "test_gtest.h"
 
+#include <math.h>
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
@@ -62,11 +63,9 @@ TEST(test_vizmon, suite)
     EXPECT_TRUE(e != NULL && e->n_samples == 6 && e->n_dim == 3 && e->projected == 1);
     EXPECT_TRUE(e->proj != NULL);
     /* first 3 points cluster at +x, last 3 at -x: principal component separates them */
-    double mean_pos = (e->proj[0] + e->proj[4] + e->proj[8]) / 3.0;
-    double mean_neg = (e->proj[4] + e->proj[8] + e->proj[12]) / 3.0;
-    (void) mean_pos;
-    (void) mean_neg;
-    EXPECT_TRUE(e->proj[0] != e->proj[4] || e->proj[2] != e->proj[6]); /* not all identical */
+    double mean_pos = (e->proj[0] + e->proj[2] + e->proj[4]) / 3.0;
+    double mean_neg = (e->proj[6] + e->proj[8] + e->proj[10]) / 3.0;
+    EXPECT_TRUE(fabs(mean_pos - mean_neg) > 0.1); /* PCA separates the two clusters */
     SNEPPX_vizmon_free(e->data);
     SNEPPX_vizmon_free(e->proj);
     SNEPPX_vizmon_free(e);

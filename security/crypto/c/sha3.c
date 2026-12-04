@@ -1,7 +1,11 @@
 #include "keccak_sha3_hashing.h"
 #include <string.h>
 
-#define ROTL64(x, n) (((x) << (n)) | ((x) >> (64 - (n))))
+static inline uint64_t rotl64(uint64_t value, unsigned int shift)
+{
+    shift &= 63U;
+    return shift == 0 ? value : (value << shift) | (value >> (64U - shift));
+}
 /*
  * SNEPPX - SHA-3 / Keccak Cryptographic Hash
  *
@@ -35,14 +39,14 @@ static void keccak_f1600(uint64_t state[25])
         for (int i = 0; i < 5; i++)
             C[i] = state[i] ^ state[i + 5] ^ state[i + 10] ^ state[i + 15] ^ state[i + 20];
         for (int i = 0; i < 5; i++)
-            D[i] = C[(i + 4) % 5] ^ ROTL64(C[(i + 1) % 5], 1);
+            D[i] = C[(i + 4) % 5] ^ rotl64(C[(i + 1) % 5], 1);
         for (int i = 0; i < 25; i++)
             state[i] ^= D[i % 5];
 
         uint64_t B[25];
         for (int y = 0; y < 5; y++)
             for (int x = 0; x < 5; x++)
-                B[y + 5 * ((2 * x + 3 * y) % 5)] = ROTL64(state[x + 5 * y], rho[x][y]);
+                B[y + 5 * ((2 * x + 3 * y) % 5)] = rotl64(state[x + 5 * y], rho[x][y]);
         for (int i = 0; i < 25; i++)
             state[i] = B[i] ^ (~B[(i + 1) % 5 + 5 * (i / 5)] & B[(i + 2) % 5 + 5 * (i / 5)]);
         state[0] ^= RC[r];

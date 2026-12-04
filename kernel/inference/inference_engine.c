@@ -263,19 +263,13 @@ int SNEPPX_generate_tokens(SNEPPXTensor* embed_weight, SNEPPXTensor* unembed_wei
     }
 
     size_t generated = input_len;
-    size_t seq_len = input_len;
     SNEPPXKVCache* cache = SNEPPX_kv_cache_create(1, max_output_len, attn->config.num_heads, attn->config.head_dim);
     if (!cache)
         return -1;
 
-    size_t pos_shape[] = {1};
-    SNEPPXTensor* pos_t = SNEPPX_tensor_empty(pos_shape, 1, SNEPPX_INT32);
-    float* pos_d = (float*) pos_t->data;
-
     while (generated < max_output_len)
     {
         size_t current_len = (generated == input_len) ? input_len : 1;
-        size_t* idx_ptr = (size_t*) (&output_ids[generated - current_len]);
 
         size_t emb_shape[] = {1, current_len, d_model};
         SNEPPXTensor* emb = SNEPPX_tensor_empty(emb_shape, 3, SNEPPX_FLOAT32);

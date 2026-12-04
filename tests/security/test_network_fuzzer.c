@@ -43,5 +43,6 @@ TEST(test_network_fuzzer, suite)
     SNEPPX_fuzzer_get_stats(&stats);
     printf("TLS fuzzer: exec=%llu mut=%llu\n", stats.total_executions, stats.total_mutations);
     printf("PASS: Network fuzzer OK\n");
+    SX_ASSERT(SNEPPX_fuzzer_reset() == 0, "reset releases the accumulated corpus");
     return;
 }

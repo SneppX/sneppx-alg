@@ -138,8 +138,7 @@ static void test_abs_basic(void)
 {
     size_t shape[] = {3};
     float vals[] = {-3.0f, 0.0f, 4.0f};
-    SNEPPXTensor* a = SNEPPX_tensor_empty(NULL, 0, SNEPPX_FLOAT32);
-    a = SNEPPX_tensor_create(shape, 1, SNEPPX_FLOAT32);
+    SNEPPXTensor* a = SNEPPX_tensor_create(shape, 1, SNEPPX_FLOAT32);
     memcpy(a->data, vals, 3 * sizeof(float));
     SNEPPXTensor* b = SNEPPX_tensor_abs(a);
     SX_ASSERT(b != NULL, "abs result not null");

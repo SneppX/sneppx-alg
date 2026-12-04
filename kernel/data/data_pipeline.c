@@ -1,6 +1,7 @@
 #include "data_pipeline.h"
 #include "multidimensional_tensor_engine.h"
 #include "polymorphic_memory_allocator.h"
+#include <stdint.h>
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
@@ -383,9 +384,28 @@ SNEPPXTextDataset* SNEPPX_text_dataset_create(const char* path, SNEPPXTokenizer*
         return NULL;
     }
 
-    size_t max_token_buf = (size_t) fsize * sizeof(int);
-    size_t max_samples = (size_t) fsize;
-    size_t alloc_size = max_token_buf + max_samples * sizeof(size_t);
+    if ((size_t) fsize > SIZE_MAX / sizeof(int))
+    {
+        SNEPPX_free(text, (size_t) fsize + 1);
+        return NULL;
+    }
+    const size_t max_token_buf = (size_t) fsize * sizeof(int);
+    const size_t max_samples = (size_t) fsize;
+    const size_t offsets_alignment = _Alignof(size_t);
+    const size_t alignment_remainder = max_token_buf % offsets_alignment;
+    const size_t alignment_padding = alignment_remainder == 0 ? 0 : offsets_alignment - alignment_remainder;
+    if (max_token_buf > SIZE_MAX - alignment_padding)
+    {
+        SNEPPX_free(text, (size_t) fsize + 1);
+        return NULL;
+    }
+    const size_t offsets_offset = max_token_buf + alignment_padding;
+    if (max_samples > (SIZE_MAX - offsets_offset) / sizeof(size_t))
+    {
+        SNEPPX_free(text, (size_t) fsize + 1);
+        return NULL;
+    }
+    const size_t alloc_size = offsets_offset + max_samples * sizeof(size_t);
     unsigned char* token_data = (unsigned char*) SNEPPX_malloc(alloc_size, 64);
     if (!token_data)
     {
@@ -393,7 +413,7 @@ SNEPPXTextDataset* SNEPPX_text_dataset_create(const char* path, SNEPPXTokenizer*
         return NULL;
     }
     int* td = (int*) token_data;
-    size_t* offsets = (size_t*) (token_data + max_token_buf);
+    size_t* offsets = (size_t*) (token_data + offsets_offset);
     size_t actual_samples = 0;
     size_t token_cursor = 0;
 

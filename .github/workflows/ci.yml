@@ -134,3 +134,43 @@ jobs:
           HTTP_BIN="$(find build/ci -type f -name http_server_demo -perm -111 -print -quit)"
           test -n "$HTTP_BIN"
           SNEPPX_HTTP_BIN="$HTTP_BIN" python -m pytest tests/python/test_http_api.py -q -p no:cacheprovider
+
+  native-sanitizers:
+    name: Native tensor/autograd ${{ matrix.sanitizer }} tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - sanitizer: address
+            asan: ON
+            ubsan: OFF
+          - sanitizer: undefined
+            asan: OFF
+            ubsan: ON
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Install native build dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ninja-build cmake build-essential
+      - name: Configure isolated sanitizer build
+        run: |
+          cmake -S . -B "build/sanitizers/${{ matrix.sanitizer }}" -G Ninja \
+            -DCMAKE_BUILD_TYPE=Debug \
+            -DSNEPPX_BUILD_TESTS=ON \
+            -DSNEPPX_BUILD_BENCHMARKS=OFF \
+            -DSNEPPX_BUILD_CUDA=OFF \
+            -DSNEPPX_USE_ASAN=${{ matrix.asan }} \
+            -DSNEPPX_USE_UBSAN=${{ matrix.ubsan }}
+      - name: Build native targets
+        run: cmake --build "build/sanitizers/${{ matrix.sanitizer }}" --parallel 2
+      - name: Run focused native tensor/autograd tests under sanitizer
+        env:
+          ASAN_OPTIONS: detect_leaks=1:strict_string_checks=1
+          UBSAN_OPTIONS: print_stacktrace=1:halt_on_error=1
+        run: ctest --test-dir "build/sanitizers/${{ matrix.sanitizer }}" -R "^(test_tensor_nn|test_tensor_ops|test_gradient_check|test_attn_train_convergence|test_e2e_training_loop|test_npe_jit_pipeline|test_vizmon|object_pool_native|test_network_fuzzer|test_inference|test_sha3)$" --output-on-failure --timeout 120
+

@@ -259,6 +259,19 @@ static void test_grad_cross_entropy(void)
     SNEPPX_tape_backward(tape, loss);
     SX_ASSERT(pred->grad != NULL, "cross_entropy grad exists");
     SX_ASSERT(pred->grad->size == 6, "cross_entropy grad size matches pred");
+    SX_ASSERT(pred->grad->ndim == 2 && pred->grad->shape[0] == 2 && pred->grad->shape[1] == 3,
+              "cross_entropy gradient metadata matches prediction");
+    SX_ASSERT(pred->grad->strides[0] == 3 && pred->grad->strides[1] == 1,
+              "cross_entropy gradient strides are contiguous");
+    float* grad = (float*) pred->grad->data;
+    float row0_sum = expf(1.0f) + expf(2.0f) + expf(3.0f);
+    float row1_sum = expf(1.0f) + expf(0.5f) + expf(0.1f);
+    SX_ASSERT_NEAR(grad[0], 0.5f * expf(1.0f) / row0_sum, 1e-5f, "class-index gradient for row 0 class 0");
+    SX_ASSERT_NEAR(grad[1], 0.5f * (expf(2.0f) / row0_sum - 1.0f), 1e-5f, "class-index gradient for row 0 class 1");
+    SX_ASSERT_NEAR(grad[2], 0.5f * expf(3.0f) / row0_sum, 1e-5f, "class-index gradient for row 0 class 2");
+    SX_ASSERT_NEAR(grad[3], 0.5f * (expf(1.0f) / row1_sum - 1.0f), 1e-5f, "class-index gradient for row 1 class 0");
+    SX_ASSERT_NEAR(grad[4], 0.5f * expf(0.5f) / row1_sum, 1e-5f, "class-index gradient for row 1 class 1");
+    SX_ASSERT_NEAR(grad[5], 0.5f * expf(0.1f) / row1_sum, 1e-5f, "class-index gradient for row 1 class 2");
     SNEPPX_tape_destroy(tape);
 }
 
@@ -409,6 +422,20 @@ static void test_grad_sqrt_abs(void)
     SNEPPX_tape_backward(tape, r);
     SX_ASSERT(SX_FLOAT_CLOSE(((float*) a->grad->data)[0], 0.25f), "sqrt grad = 0.5/sqrt(x): 0.25");
     SX_ASSERT(SX_FLOAT_CLOSE(((float*) a->grad->data)[1], 1.0f / 6.0f), "sqrt grad = 0.5/sqrt(9) = 1/6");
+    SNEPPX_tape_destroy(tape);
+}
+
+static void test_grad_sqrt_zero(void)
+{
+    size_t shape[] = {1};
+    SNEPPXTensor* input = SNEPPX_tensor_zeros(shape, 1, SNEPPX_FLOAT32);
+    SNEPPXVariable* variable = SNEPPX_variable_create(input, 1);
+    SNEPPXTape* tape = SNEPPX_tape_create();
+    SNEPPXVariable* output = SNEPPX_sqrt(tape, variable);
+    SX_ASSERT_NOT_NULL(output, "sqrt accepts zero input");
+    SNEPPX_tape_backward(tape, output);
+    SX_ASSERT_NOT_NULL(variable->grad, "sqrt zero gradient exists");
+    SX_ASSERT(isinf(((float*) variable->grad->data)[0]), "sqrt derivative at zero is explicitly infinite");
     SNEPPX_tape_destroy(tape);
 }
 
@@ -788,6 +815,10 @@ TEST(test_gradient_check, sum_mean_grad)
 TEST(test_gradient_check, sqrt_abs_grad)
 {
     test_grad_sqrt_abs();
+}
+TEST(test_gradient_check, sqrt_zero_grad)
+{
+    test_grad_sqrt_zero();
 }
 TEST(test_gradient_check, var_std_grad)
 {

@@ -1,73 +1,35 @@
-#!/bin/bash
-# SNEPPX Compute Sanitizer CI Wrapper
-# Usage: ./scripts/run_sanitizers.sh [target] [extra_args]
+#!/usr/bin/env bash
+# Build and execute focused native tensor/autograd tests in isolated ASan and UBSan build trees.
+# Usage: BUILD_ROOT=build/sanitizers JOBS=2 ./scripts/run_sanitizers.sh
 
 set -euo pipefail
 
-BUILD_DIR="${BUILD_DIR:-build}"
-TARGET="${1:-}"
-EXTRA_ARGS="${@:2}"
-RED='\033[0;31m'
-GREEN='\033[0;32m'
-NC='\033[0m'
+BUILD_ROOT="${BUILD_ROOT:-build/sanitizers}"
+JOBS="${JOBS:-2}"
 
-echo "=== SNEPPX Sanitizer CI ==="
+run_variant() {
+    local name="$1"
+    local asan="$2"
+    local ubsan="$3"
+    local build_dir="${BUILD_ROOT}/${name}"
 
-# 1. Build with ASan
-echo ""
-echo "--- Building with AddressSanitizer ---"
-cmake -B "$BUILD_DIR" -G Ninja -DCMAKE_BUILD_TYPE=Debug -DSNEPPX_USE_ASAN=ON
-cmake --build "$BUILD_DIR" --config Debug -j$(nproc)
+    printf '\n=== Configuring %s ===\n' "$name"
+    cmake -S . -B "$build_dir" -G Ninja \
+        -DCMAKE_BUILD_TYPE=Debug \
+        -DSNEPPX_BUILD_TESTS=ON \
+        -DSNEPPX_BUILD_BENCHMARKS=OFF \
+        -DSNEPPX_BUILD_CUDA=OFF \
+        "-DSNEPPX_USE_ASAN=${asan}" \
+        "-DSNEPPX_USE_UBSAN=${ubsan}"
 
-# 2. Build with UBSan
-echo ""
-echo "--- Building with UndefinedBehaviorSanitizer ---"
-cmake -B "$BUILD_DIR" -G Ninja -DCMAKE_BUILD_TYPE=Debug -DSNEPPX_USE_UBSAN=ON
-cmake --build "$BUILD_DIR" --config Debug -j$(nproc)
+    printf '\n=== Building %s ===\n' "$name"
+    cmake --build "$build_dir" --parallel "$JOBS"
 
-# 3. Run CUDA compute-sanitizer (memcheck) on tests
-if command -v compute-sanitizer &>/dev/null; then
-    echo ""
-    echo "--- Running compute-sanitizer (memcheck) ---"
-    for test_bin in "$BUILD_DIR"/tests/*/test_*; do
-        if [ -x "$test_bin" ]; then
-            echo "Testing: $test_bin"
-            compute-sanitizer --tool memcheck --report-api-errors all \
-                "$test_bin" $EXTRA_ARGS 2>&1 | tail -20
-        fi
-    done
-else
-    echo "WARNING: compute-sanitizer not found. Skipping CUDA memcheck."
-fi
+    printf '\n=== Testing %s ===\n' "$name"
+    ctest --test-dir "$build_dir" -R "^(test_tensor_nn|test_tensor_ops|test_gradient_check|test_attn_train_convergence|test_e2e_training_loop|test_npe_jit_pipeline|test_vizmon|object_pool_native|test_network_fuzzer|test_inference|test_sha3)$" --output-on-failure --timeout 120
+}
 
-# 4. Run compute-sanitizer racecheck (if CUDA)
-if command -v compute-sanitizer &>/dev/null; then
-    echo ""
-    echo "--- Running compute-sanitizer (racecheck) ---"
-    for test_bin in "$BUILD_DIR"/tests/*/test_*; do
-        if [ -x "$test_bin" ]; then
-            compute-sanitizer --tool racecheck "$test_bin" $EXTRA_ARGS 2>&1 | tail -10
-        fi
-    done
-fi
+run_variant address ON OFF
+run_variant undefined OFF ON
 
-# 5. Run compute-sanitizer initcheck
-if command -v compute-sanitizer &>/dev/null; then
-    echo ""
-    echo "--- Running compute-sanitizer (initcheck) ---"
-    for test_bin in "$BUILD_DIR"/tests/*/test_*; do
-        if [ -x "$test_bin" ]; then
-            compute-sanitizer --tool initcheck "$test_bin" $EXTRA_ARGS 2>&1 | tail -10
-        fi
-    done
-fi
-
-# 6. Run ctest
-echo ""
-echo "--- Running ctest ---"
-cd "$BUILD_DIR"
-ctest -C Debug --output-on-failure $EXTRA_ARGS
-cd ..
-
-echo ""
-echo -e "${GREEN}=== Sanitizer CI Complete ===${NC}"
+printf '\n=== ASan and UBSan runs completed ===\n'

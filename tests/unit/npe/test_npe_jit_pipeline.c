@@ -175,8 +175,7 @@ static void test_vm_optimize_direct(void)
     SX_ASSERT(ret == 0, "direct optimize succeeded");
     SX_ASSERT(vm->program != NULL, "program replaced after optimize");
 
-    if (prog->memory)
-        SNEPPX_tensor_destroy(prog->memory);
+    /* vm_optimize replaces and destroys the original program; vm owns the replacement. */
     SNEPPX_npe_vm_destroy(vm);
 }
 

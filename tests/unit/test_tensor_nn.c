@@ -2,6 +2,7 @@
 #include "test_gtest.h"
 #include <float.h>
 #include <math.h>
+#include <stdint.h>
 #include <stdio.h>
 #include <string.h>
 
@@ -330,6 +331,54 @@ static void test_pool2d_basic(void)
     SNEPPX_tensor_destroy(p);
 }
 
+static void test_pool_and_convolution_reject_unsafe_inputs(void)
+{
+    size_t rank2_shape[] = {2, 3}, small1d_shape[] = {1, 2, 3};
+    size_t large1d_kernel_shape[] = {1, 2, 4}, valid1d_kernel_shape[] = {1, 2, 2};
+    size_t double_shape[] = {1, 1, 3}, rank3_shape[] = {1, 2, 2};
+    size_t small2d_shape[] = {1, 1, 2, 2}, large2d_kernel_shape[] = {1, 1, 3, 3};
+    size_t valid2d_kernel_shape[] = {1, 1, 1, 1}, transposed_shape[] = {1, 2, 3};
+
+    SNEPPXTensor* rank2 = SNEPPX_tensor_ones(rank2_shape, 2, SNEPPX_FLOAT32);
+    SNEPPXTensor* input1d = SNEPPX_tensor_ones(small1d_shape, 3, SNEPPX_FLOAT32);
+    SNEPPXTensor* large1d_kernel = SNEPPX_tensor_ones(large1d_kernel_shape, 3, SNEPPX_FLOAT32);
+    SNEPPXTensor* valid1d_kernel = SNEPPX_tensor_ones(valid1d_kernel_shape, 3, SNEPPX_FLOAT32);
+    SNEPPXTensor* double_input = SNEPPX_tensor_ones(double_shape, 3, SNEPPX_FLOAT64);
+    SNEPPXTensor* rank3 = SNEPPX_tensor_ones(rank3_shape, 3, SNEPPX_FLOAT32);
+    SNEPPXTensor* input2d = SNEPPX_tensor_ones(small2d_shape, 4, SNEPPX_FLOAT32);
+    SNEPPXTensor* large2d_kernel = SNEPPX_tensor_ones(large2d_kernel_shape, 4, SNEPPX_FLOAT32);
+    SNEPPXTensor* valid2d_kernel = SNEPPX_tensor_ones(valid2d_kernel_shape, 4, SNEPPX_FLOAT32);
+    SNEPPXTensor* transpose_source = SNEPPX_tensor_ones(transposed_shape, 3, SNEPPX_FLOAT32);
+    SNEPPXTensor* transposed = SNEPPX_tensor_transpose(transpose_source, 1, 2);
+
+    SX_ASSERT_NULL(SNEPPX_tensor_pool1d(rank2, 2, 1), "pool1d rejects rank below three");
+    SX_ASSERT_NULL(SNEPPX_tensor_conv1d(rank2, valid1d_kernel, 1, 0), "conv1d rejects rank below three");
+    SX_ASSERT_NULL(SNEPPX_tensor_pool1d(input1d, 4, 1), "pool1d rejects oversized kernel");
+    SX_ASSERT_NULL(SNEPPX_tensor_conv1d(input1d, large1d_kernel, 1, 0), "conv1d rejects oversized kernel");
+    SX_ASSERT_NULL(SNEPPX_tensor_conv1d(input1d, valid1d_kernel, 1, SIZE_MAX), "conv1d rejects padding overflow");
+    SX_ASSERT_NULL(SNEPPX_tensor_pool1d(double_input, 2, 1), "pool1d rejects unsupported float64");
+    SX_ASSERT_NULL(SNEPPX_tensor_pool1d(transposed, 2, 1), "pool1d rejects non-contiguous views");
+    SX_ASSERT_NULL(SNEPPX_tensor_conv1d(transposed, valid1d_kernel, 1, 0), "conv1d rejects non-contiguous views");
+
+    SX_ASSERT_NULL(SNEPPX_tensor_pool2d(rank3, 1, 1, 1, 1), "pool2d rejects rank below four");
+    SX_ASSERT_NULL(SNEPPX_tensor_conv2d(rank3, valid2d_kernel, 1, 1, 0, 0), "conv2d rejects rank below four");
+    SX_ASSERT_NULL(SNEPPX_tensor_pool2d(input2d, 3, 3, 1, 1), "pool2d rejects oversized kernel");
+    SX_ASSERT_NULL(SNEPPX_tensor_conv2d(input2d, large2d_kernel, 1, 1, 0, 0), "conv2d rejects oversized kernel");
+    SX_ASSERT_NULL(SNEPPX_tensor_conv2d(input2d, valid2d_kernel, 1, 1, SIZE_MAX, 0), "conv2d rejects padding overflow");
+
+    SNEPPX_tensor_destroy(rank2);
+    SNEPPX_tensor_destroy(input1d);
+    SNEPPX_tensor_destroy(large1d_kernel);
+    SNEPPX_tensor_destroy(valid1d_kernel);
+    SNEPPX_tensor_destroy(double_input);
+    SNEPPX_tensor_destroy(rank3);
+    SNEPPX_tensor_destroy(input2d);
+    SNEPPX_tensor_destroy(large2d_kernel);
+    SNEPPX_tensor_destroy(valid2d_kernel);
+    SNEPPX_tensor_destroy(transpose_source);
+    SNEPPX_tensor_destroy(transposed);
+}
+
 /* ---------- Normalization ---------- */
 
 static void test_layer_norm_basic(void)
@@ -430,6 +479,10 @@ TEST(test_tensor_nn, test_pool1d_basic)
 TEST(test_tensor_nn, test_pool2d_basic)
 {
     test_pool2d_basic();
+}
+TEST(test_tensor_nn, pool_and_convolution_reject_unsafe_inputs)
+{
+    test_pool_and_convolution_reject_unsafe_inputs();
 }
 TEST(test_tensor_nn, test_layer_norm_basic)
 {
