@@ -7,6 +7,17 @@ import yaml
 ROOT = Path(__file__).resolve().parents[1]
 
 
+def _nav_targets(value):
+    if isinstance(value, dict):
+        for child in value.values():
+            yield from _nav_targets(child)
+    elif isinstance(value, list):
+        for child in value:
+            yield from _nav_targets(child)
+    elif isinstance(value, str):
+        yield value
+
+
 def test_site_description_is_search_snippet_length():
     config = yaml.safe_load((ROOT / "mkdocs.yml").read_text(encoding="utf-8"))
     description = " ".join(config["site_description"].split())
@@ -33,3 +44,12 @@ def test_crawling_metadata_points_to_root_sitemap_and_assistant_index():
     assert "https://sneppx.github.io/sneppx-alg/sitemap.xml" in robots
     assert "Python playground" in llms
     assert "Keyboard-first guide" in llms
+
+
+def test_mkdocs_excludes_custom_404_and_warns_about_omitted_navigation_pages():
+    config = yaml.safe_load((ROOT / "mkdocs.yml").read_text(encoding="utf-8"))
+    assert "/404.md" in config["exclude_docs"].splitlines()
+    assert config["validation"]["nav"]["omitted_files"] == "warn"
+    targets = set(_nav_targets(config["nav"]))
+    assert {"FORMATTING.md", "cookbook.md", "security/audits/2026-11-22.md"} <= targets
+    assert "exclude_docs" not in config["theme"]

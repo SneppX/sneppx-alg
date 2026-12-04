@@ -91,9 +91,11 @@ branch at its root. The workflow uses these rules:
   PyPI, and only if that version already has a built documentation directory.
 - Manual workflow dispatch from `main` builds `dev`; dispatches from other refs
   are skipped and it does not promote `latest`.
-- Root `sitemap.xml` is copied from the stable `latest` target. Root
-  `llms.txt` and repository-browser assets are refreshed from the just-built
-  documentation version.
+- The `latest` alias is a directory symlink managed by `mike`; read its target
+  with `readlink latest`, not `cat latest`.
+- Root `sitemap.xml` is generated from the stable `latest` sitemap with the
+  custom `/404/` entry removed. Root `llms.txt` and repository-browser assets
+  are refreshed from the just-built documentation version.
 
 Do not manually promote `latest` from the source `pyproject.toml` version:
 the source version can be ahead of the latest published package. Do not use

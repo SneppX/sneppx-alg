@@ -113,7 +113,7 @@ def test_pages_workflow_only_deploys_from_main_or_stable_release():
 def test_pages_workflow_updates_root_metadata_from_correct_versions():
     assert_contains(
         DEPLOY,
-        'cp "$LATEST_DOCS_VERSION/sitemap.xml" sitemap.xml',
+        'python - "$LATEST_DOCS_VERSION/sitemap.xml" sitemap.xml',
         'cp "$DEPLOYED_DOCS_VERSION/llms.txt" llms.txt',
         'cp -R "$DEPLOYED_DOCS_VERSION/git-browser-data" git-browser-data',
     )
