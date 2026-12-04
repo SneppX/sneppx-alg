@@ -21,7 +21,10 @@ cumulative conditions.
 The MIT option preserves the permissions already granted under the MIT License.
 The Apache-2.0 option includes an express contributor patent grant and carries
 additional redistribution, notice, and patent-litigation provisions. The
-Apache license does not grant rights to project trademarks.
+Apache license does not grant rights to project trademarks. Project logos,
+social-preview artwork, and other branding assets are excluded from this new
+MIT OR Apache-2.0 grant unless a file-level notice expressly licenses them.
+This does not revoke any rights already granted under the existing MIT license.
 
 The root Python package, standalone Python bindings, Model Hub package, Cargo
 workspace, and Rust crates use the same SPDX expression. Each distributable

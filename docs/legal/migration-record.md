@@ -1,7 +1,7 @@
 # Licensing migration record
 
-**Candidate baseline:** `02c7ff397b695f69470231222e36d623d046c40f` 
-**Working branch:** `validation/licensing-mit-apache-docs-cc-by-4.0`  
+**Candidate baseline:** `02c7ff397b695f69470231222e36d623d046c40f`
+**Working branch:** `validation/licensing-mit-apache-docs-cc-by-4.0`
 **Status:** Migration candidate; not yet merged or released.
 
 ## Approved project direction
