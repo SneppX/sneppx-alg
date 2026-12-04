@@ -3,16 +3,8 @@ name: Publish documentation to GitHub Pages
 on:
   push:
     branches: ["main"]
-    paths:
-      - "docs/**"
-      - "mkdocs.yml"
-      - "mkdocs.autodoc.yml"
-      - "overrides/**"
-      - "scripts/validate_mkdocs_nav.py"
-      - "scripts/build_git_browser_index.py"
-      - "Doxyfile"
-      - "pyproject.toml"
-      - ".github/workflows/docs-pages.yml"
+  release:
+    types: [published]
   workflow_dispatch:
 
 permissions:
@@ -24,10 +16,11 @@ concurrency:
 
 jobs:
   build-and-publish:
+    if: github.event_name != 'release' || github.event.release.prerelease == false
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 30
     steps:
-      - name: Check out source
+      - name: Check out source revision
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
           fetch-depth: 0
@@ -59,38 +52,114 @@ jobs:
       - name: Generate branch-aware Git browser data
         run: python scripts/build_git_browser_index.py --output docs/git-browser-data
 
-      - name: Validate and build the site
+      - name: Validate notebooks, navigation, and build the site
         run: |
+          python - <<'PY'
+          import json
+          import re
+          from pathlib import Path
+
+          root = Path("docs/tutorials")
+          index = (root / "index.md").read_text(encoding="utf-8")
+          links = re.findall(r"\[[^\]]+\]\((notebooks/[^)]+\.ipynb)\)", index)
+          if not links:
+              raise SystemExit("No local tutorial notebook links were found")
+          for link in links:
+              path = root / link
+              if not path.is_file():
+                  raise SystemExit(f"Missing tutorial notebook: {path}")
+          notebooks = sorted((root / "notebooks").glob("*.ipynb"))
+          if not notebooks:
+              raise SystemExit("No tutorial notebooks found")
+          for path in notebooks:
+              notebook = json.loads(path.read_text(encoding="utf-8"))
+              if notebook.get("nbformat") != 4 or not isinstance(notebook.get("cells"), list):
+                  raise SystemExit(f"Invalid Jupyter notebook structure: {path}")
+              for cell in notebook["cells"]:
+                  if cell.get("cell_type") not in {"markdown", "code", "raw"}:
+                      raise SystemExit(f"Invalid cell type in {path}")
+                  if not isinstance(cell.get("source"), (str, list)):
+                      raise SystemExit(f"Invalid cell source in {path}")
+          print(f"Validated {len(notebooks)} notebooks and {len(links)} index links.")
+          PY
           python scripts/validate_mkdocs_nav.py
           test -s docs/git-browser-data/index.json
           mkdocs build --strict
+          test -s site/index.html
+          test -s site/api/doxygen/html/index.html
+
+      - name: Read the latest stable version published on PyPI
+        run: |
+          python - <<'PY' >> "$GITHUB_ENV"
+          import json
+          from packaging.version import Version
+          from urllib.request import Request, urlopen
+
+          request = Request(
+              "https://pypi.org/pypi/sneppx-alg/json",
+              headers={"User-Agent": "SneppX-ALG-docs-workflow"},
+          )
+          with urlopen(request, timeout=20) as response:
+              payload = json.load(response)
+          version = payload["info"]["version"]
+          parsed = Version(version)
+          if parsed.is_prerelease or parsed.is_devrelease:
+              raise SystemExit(f"PyPI returned a non-stable version: {version}")
+          print(f"LATEST_PYPI_VERSION={version}")
+          PY
 
       - name: Configure deployment commit identity
         run: |
-          git config --global user.name "github-actions[bot]"
-          git config --global user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
 
-      - name: Preserve root source-browser highlighter
-        run: cp docs/javascripts/git-browser-highlighter.js "$RUNNER_TEMP/git-browser-highlighter.js"
+      - name: Align latest with the latest stable PyPI release
+        run: |
+          git fetch origin gh-pages:gh-pages
+          if git cat-file -e "gh-pages:$LATEST_PYPI_VERSION/index.html" 2>/dev/null; then
+            mike alias --push --update-aliases "$LATEST_PYPI_VERSION" latest
+          else
+            echo "::warning::No published documentation exists for PyPI $LATEST_PYPI_VERSION; leaving the current latest alias unchanged."
+          fi
 
-      - name: Publish versioned documentation without rewriting history
+      - name: Deploy development preview or published release version
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+          RELEASE_TAG: ${{ github.event.release.tag_name }}
         run: |
           VERSION=$(python -c "import tomllib; print(tomllib.load(open('pyproject.toml', 'rb'))['project']['version'])")
-          mike deploy --push --update-aliases "$VERSION" latest
+          if [ "$EVENT_NAME" = "release" ]; then
+            if [ "$RELEASE_TAG" != "v$VERSION" ] && [ "$RELEASE_TAG" != "$VERSION" ]; then
+              echo "::error::Release tag $RELEASE_TAG does not match project version $VERSION"
+              exit 1
+            fi
+            mike deploy --push "$VERSION"
+            echo "DEPLOYED_DOCS_VERSION=$VERSION" >> "$GITHUB_ENV"
+          else
+            mike deploy --push dev
+            echo "DEPLOYED_DOCS_VERSION=dev" >> "$GITHUB_ENV"
+          fi
 
-      - name: Publish project-root robots.txt and sitemap
+      - name: Publish root metadata from the correct documentation versions
         run: |
-          VERSION=$(python -c "import tomllib; print(tomllib.load(open('pyproject.toml', 'rb'))['project']['version'])")
           git fetch origin gh-pages:gh-pages
           git switch gh-pages
-          test -s "$VERSION/sitemap.xml"
-          test -s "$VERSION/git-browser-data/index.json"
+          test -L latest
+          LATEST_DOCS_VERSION="$(cat latest)"
+          case "$LATEST_DOCS_VERSION" in
+            ""|*[!0-9.]*)
+              echo "::error::Invalid latest documentation target: $LATEST_DOCS_VERSION"
+              exit 1
+              ;;
+          esac
+          test -s "$LATEST_DOCS_VERSION/sitemap.xml"
+          test -s "$DEPLOYED_DOCS_VERSION/llms.txt"
           mkdir -p javascripts stylesheets
-          cp "$RUNNER_TEMP/git-browser-highlighter.js" javascripts/git-browser-highlighter.js
-          cp latest/javascripts/git-browser.js javascripts/git-browser.js
-          cp latest/stylesheets/git-browser.css stylesheets/git-browser.css
+          cp "$DEPLOYED_DOCS_VERSION/javascripts/git-browser-highlighter.js" javascripts/git-browser-highlighter.js
+          cp "$DEPLOYED_DOCS_VERSION/javascripts/git-browser.js" javascripts/git-browser.js
+          cp "$DEPLOYED_DOCS_VERSION/stylesheets/git-browser.css" stylesheets/git-browser.css
           rm -rf git-browser-data
-          cp -R latest/git-browser-data git-browser-data
+          cp -R "$DEPLOYED_DOCS_VERSION/git-browser-data" git-browser-data
           cat > 404.html <<'EOF'
           <!doctype html>
           <html lang="en">
@@ -99,7 +168,7 @@ jobs:
             <meta name="viewport" content="width=device-width, initial-scale=1">
             <title>SneppX-ALG Repository Browser</title>
             <link rel="stylesheet" href="/sneppx-alg/stylesheets/git-browser.css">
-            <script src="/sneppx-alg/latest/javascripts/git-browser-highlighter.js" defer></script>
+            <script src="/sneppx-alg/javascripts/git-browser-highlighter.js" defer></script>
             <script src="/sneppx-alg/javascripts/git-browser.js" defer></script>
           </head>
           <body>
@@ -107,13 +176,12 @@ jobs:
           </body>
           </html>
           EOF
-          cp "$VERSION/sitemap.xml" sitemap.xml
-          grep -q "https://sneppx.github.io/sneppx-alg/$VERSION/" sitemap.xml
+          cp "$LATEST_DOCS_VERSION/sitemap.xml" sitemap.xml
+          grep -q "https://sneppx.github.io/sneppx-alg/$LATEST_DOCS_VERSION/" sitemap.xml
           printf '%s\n' 'User-agent: *' 'Allow: /' '' 'Sitemap: https://sneppx.github.io/sneppx-alg/sitemap.xml' > robots.txt
           grep -Fqx 'User-agent: *' robots.txt
           grep -Fqx 'Sitemap: https://sneppx.github.io/sneppx-alg/sitemap.xml' robots.txt
-          test -s "$VERSION/llms.txt"
-          cp "$VERSION/llms.txt" llms.txt
+          cp "$DEPLOYED_DOCS_VERSION/llms.txt" llms.txt
           cat > index.html <<'EOF'
           <!doctype html>
           <html lang="en">
@@ -135,6 +203,6 @@ jobs:
           grep -Fq 'window.location.replace("/sneppx-alg/latest/")' index.html
           git add robots.txt sitemap.xml 404.html javascripts/git-browser-highlighter.js javascripts/git-browser.js stylesheets/git-browser.css git-browser-data index.html llms.txt
           if ! git diff --cached --quiet; then
-            git commit -m "docs: publish current sitemap and robots.txt"
+            git commit -m "docs: sync root metadata with stable documentation"
             git push origin gh-pages
           fi
