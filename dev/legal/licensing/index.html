@@ -5459,15 +5459,20 @@ cumulative conditions.</p>
 <p>The MIT option preserves the permissions already granted under the MIT License.
 The Apache-2.0 option includes an express contributor patent grant and carries
 additional redistribution, notice, and patent-litigation provisions. The
-Apache license does not grant rights to project trademarks.</p>
+Apache license does not grant rights to project trademarks. Project logos,
+social-preview artwork, and other branding assets are excluded from this new
+MIT OR Apache-2.0 grant unless a file-level notice expressly licenses them.
+This does not revoke any rights already granted under the existing MIT license.</p>
 <p>The root Python package, standalone Python bindings, Model Hub package, Cargo
 workspace, and Rust crates use the same SPDX expression. Each distributable
 package must include the complete MIT and Apache license texts in its own
 license-file inventory. Package metadata is not a substitute for the actual
 license texts.</p>
 <h2 id="documentation-cc-by-40">Documentation: CC BY 4.0<a class="headerlink" href="#documentation-cc-by-40" title="Permanent link">&para;</a></h2>
-<p>Only eligible project-authored documentation prose, tutorials, explanatory
-diagrams, and original written guides are covered by
+<p>Only eligible project-authored Markdown and reStructuredText documentation
+pages under docs/ (excluding docs/legal/, policy files, and any page or passage
+identified as third-party or otherwise excluded below), together with original
+diagrams that are individually identified as project-authored, are covered by
 <a href="../../LICENSE-DOCS">Creative Commons Attribution 4.0 International</a>.</p>
 <p>When sharing covered material, provide appropriate credit, link to the license,
 and indicate whether changes were made. The license grants only rights the
@@ -5499,6 +5504,9 @@ because it is published in the documentation site.</p>
 material retain their upstream license terms. Preserve copyright, attribution,
 patent, and NOTICE requirements. A dependency's license is not replaced by
 the repository's MIT OR Apache-2.0 expression.</p>
+<p>Uncleared branding images are retained in the repository for site rendering
+but are excluded from Python source distributions and CPack source archives
+until their provenance and redistribution rights are confirmed.</p>
 <p>The dependency audit is a dated snapshot, not a permanent warranty of the
 current dependency graph. Re-run the SBOM and license inventory for every
 release candidate and inspect optional extras, platform-specific packages,

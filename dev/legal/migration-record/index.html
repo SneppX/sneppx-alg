@@ -5369,8 +5369,8 @@
 
 
 <h1 id="licensing-migration-record">Licensing migration record<a class="headerlink" href="#licensing-migration-record" title="Permanent link">&para;</a></h1>
-<p><strong>Candidate baseline:</strong> <code>02c7ff397b695f69470231222e36d623d046c40f</code><br />
-<strong>Working branch:</strong> <code>licensing/mit-or-apache-docs-cc-by-4.0</code><br />
+<p><strong>Candidate baseline:</strong> <code>02c7ff397b695f69470231222e36d623d046c40f</code>
+<strong>Working branch:</strong> <code>validation/licensing-mit-apache-docs-cc-by-4.0</code>
 <strong>Status:</strong> Migration candidate; not yet merged or released.</p>
 <h2 id="approved-project-direction">Approved project direction<a class="headerlink" href="#approved-project-direction" title="Permanent link">&para;</a></h2>
 <ul>
@@ -5397,7 +5397,8 @@ excerpt, generated file, or third-party component.</p>
 <li>Historical logo addition:
   <code>94980a06e2ffe1242a659b7fdc8a58f24ab37854</code>.</li>
 <li>Browser playground ZIP at the candidate baseline: 221 ZIP entries, comprising
-  219 package entries and two MIT notice files. Archive structure and notices
+  219 package entries and two MIT notice files. A candidate archive update has
+  been prepared to add the Apache-2.0 text and a corresponding integrity test. Archive structure and notices
   were inspected; every source file still requires provenance review before
   blanket relicensing.</li>
 <li>Contributor Covenant 2.1 attribution is retained and its upstream CC BY 4.0
@@ -5414,7 +5415,9 @@ excerpt, generated file, or third-party component.</p>
 <li>Confirm the original creation/provenance and ownership of the logo and social
    preview images. Historical Git account attribution alone is insufficient.</li>
 <li>Refresh Python/Rust SBOMs and dependency license inventory, including
-   optional NVIDIA/SDK/EULA and platform-specific components.</li>
+   optional NVIDIA/SDK/EULA and platform-specific components. Unverified logo
+   and social-preview assets are excluded from source package inputs pending
+   provenance and redistribution clearance.</li>
 <li>Validate actual wheel, sdist, Rust crate, and playground ZIP contents,
    including full license texts and upstream notices.</li>
 <li>Obtain qualified legal review of the final license and contributor terms.</li>
