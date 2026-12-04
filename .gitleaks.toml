@@ -20,7 +20,16 @@ paths = [
   '''^tests/python/test_model_hub_cors\.py$''',
   # Versioned and dev-preview MkDocs output on gh-pages embeds the same fake
   # documentation credentials in generated HTML and the search index.
-  '''^[0-9]+\.[0-9]+(\.[0-9]+)?/API_REFERENCE/index\.html$''',
+  '''^[0-9]+\.[0-9]+(\.[0-9]+)?/API_REFERENCE/index\.html  '''^[0-9]+\.[0-9]+(\.[0-9]+)?/search/search_index\.json$''',
+  '''(^|/)(__pycache__|build|dist|site)/''',
+  '''\.(pyc|pyd|so|dll|exe|zip|tar|gz|whl|png|jpg|jpeg|gif|pdf|bin)$''',
+]
+'',
+  '''^dev/API_REFERENCE/index\.html  '''^[0-9]+\.[0-9]+(\.[0-9]+)?/search/search_index\.json$''',
+  '''(^|/)(__pycache__|build|dist|site)/''',
+  '''\.(pyc|pyd|so|dll|exe|zip|tar|gz|whl|png|jpg|jpeg|gif|pdf|bin)$''',
+]
+'',
   '''^[0-9]+\.[0-9]+(\.[0-9]+)?/search/search_index\.json$''',
   '''(^|/)(__pycache__|build|dist|site)/''',
   '''\.(pyc|pyd|so|dll|exe|zip|tar|gz|whl|png|jpg|jpeg|gif|pdf|bin)$''',
