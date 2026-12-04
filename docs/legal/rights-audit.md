@@ -1,10 +1,3 @@
-> **Historical evidence snapshot:** This report was last assembled against an
-> earlier repository commit and must not be treated as a current-main legal
-> clearance or current license declaration. For the licensing migration
-> candidate, see [the migration record](migration-record.md) and
-> [current licensing policy](licensing.md). The historical findings below are
-> retained for traceability and require refresh before release.
-
 ---
 description: "Evidence-based review of SneppX-ALG license files, contribution terms, Git history, package metadata, and dependency declarations."
 ---

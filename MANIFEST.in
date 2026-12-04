@@ -1,6 +1,19 @@
 include README.md
 include LICENSE
 include COPYING
+include LICENSE-APACHE
+include LICENSE-DOCS
+include LICENSES.md
+include bindings/python/LICENSE
+include bindings/python/COPYING
+include bindings/python/LICENSE-APACHE
+include model_hub/LICENSE
+include model_hub/COPYING
+include model_hub/LICENSE-APACHE
+include lib/rust/LICENSE
+include lib/rust/LICENSE-APACHE
+include net/distributed/LICENSE
+include net/distributed/LICENSE-APACHE
 include VERSION
 include CHANGELOG.md
 include CONTRIBUTING.md
@@ -20,7 +33,7 @@ recursive-include ctm_tools *.py
 recursive-include tests/python *.py
 
 # Include docs
-recursive-include docs *.md *.rst *.jpeg *.jpg *.png *.svg *.jpeg *.jpg *.png *.svg
+recursive-include docs *.md *.rst *.jpeg *.jpg *.png *.svg
 
 # Include native extensions
 global-include *.pyd *.so *.dylib *.dll

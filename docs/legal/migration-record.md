@@ -1,7 +1,7 @@
 # Licensing migration record
 
-**Candidate baseline:** `02c7ff397b695f69470231222e36d623d046c40f`  
-**Working branch:** `licensing/mit-or-apache-docs-cc-by-4.0`  
+**Candidate baseline:** `02c7ff397b695f69470231222e36d623d046c40f` 
+**Working branch:** `validation/licensing-mit-apache-docs-cc-by-4.0`  
 **Status:** Migration candidate; not yet merged or released.
 
 ## Approved project direction
@@ -31,7 +31,8 @@ excerpt, generated file, or third-party component.
 - Historical logo addition:
   `94980a06e2ffe1242a659b7fdc8a58f24ab37854`.
 - Browser playground ZIP at the candidate baseline: 221 ZIP entries, comprising
-  219 package entries and two MIT notice files. Archive structure and notices
+  219 package entries and two MIT notice files. A candidate archive update has
+  been prepared to add the Apache-2.0 text and a corresponding integrity test. Archive structure and notices
   were inspected; every source file still requires provenance review before
   blanket relicensing.
 - Contributor Covenant 2.1 attribution is retained and its upstream CC BY 4.0

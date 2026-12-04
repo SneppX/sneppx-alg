@@ -31,8 +31,10 @@ license texts.
 
 ## Documentation: CC BY 4.0
 
-Only eligible project-authored documentation prose, tutorials, explanatory
-diagrams, and original written guides are covered by
+Only eligible project-authored Markdown and reStructuredText documentation
+pages under docs/ (excluding docs/legal/, policy files, and any page or passage
+identified as third-party or otherwise excluded below), together with original
+diagrams that are individually identified as project-authored, are covered by
 [Creative Commons Attribution 4.0 International](../../LICENSE-DOCS).
 
 When sharing covered material, provide appropriate credit, link to the license,

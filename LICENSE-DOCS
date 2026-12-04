@@ -1,7 +1,10 @@
 Documentation License Notice
 
 Scope: original prose, tutorials, explanatory diagrams, and other project-authored
-documentation files expressly identified as covered by docs/legal/licensing.md.
+Markdown and reStructuredText documentation pages under docs/, except the
+excluded docs/legal/ policy area and pages or passages identified as third-party
+or otherwise excluded by docs/legal/licensing.md. Original diagrams are covered
+only when individually identified as project-authored.
 
 License: Creative Commons Attribution 4.0 International (CC BY 4.0).
 Canonical legal code: https://creativecommons.org/licenses/by/4.0/legalcode
