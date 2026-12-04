@@ -984,41 +984,75 @@ SNEPPXTensor* SNEPPX_tensor_slice(const SNEPPXTensor* src, size_t dim, size_t st
  */
 SNEPPXTensor* SNEPPX_tensor_reshape(const SNEPPXTensor* src, const size_t* new_shape, size_t new_ndim)
 {
-    if (!src)
+    if (!src || (new_ndim > 0 && !new_shape) || !src->shape || !src->strides || src->item_size == 0 ||
+        new_ndim > SIZE_MAX / sizeof(size_t))
         return NULL;
-    size_t new_size = 1;
-    size_t auto_idx = new_ndim;
-    for (size_t i = 0; i < new_ndim; i++)
+
+    size_t known_size = 1;
+    size_t inferred_dim = new_ndim;
+    int has_inferred_dim = 0;
+    for (size_t i = 0; i < new_ndim; ++i)
     {
-        if (new_shape[i] == (size_t) -1)
+        if (new_shape[i] == SIZE_MAX)
         {
-            auto_idx = i;
+            if (has_inferred_dim)
+                return NULL;
+            has_inferred_dim = 1;
+            inferred_dim = i;
+            continue;
         }
-        else
+        if (new_shape[i] != 0 && known_size > SIZE_MAX / new_shape[i])
+            return NULL;
+        known_size *= new_shape[i];
+    }
+
+    if (has_inferred_dim)
+    {
+        if (known_size == 0 || src->size % known_size != 0)
+            return NULL;
+    }
+    else if (known_size != src->size)
+        return NULL;
+
+    const size_t metadata_ndim = new_ndim > 0 ? new_ndim : 1;
+    const size_t metadata_bytes = metadata_ndim * sizeof(size_t);
+    size_t* resolved_shape = (size_t*) aligned_alloc_wrapper(metadata_bytes, 64);
+    if (!resolved_shape)
+        return NULL;
+    for (size_t i = 0; i < new_ndim; ++i)
+        resolved_shape[i] = (has_inferred_dim && i == inferred_dim) ? (src->size / known_size) : new_shape[i];
+
+    if (SNEPPX_tensor_is_contiguous(src))
+    {
+        size_t* new_strides = (size_t*) aligned_alloc_wrapper(metadata_bytes, 64);
+        if (!new_strides)
         {
-            new_size *= new_shape[i];
+            SNEPPX_free(resolved_shape, metadata_bytes);
+            return NULL;
         }
-    }
-    size_t resolved_shape[16];
-    for (size_t i = 0; i < new_ndim; i++)
-    {
-        resolved_shape[i] = (i == auto_idx) ? (src->size / new_size) : new_shape[i];
-    }
-    if (SNEPPX_tensor_is_contiguous(src) && src->ndim > 0)
-    {
-        size_t new_strides[16];
         size_t stride = 1;
-        for (size_t i = new_ndim; i > 0; i--)
+        for (size_t i = new_ndim; i > 0; --i)
         {
             new_strides[i - 1] = stride;
             stride *= resolved_shape[i - 1];
         }
-        return SNEPPX_tensor_as_strided(src, src->offset, resolved_shape, new_ndim, new_strides);
+        SNEPPXTensor* result = SNEPPX_tensor_as_strided(src, src->offset, resolved_shape, new_ndim, new_strides);
+        SNEPPX_free(new_strides, metadata_bytes);
+        SNEPPX_free(resolved_shape, metadata_bytes);
+        return result;
+    }
+
+    SNEPPXTensor* contiguous_src = SNEPPX_tensor_contiguous(src);
+    if (!contiguous_src)
+    {
+        SNEPPX_free(resolved_shape, metadata_bytes);
+        return NULL;
     }
     SNEPPXTensor* result = SNEPPX_tensor_empty(resolved_shape, new_ndim, src->dtype);
-    if (!result)
-        return NULL;
-    memcpy(result->data, src->data, src->size * src->item_size);
+    if (result && src->size > 0)
+        memcpy(result->data, contiguous_src->data, result->size * result->item_size);
+    SNEPPX_tensor_destroy(contiguous_src);
+    SNEPPX_free(resolved_shape, metadata_bytes);
     return result;
 }
 
@@ -4050,10 +4084,7 @@ SNEPPXTensor* SNEPPX_tensor_contiguous(const SNEPPXTensor* src)
     if (!src)
         return NULL;
     if (SNEPPX_tensor_is_contiguous(src))
-    {
-        SNEPPX_storage_retain(src->storage);
         return SNEPPX_tensor_as_strided(src, src->offset, src->shape, src->ndim, src->strides);
-    }
     SNEPPXTensor* result = SNEPPX_tensor_create(src->shape, src->ndim, src->dtype);
     if (!result)
         return NULL;
@@ -4071,11 +4102,10 @@ SNEPPXTensor* SNEPPX_tensor_contiguous(const SNEPPXTensor* src)
     for (size_t flat = 0; flat < src->size; flat++)
     {
         size_t tmp = flat;
-        for (size_t i = src->ndim; i > 0; i--)
+        for (size_t i = src->ndim; i > 0; --i)
         {
-            indices[i - 1] = (src->strides[i - 1] > 0) ? (tmp / src->strides[i - 1]) % src->shape[i - 1] : 0;
-            if (src->strides[i - 1] > 0)
-                tmp %= src->strides[i - 1];
+            indices[i - 1] = tmp % src->shape[i - 1];
+            tmp /= src->shape[i - 1];
         }
         size_t offset = 0;
         for (size_t i = 0; i < src->ndim; i++)

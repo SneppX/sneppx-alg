@@ -55,6 +55,65 @@ static void test_reshape_2d_to_1d(void)
     SNEPPX_tensor_destroy(r);
 }
 
+static void test_contiguous_transpose_preserves_logical_order(void)
+{
+    SNEPPXTensor* source = SNEPPX_tensor_arange(0.0f, 6.0f, 1.0f, SNEPPX_FLOAT32);
+    SX_ASSERT_NOT_NULL(source, "contiguous source");
+    size_t matrix_shape[] = {2, 3};
+    SNEPPXTensor* matrix = SNEPPX_tensor_reshape(source, matrix_shape, 2);
+    SX_ASSERT_NOT_NULL(matrix, "contiguous matrix");
+    SNEPPXTensor* transposed = SNEPPX_tensor_transpose(matrix, 0, 1);
+    SX_ASSERT_NOT_NULL(transposed, "transposed view");
+    SNEPPXTensor* contiguous = SNEPPX_tensor_contiguous(transposed);
+    SX_ASSERT_NOT_NULL(contiguous, "materialized transpose");
+    const float expected[] = {0.0f, 3.0f, 1.0f, 4.0f, 2.0f, 5.0f};
+    if (contiguous)
+        for (size_t i = 0; i < 6; ++i)
+            SX_ASSERT_NEAR(((float*) contiguous->data)[i], expected[i], 1e-6f, "contiguous logical order");
+    SNEPPX_tensor_destroy(contiguous);
+    SNEPPX_tensor_destroy(transposed);
+    SNEPPX_tensor_destroy(matrix);
+    SNEPPX_tensor_destroy(source);
+}
+
+static void test_reshape_transpose_preserves_logical_order(void)
+{
+    SNEPPXTensor* source = SNEPPX_tensor_arange(0.0f, 6.0f, 1.0f, SNEPPX_FLOAT32);
+    SX_ASSERT_NOT_NULL(source, "reshape source");
+    size_t matrix_shape[] = {2, 3};
+    SNEPPXTensor* matrix = SNEPPX_tensor_reshape(source, matrix_shape, 2);
+    SX_ASSERT_NOT_NULL(matrix, "reshape matrix");
+    SNEPPXTensor* transposed = SNEPPX_tensor_transpose(matrix, 0, 1);
+    SX_ASSERT_NOT_NULL(transposed, "reshape transposed view");
+    size_t flat_shape[] = {6};
+    SNEPPXTensor* reshaped = SNEPPX_tensor_reshape(transposed, flat_shape, 1);
+    SX_ASSERT_NOT_NULL(reshaped, "reshape materializes transposed values");
+    const float expected[] = {0.0f, 3.0f, 1.0f, 4.0f, 2.0f, 5.0f};
+    if (reshaped)
+        for (size_t i = 0; i < 6; ++i)
+            SX_ASSERT_NEAR(((float*) reshaped->data)[i], expected[i], 1e-6f, "reshape logical order");
+    SNEPPX_tensor_destroy(reshaped);
+    SNEPPX_tensor_destroy(transposed);
+    SNEPPX_tensor_destroy(matrix);
+    SNEPPX_tensor_destroy(source);
+}
+
+static void test_contiguous_view_retains_storage_once(void)
+{
+    size_t dims[] = {2, 2};
+    SNEPPXTensor* source = SNEPPX_tensor_ones(dims, 2, SNEPPX_FLOAT32);
+    SX_ASSERT_NOT_NULL(source, "reference-count source");
+    if (!source)
+        return;
+    SX_ASSERT_EQ(source->storage->ref_count, 1, "source owns one storage reference");
+    SNEPPXTensor* view = SNEPPX_tensor_contiguous(source);
+    SX_ASSERT_NOT_NULL(view, "contiguous view");
+    SX_ASSERT_EQ(source->storage->ref_count, 2, "view retains storage exactly once");
+    SNEPPX_tensor_destroy(view);
+    SX_ASSERT_EQ(source->storage->ref_count, 1, "destroy releases view reference");
+    SNEPPX_tensor_destroy(source);
+}
+
 static void test_reshape_auto_dim(void)
 {
     SNEPPXTensor* t = SNEPPX_tensor_arange(0.0f, 24.0f, 1.0f, SNEPPX_FLOAT32);
@@ -539,6 +598,18 @@ static void test_narrow_rank_above_sixteen(void)
     SNEPPX_tensor_destroy(source);
 }
 
+TEST(test_tensor_shape, contiguous_transpose_preserves_logical_order)
+{
+    test_contiguous_transpose_preserves_logical_order();
+}
+TEST(test_tensor_shape, reshape_transpose_preserves_logical_order)
+{
+    test_reshape_transpose_preserves_logical_order();
+}
+TEST(test_tensor_shape, contiguous_view_retains_storage_once)
+{
+    test_contiguous_view_retains_storage_once();
+}
 TEST(test_tensor_shape, as_strided_bounds_and_aliasing)
 {
     test_as_strided_bounds_and_aliasing();

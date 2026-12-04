@@ -173,12 +173,7 @@ static void test_reshape_invalid_total(void)
     size_t ns[] = {5};
     SNEPPXTensor* t = SNEPPX_tensor_ones(sh, 2, SNEPPX_FLOAT32);
     SNEPPXTensor* r = SNEPPX_tensor_reshape(t, ns, 1);
-    SX_ASSERT_NOT_NULL(r, "reshape mismatched still returns data");
-    if (r)
-    {
-        SX_ASSERT_EQ(r->size, 5, "size is 5 despite mismatch");
-        SNEPPX_tensor_destroy(r);
-    }
+    SX_ASSERT_NULL(r, "reshape rejects mismatched element count");
     SNEPPX_tensor_destroy(t);
 }
 
