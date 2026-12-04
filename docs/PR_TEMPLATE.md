@@ -85,4 +85,11 @@ Closes #<!-- issue number -->
 
 ---
 
-*By submitting this PR, I confirm that my contributions are made under the MIT License.*
+## License and provenance
+
+- [ ] I have identified the rights holder and any employer/client restrictions for my contribution.
+- [ ] I have disclosed copied, adapted, AI-assisted, or third-party material and its source and license.
+- [ ] I have preserved all upstream copyright, patent, attribution, and license notices.
+- [ ] If a separate contributor agreement is required for dual licensing, its acceptance is recorded independently.
+
+Submitting this pull request does not by itself constitute acceptance of the non-binding contributor agreement draft. See docs/legal/licensing.md.

@@ -1,62 +1,136 @@
 ---
-description: "Current MIT licensing terms, contributor rights, third-party notices, and the conditions for any future licensing changes."
+description: "Software and documentation license scope, contributor permissions, third-party exclusions, and distribution requirements."
 ---
 
 # Licensing and copyright
 
-**Current license: MIT.** This page describes the license currently applied to project-authored material and the safeguards required before any future licensing change. It is project information, not legal advice.
+This policy separates software licensing from documentation licensing. It is
+project information, not legal advice. The license texts and this policy must
+be read together; where a file carries a more specific third-party notice, that
+notice controls the material it identifies.
 
-## Current licensing position
+## Software: MIT OR Apache-2.0
 
-The repository currently identifies the project license as MIT:
+Project-authored software is offered under **MIT OR Apache-2.0**. A recipient
+may choose either license independently; the licenses are alternatives, not
+cumulative conditions.
 
-- [LICENSE](https://github.com/SneppX/sneppx-alg/blob/main/LICENSE) contains the MIT grant and the current SNEPPX copyright notice.
-- [COPYING](https://github.com/SneppX/sneppx-alg/blob/main/COPYING) contains the same MIT license text and uses the same SNEPPX copyright identity.
-- The repository-root package, standalone Python bindings package, and Model Hub package identify MIT in their package metadata. Each Python distribution includes both `LICENSE` and `COPYING`; the package-validation workflow verifies the notices in wheels and source distributions. The Rust workspace and crates also identify MIT. The pure-Python archive used by the browser playground also includes both MIT notice files.
-- [CITATION.cff](https://github.com/SneppX/sneppx-alg/blob/main/CITATION.cff) also identifies MIT.
+- [MIT License](../../LICENSE)
+- [Apache License 2.0](../../LICENSE-APACHE)
 
-The MIT license is permissive. It allows recipients to use, modify, distribute, sublicense, and sell copies, subject to its notice and disclaimer conditions. **The project does not offer a separate proprietary or paid commercial license.** This policy does not prohibit downstream commercial use; MIT itself permits it.
+The MIT option preserves the permissions already granted under the MIT License.
+The Apache-2.0 option includes an express contributor patent grant and carries
+additional redistribution, notice, and patent-litigation provisions. The
+Apache license does not grant rights to project trademarks.
 
-Third-party libraries, copied material, generated assets, and externally sourced content are not automatically relicensed by the repository's MIT notice. Their upstream license terms and required notices continue to apply.
+The root Python package, standalone Python bindings, Model Hub package, Cargo
+workspace, and Rust crates use the same SPDX expression. Each distributable
+package must include the complete MIT and Apache license texts in its own
+license-file inventory. Package metadata is not a substitute for the actual
+license texts.
+
+## Documentation: CC BY 4.0
+
+Only eligible project-authored documentation prose, tutorials, explanatory
+diagrams, and original written guides are covered by
+[Creative Commons Attribution 4.0 International](../../LICENSE-DOCS).
+
+When sharing covered material, provide appropriate credit, link to the license,
+and indicate whether changes were made. The license grants only rights the
+licensor is authorized to grant; it does not grant patent or trademark rights.
+
+### Documentation exclusions
+
+CC BY 4.0 does not apply to:
+
+- Source code, executable examples, code blocks intended to be copied and run,
+  API comments, docstrings, headers, scripts, configuration, or other software.
+  Those remain under MIT OR Apache-2.0 where project-authored and cleared.
+- Third-party excerpts, quotations beyond applicable exceptions, copied
+  diagrams, screenshots, photographs, logos, fonts, icons, datasets, and
+  externally sourced media. Each retains its own license and attribution.
+- NIST ACVP vectors and other test data supplied under upstream terms.
+- Dependency documentation, generated API content containing third-party
+  material, and vendored code.
+- License texts, legal notices, contributor agreements, security policies,
+  privacy notices, and governance instruments, unless a separate notice
+  expressly says otherwise.
+- Project names, logos, marks, and branding. Copyright licenses do not grant
+  trademark or endorsement rights.
+
+Where a page mixes prose and executable examples, the prose may be CC BY 4.0
+while code remains software-licensed. Use nearby notices to make that boundary
+clear. Do not assume that an entire page or directory has one license merely
+because it is published in the documentation site.
+
+## Third-party materials and dependencies
+
+Third-party dependencies, assets, datasets, generated outputs, and copied
+material retain their upstream license terms. Preserve copyright, attribution,
+patent, and NOTICE requirements. A dependency's license is not replaced by
+the repository's MIT OR Apache-2.0 expression.
+
+The dependency audit is a dated snapshot, not a permanent warranty of the
+current dependency graph. Re-run the SBOM and license inventory for every
+release candidate and inspect optional extras, platform-specific packages,
+native SDKs, and packaged artifacts. In particular, do not assume that
+optional NVIDIA packages or SDK/EULA components are covered by this project
+license or may be redistributed.
 
 ## Contributor rights
 
-Contributions are currently accepted under the MIT License. The current contribution process does not assign copyright to the project and does not provide a blanket grant for additional licenses.
+Contributors retain copyright in their work. No copyright assignment is
+required or implied by this policy.
 
-Before accepting a contribution, contributors must identify copied or adapted third-party material and provide its source and license. Maintainers must preserve applicable notices and verify compatibility before distributing it.
+The project must obtain an explicit, documented grant before distributing a
+third-party contribution under both software license choices or applying CC BY
+4.0 to documentation. The grant must clearly distinguish the software
+MIT-or-Apache choice from the documentation CC BY grant, include an appropriate
+patent grant for Apache-2.0 distribution, and exclude material the contributor
+does not own or control.
 
-No contributor is required to sign a CLA today. If the project later adopts a multi-license model, it must first publish an explicit contributor agreement for new contributions. That agreement should grant the project a non-exclusive right to distribute the contribution under the approved project licenses; it should not silently transfer copyright ownership. Existing contributions require separate, documented rights clearance before any additional license is applied. A [non-binding contributor agreement draft](contributor-agreement-draft.md) is available for future qualified legal review only; it is not adopted and does not change the current MIT-only contribution process.
+The contributor agreement in
+[contributor-agreement-draft.md](contributor-agreement-draft.md) remains
+**DRAFT — NOT ADOPTED** until approved after qualified legal review. This
+draft does not itself grant rights, change the terms for past contributions,
+or authorize maintainers to relicense contributions. Until an operative
+agreement is adopted and accepted, external contributions remain governed by
+the terms expressly accepted for those contributions. Do not infer dual-license
+permission from a GitHub author name, a pull-request checkbox, or a commit
+attribution.
 
-See the [contributor guide](https://github.com/SneppX/sneppx-alg/blob/main/CONTRIBUTING.md) and the [copyright and dependency review](rights-audit.md).
+## Existing MIT grants and effective scope
 
-## Future licensing direction
+Nothing in this policy revokes, narrows, or replaces rights already granted
+under the MIT License. Existing copies and recipients retain those permissions.
 
-The proposed direction, **not yet in force**, is:
+A licensing migration applies only to material for which the relevant rights
+have been established. Material with unresolved ownership, upstream terms, or
+third-party restrictions must be excluded from the new license scope until
+cleared. Do not represent the whole repository as cleared merely because its
+root metadata contains an SPDX expression.
 
-| Material | Proposed license | Condition |
-|---|---|---|
-| Project source code | MIT OR Apache-2.0 | Only after rights-holder permission is documented for all affected contributions and third-party compatibility is verified |
-| Project-authored documentation and tutorials | CC BY 4.0 | Only after documentation authorship and rights are cleared; embedded code and third-party content must retain their own license terms |
-| Third-party dependencies and assets | Their upstream licenses | Preserve notices and satisfy each license's conditions |
+## Trademarks
 
-The proposed MIT OR Apache-2.0 expression would let recipients choose either permissive license. Apache-2.0 adds an express patent license and additional notice requirements; it does not impose copyleft. It must not be added retroactively to code for which the project lacks the necessary rights.
+The software and documentation licenses do not grant permission to use
+SneppX, SneppX-ALG, logos, or other marks in a way that suggests endorsement.
+Any separate trademark policy governs those uses.
 
-Until every prerequisite is met, **MIT remains the only declared project license**. No metadata, package, release, source header, or documentation page should claim that Apache-2.0 or CC BY 4.0 is already available.
+## Release and packaging checklist
 
-## Trademarks and project identity
+Before publishing a package or release:
 
-Software copyright licenses do not automatically grant rights to use project names, logos, or branding in a way that implies endorsement. Any future trademark guidance will be published separately. This page does not claim that a mark is registered.
-
-## License changes
-
-A proposed license change requires all of the following before implementation:
-
-1. Identify every relevant copyright holder and contributor for the affected material.
-2. Use SNEPPX as the sole project and copyright identity in current repository files and notices.
-3. Obtain and retain explicit permission for any additional license that is not already granted.
-4. Inventory source headers, generated files, documentation, bundled assets, and third-party code.
-5. Verify dependency license compatibility and preserve required notices.
-6. Update repository license files, package metadata, documentation, and distribution manifests together.
-7. Record the decision and effective scope in the repository.
-
-The project will preserve existing MIT grants. A future policy change cannot revoke rights already granted to recipients under the MIT License.
+1. Verify all relevant copyright holders and contribution grants.
+2. Confirm that every source file, generated file, asset, and archive entry is
+   either project-owned or accompanied by compatible rights and notices.
+3. Regenerate the dependency SBOM and license inventory for the exact release.
+4. Confirm each Python wheel and source distribution includes complete MIT and
+   Apache license texts and all required third-party notices.
+5. Confirm each Rust crate archive contains the license texts required by its
+   declared SPDX expression.
+6. Confirm documentation artifacts identify CC BY-covered prose and retain
+   separate notices for code and third-party material.
+7. Validate SPDX metadata, CFF metadata, archive contents, and documentation
+   links against the exact release commit.
+8. Record the effective commit and scope. Do not publish a release until the
+   relevant CI workflows pass and release authorization is separately granted.

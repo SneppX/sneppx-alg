@@ -1,5 +1,5 @@
 [build-system]
-requires = ["setuptools>=77.0", "wheel"]
+requires = ["setuptools>=77.0.3", "wheel"]
 build-backend = "setuptools.build_meta"
 
 [project]
@@ -8,23 +8,13 @@ version = "1.5.3"
 description = "Experimental native C/C++ machine-learning framework with Python tensor, autograd, and neural-network APIs"
 readme = "README.md"
 requires-python = ">=3.9"
-license = "MIT"
-license-files = ["LICENSE", "COPYING"]
+license = "MIT OR Apache-2.0"
+license-files = ["LICENSE", "COPYING", "LICENSE-APACHE"]
 authors = [{ name = "Ammar [SNEPPX]", email = "algoSNEPPX@gmail.com" }]
 keywords = [
-  "ai",
-  "machine-learning",
-  "deep-learning",
-  "tensor",
-  "autograd",
-  "neural-network",
-  "c",
-  "cpp",
-  "python",
-  "numpy",
-  "scientific-computing",
-  "quantization",
-  "open-source",
+  "ai", "machine-learning", "deep-learning", "tensor", "autograd",
+  "neural-network", "c", "cpp", "python", "numpy", "scientific-computing",
+  "quantization", "open-source",
 ]
 
 classifiers = [
@@ -47,6 +37,7 @@ Repository = "https://github.com/SneppX/sneppx-alg"
 Documentation = "https://sneppx.github.io/sneppx-alg/"
 "Bug Tracker" = "https://github.com/SneppX/sneppx-alg/issues"
 "Release Notes" = "https://github.com/SneppX/sneppx-alg/releases"
+"License" = "https://github.com/SneppX/sneppx-alg/blob/main/LICENSES.md"
 
 [project.scripts]
 sneppx-train = "SneppX_ALG.interface_bindings.train_cli:main"

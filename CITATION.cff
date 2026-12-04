@@ -6,7 +6,9 @@ authors:
     email: algoSNEPPX@gmail.com
 version: 1.5.2
 date-released: 2026-10-23
-license: MIT
+license:
+  - MIT
+  - Apache-2.0
 repository-code: "https://github.com/SneppX/sneppx-alg"
 keywords:
   - artificial-intelligence

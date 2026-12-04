@@ -165,11 +165,27 @@ See `CODE_OF_CONDUCT.md`. All contributors must follow it.
 
 ## License and contributor rights
 
-By submitting a contribution, you agree that the contribution is provided under the project's current MIT License (see `LICENSE`). This is a license grant under the MIT terms; it is not a copyright assignment.
+The project's intended software license expression is **MIT OR Apache-2.0**:
+recipients may choose either license. Eligible project-authored documentation
+is separately licensed under **CC BY 4.0**. Read LICENSES.md and
+docs/legal/licensing.md for exact scope and exclusions.
 
-The repository does not currently require a Contributor License Agreement (CLA), and the existing contribution process does not grant permission to add Apache-2.0, CC BY 4.0, or other additional license terms to an existing contribution. The project will not apply an additional license to existing contributions without documented permission from the relevant rights holders. A [non-binding contributor agreement discussion draft](docs/legal/contributor-agreement-draft.md) is published for review only; it is not adopted, does not change the current MIT-only grant, and is not required to contribute.
+Contributors retain copyright. No copyright assignment is requested or implied.
+However, the project must have an explicit, documented rights grant before it
+can distribute a contribution under both software license alternatives or
+under CC BY 4.0. The proposed grant and acceptance process is described in
+docs/legal/contributor-agreement-draft.md.
 
-Third-party code, dependencies, and assets remain subject to their respective upstream licenses and notices. Contributors must identify material copied or adapted from outside the project and provide its source and license information. See the [licensing policy](docs/legal/licensing.md) and [copyright review](docs/legal/rights-audit.md).
+**The contributor agreement remains DRAFT — NOT ADOPTED.** Until an operative
+agreement has been approved, published, and affirmatively accepted, do not
+assume a new contribution has been cleared for dual licensing or CC BY 4.0.
+Contributions accepted under the existing MIT-only terms remain under those
+terms unless their rights holders separately authorize additional licensing.
+A pull-request checkbox, commit author field, or GitHub account identity is
+not a substitute for an explicit rights grant.
+
+Third-party code, dependencies, test vectors, and assets always retain their
+upstream terms. The repository's project license does not relicense them.
 
 ---
 

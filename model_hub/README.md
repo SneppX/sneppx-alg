@@ -44,4 +44,4 @@ The CLI uses `SNEPPX_HUB_URL` and `SNEPPX_HUB_API_KEY` for API configuration. Se
 
 ## License
 
-The package is distributed under the MIT License. Both `LICENSE` and `COPYING` are included in the source and wheel distributions.
+The package software is offered under MIT OR Apache-2.0. Recipients may choose either license. Both license texts are included in the source and wheel distributions. Third-party dependencies and optional SDK/EULA components retain their own terms. See the repository's LICENSES.md and licensing policy for scope and exclusions.
