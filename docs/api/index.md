@@ -39,7 +39,7 @@ If the frame does not render, open the reference directly:
 
 ## Key native headers
 
-| Header | API surface |
+| Header or module | API surface |
 |---|---|
 | `include/neural_core/kernel/multidimensional_tensor_engine.h` | Tensor storage, dtypes, devices, layouts, and operations |
 | `include/neural_core/kernel/automatic_differentiation_framework.h` | Autodiff variables, tapes, and gradient operations |

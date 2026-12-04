@@ -26,7 +26,7 @@ jobs:
           python -m pip install numpy pytest pyyaml
           python -c "import json; json.load(open('CMakePresets.json')) if __import__('os').path.exists('CMakePresets.json') else None"
           python -c "import yaml; yaml.safe_load(open('mkdocs.yml', encoding='utf-8'))"
-          python -m py_compile scripts/build_git_browser_index.py
+          python -m py_compile scripts/build_git_browser_index.py scripts/validate_tutorial_notebooks.py scripts/check_docs_size.py
           node --check docs/javascripts/git-browser.js
           node --check docs/javascripts/playground.js
           node --check docs/javascripts/run-snippet.js
@@ -34,7 +34,7 @@ jobs:
           node --check docs/javascripts/shortcuts.js
           node --test tests/js/test_site_scripts.test.js
           node tests/js/test_visualizer_smoke.js
-          python -m pytest tests/test_git_browser_index.py tests/test_git_browser_frontend.py -q -p no:cacheprovider
+          python -m pytest tests/test_git_browser_index.py tests/test_git_browser_frontend.py tests/test_docs_publish_policy.py tests/test_check_docs_size.py tests/test_validate_tutorial_notebooks.py -q -p no:cacheprovider
           node --test tests/test_git_browser_highlighter.test.js
           python -c "import glob, yaml; [yaml.safe_load(open(p, encoding='utf-8')) for p in glob.glob('.github/workflows/*.yml')]"
           python -m compileall -q bindings/python/SneppX_ALG/interface_bindings/generation.py bindings/python/SneppX_ALG/interface_bindings/inference_server.py bindings/python/SneppX_ALG/interface_bindings/hf_integration.py bindings/python/SneppX_ALG/interface_bindings/model_zoo.py bindings/python/SneppX_ALG/interface_bindings/serve_cli.py

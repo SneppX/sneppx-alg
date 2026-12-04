@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Generate a static index of every Git branch, tag, tree, and commit."""
+"""Generate a static index of selected source branches, tags, trees, and commits."""
 
 from __future__ import annotations
 import argparse
@@ -8,6 +8,7 @@ import json
 import subprocess
 from datetime import datetime, timezone
 from pathlib import Path
+from typing import Optional, Union
 
 
 def git(*args: str, binary: bool = False):
@@ -36,6 +37,17 @@ def refs(prefix: str):
             name = name.removeprefix("origin/")
         result.append((name, sha))
     return sorted(result, key=lambda item: item[0].casefold())
+
+
+def select_refs(available, requested):
+    by_name = {name: sha for name, sha in available}
+    names = list(dict.fromkeys(requested))
+    missing = [name for name in names if name not in by_name]
+    if missing:
+        raise SystemExit(
+            "Requested branch refs were not fetched: " + ", ".join(missing)
+        )
+    return [(name, by_name[name]) for name in names]
 
 
 def tree(ref: str):
@@ -120,14 +132,44 @@ SEARCH_GLOBS = (
 )
 
 
-def parse_search_lines(output: str, max_lines: int = 12000, max_bytes: int = 1800000):
+def parse_search_lines(
+    output: Union[str, bytes],
+    ref: Optional[str] = None,
+    max_lines: int = 12000,
+    max_bytes: int = 1800000,
+):
     results, used, truncated = [], 0, False
-    for record in output.splitlines():
-        path, separator, remainder = record.partition(":")
-        line_number, separator2, content = remainder.partition(":")
-        if not separator or not separator2 or not line_number.isdigit():
-            continue
-        item = {"path": path, "line": int(line_number), "text": content[:1200]}
+    if isinstance(output, bytes):
+        records = []
+        for record in output.splitlines():
+            path, separator, remainder = record.partition(b"\0")
+            line_number, separator2, content = remainder.partition(b"\0")
+            if not separator or not separator2 or not line_number.isdigit():
+                continue
+            if ref:
+                prefix = ref.encode("utf-8") + b":"
+                if path.startswith(prefix):
+                    path = path[len(prefix) :]
+            records.append(
+                (
+                    path.decode("utf-8", "replace"),
+                    int(line_number),
+                    content.decode("utf-8", "replace"),
+                )
+            )
+    else:
+        records = []
+        for record in output.splitlines():
+            path, separator, remainder = record.partition(":")
+            line_number, separator2, content = remainder.partition(":")
+            if not separator or not separator2 or not line_number.isdigit():
+                continue
+            if ref and path.startswith(ref + ":"):
+                path = path[len(ref) + 1 :]
+            records.append((path, int(line_number), content))
+
+    for path, line_number, content in records:
+        item = {"path": path, "line": line_number, "text": content[:1200]}
         cost = len(json.dumps(item, ensure_ascii=False).encode("utf-8")) + 1
         if len(results) >= max_lines or used + cost > max_bytes:
             truncated = True
@@ -138,15 +180,21 @@ def parse_search_lines(output: str, max_lines: int = 12000, max_bytes: int = 180
 
 
 def search_index(ref: str):
-    return parse_search_lines(
-        git("grep", "-I", "-n", "-E", "-e", ".", ref, "--", *SEARCH_GLOBS)
+    output = git(
+        "grep", "-I", "-n", "-z", "-E", "-e", ".", ref, "--", *SEARCH_GLOBS,
+        binary=True,
     )
+    return parse_search_lines(output, ref=ref)
 
 
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--output", default="docs/git-browser-data")
     parser.add_argument("--repository", default="SneppX/sneppx-alg")
+    parser.add_argument(
+        "--branches", nargs="+", default=["main"],
+        help="Source branches to index (default: main; generated and temporary branches are excluded).",
+    )
     args = parser.parse_args()
     out = Path(args.output)
     trees, commits, search = out / "trees", out / "commits", out / "search"
@@ -154,7 +202,8 @@ def main():
     commits.mkdir(parents=True, exist_ok=True)
     search.mkdir(parents=True, exist_ok=True)
     branches = []
-    for name, sha in refs("refs/remotes/origin"):
+    selected_branches = select_refs(refs("refs/remotes/origin"), args.branches)
+    for name, sha in selected_branches:
         key = identifier(name)
         entries = tree(sha)
         log = history(sha)
@@ -238,7 +287,7 @@ def main():
         json.dumps(manifest, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
     )
     print(
-        f"Indexed {len(branches)} branches, {len(tags)} tags, "
+        f"Indexed {len(branches)} source branches, {len(tags)} tags, "
         f"{sum(item['file_count'] for item in branches)} branch-file entries."
     )
 

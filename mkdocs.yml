@@ -49,7 +49,10 @@ theme:
     - search.share
     - back-to-top
   readme_file: false
-  exclude_docs: README.md
+exclude_docs: |
+  /README.md
+  /404.md
+
 extra_css:
   - stylesheets/extra.css
   - stylesheets/run-snippet.css
@@ -154,6 +157,7 @@ nav:
       - Distributed support: distributed-guide.md
       - Sparse tensors: sparse-tensors.md
       - Benchmarks: benchmarks.md
+      - Quick recipes: cookbook.md
       - Cookbook:
           - Index: cookbook/index.md
           - Tensors: cookbook/tensors.md
@@ -203,6 +207,7 @@ nav:
       - Compliance status: compliance/compliance_overview.md
       - Incident response: incident_response/ir_framework_overview.md
       - Historical audit archive: security/audits/index.md
+      - Historical audit snapshot (2026-11-22): security/audits/2026-11-22.md
       - Security layer architecture: architecture/security_layers_s0s9.md
   - API and architecture:
       - Python API: api/python.md
@@ -241,6 +246,7 @@ nav:
       - Video series: learn/videos.md
   - Development:
       - Development workflow: DEVELOPMENT.md
+      - Formatting policy: FORMATTING.md
       - Python packaging and release: dev/python-packaging.md
       - Testing: TESTING.md
       - Build system: build.md

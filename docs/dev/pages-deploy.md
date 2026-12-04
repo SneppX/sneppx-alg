@@ -28,9 +28,10 @@ A successful YAML lint is not a successful site build. Verify the strict build,
 all applicable CI workflows for the exact source commit, and the published URL
 separately.
 
-The Pages workflow runs on every `main` push so changes to native source files,
-branches, and tags cannot silently leave Doxygen or the branch-aware Git browser
-stale. A normal `main` push publishes the `dev` documentation preview; it does
+The Pages workflow runs on every `main` push so changes to public native headers,
+`main`, and version tags cannot silently leave Doxygen or the source browser
+stale. The browser indexes `main` and tags only; generated `gh-pages` output and
+short-lived CI branches are excluded. A normal `main` push publishes the `dev` documentation preview; it does
 not promote the source package version to `latest`. A published, non-prerelease
 GitHub Release builds its matching versioned docs. The `latest` alias is aligned
 to the latest stable version actually published on PyPI, and only when that
@@ -44,6 +45,7 @@ Use the documentation extra and install the RSS plugin configured in
 
 ```powershell
 python -m pip install -e ".[docs]"
+python -m pip check
 ```
 
 The Material social-card feature may require platform image libraries. If a
@@ -55,8 +57,11 @@ installation guidance for the host operating system.
 From the repository root:
 
 ```powershell
+python scripts/validate_tutorial_notebooks.py
+python scripts/build_git_browser_index.py --output docs/git-browser-data --branches main
 python -c "import yaml; yaml.safe_load(open('mkdocs.yml', encoding='utf-8'))"
 mkdocs build --strict
+python scripts/check_docs_size.py --site-dir site
 ```
 
 The YAML parse check is intentionally separate so configuration errors are
@@ -89,9 +94,9 @@ branch at its root. The workflow uses these rules:
 - The `latest` alias is moved only to the latest stable version reported by
   PyPI, and only if that version already has a built documentation directory.
 - Manual workflow dispatch deploys `dev`; it does not promote `latest`.
-- Root `sitemap.xml` is copied from the stable `latest` target. Root
-  `llms.txt` and repository-browser assets are refreshed from the just-built
-  documentation version.
+- Root `sitemap.xml` and deterministic `sitemap.xml.gz` are copied/generated
+  from the stable `latest` target. Root `llms.txt` and repository-browser assets
+  are refreshed from the just-built documentation version.
 
 Do not manually promote `latest` from the source `pyproject.toml` version:
 the source version can be ahead of the latest published package. Do not use
@@ -99,6 +104,21 @@ the source version can be ahead of the latest published package. Do not use
 history managed by `mike`. Confirm the resulting Pages deployment in
 **Actions → Deployments** (or the Pages environment) and open the canonical
 URL after GitHub reports deployment success.
+
+## Generated output budgets
+
+The build enforces explicit size limits so generated references cannot silently
+bloat the Pages deployment:
+
+- Doxygen HTML: **60 MiB maximum**. The reference covers public headers; source
+  browsing and per-function call graphs are disabled.
+- Git-browser data: **12 MiB maximum**. It indexes `main` and version tags, not
+  generated Pages output or temporary CI branches.
+- Complete MkDocs site: **120 MiB maximum**.
+
+The browser uses NUL-safe Git search parsing and bounded search results. These
+limits are checked by the documentation size-budget script in both validation
+and publishing workflows.
 
 ## Versioned documentation
 
