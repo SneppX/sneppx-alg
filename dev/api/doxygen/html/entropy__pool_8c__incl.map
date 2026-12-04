@@ -1,0 +1,27 @@
+<map id="security/crypto/c/entropy_pool.c" name="security/crypto/c/entropy_pool.c">
+<area shape="rect" id="Node000001" title=" " alt="" coords="386,5,569,50"/>
+<area shape="rect" id="Node000002" href="$entropy__pool_8h.html" title=" " alt="" coords="113,98,232,126"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="394,52,237,96,235,91,399,49"/>
+<area shape="rect" id="Node000005" href="$siphash_8h.html" title=" " alt="" coords="5,98,89,126"/>
+<area shape="poly" id="edge4_Node000001_Node000005" title=" " alt="" coords="385,47,104,100,103,95,386,42"/>
+<area shape="rect" id="Node000006" title=" " alt="" coords="256,98,326,126"/>
+<area shape="poly" id="edge7_Node000001_Node000006" title=" " alt="" coords="431,50,336,94,334,89,426,52"/>
+<area shape="rect" id="Node000007" title=" " alt="" coords="350,98,419,126"/>
+<area shape="poly" id="edge8_Node000001_Node000007" title=" " alt="" coords="456,49,412,90,409,85,451,52"/>
+<area shape="rect" id="Node000008" title=" " alt="" coords="442,98,513,126"/>
+<area shape="poly" id="edge9_Node000001_Node000008" title=" " alt="" coords="479,48,480,84,475,81,476,52"/>
+<area shape="rect" id="Node000009" title=" " alt="" coords="537,98,600,126"/>
+<area shape="poly" id="edge10_Node000001_Node000009" title=" " alt="" coords="502,48,545,88,540,87,501,53"/>
+<area shape="rect" id="Node000010" title=" " alt="" coords="624,98,689,126"/>
+<area shape="poly" id="edge11_Node000001_Node000010" title=" " alt="" coords="526,48,616,91,611,91,525,53"/>
+<area shape="rect" id="Node000011" title=" " alt="" coords="713,98,802,126"/>
+<area shape="poly" id="edge12_Node000001_Node000011" title=" " alt="" coords="552,48,701,93,696,93,552,53"/>
+<area shape="rect" id="Node000012" title=" " alt="" coords="826,98,900,126"/>
+<area shape="poly" id="edge13_Node000001_Node000012" title=" " alt="" coords="570,44,814,97,808,98,570,49"/>
+<area shape="rect" id="Node000003" title=" " alt="" coords="25,174,98,201"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="155,126,95,167,92,163,150,127"/>
+<area shape="rect" id="Node000004" title=" " alt="" coords="129,174,200,201"/>
+<area shape="poly" id="edge3_Node000002_Node000004" title=" " alt="" coords="173,124,170,159,165,157,169,128"/>
+<area shape="poly" id="edge5_Node000005_Node000003" title=" " alt="" coords="51,124,59,159,53,158,48,128"/>
+<area shape="poly" id="edge6_Node000005_Node000004" title=" " alt="" coords="69,124,133,164,129,167,67,129"/>
+</map>

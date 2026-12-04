@@ -1,0 +1,30 @@
+<map id="security/updates/signed_update.c" name="security/updates/signed_update.c">
+<area shape="rect" id="Node000001" title=" " alt="" coords="589,5,765,50"/>
+<area shape="rect" id="Node000002" href="$signed__update_8h.html" title=" " alt="" coords="529,98,688,160"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="664,49,640,87,636,83,660,52"/>
+<area shape="rect" id="Node000003" href="$ed25519__signature__verification_8h.html" title=" " alt="" coords="432,225,669,252"/>
+<area shape="poly" id="edge13_Node000001_Node000003" title=" " alt="" coords="586,48,550,69,533,83,519,99,510,127,512,156,522,185,535,212,530,210,517,187,507,157,505,126,515,97,529,79,547,65,591,46"/>
+<area shape="rect" id="Node000006" href="$constant__time__operations_8h.html" title=" " alt="" coords="5,208,178,269"/>
+<area shape="poly" id="edge7_Node000001_Node000006" title=" " alt="" coords="586,48,499,72,403,101,276,151,165,203,163,198,274,146,401,95,497,67,591,46"/>
+<area shape="rect" id="Node000007" href="$cryptographic__hashing__blake3_8h.html" title=" " alt="" coords="202,208,408,269"/>
+<area shape="poly" id="edge10_Node000001_Node000007" title=" " alt="" coords="609,52,558,74,503,100,424,150,355,200,352,196,421,145,501,96,556,69,614,49"/>
+<area shape="rect" id="Node000008" title=" " alt="" coords="712,115,778,143"/>
+<area shape="poly" id="edge14_Node000001_Node000008" title=" " alt="" coords="693,48,730,103,725,102,691,53"/>
+<area shape="rect" id="Node000009" title=" " alt="" coords="802,115,872,143"/>
+<area shape="poly" id="edge15_Node000001_Node000009" title=" " alt="" coords="713,48,792,96,806,107,801,106,789,100,712,53"/>
+<area shape="rect" id="Node000010" title=" " alt="" coords="895,115,965,143"/>
+<area shape="poly" id="edge16_Node000001_Node000010" title=" " alt="" coords="756,48,820,69,885,96,902,107,896,106,882,100,818,74,756,53"/>
+<area shape="rect" id="Node000011" title=" " alt="" coords="989,115,1052,143"/>
+<area shape="poly" id="edge17_Node000001_Node000011" title=" " alt="" coords="765,38,869,60,925,76,978,96,994,106,989,106,976,100,923,81,868,65,766,43"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="595,158,566,213,563,209,590,162"/>
+<area shape="rect" id="Node000004" title=" " alt="" coords="476,317,550,345"/>
+<area shape="poly" id="edge5_Node000002_Node000004" title=" " alt="" coords="678,158,706,179,727,206,735,224,739,239,736,255,727,271,701,289,660,304,565,325,565,320,658,299,698,285,723,268,731,253,733,239,730,225,723,209,702,183,677,163"/>
+<area shape="rect" id="Node000005" title=" " alt="" coords="344,317,415,345"/>
+<area shape="poly" id="edge6_Node000002_Node000005" title=" " alt="" coords="644,157,668,183,686,212,694,242,691,257,683,271,651,282,584,296,430,324,430,319,583,291,649,277,679,267,686,255,688,242,681,214,664,186,642,163"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="547,251,526,305,522,301,543,254"/>
+<area shape="poly" id="edge4_Node000003_Node000005" title=" " alt="" coords="528,252,418,312,417,307,523,253"/>
+<area shape="poly" id="edge8_Node000006_Node000004" title=" " alt="" coords="178,264,191,267,338,298,464,322,458,322,337,303,190,272,178,269"/>
+<area shape="poly" id="edge9_Node000006_Node000005" title=" " alt="" coords="179,264,332,313,327,316,178,270"/>
+<area shape="poly" id="edge11_Node000007_Node000004" title=" " alt="" coords="375,267,471,311,466,311,374,272"/>
+<area shape="poly" id="edge12_Node000007_Node000005" title=" " alt="" coords="331,267,362,306,356,304,329,272"/>
+</map>

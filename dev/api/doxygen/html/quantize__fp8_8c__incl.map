@@ -1,0 +1,17 @@
+<map id="kernel/quantization/quantize_fp8.c" name="kernel/quantization/quantize_fp8.c">
+<area shape="rect" id="Node000001" title=" " alt="" coords="230,5,376,50"/>
+<area shape="rect" id="Node000002" href="$quantization_8h.html" title=" " alt="" coords="157,98,271,126"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="282,49,241,89,238,85,278,52"/>
+<area shape="rect" id="Node000004" title=" " alt="" coords="5,266,79,294"/>
+<area shape="poly" id="edge8_Node000001_Node000004" title=" " alt="" coords="228,47,180,66,126,92,78,128,59,150,43,175,37,193,34,213,38,252,32,251,29,213,31,192,38,173,55,147,75,124,124,87,177,61,232,44"/>
+<area shape="rect" id="Node000005" title=" " alt="" coords="266,266,336,294"/>
+<area shape="poly" id="edge9_Node000001_Node000005" title=" " alt="" coords="305,49,305,218,304,252,299,249,299,218,301,52"/>
+<area shape="rect" id="Node000006" title=" " alt="" coords="388,98,456,126"/>
+<area shape="poly" id="edge7_Node000001_Node000006" title=" " alt="" coords="335,48,393,89,388,89,334,53"/>
+<area shape="rect" id="Node000003" href="$multidimensional__tensor__engine_8h.html" title=" " alt="" coords="80,174,263,218"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="209,124,192,161,188,158,205,128"/>
+<area shape="poly" id="edge5_Node000002_Node000004" title=" " alt="" coords="154,126,110,144,88,158,69,175,58,193,51,212,45,251,39,250,46,211,53,190,65,172,85,154,108,140,158,122"/>
+<area shape="poly" id="edge6_Node000002_Node000005" title=" " alt="" coords="232,123,257,145,278,172,293,212,301,252,296,250,288,214,273,175,253,149,231,129"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="140,219,77,260,74,255,134,219"/>
+<area shape="poly" id="edge4_Node000003_Node000005" title=" " alt="" coords="206,216,270,258,264,258,205,222"/>
+</map>

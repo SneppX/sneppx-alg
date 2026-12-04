@@ -1,0 +1,21 @@
+<map id="include/neural_core/security/virtualized_code_execution.h" name="include/neural_core/security/virtualized_code_execution.h">
+<area shape="rect" id="Node000001" title=" " alt="" coords="266,5,416,67"/>
+<area shape="rect" id="Node000002" href="$control__flow__obfuscation_8h.html" title=" " alt="" coords="176,115,372,143"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="321,66,294,104,291,100,316,69"/>
+<area shape="rect" id="Node000003" title=" " alt="" coords="5,191,71,218"/>
+<area shape="poly" id="edge9_Node000001_Node000003" title=" " alt="" coords="263,69,166,117,113,150,68,183,65,179,110,146,163,113,267,66"/>
+<area shape="rect" id="Node000008" title=" " alt="" coords="520,191,582,218"/>
+<area shape="poly" id="edge10_Node000001_Node000008" title=" " alt="" coords="363,65,396,104,436,141,471,164,509,185,503,184,468,168,432,145,392,107,361,70"/>
+<area shape="rect" id="Node000009" title=" " alt="" coords="446,115,502,143"/>
+<area shape="poly" id="edge8_Node000001_Node000009" title=" " alt="" coords="386,65,445,106,439,106,384,70"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="233,146,86,191,85,186,231,141"/>
+<area shape="rect" id="Node000004" title=" " alt="" coords="94,191,171,218"/>
+<area shape="poly" id="edge3_Node000002_Node000004" title=" " alt="" coords="251,143,172,186,170,181,246,144"/>
+<area shape="rect" id="Node000005" title=" " alt="" coords="194,191,266,218"/>
+<area shape="poly" id="edge4_Node000002_Node000005" title=" " alt="" coords="268,142,247,179,244,175,264,145"/>
+<area shape="rect" id="Node000006" title=" " alt="" coords="290,191,348,218"/>
+<area shape="poly" id="edge5_Node000002_Node000006" title=" " alt="" coords="283,141,306,178,301,176,281,146"/>
+<area shape="rect" id="Node000007" title=" " alt="" coords="372,191,496,218"/>
+<area shape="poly" id="edge6_Node000002_Node000007" title=" " alt="" coords="303,141,394,184,389,184,302,146"/>
+<area shape="poly" id="edge7_Node000002_Node000008" title=" " alt="" coords="326,141,507,189,502,191,326,146"/>
+</map>
