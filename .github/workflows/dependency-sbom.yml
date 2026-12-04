@@ -134,7 +134,7 @@ jobs:
 
       - name: Upload Python SBOM and license inventory
         if: always()
-        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         with:
           name: dependency-audit-python-${{ matrix.label }}
           path: ${{ runner.temp }}/dependency-audit/
@@ -202,7 +202,7 @@ jobs:
 
       - name: Upload Rust SBOM and resolved metadata
         if: always()
-        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         with:
           name: dependency-audit-rust
           path: ${{ runner.temp }}/dependency-audit-rust/
@@ -328,7 +328,7 @@ jobs:
 
       - name: Upload platform-specific audit
         if: always()
-        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         with:
           name: dependency-audit-platform-${{ matrix.project.label }}-${{ matrix.python-version }}-${{ matrix.os }}
           path: |
