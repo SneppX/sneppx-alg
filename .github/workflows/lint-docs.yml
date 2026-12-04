@@ -42,6 +42,8 @@ jobs:
         run: python -m pytest tests/test_site_seo.py -q -p no:cacheprovider
       - name: Validate MkDocs navigation
         run: python -m pytest tests/test_validate_mkdocs_nav.py -q -p no:cacheprovider && python scripts/validate_mkdocs_nav.py
+      - name: Validate C API header references
+        run: python -m pytest tests/test_validate_c_api_docs.py -q -p no:cacheprovider && python scripts/validate_c_api_docs.py
       - name: README integrity test
         env:
           PYTHONPATH: bindings/python
