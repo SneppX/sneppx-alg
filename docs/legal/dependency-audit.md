@@ -11,6 +11,10 @@ This is a technical inventory and license-review record, not a legal opinion or 
 
 The Python inventory ran on Ubuntu with CPython 3.11. The workflow resolves each declared optional-extra set, writes a frozen requirements file, generates a CycloneDX SBOM from the installed environment, runs pip-audit, and captures package license and notice text with pip-licenses.
 
+## Latest cross-platform workflow validation
+
+The most recent complete dependency-audit run for the repository, `47164411700` (attempt 4), validated source commit `aae2afdc1b4676f9d2499a9e779c4284de115938`. All **22 of 22 jobs** succeeded: 18 Python core-compatibility matrix jobs, three Python dependency inventories, and one Rust workspace SBOM job. The matrix covered Ubuntu 24.04, Windows 2022, and macOS 15; CPython 3.9 and 3.12; and the repository root, standalone Python bindings, and Model Hub. The run produced 22 workflow artifacts, including platform-specific dependency/license reports. All nine other push-triggered repository workflows for that same source commit also succeeded. The successful run verifies the configured core-dependency matrix and artifact generation; it does not imply that optional extras were installed on every platform or that every third-party license is approved.
+
 | Distribution root | Resolved distributions | CycloneDX components | License rows | Unknown license metadata | Known vulnerabilities |
 |---|---:|---:|---:|---:|---:|
 | Repository root | 80 | 81 | 81 | 0 | 0 |
@@ -23,7 +27,7 @@ The SBOM and full-extra inventory is a Linux/Python 3.11 snapshot. Platform-spec
 
 ## Cross-platform core dependency follow-up
 
-The workflow includes a 3-operating-system × 2-Python-version × 3-distribution-root matrix: Ubuntu 24.04, Windows 2022, and macOS 15; CPython 3.9 and 3.12; repository root, standalone bindings, and Model Hub. Each of the 18 matrix jobs resolves and installs the package's core dependencies, runs `pip check` and `pip-audit`, and captures a platform-specific license inventory. All 18 matrix jobs passed in workflow run `47144282217` (attempt 2) on `main` commit `44196d19d4af5659a9f41bdf6aa930c6b2a5c0ce`. The matrix does not install optional extras such as docs/imaging or PyTorch; those remain separately inventoried in the Linux/Python 3.11 full-extra audit above. The workflow uses `pip-audit 2.9.0` on Python 3.9 and `2.10.1` on Python 3.12 because `2.10.0` raised the minimum supported Python version to 3.10. The audit runs against the frozen resolved requirements with dependency expansion disabled because the environment has already been fully resolved; the job fails if the tool does not produce a valid JSON report or reports known vulnerabilities.
+The workflow includes a 3-operating-system × 2-Python-version × 3-distribution-root matrix: Ubuntu 24.04, Windows 2022, and macOS 15; CPython 3.9 and 3.12; repository root, standalone bindings, and Model Hub. Each of the 18 matrix jobs resolves and installs the package's core dependencies, runs `pip check` and `pip-audit`, and captures a platform-specific license inventory. All 18 matrix jobs passed in workflow run `47144282217` (attempt 2) on `main` commit `44196d19d4af5659a9f41bdf6aa930c6b2a5c0ce`; the latest full SBOM workflow, run `47164411700` attempt 4 on source commit `aae2afdc1b4676f9d2499a9e779c4284de115938`, independently passed the same 18-job matrix. The matrix does not install optional extras such as docs/imaging or PyTorch; those remain separately inventoried in the Linux/Python 3.11 full-extra audit above. The workflow uses `pip-audit 2.9.0` on Python 3.9 and `2.10.1` on Python 3.12 because `2.10.0` raised the minimum supported Python version to 3.10. The audit runs against the frozen resolved requirements with dependency expansion disabled because the environment has already been fully resolved; the job fails if the tool does not produce a valid JSON report or reports known vulnerabilities.
 
 ## Rust inventory
 
@@ -110,4 +114,4 @@ A successful workflow means resolution and report generation completed. It does 
 4. Keep the Python, Rust, CMake, and Conda inventories distinct; one package manager's SBOM does not cover another's build inputs.
 5. Record each accepted exception and its evidence before distribution.
 
-The current inventory is substantially more complete than the original source-path scanner, but cross-platform Python resolution and the Conda recipe remain open. MIT remains the project's declared license. No Apache-2.0 or CC BY 4.0 relicensing is authorized by these reports.
+The current inventory is substantially more complete than the original source-path scanner. Core Python dependency resolution has passed the configured 18-job operating-system/Python-version/distribution-root matrix; optional extras are inventoried on Linux/Python 3.11 and are not claimed as cross-platform tested. The Conda recipe remains a blocked, non-reproducible template. MIT remains the project's declared license. No Apache-2.0 or CC BY 4.0 relicensing is authorized by these reports.
