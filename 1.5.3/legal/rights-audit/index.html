@@ -5436,6 +5436,43 @@
 <li><code>docs/logo.jpeg</code>, added in commit <code>94980a06e2ffe1242a659b7fdc8a58f24ab37854</code> by the separate <code>ARIX-Algo</code> GitHub account; the commit message identifies it as an ARIX logo.</li>
 <li><code>docs/assets/sneppx_py.zip</code>, the pure-Python source archive used by the browser playground, first added in commit <code>d9d9819f85b8c6d523861a083a7cc66831401210</code> under the <code>ammar49-cyber</code> GitHub identity. Commit <code>3d95056c49d3b4e9e96cd5612772eb0a97e8a443</code> subsequently added both MIT notice files to the archive.</li>
 </ul>
+<p>The reviewed Git tree records these object identities and sizes (Git blob IDs are content-addressed Git object identifiers, not standalone SHA-256 checksums):</p>
+<table>
+<thead>
+<tr>
+<th>Asset</th>
+<th>Git blob ID</th>
+<th style="text-align: right;">Size</th>
+<th>Provenance status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>.github/social-preview.png</code></td>
+<td><code>58d5cd0dd44981ec0ba01d29862a3b78a4d0a62b</code></td>
+<td style="text-align: right;">112,949 bytes</td>
+<td>Added under <code>ammar49-cyber</code>; underlying artwork rights unconfirmed</td>
+</tr>
+<tr>
+<td><code>docs/assets/social-preview.png</code></td>
+<td><code>0e7873d737c02b3c89edb448936ef4d939cab269</code></td>
+<td style="text-align: right;">134,039 bytes</td>
+<td>Added under <code>ammar49-cyber</code>; underlying artwork rights unconfirmed</td>
+</tr>
+<tr>
+<td><code>docs/logo.jpeg</code></td>
+<td><code>b6e1dc401a52b4185c95a8f4d0b78e2fa36060c7</code></td>
+<td style="text-align: right;">12,954 bytes</td>
+<td>Added by <code>ARIX-Algo</code>; external rights-holder confirmation required</td>
+</tr>
+<tr>
+<td><code>docs/assets/sneppx_py.zip</code></td>
+<td><code>8aa31b5947c51fdd107628469838953ea8cc1ccb</code></td>
+<td style="text-align: right;">537,505 bytes</td>
+<td>Added under <code>ammar49-cyber</code>; source contents require independent review; MIT notices are present and tested</td>
+</tr>
+</tbody>
+</table>
 <p>The Git author fields for the two social-preview images are provenance signals, not proof of copyright ownership or the absence of third-party artwork. Their source and rights remain unconfirmed. The <code>docs/logo.jpeg</code> commit is explicitly attributed to the separate <code>ARIX-Algo</code> account and describes the file as an ARIX logo; it is not covered by the owner's confirmation of original SneppX-ALG code and documentation. Do not redistribute, relicense, or represent this logo as cleared without confirmation from the relevant rights holder. The playground ZIP's Git author identity is a provenance signal only; its contents still require source-level review. None of these records independently proves that the underlying material is original or free of third-party rights. The three visual assets must be cleared before any future CC BY 4.0 or dual-license scope. Packaging detail: <code>MANIFEST.in</code> recursively includes image files under <code>docs/</code>, so <code>docs/assets/social-preview.png</code> and <code>docs/logo.jpeg</code> are present in source-distribution inputs. <code>.github/social-preview.png</code> is outside that inclusion rule and is not part of the Python sdist. The two packaged images must be cleared before any source-distribution publication; no PyPI or GitHub release has been made by this work.</p>
 <p>A follow-up recursive tree inventory of reviewed main commit <code>aae2afdc1b4676f9d2499a9e779c4284de115938</code> found 1,994 tracked entries and exactly four binary/non-text assets by extension: the two social-preview PNGs, <code>docs/logo.jpeg</code>, and <code>docs/assets/sneppx_py.zip</code>. No committed model-weight or native binary artifacts with <code>.pt</code>, <code>.pth</code>, <code>.onnx</code>, <code>.safetensors</code>, <code>.whl</code>, <code>.so</code>, <code>.dll</code>, or <code>.exe</code> extensions were found. This is a repository-path inventory; it does not prove that SVGs, embedded snippets, or generated text content are original, nor does it establish image copyright ownership.</p>
 <p>The playground archive contained 219 entries under <code>SneppX_ALG/</code> and no <code>LICENSE</code> or <code>COPYING</code> entry. Because the archive is downloaded by the public browser playground, that omitted the MIT notice from this source-code distribution. The archive now includes both root MIT notice files (221 entries total), and a regression test checks ZIP integrity, safe member paths, and exact notice parity with the repository files.</p>
