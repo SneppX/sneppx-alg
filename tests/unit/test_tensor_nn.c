@@ -143,6 +143,111 @@ static void test_mae_loss(void)
     SNEPPX_tensor_destroy(l);
 }
 
+static void test_loss_validation_and_strided_inputs(void)
+{
+    size_t shape[] = {2, 3};
+    SNEPPXTensor* base = SNEPPX_tensor_arange(1.0f, 7.0f, 1.0f, SNEPPX_FLOAT32);
+    SNEPPXTensor* pred = SNEPPX_tensor_reshape(base, shape, 2);
+    SNEPPXTensor* transposed = SNEPPX_tensor_transpose(pred, 0, 1);
+    size_t target_shape[] = {3, 2};
+    SNEPPXTensor* target = SNEPPX_tensor_zeros(target_shape, 2, SNEPPX_FLOAT32);
+    SNEPPXTensor* loss = SNEPPX_tensor_mse_loss(transposed, target);
+    SX_ASSERT_NOT_NULL(loss, "MSE accepts strided tensor inputs");
+    if (loss)
+        SX_ASSERT_NEAR(((float*) loss->data)[0], 91.0f / 6.0f, 1e-5f, "MSE reads logical strided order");
+    size_t mismatched_shape[] = {5};
+    SNEPPXTensor* mismatched = SNEPPX_tensor_zeros(mismatched_shape, 1, SNEPPX_FLOAT32);
+    SX_ASSERT_NULL(SNEPPX_tensor_mse_loss(transposed, mismatched), "MSE rejects shape mismatch");
+    size_t empty_shape[] = {0};
+    SNEPPXTensor* empty = SNEPPX_tensor_create(empty_shape, 1, SNEPPX_FLOAT32);
+    SX_ASSERT_NULL(SNEPPX_tensor_mae_loss(empty, empty), "MAE rejects empty tensors");
+    SNEPPX_tensor_destroy(base);
+    SNEPPX_tensor_destroy(pred);
+    SNEPPX_tensor_destroy(transposed);
+    SNEPPX_tensor_destroy(target);
+    SNEPPX_tensor_destroy(loss);
+    SNEPPX_tensor_destroy(mismatched);
+    SNEPPX_tensor_destroy(empty);
+}
+static void test_nll_rejects_invalid_targets(void)
+{
+    size_t ps[] = {2, 3}, ts[] = {2};
+    float probabilities[] = {0.2f, 0.5f, 0.3f, 0.1f, 0.7f, 0.2f};
+    float targets[] = {1.0f, 3.0f};
+    SNEPPXTensor* pred = SNEPPX_tensor_create(ps, 2, SNEPPX_FLOAT32);
+    SNEPPXTensor* target = SNEPPX_tensor_create(ts, 1, SNEPPX_FLOAT32);
+    memcpy(pred->data, probabilities, sizeof(probabilities));
+    memcpy(target->data, targets, sizeof(targets));
+    SX_ASSERT_NULL(SNEPPX_tensor_nll_loss(pred, target), "NLL rejects out-of-range class index");
+    ((float*) target->data)[1] = 1.5f;
+    SX_ASSERT_NULL(SNEPPX_tensor_nll_loss(pred, target), "NLL rejects fractional class index");
+    ((float*) target->data)[1] = 2.0f;
+    SNEPPXTensor* loss = SNEPPX_tensor_nll_loss(pred, target);
+    SX_ASSERT_NOT_NULL(loss, "NLL accepts valid class indices");
+    if (loss)
+        SX_ASSERT_NEAR(((float*) loss->data)[0], -(logf(0.5f) + logf(0.2f)) / 2.0f, 1e-5f, "NLL mean reduction");
+    SNEPPX_tensor_destroy(pred);
+    SNEPPX_tensor_destroy(target);
+    SNEPPX_tensor_destroy(loss);
+}
+static void test_bce_rejects_invalid_probabilities(void)
+{
+    size_t shape[] = {2};
+    float probabilities[] = {0.25f, 1.2f}, targets[] = {0.0f, 1.0f};
+    SNEPPXTensor* pred = SNEPPX_tensor_create(shape, 1, SNEPPX_FLOAT32);
+    SNEPPXTensor* target = SNEPPX_tensor_create(shape, 1, SNEPPX_FLOAT32);
+    memcpy(pred->data, probabilities, sizeof(probabilities));
+    memcpy(target->data, targets, sizeof(targets));
+    SX_ASSERT_NULL(SNEPPX_tensor_binary_cross_entropy(pred, target), "BCE rejects probabilities above one");
+    ((float*) pred->data)[1] = 1.0f;
+    SNEPPXTensor* loss = SNEPPX_tensor_binary_cross_entropy(pred, target);
+    SX_ASSERT_NOT_NULL(loss, "BCE safely handles endpoint probabilities");
+    if (loss)
+        SX_ASSERT(isfinite(((float*) loss->data)[0]), "BCE endpoint result is finite");
+    SNEPPX_tensor_destroy(pred);
+    SNEPPX_tensor_destroy(target);
+    SNEPPX_tensor_destroy(loss);
+}
+static void test_norm_rejects_invalid_dimensions_and_parameters(void)
+{
+    size_t zero_width[] = {2, 0}, channels[] = {2, 3, 2, 2}, affine_shape[] = {3};
+    SNEPPXTensor* empty = SNEPPX_tensor_create(zero_width, 2, SNEPPX_FLOAT32);
+    SNEPPXTensor* input = SNEPPX_tensor_ones(channels, 4, SNEPPX_FLOAT32);
+    SNEPPXTensor* wrong_affine = SNEPPX_tensor_ones(affine_shape, 1, SNEPPX_FLOAT32);
+    SX_ASSERT_NULL(SNEPPX_tensor_layer_norm(empty, NULL, NULL, 1e-5f), "layer norm rejects zero width");
+    SX_ASSERT_NULL(SNEPPX_tensor_layer_norm(input, wrong_affine, NULL, 1e-5f), "layer norm validates gamma shape");
+    SX_ASSERT_NULL(SNEPPX_tensor_group_norm(input, NULL, NULL, 0, 1e-5f), "group norm rejects zero groups");
+    SX_ASSERT_NULL(SNEPPX_tensor_group_norm(input, NULL, NULL, 2, 1e-5f), "group norm rejects non-divisible channels");
+    SNEPPX_tensor_destroy(empty);
+    SNEPPX_tensor_destroy(input);
+    SNEPPX_tensor_destroy(wrong_affine);
+}
+static void test_batch_norm_uses_channel_first_layout(void)
+{
+    size_t shape[] = {1, 2, 1, 2}, stats_shape[] = {2};
+    float data[] = {1.0f, 3.0f, 10.0f, 14.0f}, means[] = {2.0f, 12.0f}, variances[] = {1.0f, 4.0f};
+    SNEPPXTensor* input = SNEPPX_tensor_create(shape, 4, SNEPPX_FLOAT32);
+    SNEPPXTensor* mean = SNEPPX_tensor_create(stats_shape, 1, SNEPPX_FLOAT32);
+    SNEPPXTensor* variance = SNEPPX_tensor_create(stats_shape, 1, SNEPPX_FLOAT32);
+    memcpy(input->data, data, sizeof(data));
+    memcpy(mean->data, means, sizeof(means));
+    memcpy(variance->data, variances, sizeof(variances));
+    SNEPPXTensor* output = SNEPPX_tensor_batch_norm(input, NULL, NULL, mean, variance, 1e-5f);
+    SX_ASSERT_NOT_NULL(output, "batch norm output");
+    if (output)
+    {
+        const float* values = (const float*) output->data;
+        SX_ASSERT_NEAR(values[0], -1.0f, 1e-4f, "batch norm channel zero first");
+        SX_ASSERT_NEAR(values[1], 1.0f, 1e-4f, "batch norm channel zero second");
+        SX_ASSERT_NEAR(values[2], -1.0f, 1e-4f, "batch norm channel one first");
+        SX_ASSERT_NEAR(values[3], 1.0f, 1e-4f, "batch norm channel one second");
+    }
+    SNEPPX_tensor_destroy(input);
+    SNEPPX_tensor_destroy(mean);
+    SNEPPX_tensor_destroy(variance);
+    SNEPPX_tensor_destroy(output);
+}
+
 /* ---------- Convolution ---------- */
 
 static void test_conv1d_basic(void)
@@ -337,4 +442,25 @@ TEST(test_tensor_nn, test_embedding_basic)
 TEST(test_tensor_nn, test_null_inputs_nn)
 {
     test_null_inputs_nn();
+}
+
+TEST(test_tensor_nn, loss_validation_and_strided_inputs)
+{
+    test_loss_validation_and_strided_inputs();
+}
+TEST(test_tensor_nn, nll_rejects_invalid_targets)
+{
+    test_nll_rejects_invalid_targets();
+}
+TEST(test_tensor_nn, bce_rejects_invalid_probabilities)
+{
+    test_bce_rejects_invalid_probabilities();
+}
+TEST(test_tensor_nn, norm_rejects_invalid_dimensions_and_parameters)
+{
+    test_norm_rejects_invalid_dimensions_and_parameters();
+}
+TEST(test_tensor_nn, batch_norm_uses_channel_first_layout)
+{
+    test_batch_norm_uses_channel_first_layout();
 }

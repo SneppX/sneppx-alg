@@ -1,6 +1,7 @@
 #include "multidimensional_tensor_engine.h"
 #include "polymorphic_memory_allocator.h"
 #include "test_gtest.h"
+#include <math.h>
 
 /*
  * SNEPPX - Test Tensor Shape
@@ -39,6 +40,72 @@ static void test_clone_null(void)
     SX_ASSERT_NULL(SNEPPX_tensor_clone(NULL), "clone NULL -> NULL");
 }
 
+static void test_copy_transpose_preserves_logical_order(void)
+{
+    SNEPPXTensor* source = SNEPPX_tensor_arange(0.0f, 6.0f, 1.0f, SNEPPX_FLOAT32);
+    size_t dims[] = {2, 3};
+    SNEPPXTensor* matrix = SNEPPX_tensor_reshape(source, dims, 2);
+    SNEPPXTensor* transposed = SNEPPX_tensor_transpose(matrix, 0, 1);
+    SNEPPXTensor* copied = SNEPPX_tensor_copy(transposed);
+    const float expected[] = {0.0f, 3.0f, 1.0f, 4.0f, 2.0f, 5.0f};
+    SX_ASSERT_NOT_NULL(copied, "copy of transposed tensor");
+    if (copied)
+        for (size_t i = 0; i < 6; ++i)
+            SX_ASSERT_NEAR(((float*) copied->data)[i], expected[i], 1e-6f, "copy logical order");
+    SNEPPX_tensor_destroy(source);
+    SNEPPX_tensor_destroy(matrix);
+    SNEPPX_tensor_destroy(transposed);
+    SNEPPX_tensor_destroy(copied);
+}
+static void test_cast_saturates_integer_ranges(void)
+{
+    size_t dims[] = {4};
+    const float values[] = {-200.0f, -1.9f, 3.9f, 200.0f};
+    SNEPPXTensor* source = SNEPPX_tensor_create(dims, 1, SNEPPX_FLOAT32);
+    memcpy(source->data, values, sizeof(values));
+    SNEPPXTensor* casted = SNEPPX_tensor_cast(source, SNEPPX_INT8);
+    const int8_t expected[] = {INT8_MIN, -1, 3, INT8_MAX};
+    SX_ASSERT_NOT_NULL(casted, "float to int8 cast");
+    if (casted)
+        for (size_t i = 0; i < 4; ++i)
+            SX_ASSERT_EQ(((int8_t*) casted->data)[i], expected[i], "int8 saturation and truncation");
+    SNEPPX_tensor_destroy(source);
+    SNEPPX_tensor_destroy(casted);
+}
+static void test_cast_nan_and_unsupported_dtype(void)
+{
+    size_t dims[] = {2};
+    const float values[] = {NAN, 12.75f};
+    SNEPPXTensor* source = SNEPPX_tensor_create(dims, 1, SNEPPX_FLOAT32);
+    memcpy(source->data, values, sizeof(values));
+    SNEPPXTensor* casted = SNEPPX_tensor_cast(source, SNEPPX_INT32);
+    SX_ASSERT_NOT_NULL(casted, "float to int32 cast");
+    if (casted)
+    {
+        SX_ASSERT_EQ(((int32_t*) casted->data)[0], 0, "NaN converts to zero");
+        SX_ASSERT_EQ(((int32_t*) casted->data)[1], 12, "fraction truncates toward zero");
+    }
+    SX_ASSERT_NULL(SNEPPX_tensor_cast(source, SNEPPX_FLOAT16), "unsupported float16 conversion rejected");
+    SNEPPX_tensor_destroy(source);
+    SNEPPX_tensor_destroy(casted);
+}
+static void test_cast_transpose_preserves_logical_order(void)
+{
+    SNEPPXTensor* source = SNEPPX_tensor_arange(0.0f, 6.0f, 1.0f, SNEPPX_FLOAT32);
+    size_t dims[] = {2, 3};
+    SNEPPXTensor* matrix = SNEPPX_tensor_reshape(source, dims, 2);
+    SNEPPXTensor* transposed = SNEPPX_tensor_transpose(matrix, 0, 1);
+    SNEPPXTensor* casted = SNEPPX_tensor_cast(transposed, SNEPPX_FLOAT64);
+    const double expected[] = {0.0, 3.0, 1.0, 4.0, 2.0, 5.0};
+    SX_ASSERT_NOT_NULL(casted, "cast of transposed tensor");
+    if (casted)
+        for (size_t i = 0; i < 6; ++i)
+            SX_ASSERT_NEAR(((double*) casted->data)[i], expected[i], 1e-12, "cast logical order");
+    SNEPPX_tensor_destroy(source);
+    SNEPPX_tensor_destroy(matrix);
+    SNEPPX_tensor_destroy(transposed);
+    SNEPPX_tensor_destroy(casted);
+}
 static void test_reshape_2d_to_1d(void)
 {
     SNEPPXTensor* t = SNEPPX_tensor_arange(0.0f, 6.0f, 1.0f, SNEPPX_FLOAT32);
@@ -621,4 +688,21 @@ TEST(test_tensor_shape, narrow_rank_above_sixteen)
 TEST(test_tensor_shape, fill_non_contiguous_view_respects_strides)
 {
     test_fill_non_contiguous_view_respects_strides();
+}
+
+TEST(test_tensor_shape, copy_transpose_preserves_logical_order)
+{
+    test_copy_transpose_preserves_logical_order();
+}
+TEST(test_tensor_shape, cast_saturates_integer_ranges)
+{
+    test_cast_saturates_integer_ranges();
+}
+TEST(test_tensor_shape, cast_nan_and_unsupported_dtype)
+{
+    test_cast_nan_and_unsupported_dtype();
+}
+TEST(test_tensor_shape, cast_transpose_preserves_logical_order)
+{
+    test_cast_transpose_preserves_logical_order();
 }

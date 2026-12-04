@@ -4,13 +4,15 @@ title = "SneppX-ALG secret scan"
 useDefault = true
 
 # Fake credentials are intentionally embedded in documentation (curl examples)
-# and regression fixtures for the scanners themselves.  Those paths are public
-# test data, not deployable secrets, so exclude them from the scan.  Everything
+# and regression fixtures for the scanners themselves. Those paths are public
+# test data, not deployable secrets, so exclude them from the scan. Everything
 # else (including all source and configuration files) uses the default rules.
 [allowlist]
 description = "Documentation examples and scanner regression fixtures"
 paths = [
   '''^docs/API_REFERENCE\.md$''',
+  # Generated development API reference contains only documented sample credentials.
+  '''^dev/API_REFERENCE/index\.html$''',
   '''^sonar-project\.properties$''',
   '''^tests/python/test_scan_secrets\.py$''',
   '''^tests/python/test_secrets_redact\.py$''',

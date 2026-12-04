@@ -3687,6 +3687,42 @@ SNEPPXTensor* SNEPPX_tensor_dropout(const SNEPPXTensor* src, float rate, unsigne
     return result;
 }
 
+static int tensor_nn_is_valid_float32(const SNEPPXTensor* tensor)
+{
+    return tensor && tensor->dtype == SNEPPX_FLOAT32 && tensor->item_size == sizeof(float) && tensor->data &&
+           tensor->ndim > 0 && tensor->shape && tensor->strides && tensor->size > 0;
+}
+static int tensor_nn_same_shape(const SNEPPXTensor* a, const SNEPPXTensor* b)
+{
+    if (!a || !b || a->ndim != b->ndim || !a->shape || !b->shape)
+        return 0;
+    for (size_t i = 0; i < a->ndim; ++i)
+        if (a->shape[i] != b->shape[i])
+            return 0;
+    return 1;
+}
+
+static int tensor_nn_same_numel(const SNEPPXTensor* a, const SNEPPXTensor* b)
+{
+    return a && b && a->size == b->size;
+}
+static int tensor_nn_valid_affine(const SNEPPXTensor* parameter, size_t width)
+{
+    return !parameter ||
+           (tensor_nn_is_valid_float32(parameter) && parameter->ndim == 1 && parameter->shape[0] == width);
+}
+
+static int tensor_nn_valid_layer_affine(const SNEPPXTensor* parameter, const SNEPPXTensor* src, size_t width)
+{
+    return !parameter ||
+           (tensor_nn_is_valid_float32(parameter) &&
+            ((parameter->ndim == 1 && parameter->shape[0] == width) || tensor_nn_same_shape(parameter, src)));
+}
+static int tensor_nn_valid_epsilon(float eps)
+{
+    return isfinite(eps) && eps > 0.0f;
+}
+
 /**
  * @brief Perform Tensor Layer Norm.
  *
@@ -3699,38 +3735,41 @@ SNEPPXTensor* SNEPPX_tensor_dropout(const SNEPPXTensor* src, float rate, unsigne
 SNEPPXTensor* SNEPPX_tensor_layer_norm(const SNEPPXTensor* src, const SNEPPXTensor* gamma, const SNEPPXTensor* beta,
                                        float eps)
 {
-    if (!src)
+    if (!tensor_nn_is_valid_float32(src) || !tensor_nn_valid_epsilon(eps))
+        return NULL;
+    const size_t width = src->shape[src->ndim - 1];
+    if (width == 0 || !tensor_nn_valid_layer_affine(gamma, src, width) ||
+        !tensor_nn_valid_layer_affine(beta, src, width))
         return NULL;
     SNEPPXTensor* result = SNEPPX_tensor_copy(src);
     if (!result)
         return NULL;
-    size_t d = src->shape[src->ndim - 1];
-    size_t n = src->size / d;
+    const size_t rows = src->size / width;
     float* rd = (float*) result->data;
-    float* gd = gamma ? (float*) gamma->data : NULL;
-    float* bd = beta ? (float*) beta->data : NULL;
-    (void) gd;
-    (void) bd;
-    for (size_t i = 0; i < n; i++)
+    const float* gd = gamma ? (const float*) gamma->data : NULL;
+    const float* bd = beta ? (const float*) beta->data : NULL;
+    for (size_t i = 0; i < rows; ++i)
     {
-        float sum = 0.0f, sum2 = 0.0f;
-        for (size_t j = 0; j < d; j++)
+        double sum = 0.0, sum2 = 0.0;
+        for (size_t j = 0; j < width; ++j)
         {
-            float v = rd[i * d + j];
-            sum += v;
-            sum2 += v * v;
+            const double value = rd[i * width + j];
+            sum += value;
+            sum2 += value * value;
         }
-        float mean = sum / (float) d;
-        float var = sum2 / (float) d - mean * mean;
-        float inv_std = 1.0f / sqrtf(var + eps);
-        for (size_t j = 0; j < d; j++)
+        const double mean = sum / (double) width;
+        const double variance = fmax(0.0, sum2 / (double) width - mean * mean);
+        const double inv_std = 1.0 / sqrt(variance + (double) eps);
+        for (size_t j = 0; j < width; ++j)
         {
-            float x = (rd[i * d + j] - mean) * inv_std;
+            double value = ((double) rd[i * width + j] - mean) * inv_std;
+            const size_t gamma_index = gamma && gamma->size == src->size ? i * width + j : j;
+            const size_t beta_index = beta && beta->size == src->size ? i * width + j : j;
             if (gd)
-                x *= gd[j];
+                value *= gd[gamma_index];
             if (bd)
-                x += bd[j];
-            rd[i * d + j] = x;
+                value += bd[beta_index];
+            rd[i * width + j] = (float) value;
         }
     }
     return result;
@@ -3750,36 +3789,51 @@ SNEPPXTensor* SNEPPX_tensor_layer_norm(const SNEPPXTensor* src, const SNEPPXTens
 SNEPPXTensor* SNEPPX_tensor_batch_norm(const SNEPPXTensor* src, const SNEPPXTensor* gamma, const SNEPPXTensor* beta,
                                        const SNEPPXTensor* running_mean, const SNEPPXTensor* running_var, float eps)
 {
-    if (!src)
+    if (!tensor_nn_is_valid_float32(src) || src->ndim < 2 || !tensor_nn_valid_epsilon(eps))
         return NULL;
+    const size_t channels = src->shape[1];
+    if (channels == 0 || !tensor_nn_valid_affine(gamma, channels) || !tensor_nn_valid_affine(beta, channels) ||
+        !tensor_nn_valid_affine(running_mean, channels) || !tensor_nn_valid_affine(running_var, channels))
+        return NULL;
+    size_t spatial = 1;
+    for (size_t dim = 2; dim < src->ndim; ++dim)
+    {
+        if (src->shape[dim] == 0 || spatial > SIZE_MAX / src->shape[dim])
+            return NULL;
+        spatial *= src->shape[dim];
+    }
+    const size_t batch = src->shape[0];
+    if (batch == 0 || channels == 0 || spatial == 0 || channels > SIZE_MAX / spatial ||
+        batch > SIZE_MAX / (channels * spatial) || batch * channels * spatial != src->size)
+        return NULL;
+    const float* rm = running_mean ? (const float*) running_mean->data : NULL;
+    const float* rv = running_var ? (const float*) running_var->data : NULL;
+    for (size_t ch = 0; rv && ch < channels; ++ch)
+        if (!isfinite(rv[ch]) || rv[ch] < 0.0f || (rm && !isfinite(rm[ch])))
+            return NULL;
     SNEPPXTensor* result = SNEPPX_tensor_copy(src);
     if (!result)
         return NULL;
     float* rd = (float*) result->data;
-    float* gd = gamma ? (float*) gamma->data : NULL;
-    float* bd = beta ? (float*) beta->data : NULL;
-    float* rm = running_mean ? (float*) running_mean->data : NULL;
-    float* rv = running_var ? (float*) running_var->data : NULL;
-    size_t c = src->shape[1];
-    size_t hw = src->size / c;
-    (void) gd;
-    (void) bd;
-    for (size_t ch = 0; ch < c; ch++)
-    {
-        float mean = rm ? rm[ch] : 0.0f;
-        float var = rv ? rv[ch] : 1.0f;
-        float inv_std = 1.0f / sqrtf(var + eps);
-        for (size_t p = 0; p < hw; p++)
+    const float* gd = gamma ? (const float*) gamma->data : NULL;
+    const float* bd = beta ? (const float*) beta->data : NULL;
+    for (size_t b = 0; b < batch; ++b)
+        for (size_t ch = 0; ch < channels; ++ch)
         {
-            size_t idx = p * c + ch;
-            float x = (rd[idx] - mean) * inv_std;
-            if (gd)
-                x *= gd[ch];
-            if (bd)
-                x += bd[ch];
-            rd[idx] = x;
+            const float mean = rm ? rm[ch] : 0.0f;
+            const float variance = rv ? rv[ch] : 1.0f;
+            const float inv_std = 1.0f / sqrtf(variance + eps);
+            for (size_t p = 0; p < spatial; ++p)
+            {
+                const size_t index = (b * channels + ch) * spatial + p;
+                float value = (rd[index] - mean) * inv_std;
+                if (gd)
+                    value *= gd[ch];
+                if (bd)
+                    value += bd[ch];
+                rd[index] = value;
+            }
         }
-    }
     return result;
 }
 
@@ -3796,53 +3850,57 @@ SNEPPXTensor* SNEPPX_tensor_batch_norm(const SNEPPXTensor* src, const SNEPPXTens
 SNEPPXTensor* SNEPPX_tensor_group_norm(const SNEPPXTensor* src, const SNEPPXTensor* gamma, const SNEPPXTensor* beta,
                                        size_t num_groups, float eps)
 {
-    if (!src)
+    if (!tensor_nn_is_valid_float32(src) || src->ndim < 2 || num_groups == 0 || !tensor_nn_valid_epsilon(eps))
+        return NULL;
+    const size_t batch = src->shape[0], channels = src->shape[1];
+    if (batch == 0 || channels == 0 || channels % num_groups != 0 || !tensor_nn_valid_affine(gamma, channels) ||
+        !tensor_nn_valid_affine(beta, channels))
+        return NULL;
+    size_t spatial = 1;
+    for (size_t dim = 2; dim < src->ndim; ++dim)
+    {
+        if (src->shape[dim] == 0 || spatial > SIZE_MAX / src->shape[dim])
+            return NULL;
+        spatial *= src->shape[dim];
+    }
+    if (spatial == 0 || channels > SIZE_MAX / spatial || batch > SIZE_MAX / (channels * spatial) ||
+        batch * channels * spatial != src->size)
         return NULL;
     SNEPPXTensor* result = SNEPPX_tensor_copy(src);
     if (!result)
         return NULL;
     float* rd = (float*) result->data;
-    size_t c = src->shape[1];
-    size_t group_size = c / num_groups;
-    size_t hw = src->size / (src->shape[0] * c);
-    size_t n = src->shape[0];
-    float* gd = gamma ? (float*) gamma->data : NULL;
-    float* bd = beta ? (float*) beta->data : NULL;
-    for (size_t b = 0; b < n; b++)
-    {
-        for (size_t g = 0; g < num_groups; g++)
+    const float* gd = gamma ? (const float*) gamma->data : NULL;
+    const float* bd = beta ? (const float*) beta->data : NULL;
+    const size_t channels_per_group = channels / num_groups;
+    const size_t elements_per_group = channels_per_group * spatial;
+    for (size_t b = 0; b < batch; ++b)
+        for (size_t group = 0; group < num_groups; ++group)
         {
-            size_t start_c = g * group_size;
-            float sum = 0.0f, sum2 = 0.0f;
-            size_t count = 0;
-            for (size_t ch = start_c; ch < start_c + group_size && ch < c; ch++)
-            {
-                for (size_t p = 0; p < hw; p++)
+            const size_t first_channel = group * channels_per_group;
+            double sum = 0.0, sum2 = 0.0;
+            for (size_t ch = first_channel; ch < first_channel + channels_per_group; ++ch)
+                for (size_t p = 0; p < spatial; ++p)
                 {
-                    float v = rd[b * c * hw + ch * hw + p];
-                    sum += v;
-                    sum2 += v * v;
-                    count++;
+                    const double value = rd[(b * channels + ch) * spatial + p];
+                    sum += value;
+                    sum2 += value * value;
                 }
-            }
-            float mean = sum / (float) count;
-            float var = sum2 / (float) count - mean * mean;
-            float inv_std = 1.0f / sqrtf(var + eps);
-            for (size_t ch = start_c; ch < start_c + group_size && ch < c; ch++)
-            {
-                for (size_t p = 0; p < hw; p++)
+            const double mean = sum / (double) elements_per_group;
+            const double variance = fmax(0.0, sum2 / (double) elements_per_group - mean * mean);
+            const double inv_std = 1.0 / sqrt(variance + (double) eps);
+            for (size_t ch = first_channel; ch < first_channel + channels_per_group; ++ch)
+                for (size_t p = 0; p < spatial; ++p)
                 {
-                    size_t idx = b * c * hw + ch * hw + p;
-                    float x = (rd[idx] - mean) * inv_std;
+                    const size_t index = (b * channels + ch) * spatial + p;
+                    double value = ((double) rd[index] - mean) * inv_std;
                     if (gd)
-                        x *= gd[ch];
+                        value *= gd[ch];
                     if (bd)
-                        x += bd[ch];
-                    rd[idx] = x;
+                        value += bd[ch];
+                    rd[index] = (float) value;
                 }
-            }
         }
-    }
     return result;
 }
 
@@ -3983,24 +4041,35 @@ SNEPPXTensor* SNEPPX_tensor_cross_entropy(const SNEPPXTensor* pred, const SNEPPX
  *
  * @return Pointer on success, NULL on error.
  */
+
 SNEPPXTensor* SNEPPX_tensor_mse_loss(const SNEPPXTensor* pred, const SNEPPXTensor* target)
 {
-    if (!pred || !target || pred->size != target->size)
+    if (!tensor_nn_is_valid_float32(pred) || !tensor_nn_is_valid_float32(target) || !tensor_nn_same_numel(pred, target))
         return NULL;
+    SNEPPXTensor* p = SNEPPX_tensor_contiguous(pred);
+    SNEPPXTensor* t = SNEPPX_tensor_contiguous(target);
+    if (!p || !t)
+    {
+        SNEPPX_tensor_destroy(p);
+        SNEPPX_tensor_destroy(t);
+        return NULL;
+    }
     size_t shape[] = {1};
     SNEPPXTensor* result = SNEPPX_tensor_zeros(shape, 1, SNEPPX_FLOAT32);
-    if (!result)
-        return NULL;
-    float* pd = (float*) pred->data;
-    float* td = (float*) target->data;
-    float* rd = (float*) result->data;
-    float sum = 0.0f;
-    for (size_t i = 0; i < pred->size; i++)
+    if (result)
     {
-        float d = pd[i] - td[i];
-        sum += d * d;
+        const float* pd = (const float*) p->data;
+        const float* td = (const float*) t->data;
+        double sum = 0.0;
+        for (size_t i = 0; i < pred->size; ++i)
+        {
+            const double d = (double) pd[i] - (double) td[i];
+            sum += d * d;
+        }
+        ((float*) result->data)[0] = (float) (sum / (double) pred->size);
     }
-    rd[0] = sum / (float) pred->size;
+    SNEPPX_tensor_destroy(p);
+    SNEPPX_tensor_destroy(t);
     return result;
 }
 
@@ -4013,19 +4082,29 @@ SNEPPXTensor* SNEPPX_tensor_mse_loss(const SNEPPXTensor* pred, const SNEPPXTenso
  */
 SNEPPXTensor* SNEPPX_tensor_mae_loss(const SNEPPXTensor* pred, const SNEPPXTensor* target)
 {
-    if (!pred || !target || pred->size != target->size)
+    if (!tensor_nn_is_valid_float32(pred) || !tensor_nn_is_valid_float32(target) || !tensor_nn_same_numel(pred, target))
         return NULL;
+    SNEPPXTensor* p = SNEPPX_tensor_contiguous(pred);
+    SNEPPXTensor* t = SNEPPX_tensor_contiguous(target);
+    if (!p || !t)
+    {
+        SNEPPX_tensor_destroy(p);
+        SNEPPX_tensor_destroy(t);
+        return NULL;
+    }
     size_t shape[] = {1};
     SNEPPXTensor* result = SNEPPX_tensor_zeros(shape, 1, SNEPPX_FLOAT32);
-    if (!result)
-        return NULL;
-    float* pd = (float*) pred->data;
-    float* td = (float*) target->data;
-    float* rd = (float*) result->data;
-    float sum = 0.0f;
-    for (size_t i = 0; i < pred->size; i++)
-        sum += fabsf(pd[i] - td[i]);
-    rd[0] = sum / (float) pred->size;
+    if (result)
+    {
+        const float* pd = (const float*) p->data;
+        const float* td = (const float*) t->data;
+        double sum = 0.0;
+        for (size_t i = 0; i < pred->size; ++i)
+            sum += fabs((double) pd[i] - (double) td[i]);
+        ((float*) result->data)[0] = (float) (sum / (double) pred->size);
+    }
+    SNEPPX_tensor_destroy(p);
+    SNEPPX_tensor_destroy(t);
     return result;
 }
 
@@ -4038,26 +4117,53 @@ SNEPPXTensor* SNEPPX_tensor_mae_loss(const SNEPPXTensor* pred, const SNEPPXTenso
  */
 SNEPPXTensor* SNEPPX_tensor_nll_loss(const SNEPPXTensor* pred, const SNEPPXTensor* target)
 {
-    if (!pred || !target)
+    if (!tensor_nn_is_valid_float32(pred) || !tensor_nn_is_valid_float32(target) || pred->ndim < 2 ||
+        target->ndim + 1 != pred->ndim)
         return NULL;
-    size_t n = pred->size / pred->shape[pred->ndim - 1];
-    size_t c = pred->shape[pred->ndim - 1];
+    const size_t classes = pred->shape[pred->ndim - 1];
+    if (classes == 0 || pred->size % classes != 0)
+        return NULL;
+    const size_t samples = pred->size / classes;
+    if (samples == 0 || target->size != samples)
+        return NULL;
+    for (size_t i = 0; i < target->ndim; ++i)
+        if (target->shape[i] != pred->shape[i])
+            return NULL;
+    SNEPPXTensor* p = SNEPPX_tensor_contiguous(pred);
+    SNEPPXTensor* t = SNEPPX_tensor_contiguous(target);
+    if (!p || !t)
+    {
+        SNEPPX_tensor_destroy(p);
+        SNEPPX_tensor_destroy(t);
+        return NULL;
+    }
+    const float* pd = (const float*) p->data;
+    const float* td = (const float*) t->data;
+    double sum = 0.0;
+    for (size_t i = 0; i < samples; ++i)
+    {
+        const float index = td[i];
+        if (!isfinite(index) || index < 0.0f || floorf(index) != index || (double) index >= (double) classes)
+        {
+            SNEPPX_tensor_destroy(p);
+            SNEPPX_tensor_destroy(t);
+            return NULL;
+        }
+        const float probability = pd[i * classes + (size_t) index];
+        if (!isfinite(probability) || probability <= 0.0f || probability > 1.0f)
+        {
+            SNEPPX_tensor_destroy(p);
+            SNEPPX_tensor_destroy(t);
+            return NULL;
+        }
+        sum -= log((double) probability);
+    }
     size_t shape[] = {1};
     SNEPPXTensor* result = SNEPPX_tensor_zeros(shape, 1, SNEPPX_FLOAT32);
-    if (!result)
-        return NULL;
-    float* pd = (float*) pred->data;
-    float* td = (float*) target->data;
-    float* rd = (float*) result->data;
-    float sum = 0.0f;
-    for (size_t i = 0; i < n; i++)
-    {
-        size_t target_idx = (size_t) td[i];
-        if (target_idx >= c)
-            target_idx = 0;
-        sum -= logf(pd[i * c + target_idx] + 1e-10f);
-    }
-    rd[0] = sum / (float) n;
+    if (result)
+        ((float*) result->data)[0] = (float) (sum / (double) samples);
+    SNEPPX_tensor_destroy(p);
+    SNEPPX_tensor_destroy(t);
     return result;
 }
 
@@ -4070,21 +4176,36 @@ SNEPPXTensor* SNEPPX_tensor_nll_loss(const SNEPPXTensor* pred, const SNEPPXTenso
  */
 SNEPPXTensor* SNEPPX_tensor_kl_div(const SNEPPXTensor* pred, const SNEPPXTensor* target)
 {
-    if (!pred || !target || pred->size != target->size)
+    if (!tensor_nn_is_valid_float32(pred) || !tensor_nn_is_valid_float32(target) || !tensor_nn_same_numel(pred, target))
         return NULL;
+    SNEPPXTensor* p = SNEPPX_tensor_contiguous(pred);
+    SNEPPXTensor* t = SNEPPX_tensor_contiguous(target);
+    if (!p || !t)
+    {
+        SNEPPX_tensor_destroy(p);
+        SNEPPX_tensor_destroy(t);
+        return NULL;
+    }
+    const float* pd = (const float*) p->data;
+    const float* td = (const float*) t->data;
+    double sum = 0.0;
+    for (size_t i = 0; i < pred->size; ++i)
+    {
+        if (!isfinite(pd[i]) || !isfinite(td[i]) || pd[i] <= 0.0f || td[i] < 0.0f || td[i] > 1.0f)
+        {
+            SNEPPX_tensor_destroy(p);
+            SNEPPX_tensor_destroy(t);
+            return NULL;
+        }
+        if (td[i] > 0.0f)
+            sum += (double) td[i] * log((double) td[i] / (double) pd[i]);
+    }
     size_t shape[] = {1};
     SNEPPXTensor* result = SNEPPX_tensor_zeros(shape, 1, SNEPPX_FLOAT32);
-    if (!result)
-        return NULL;
-    float* pd = (float*) pred->data;
-    float* td = (float*) target->data;
-    float* rd = (float*) result->data;
-    float sum = 0.0f;
-    for (size_t i = 0; i < pred->size; i++)
-    {
-        sum += td[i] * logf((td[i] + 1e-10f) / (pd[i] + 1e-10f));
-    }
-    rd[0] = sum;
+    if (result)
+        ((float*) result->data)[0] = (float) sum;
+    SNEPPX_tensor_destroy(p);
+    SNEPPX_tensor_destroy(t);
     return result;
 }
 
@@ -4097,21 +4218,36 @@ SNEPPXTensor* SNEPPX_tensor_kl_div(const SNEPPXTensor* pred, const SNEPPXTensor*
  */
 SNEPPXTensor* SNEPPX_tensor_binary_cross_entropy(const SNEPPXTensor* pred, const SNEPPXTensor* target)
 {
-    if (!pred || !target || pred->size != target->size)
+    if (!tensor_nn_is_valid_float32(pred) || !tensor_nn_is_valid_float32(target) || !tensor_nn_same_numel(pred, target))
         return NULL;
+    SNEPPXTensor* p = SNEPPX_tensor_contiguous(pred);
+    SNEPPXTensor* t = SNEPPX_tensor_contiguous(target);
+    if (!p || !t)
+    {
+        SNEPPX_tensor_destroy(p);
+        SNEPPX_tensor_destroy(t);
+        return NULL;
+    }
+    const float* pd = (const float*) p->data;
+    const float* td = (const float*) t->data;
+    double sum = 0.0;
+    for (size_t i = 0; i < pred->size; ++i)
+    {
+        if (!isfinite(pd[i]) || !isfinite(td[i]) || pd[i] < 0.0f || pd[i] > 1.0f || td[i] < 0.0f || td[i] > 1.0f)
+        {
+            SNEPPX_tensor_destroy(p);
+            SNEPPX_tensor_destroy(t);
+            return NULL;
+        }
+        const double probability = fmin(1.0 - 1e-7, fmax(1e-7, (double) pd[i]));
+        sum -= (double) td[i] * log(probability) + (1.0 - (double) td[i]) * log(1.0 - probability);
+    }
     size_t shape[] = {1};
     SNEPPXTensor* result = SNEPPX_tensor_zeros(shape, 1, SNEPPX_FLOAT32);
-    if (!result)
-        return NULL;
-    float* pd = (float*) pred->data;
-    float* td = (float*) target->data;
-    float* rd = (float*) result->data;
-    float sum = 0.0f;
-    for (size_t i = 0; i < pred->size; i++)
-    {
-        sum += -td[i] * logf(pd[i] + 1e-10f) - (1.0f - td[i]) * logf(1.0f - pd[i] + 1e-10f);
-    }
-    rd[0] = sum / (float) pred->size;
+    if (result)
+        ((float*) result->data)[0] = (float) (sum / (double) pred->size);
+    SNEPPX_tensor_destroy(p);
+    SNEPPX_tensor_destroy(t);
     return result;
 }
 
