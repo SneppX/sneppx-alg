@@ -87,3 +87,28 @@ test("command palette exposes accessible page and site-control actions", () => {
   assert.ok(source.includes('role", "dialog"'));
   assert.ok(source.includes("returnFocus.focus()"));
 });
+
+test("reduced-motion preference preserves non-animated site controls", () => {
+  const source = read("docs/javascripts/extra.js");
+  assert.ok(source.includes('var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;'));
+  assert.ok(source.includes('behavior: reduceMotion ? "auto" : "smooth"'));
+  assert.ok(source.includes("if (reduceMotion || typeof IntersectionObserver !== \"function\")"));
+  assert.ok(!source.includes('if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {'));
+});
+
+test("back-to-top control is hidden and non-interactive before it is revealed", () => {
+  const source = read("docs/stylesheets/extra.css");
+  assert.ok(source.includes("visibility: hidden;"));
+  assert.ok(source.includes("pointer-events: none;"));
+  assert.ok(source.includes(".sx-back-to-top--visible {\n  visibility: visible;"));
+});
+
+test("reduced-motion stylesheet disables global animations and smooth scrolling", () => {
+  const source = read("docs/stylesheets/extra.css");
+  const start = source.indexOf("@media (prefers-reduced-motion: reduce)");
+  assert.ok(start >= 0);
+  const block = source.slice(start, source.indexOf("\n}", start) + 2);
+  assert.ok(block.includes("*::before"));
+  assert.ok(block.includes("animation: none !important;"));
+  assert.ok(block.includes("scroll-behavior: auto !important;"));
+});
