@@ -4,8 +4,8 @@ description: "Build and train a small classifier with SneppX-ALG tensors, neural
 
 # Tutorial — Image Classification with SNEPPX
 
-**Notebook:** [`classification.ipynb`](https://github.com/SneppX/sneppx-alg/blob/main/notebooks/classification.ipynb)
-([download](https://github.com/SneppX/sneppx-alg/blob/main/notebooks/classification.ipynb))
+**Notebook:** [`classification.ipynb`](https://github.com/SneppX/sneppx-alg/blob/main/docs/tutorials/notebooks/classification.ipynb)
+([download](https://github.com/SneppX/sneppx-alg/blob/main/docs/tutorials/notebooks/classification.ipynb))
 
 ## What you'll build
 
@@ -109,5 +109,5 @@ print("accuracy:", accuracy(model, X, y))
 ## Next steps
 
 - Swap `Classifier` for `Transformer` (see [Generation](generation.md)).
-- Add `DistributedWrapper` for multi-GPU (see
-  [Distributed Training](distributed_training.md)).
+- Review the [distributed support status](distributed_training.md) before
+  attempting multi-GPU execution; multi-rank training is not currently supported.

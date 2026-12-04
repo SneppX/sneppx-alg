@@ -4,8 +4,8 @@ description: "Tutorial: convert a Hugging Face safetensors model into a SneppX-A
 
 # Tutorial — Model Conversion (HF → SNEPPX)
 
-**Notebook:** [`model_conversion.ipynb`](https://github.com/SneppX/sneppx-alg/blob/main/notebooks/model_conversion.ipynb)
-([download](https://github.com/SneppX/sneppx-alg/blob/main/notebooks/model_conversion.ipynb))
+**Notebook:** [`model_conversion.ipynb`](https://github.com/SneppX/sneppx-alg/blob/main/docs/tutorials/notebooks/model_conversion.ipynb)
+([download](https://github.com/SneppX/sneppx-alg/blob/main/docs/tutorials/notebooks/model_conversion.ipynb))
 
 ## What you'll build
 

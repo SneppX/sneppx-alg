@@ -4,8 +4,8 @@ description: "Tutorial: build a sparse Mixture-of-Experts layer with SneppX-ALG 
 
 # Tutorial — MoE SER Expert Routing
 
-**Notebook:** [`moe_ser_routing.ipynb`](https://github.com/SneppX/sneppx-alg/blob/main/notebooks/moe_ser_routing.ipynb)
-([download](https://github.com/SneppX/sneppx-alg/blob/main/notebooks/moe_ser_routing.ipynb))
+**Notebook:** [`moe_ser_routing.ipynb`](https://github.com/SneppX/sneppx-alg/blob/main/docs/tutorials/notebooks/moe_ser_routing.ipynb)
+([download](https://github.com/SneppX/sneppx-alg/blob/main/docs/tutorials/notebooks/moe_ser_routing.ipynb))
 
 ## What you'll build
 
@@ -110,6 +110,7 @@ net = MoETransformer()
 
 ## Next steps
 
-- Combine with [Distributed Training](distributed_training.md) for EP across
-  nodes (see `algorithms/ser/core/gater.c` all-to-all dispatch).
+- Treat expert parallelism across processes/nodes as planned work, not a
+  supported execution path. See [Distributed Training](distributed_training.md)
+  for the current multi-rank limitations.
 - Add a learned MLP gater (`use_mlp_gater=1` in `SNEPPXSERConfig`).

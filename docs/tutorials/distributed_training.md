@@ -4,6 +4,8 @@ description: "Distributed training status for SneppX-ALG, including the single-p
 
 # Distributed Training: Support Status
 
+**Companion notebook:** [distributed_training.ipynb](notebooks/distributed_training.ipynb) — local sampler partitioning only.
+
 This page records the current state of distributed training so examples do not
 overstate what the implementation can execute.
 

@@ -4,8 +4,8 @@ description: "Tutorial: parameter-efficient RLHF fine-tuning in SneppX-ALG with 
 
 # Tutorial — RLHF Fine-Tuning with LoRA + DPO
 
-**Notebook:** [`fine_tuning_rlhf.ipynb`](https://github.com/SneppX/sneppx-alg/blob/main/notebooks/fine_tuning_rlhf.ipynb)
-([download](https://github.com/SneppX/sneppx-alg/blob/main/notebooks/fine_tuning_rlhf.ipynb))
+**Notebook:** [`fine_tuning_rlhf.ipynb`](https://github.com/SneppX/sneppx-alg/blob/main/docs/tutorials/notebooks/fine_tuning_rlhf.ipynb)
+([download](https://github.com/SneppX/sneppx-alg/blob/main/docs/tutorials/notebooks/fine_tuning_rlhf.ipynb))
 
 ## What you'll build
 

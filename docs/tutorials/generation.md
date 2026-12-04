@@ -4,8 +4,8 @@ description: "Explore autoregressive text-generation utilities, sampling strateg
 
 # Tutorial — Text Generation
 
-**Notebook:** [`generation.ipynb`](https://github.com/SneppX/sneppx-alg/blob/main/notebooks/generation.ipynb)
-([download](https://github.com/SneppX/sneppx-alg/blob/main/notebooks/generation.ipynb))
+**Notebook:** [`generation.ipynb`](https://github.com/SneppX/sneppx-alg/blob/main/docs/tutorials/notebooks/generation.ipynb)
+([download](https://github.com/SneppX/sneppx-alg/blob/main/docs/tutorials/notebooks/generation.ipynb))
 
 ## What you'll build
 

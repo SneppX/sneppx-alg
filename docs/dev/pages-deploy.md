@@ -14,16 +14,24 @@ branch. Do not edit generated site output as a substitute for source changes.
 
 ## Current automation
 
-This repository contains three GitHub Actions workflows:
+The repository has several independent GitHub Actions workflows. The ones
+directly relevant to documentation are:
 
 - `.github/workflows/ci.yml`: CPU-safe Python tests and a native build/test job.
 - `.github/workflows/lint-docs.yml`: selected source parsing, README integrity,
   and MkDocs YAML parsing.
 - `.github/workflows/docs-pages.yml`: installs the documentation extra, runs
-  `mkdocs build --strict`, then publishes the current package version plus the `latest` alias through `mike`, preserving older version directories and avoiding a force push.
+  `mkdocs build --strict`, then publishes the package version and currently
+  updates the `latest` alias through `mike`.
 
-The deployment workflow is triggered by documentation/configuration changes
-on `main` or manually through **Actions → Publish documentation to GitHub Pages**.
+The documentation deployment workflow is independent of the other workflows;
+a successful Pages deployment therefore does not prove that every main-branch
+CI workflow passed. Check the complete run set for the exact source commit.
+
+The deployment workflow is triggered by selected documentation/configuration
+changes on `main` or manually through **Actions → Publish documentation to GitHub Pages**.
+Its path filter must be kept aligned with Doxygen inputs and Git-browser inputs;
+otherwise native-source changes or ref changes can leave generated content stale.
 A successful YAML lint is not a successful site build; check the deployment
 workflow and the published URL separately.
 

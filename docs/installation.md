@@ -11,7 +11,7 @@ description: "Install SneppX-ALG: pip install from PyPI, install the Python bind
 | CMake | 3.16+ direct builds; 3.25+ presets | CMakePresets.json uses schema version 6 |
 | C compiler | C11 | MSVC 2022, GCC 11+, Clang 14+ |
 | C++ compiler | C++20 | Required by the native C++ components |
-| Python | 3.11+ | Optional (for bindings + test runner) |
+| Python | 3.9+ | Required for the Python package/bindings; optional for native-only builds |
 | CUDA Toolkit | 12.x | Optional (for CUDA optimizer, `SNEPPX_BUILD_CUDA=ON`) |
 
 ## Linux

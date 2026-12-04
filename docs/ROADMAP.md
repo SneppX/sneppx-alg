@@ -11,11 +11,19 @@ The **Done** markers record when each milestone was first delivered. Some of tho
 
 </div>
 
-## v1.0.0 — Stable Release (2026-07-25)
+## v1.0.0 — Historical milestone (2026-07-25)
 
-### Completed
+This section preserves the original roadmap record. Its completion labels are
+historical project claims, not a current support guarantee. The package metadata
+currently classifies SneppX-ALG as **Alpha**; the API is not declared frozen, and
+individual features must be checked against current implementation, tests, and
+[project limitations](why-sneppx-alg.md).
 
-All 8 development phases complete, API frozen for stability, full regression suite passes:
+### Historical completion record
+
+The original v1.0.0 roadmap described eight development phases as complete. The
+entries below are retained for historical context and must not be read as proof
+that the listed subsystems are production-ready today:
 
 | Area | Deliverable | Status |
 |------|-------------|--------|
@@ -90,8 +98,8 @@ All 8 development phases complete, API frozen for stability, full regression sui
 
 | Quarter | Milestone | Status |
 |---------|-----------|--------|
-| **2026 Q3-Q4** | Phase 1-8 complete, v1.0.0 release | **Done** |
-| **2027 Q1** | Model serving (vLLM/TensorRT-LLM), LoRA fine-tuning, LM Eval Harness, FSDP | ✅ Done |
+| **2026 Q3-Q4** | Historical v1.0.0 roadmap milestone | Historical record; not a current stability claim |
+| **2027 Q1** | Model serving (vLLM/TensorRT-LLM), LoRA fine-tuning, LM Eval Harness, FSDP | Pending (future milestone as of 2026-12-04) |
 | **2027 Q2** | CUDA graph capture, PagedAttention v2, Prometheus monitoring | Pending |
 | **2027 Q3** | 7B model pre-training, distributed checkpoint resume | Pending |
 | **2027 Q4** | Multi-GPU training, FSDP, 13B model | Pending |

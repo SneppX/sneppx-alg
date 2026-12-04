@@ -4,8 +4,8 @@ description: "Tutorial: profile a forward and backward pass, track peak memory a
 
 # Tutorial — Profiling & Benchmarks
 
-**Notebook:** [`profiling_benchmarks.ipynb`](https://github.com/SneppX/sneppx-alg/blob/main/notebooks/profiling_benchmarks.ipynb)
-([download](https://github.com/SneppX/sneppx-alg/blob/main/notebooks/profiling_benchmarks.ipynb))
+**Notebook:** [`profiling_benchmarks.ipynb`](https://github.com/SneppX/sneppx-alg/blob/main/docs/tutorials/notebooks/profiling_benchmarks.ipynb)
+([download](https://github.com/SneppX/sneppx-alg/blob/main/docs/tutorials/notebooks/profiling_benchmarks.ipynb))
 
 ## What you'll build
 

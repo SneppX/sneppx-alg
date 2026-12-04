@@ -4,8 +4,8 @@ description: "Tutorial: build a data pipeline in SneppX-ALG, from training a tok
 
 # Tutorial — Data Pipeline
 
-**Notebook:** [`data_pipeline.ipynb`](https://github.com/SneppX/sneppx-alg/blob/main/notebooks/data_pipeline.ipynb)
-([download](https://github.com/SneppX/sneppx-alg/blob/main/notebooks/data_pipeline.ipynb))
+**Notebook:** [`data_pipeline.ipynb`](https://github.com/SneppX/sneppx-alg/blob/main/docs/tutorials/notebooks/data_pipeline.ipynb)
+([download](https://github.com/SneppX/sneppx-alg/blob/main/docs/tutorials/notebooks/data_pipeline.ipynb))
 
 ## What you'll build
 
@@ -90,14 +90,17 @@ mmap_ds = MemoryMappedTextDataset(path="big_corpus.txt", tokenizer=tok, seq_len=
 stream = StreamingTokenDataset(path="data/shard_*.jsonl", tokenizer=tok, seq_len=1024)
 ```
 
-## 6. Distributed sharding
+## 6. Local index partitioning (not distributed execution)
 
 ```python
-from SneppX_ALG import DistributedSampler, get_world_size, get_rank
+from SneppX_ALG import DistributedSampler
 
-sampler = DistributedSampler(ds, num_replicas=get_world_size(), rank=get_rank(), shuffle=True)
-loader  = DataLoader(ds, batch_size=32, sampler=sampler)
-sampler.set_epoch(epoch)      # re-shuffle per epoch
+# Demonstrate deterministic local partitioning for one simulated rank.
+# This does not create processes, synchronize gradients, or run DDP.
+sampler = DistributedSampler(ds, num_replicas=3, rank=1, shuffle=False)
+loader = DataLoader(ds, batch_size=32, sampler=sampler)
+for batch in loader:
+    print("rank-1 local batch:", batch[0].shape, batch[1].shape)
 ```
 
 ## Key takeaways
@@ -114,5 +117,5 @@ sampler.set_epoch(epoch)      # re-shuffle per epoch
 
 - Tokenize + generate text — see
   [Text Generation](generation.md).
-- Build a language-model dataset for distributed training — see
-  [Distributed Training](distributed_training.md).
+- Read the [distributed support status](distributed_training.md) for the
+  current limits; the sampler shown here partitions indices locally only.

@@ -4,10 +4,12 @@ description: "Auto-generated SneppX-ALG Python API reference built from source d
 
 # Python API — Auto-generated Reference
 
-This page is produced automatically from the `SneppX_ALG` source by
-[`mkdocstrings`](https://mkdocstrings.github.io/) (Google docstring style). It
-mirrors the curated [Python API](python.md) guide and is always in sync with the
-installed package.
+This page is rendered from the `SneppX_ALG` source by
+[`mkdocstrings`](https://mkdocstrings.github.io/) using the Python handler
+configured in the canonical [`mkdocs.yml`](../../mkdocs.yml). The handler searches
+`bindings/python`; this page is part of the normal strict documentation build.
+The curated [Python API](python.md) guide remains the user-facing behavior and
+compatibility reference.
 
 The C backend (`_SNEPPX_c`) is optional, and backend behavior varies by module:
 some APIs expose explicit native operations, some use Python/NumPy implementations,

@@ -4,8 +4,8 @@ description: "Tutorial: scan C source with the sneppx-analyze static analyzer an
 
 # Tutorial — Security Scanning
 
-**Notebook:** [`security_scanning.ipynb`](https://github.com/SneppX/sneppx-alg/blob/main/notebooks/security_scanning.ipynb)
-([download](https://github.com/SneppX/sneppx-alg/blob/main/notebooks/security_scanning.ipynb))
+**Notebook:** [`security_scanning.ipynb`](https://github.com/SneppX/sneppx-alg/blob/main/docs/tutorials/notebooks/security_scanning.ipynb)
+([download](https://github.com/SneppX/sneppx-alg/blob/main/docs/tutorials/notebooks/security_scanning.ipynb))
 
 ## What you'll build
 

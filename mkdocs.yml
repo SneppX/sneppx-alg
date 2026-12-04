@@ -82,6 +82,17 @@ extra:
       name: RSS feed
 plugins:
   - search
+  - mkdocstrings:
+      handlers:
+        python:
+          paths:
+            - bindings/python
+          options:
+            docstring_style: google
+            members_order: source
+            show_source: false
+            show_root_heading: true
+            show_root_full_path: false
   - blog:
       blog_dir: blog
       post_url_format: "{slug}"

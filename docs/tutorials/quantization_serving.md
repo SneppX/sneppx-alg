@@ -4,8 +4,8 @@ description: "Tutorial: quantize a small Transformer to INT4 with AWQ and to FP8
 
 # Tutorial — Quantization & Serving
 
-**Notebook:** [`quantization_serving.ipynb`](https://github.com/SneppX/sneppx-alg/blob/main/notebooks/quantization_serving.ipynb)
-([download](https://github.com/SneppX/sneppx-alg/blob/main/notebooks/quantization_serving.ipynb))
+**Notebook:** [`quantization_serving.ipynb`](https://github.com/SneppX/sneppx-alg/blob/main/docs/tutorials/notebooks/quantization_serving.ipynb)
+([download](https://github.com/SneppX/sneppx-alg/blob/main/docs/tutorials/notebooks/quantization_serving.ipynb))
 
 ## What you'll build
 
