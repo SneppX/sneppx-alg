@@ -72,7 +72,6 @@ def test_source_install_instructions_use_the_repository_build_root() -> None:
     assert "python -m pip install ./bindings/python" not in index
 
 
-
 def test_documented_tensor_and_layer_examples() -> None:
     import numpy as np
     from SneppX_ALG import Linear, Sequential, Tensor
@@ -124,7 +123,10 @@ def test_documented_numpy_algorithm_helpers() -> None:
 def test_documented_checkpoint_profiler_and_quantization_examples(tmp_path) -> None:
     import numpy as np
     from SneppX_ALG import Linear, Tensor
-    from SneppX_ALG.interface_bindings.checkpoint import CheckpointReader, CheckpointWriter
+    from SneppX_ALG.interface_bindings.checkpoint import (
+        CheckpointReader,
+        CheckpointWriter,
+    )
     from SneppX_ALG.interface_bindings.profiler import Profiler, get_profiler, timeit
     from SneppX_ALG.interface_bindings.quantization import QuantMode, QuantizedLinear
 
