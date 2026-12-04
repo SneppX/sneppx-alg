@@ -71,15 +71,21 @@ html {
   cursor: pointer;
   opacity: 0;
   transform: translateY(1rem);
+  visibility: hidden;
+  pointer-events: none;
   transition:
     opacity 0.3s ease,
-    transform 0.3s ease;
+    transform 0.3s ease,
+    visibility 0s linear 0.3s;
   z-index: 100;
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
 }
 .sx-back-to-top--visible {
+  visibility: visible;
+  pointer-events: auto;
   opacity: 1;
   transform: translateY(0);
+  transition-delay: 0s;
 }
 .sx-back-to-top:hover {
   transform: translateY(-2px);
@@ -513,6 +519,14 @@ h3 .word {
 
 /* --- Accessibility: honor reduced motion ---------------------------------- */
 @media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+
   .reveal,
   .reveal.reveal-visible,
   h1 .word,
