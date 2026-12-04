@@ -14,26 +14,28 @@ branch. Do not edit generated site output as a substitute for source changes.
 
 ## Current automation
 
-The repository has several independent GitHub Actions workflows. The ones
-directly relevant to documentation are:
+The repository has independent CI and documentation workflows:
 
 - `.github/workflows/ci.yml`: CPU-safe Python tests and a native build/test job.
-- `.github/workflows/lint-docs.yml`: selected source parsing, README integrity,
-  and MkDocs YAML parsing.
-- `.github/workflows/docs-pages.yml`: installs the documentation extra, runs
-  `mkdocs build --strict`, then publishes the package version and currently
-  updates the `latest` alias through `mike`.
+- `.github/workflows/lint-docs.yml`: source parsing, README integrity, SEO,
+  navigation, and selected documentation checks.
+- `.github/workflows/docs-build.yml`: validation-branch/PR build that generates
+  Doxygen and Git-browser data, validates tutorial notebooks, and runs
+  `mkdocs build --strict` without publishing anything.
+- `.github/workflows/docs-pages.yml`: full strict build and GitHub Pages publish.
 
-The documentation deployment workflow is independent of the other workflows;
-a successful Pages deployment therefore does not prove that every main-branch
-CI workflow passed. Check the complete run set for the exact source commit.
+A successful YAML lint is not a successful site build. Verify the strict build,
+all applicable CI workflows for the exact source commit, and the published URL
+separately.
 
-The deployment workflow is triggered by selected documentation/configuration
-changes on `main` or manually through **Actions → Publish documentation to GitHub Pages**.
-Its path filter must be kept aligned with Doxygen inputs and Git-browser inputs;
-otherwise native-source changes or ref changes can leave generated content stale.
-A successful YAML lint is not a successful site build; check the deployment
-workflow and the published URL separately.
+The Pages workflow runs on every `main` push so changes to native source files,
+branches, and tags cannot silently leave Doxygen or the branch-aware Git browser
+stale. A normal `main` push publishes the `dev` documentation preview; it does
+not promote the source package version to `latest`. A published, non-prerelease
+GitHub Release builds its matching versioned docs. The `latest` alias is aligned
+to the latest stable version actually published on PyPI, and only when that
+version's documentation directory exists. A manual workflow dispatch also builds
+the `dev` preview; it cannot promote an unreleased source version to `latest`.
 
 ## Build prerequisites
 
@@ -77,14 +79,24 @@ Publishing requires repository write access and the correct Pages source
 configuration. The GitHub Pages settings are not inferred from this document;
 confirm them in **Settings → Pages** before deploying.
 
-The deployment workflow publishes versioned documentation to the `gh-pages` branch using `mike`. GitHub Pages must be configured to publish from that branch at its root. For a manual publish, first build strictly, then use:
+The deployment workflow publishes versioned documentation to the `gh-pages`
+branch using `mike`. GitHub Pages must be configured to publish from that
+branch at its root. The workflow uses these rules:
 
-```powershell
-VERSION=$(python -c "import tomllib; print(tomllib.load(open('pyproject.toml', 'rb'))['project']['version'])")
-mike deploy --push --update-aliases "$VERSION" latest
-```
+- A normal `main` push deploys the `dev` preview only.
+- A published, non-prerelease GitHub Release deploys the tag-matched package
+  version, after verifying the tag matches `pyproject.toml`.
+- The `latest` alias is moved only to the latest stable version reported by
+  PyPI, and only if that version already has a built documentation directory.
+- Manual workflow dispatch deploys `dev`; it does not promote `latest`.
+- Root `sitemap.xml` is copied from the stable `latest` target. Root
+  `llms.txt` and repository-browser assets are refreshed from the just-built
+  documentation version.
 
-Do not use `mkdocs gh-deploy --force` for this versioned site: it can replace the version history managed by `mike`. Confirm the resulting Pages deployment in
+Do not manually promote `latest` from the source `pyproject.toml` version:
+the source version can be ahead of the latest published package. Do not use
+`mkdocs gh-deploy --force` for this versioned site; it can replace version
+history managed by `mike`. Confirm the resulting Pages deployment in
 **Actions → Deployments** (or the Pages environment) and open the canonical
 URL after GitHub reports deployment success.
 
