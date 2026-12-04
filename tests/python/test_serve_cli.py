@@ -69,6 +69,24 @@ def test_serve_cli_rejects_remote_bind_without_auth():
         _validate_auth_settings("192.0.2.10", "none", None, None)
 
 
+def test_serve_cli_reads_admin_key_from_environment(monkeypatch):
+    from unittest.mock import patch
+    from SneppX_ALG.interface_bindings import inference_server, serve_cli
+
+    captured = {}
+    monkeypatch.setenv("SNEPPX_ADMIN_KEY", "admin-secret")
+    monkeypatch.setattr(
+        inference_server,
+        "set_security",
+        lambda config, **kwargs: captured.update(kwargs),
+    )
+    monkeypatch.setattr(serve_cli, "_run_server", lambda args: None)
+    with patch("sys.argv", ["sneppx-serve", "--api-keys", "user-secret"]):
+        serve_cli.main()
+
+    assert captured["admin_key"] == "admin-secret"
+
+
 def test_serve_cli_rejects_unsupported_checkpoint():
     from unittest.mock import patch
     import pytest

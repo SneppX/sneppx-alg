@@ -51,9 +51,31 @@ class ApiKeyStore:
             "SNEPPX_KEY_STORE_PATH",
             os.path.join(os.path.expanduser("~"), ".sneppx", "api_keys.db"),
         )
-        os.makedirs(os.path.dirname(self._db_path), exist_ok=True)
+        self._prepare_database_path()
         self._local = threading.local()
         self._init_db()
+
+    def _prepare_database_path(self) -> None:
+        if self._db_path == ":memory:":
+            return
+        parent = os.path.dirname(os.path.abspath(self._db_path))
+        os.makedirs(parent, mode=0o700, exist_ok=True)
+        if os.path.islink(self._db_path):
+            raise PermissionError("API key database must not be a symlink")
+        flags = os.O_CREAT | os.O_RDWR
+        if hasattr(os, "O_NOFOLLOW"):
+            flags |= os.O_NOFOLLOW
+        try:
+            descriptor = os.open(self._db_path, flags, 0o600)
+        except OSError as exc:
+            if os.path.islink(self._db_path):
+                raise PermissionError("API key database must not be a symlink") from exc
+            raise
+        try:
+            if os.name != "nt":
+                os.fchmod(descriptor, 0o600)
+        finally:
+            os.close(descriptor)
 
     def _get_conn(self) -> sqlite3.Connection:
         if not hasattr(self._local, "conn") or self._local.conn is None:

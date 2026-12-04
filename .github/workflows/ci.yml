@@ -93,7 +93,11 @@ jobs:
             tests/python/test_continuous_batching.py \
             tests/python/test_audit_backend_hardening.py \
             tests/python/test_blake3_pure.py \
+            tests/python/test_credential_storage_security.py \
+            tests/python/test_public_api_exports.py \
             -q -p no:cacheprovider
+      - name: Run CTM self-inventory
+        run: python ctm_tools/py/ctm.py . --format text --include-other-text
 
   native-build-smoke:
     name: Native build and targeted tests

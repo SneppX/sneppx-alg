@@ -40,7 +40,7 @@ Do not assume that the Model Hub's `torch` extra is CPU-only. The exact PyTorch 
 sneppx-hub --help
 ```
 
-The CLI uses `SNEPPX_HUB_URL` and `SNEPPX_HUB_API_KEY` for API configuration. See the source documentation and examples before exposing a service to untrusted clients.
+The CLI uses `SNEPPX_HUB_URL` and `SNEPPX_HUB_API_KEY` for API configuration. Authenticate interactively with `sneppx-hub login USERNAME`; it prompts for the password without placing it in shell history or process arguments. Cached tokens are stored with owner-only permissions on POSIX systems. Avoid the legacy positional password argument. **Uploads currently default to public visibility**; pass `--visibility private` when model files must not be public. Review the source documentation before exposing a service to untrusted clients.
 
 ## License
 
