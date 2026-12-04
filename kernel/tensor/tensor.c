@@ -939,12 +939,18 @@ SNEPPXTensor* SNEPPX_tensor_randn(const size_t* shape, size_t ndim, SNEPPXDtype 
  */
 SNEPPXTensor* SNEPPX_tensor_copy(const SNEPPXTensor* src)
 {
-    if (!src)
+    if (!src || (src->ndim > 0 && (!src->shape || !src->strides)) || src->item_size == 0 ||
+        SNEPPX_tensor_dtype_size(src->dtype) != src->item_size)
         return NULL;
+
+    SNEPPXTensor* contiguous_src = SNEPPX_tensor_contiguous(src);
+    if (!contiguous_src)
+        return NULL;
+
     SNEPPXTensor* dst = SNEPPX_tensor_create(src->shape, src->ndim, src->dtype);
-    if (!dst)
-        return NULL;
-    memcpy(dst->data, src->data, src->size * src->item_size);
+    if (dst && src->size > 0)
+        memcpy(dst->data, contiguous_src->data, src->size * src->item_size);
+    SNEPPX_tensor_destroy(contiguous_src);
     return dst;
 }
 
@@ -1531,54 +1537,135 @@ SNEPPXTensor* SNEPPX_tensor_where(const SNEPPXTensor* condition, const SNEPPXTen
  *
  * @return Pointer on success, NULL on error.
  */
+static int tensor_dtype_is_supported_numeric(SNEPPXDtype dtype)
+{
+    switch (dtype)
+    {
+        case SNEPPX_FLOAT32:
+        case SNEPPX_FLOAT64:
+        case SNEPPX_INT32:
+        case SNEPPX_INT64:
+        case SNEPPX_INT16:
+        case SNEPPX_INT8:
+        case SNEPPX_UINT8:
+        case SNEPPX_BOOL:
+            return 1;
+        default:
+            return 0;
+    }
+}
+
+static long double tensor_read_numeric(const SNEPPXTensor* tensor, size_t index)
+{
+    switch (tensor->dtype)
+    {
+        case SNEPPX_FLOAT32:
+            return ((const float*) tensor->data)[index];
+        case SNEPPX_FLOAT64:
+            return ((const double*) tensor->data)[index];
+        case SNEPPX_INT32:
+            return ((const int32_t*) tensor->data)[index];
+        case SNEPPX_INT64:
+            return (long double) ((const int64_t*) tensor->data)[index];
+        case SNEPPX_INT16:
+            return ((const int16_t*) tensor->data)[index];
+        case SNEPPX_INT8:
+            return ((const int8_t*) tensor->data)[index];
+        case SNEPPX_UINT8:
+            return ((const uint8_t*) tensor->data)[index];
+        case SNEPPX_BOOL:
+            return ((const uint8_t*) tensor->data)[index] != 0;
+        default:
+            return 0.0L;
+    }
+}
+
+static void tensor_write_numeric(SNEPPXTensor* tensor, size_t index, long double value)
+{
+    if (isnan(value))
+        value = 0.0L;
+
+    switch (tensor->dtype)
+    {
+        case SNEPPX_FLOAT32:
+            ((float*) tensor->data)[index] = (float) value;
+            break;
+        case SNEPPX_FLOAT64:
+            ((double*) tensor->data)[index] = (double) value;
+            break;
+        case SNEPPX_INT32:
+            if (value >= (long double) INT32_MAX)
+                ((int32_t*) tensor->data)[index] = INT32_MAX;
+            else if (value <= (long double) INT32_MIN)
+                ((int32_t*) tensor->data)[index] = INT32_MIN;
+            else
+                ((int32_t*) tensor->data)[index] = (int32_t) value;
+            break;
+        case SNEPPX_INT64:
+            if (value >= (long double) INT64_MAX)
+                ((int64_t*) tensor->data)[index] = INT64_MAX;
+            else if (value <= (long double) INT64_MIN)
+                ((int64_t*) tensor->data)[index] = INT64_MIN;
+            else
+                ((int64_t*) tensor->data)[index] = (int64_t) value;
+            break;
+        case SNEPPX_INT16:
+            if (value >= (long double) INT16_MAX)
+                ((int16_t*) tensor->data)[index] = INT16_MAX;
+            else if (value <= (long double) INT16_MIN)
+                ((int16_t*) tensor->data)[index] = INT16_MIN;
+            else
+                ((int16_t*) tensor->data)[index] = (int16_t) value;
+            break;
+        case SNEPPX_INT8:
+            if (value >= (long double) INT8_MAX)
+                ((int8_t*) tensor->data)[index] = INT8_MAX;
+            else if (value <= (long double) INT8_MIN)
+                ((int8_t*) tensor->data)[index] = INT8_MIN;
+            else
+                ((int8_t*) tensor->data)[index] = (int8_t) value;
+            break;
+        case SNEPPX_UINT8:
+            if (value >= (long double) UINT8_MAX)
+                ((uint8_t*) tensor->data)[index] = UINT8_MAX;
+            else if (value <= 0.0L)
+                ((uint8_t*) tensor->data)[index] = 0;
+            else
+                ((uint8_t*) tensor->data)[index] = (uint8_t) value;
+            break;
+        case SNEPPX_BOOL:
+            ((uint8_t*) tensor->data)[index] = value != 0.0L;
+            break;
+        default:
+            break;
+    }
+}
+
 SNEPPXTensor* SNEPPX_tensor_cast(const SNEPPXTensor* src, SNEPPXDtype dtype)
 {
-    if (!src || dtype == src->dtype)
+    if (!src)
+        return NULL;
+    if (dtype == src->dtype)
         return SNEPPX_tensor_copy(src);
+    if (SNEPPX_tensor_dtype_size(dtype) == 0 || !tensor_dtype_is_supported_numeric(src->dtype) ||
+        !tensor_dtype_is_supported_numeric(dtype))
+        return NULL;
+
+    SNEPPXTensor* contiguous_src = SNEPPX_tensor_contiguous(src);
+    if (!contiguous_src)
+        return NULL;
+
     SNEPPXTensor* result = SNEPPX_tensor_empty(src->shape, src->ndim, dtype);
     if (!result)
+    {
+        SNEPPX_tensor_destroy(contiguous_src);
         return NULL;
-    size_t n = src->size;
-    if (src->dtype == SNEPPX_FLOAT32 && dtype == SNEPPX_FLOAT64)
-    {
-        float* s = (float*) src->data;
-        double* d = (double*) result->data;
-        for (size_t i = 0; i < n; i++)
-            d[i] = (double) s[i];
     }
-    else if (src->dtype == SNEPPX_FLOAT64 && dtype == SNEPPX_FLOAT32)
-    {
-        double* s = (double*) src->data;
-        float* d = (float*) result->data;
-        for (size_t i = 0; i < n; i++)
-            d[i] = (float) s[i];
-    }
-    else if (src->dtype == SNEPPX_FLOAT32 && dtype == SNEPPX_INT32)
-    {
-        float* s = (float*) src->data;
-        int32_t* d = (int32_t*) result->data;
-        for (size_t i = 0; i < n; i++)
-            d[i] = (int32_t) s[i];
-    }
-    else if (src->dtype == SNEPPX_INT32 && dtype == SNEPPX_FLOAT32)
-    {
-        int32_t* s = (int32_t*) src->data;
-        float* d = (float*) result->data;
-        for (size_t i = 0; i < n; i++)
-            d[i] = (float) s[i];
-    }
-    else if (dtype == SNEPPX_FLOAT32)
-    {
-        float* d = (float*) result->data;
-        for (size_t i = 0; i < n; i++)
-        {
-            d[i] = SNEPPX_tensor_get_f32(src, (size_t[]) {i});
-        }
-    }
-    else
-    {
-        memcpy(result->data, src->data, n * result->item_size);
-    }
+
+    for (size_t i = 0; i < src->size; ++i)
+        tensor_write_numeric(result, i, tensor_read_numeric(contiguous_src, i));
+
+    SNEPPX_tensor_destroy(contiguous_src);
     return result;
 }
 
