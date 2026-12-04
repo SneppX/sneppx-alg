@@ -20,7 +20,7 @@ __all__ = [
     "LAMB",
 ]
 
-from typing import Callable, List, Optional, Iterator, Dict, Any
+from typing import Any, Callable, Dict, Iterable, List, Optional, Sequence, Union
 from .tensor import Tensor
 from .nn import Module
 import numpy as np
@@ -30,9 +30,16 @@ import numpy as np
 from .optim_extra import Lion, LAMB  # noqa: F401
 
 
+ParameterInput = Optional[Union[Iterable[Tensor], Sequence[Dict[str, Any]]]]
+
+
 class Optimizer:
     def __init__(
-        self, params: Iterator[Tensor], lr: float, weight_decay: float = 0.0, **kwargs
+        self,
+        params: ParameterInput,
+        lr: float,
+        weight_decay: float = 0.0,
+        **kwargs,
     ):
         self.lr = lr
         self.weight_decay = weight_decay
@@ -46,7 +53,9 @@ class Optimizer:
         self.state = [{} for _ in self.params]
 
     @staticmethod
-    def _build_param_groups(params, lr, weight_decay, **kwargs) -> List[Dict[str, Any]]:
+    def _build_param_groups(
+        params: ParameterInput, lr: float, weight_decay: float, **kwargs
+    ) -> List[Dict[str, Any]]:
         if params is None:
             return []
         # Support pass-in as a list of param groups (dicts) for per-group options.
@@ -187,7 +196,7 @@ class AdamW(Optimizer):
 
     def __init__(
         self,
-        params,
+        params: ParameterInput,
         lr: float = 0.001,
         betas=(0.9, 0.999),
         eps: float = 1e-8,

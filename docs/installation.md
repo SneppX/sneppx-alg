@@ -14,6 +14,19 @@ description: "Install SneppX-ALG: pip install from PyPI, install the Python bind
 | Python | 3.9+ | Required for the Python package/bindings; optional for native-only builds |
 | CUDA Toolkit | 12.x | Optional (for CUDA optimizer, `SNEPPX_BUILD_CUDA=ON`) |
 
+## Install the published Python package
+
+Install the latest stable package published on PyPI:
+
+```powershell
+python -m pip install --upgrade sneppx-alg
+python -c "from importlib.metadata import version; print(version('sneppx-alg'))"
+```
+
+This installs the published distribution, which can lag behind the unreleased
+source version on `main`. Use the source-build instructions below when you need
+the current repository checkout or native C/C++ components.
+
 ## Linux
 
 ### Ubuntu / Debian

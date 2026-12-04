@@ -6,7 +6,7 @@ description: "Auto-generated SneppX-ALG Python API reference built from source d
 
 This page is rendered from the `SneppX_ALG` source by
 [`mkdocstrings`](https://mkdocstrings.github.io/) using the Python handler
-configured in the canonical [`mkdocs.yml`](../../mkdocs.yml). The handler searches
+configured in the canonical [`mkdocs.yml`](https://github.com/SneppX/sneppx-alg/blob/main/mkdocs.yml). The handler searches
 `bindings/python`; this page is part of the normal strict documentation build.
 The curated [Python API](python.md) guide remains the user-facing behavior and
 compatibility reference.

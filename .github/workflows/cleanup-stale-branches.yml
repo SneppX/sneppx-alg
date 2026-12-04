@@ -50,14 +50,29 @@ jobs:
                 ;;
             esac
 
-            git fetch --no-tags origin "+refs/heads/$branch:refs/remotes/origin/$branch"
-            if ! git merge-base --is-ancestor "$sha" "$main_ref"; then
+            remote_ref="refs/remotes/origin/$branch"
+            if ! fetch_output="$(git fetch --no-tags origin "+refs/heads/$branch:$remote_ref" 2>&1)"; then
+              if grep -qiE "couldn.t find remote ref|not our ref|does not exist" <<< "$fetch_output"; then
+                echo "Skipping $branch: it disappeared during cleanup scan."
+                continue
+              fi
+              printf '%s\n' "$fetch_output" >&2
+              exit 1
+            fi
+
+            branch_tip="$(git rev-parse --verify "$remote_ref^{commit}")"
+            if [ "$branch_tip" != "$sha" ]; then
+              echo "Keeping $branch: its tip changed during cleanup scan."
+              continue
+            fi
+
+            if ! git merge-base --is-ancestor "$branch_tip" "$main_ref"; then
               echo "Keeping $branch: its tip is not contained in main."
               continue
             fi
 
             if [ "$delete_when_merged" = false ]; then
-              committed_at="$(git show -s --format=%ct "$sha")"
+              committed_at="$(git show -s --format=%ct "$branch_tip")"
               age_seconds=$((now - committed_at))
               if [ "$age_seconds" -lt 604800 ]; then
                 echo "Keeping $branch: formatter branch is less than seven days old."
@@ -66,6 +81,13 @@ jobs:
             fi
 
             encoded_branch="${branch//\//%2F}"
-            gh api --method DELETE "repos/$GITHUB_REPOSITORY/git/refs/heads/$encoded_branch"
+            if ! delete_output="$(gh api --method DELETE "repos/$GITHUB_REPOSITORY/git/refs/heads/$encoded_branch" 2>&1)"; then
+              if grep -qiE "HTTP 404|Reference does not exist|Not Found" <<< "$delete_output"; then
+                echo "Skipping $branch: it was already deleted."
+                continue
+              fi
+              printf '%s\n' "$delete_output" >&2
+              exit 1
+            fi
             echo "Deleted merged automation branch: $branch"
           done < <(gh api --paginate "repos/$GITHUB_REPOSITORY/branches?per_page=100" --jq '.[] | select((.name | startswith("validation/")) or (.name | startswith("automation/format-"))) | [.name, .commit.sha] | @tsv')
