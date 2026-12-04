@@ -15,6 +15,7 @@ except ImportError:
     _neural_engine_bridge = types.ModuleType("_neural_engine_bridge_fallback")
 
 from .interface_bindings import *
+from .interface_bindings import __all__ as _interface_all
 from .interface_bindings import __version__
 from . import metrics
 from . import datasets
@@ -31,24 +32,29 @@ from . import agents
 from . import observability
 from . import speculative
 
-__all__ = [
-    "__version__",
-    "_neural_engine_bridge",
-    "metrics",
-    "datasets",
-    "sampling",
-    "regularization",
-    "callbacks",
-    "linalg",
-    "signal",
-    "graph",
-    "stats",
-    "structured_output",
-    "rag",
-    "agents",
-    "observability",
-    "speculative",
-]
+__all__ = list(
+    dict.fromkeys(
+        [
+            "__version__",
+            "_neural_engine_bridge",
+            *_interface_all,
+            "metrics",
+            "datasets",
+            "sampling",
+            "regularization",
+            "callbacks",
+            "linalg",
+            "signal",
+            "graph",
+            "stats",
+            "structured_output",
+            "rag",
+            "agents",
+            "observability",
+            "speculative",
+        ]
+    )
+)
 
 
 def __getattr__(name):

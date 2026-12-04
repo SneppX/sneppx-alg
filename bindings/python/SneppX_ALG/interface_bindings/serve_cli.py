@@ -210,7 +210,7 @@ def main():
         "--admin-key",
         type=str,
         default=None,
-        help="Admin API key for managing keys via /v1/admin/keys endpoints",
+        help="Admin API key for /v1/admin/keys; prefer SNEPPX_ADMIN_KEY environment variable",
     )
     parser.add_argument(
         "--usage-db-path",
@@ -301,7 +301,7 @@ def main():
     set_security(
         sec_config,
         firewall_config=firewall_overrides if firewall_overrides else None,
-        admin_key=args.admin_key,
+        admin_key=args.admin_key or os.environ.get("SNEPPX_ADMIN_KEY"),
         key_store_path=args.key_store_path,
         usage_db_path=args.usage_db_path,
     )

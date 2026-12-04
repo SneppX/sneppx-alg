@@ -10,7 +10,7 @@ Usage:
     sneppx-hub download MODEL_NAME [OPTIONS]
     sneppx-hub leaderboard [OPTIONS]
     sneppx-hub orgs list
-    sneppx-hub login USER PASSWORD
+    sneppx-hub login USERNAME [PASSWORD]
     sneppx-hub keys create USERNAME [OPTIONS]
 
 Environment:
@@ -23,9 +23,11 @@ from __future__ import annotations
 
 import argparse
 import asyncio
+import getpass
 import json
 import os
 import sys
+import tempfile
 from typing import Any, Dict, List, Optional
 
 # Add the model_hub package to the path if running standalone
@@ -37,19 +39,60 @@ def _get_api_url() -> str:
     return os.environ.get("SNEPPX_HUB_URL", "http://localhost:8000")
 
 
+def _hub_cache_dir() -> str:
+    return os.environ.get(
+        "SNEPPX_HUB_CACHE",
+        os.path.join(os.path.expanduser("~"), ".cache", "sneppx", "hub"),
+    )
+
+
 def _get_api_key() -> Optional[str]:
     key = os.environ.get("SNEPPX_HUB_API_KEY")
     if key:
         return key
-    cache_dir = os.environ.get(
-        "SNEPPX_HUB_CACHE",
-        os.path.join(os.path.expanduser("~"), ".cache", "sneppx", "hub"),
-    )
+    cache_dir = _hub_cache_dir()
+    if os.path.islink(cache_dir):
+        raise PermissionError("Hub token cache directory must not be a symlink")
     token_path = os.path.join(cache_dir, "token")
     if os.path.exists(token_path):
-        with open(token_path) as f:
-            return f.read().strip()
+        if os.path.islink(token_path):
+            raise PermissionError("Hub token file must not be a symlink")
+        if os.name != "nt":
+            os.chmod(token_path, 0o600)
+            os.chmod(cache_dir, 0o700)
+        with open(token_path, encoding="utf-8") as token_file:
+            return token_file.read().strip()
     return None
+
+
+def _store_access_token(token: str) -> None:
+    cache_dir = _hub_cache_dir()
+    os.makedirs(cache_dir, mode=0o700, exist_ok=True)
+    if os.path.islink(cache_dir):
+        raise PermissionError("Hub token cache directory must not be a symlink")
+    if os.name != "nt":
+        os.chmod(cache_dir, 0o700)
+
+    token_path = os.path.join(cache_dir, "token")
+    fd, temporary_path = tempfile.mkstemp(prefix=".token-", dir=cache_dir)
+    try:
+        with os.fdopen(fd, "w", encoding="utf-8") as token_file:
+            token_file.write(token)
+            token_file.flush()
+            os.fsync(token_file.fileno())
+        os.replace(temporary_path, token_path)
+        if os.name != "nt":
+            os.chmod(token_path, 0o600)
+    except Exception:
+        try:
+            os.close(fd)
+        except OSError:
+            pass
+        try:
+            os.unlink(temporary_path)
+        except OSError:
+            pass
+        raise
 
 
 def _ensure_client():
@@ -380,6 +423,16 @@ def cmd_orgs(args: argparse.Namespace):
 
 
 def cmd_login(args: argparse.Namespace):
+    password = getattr(args, "password", None)
+    if password is None:
+        password = getpass.getpass("Hub password: ")
+    else:
+        print(
+            "Warning: positional passwords may be exposed in shell history or process listings; "
+            "omit PASSWORD to be prompted securely.",
+            file=sys.stderr,
+        )
+
     client = _ensure_client()
     try:
         result = client._request(
@@ -387,7 +440,7 @@ def cmd_login(args: argparse.Namespace):
             "/api/v1/auth/login",
             data={
                 "username": args.username,
-                "password": args.password,
+                "password": password,
             },
         )
     except Exception as e:
@@ -395,13 +448,11 @@ def cmd_login(args: argparse.Namespace):
         sys.exit(1)
     token = result.get("access_token")
     if token:
-        cache_dir = os.environ.get(
-            "SNEPPX_HUB_CACHE",
-            os.path.join(os.path.expanduser("~"), ".cache", "sneppx", "hub"),
-        )
-        os.makedirs(cache_dir, exist_ok=True)
-        with open(os.path.join(cache_dir, "token"), "w") as f:
-            f.write(token)
+        try:
+            _store_access_token(token)
+        except OSError as e:
+            print(f"Login succeeded, but secure token storage failed: {e}", file=sys.stderr)
+            sys.exit(1)
         print(f"Logged in as {args.username}")
     else:
         print("Login failed")
@@ -583,7 +634,7 @@ def main():
     # login
     p_login = sub.add_parser("login", help="Login to the hub")
     p_login.add_argument("username", type=str)
-    p_login.add_argument("password", type=str)
+    p_login.add_argument("password", type=str, nargs="?", default=None, help="Legacy positional password; omit to be prompted securely")
     p_login.set_defaults(func=cmd_login)
 
     # keys
