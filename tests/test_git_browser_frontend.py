@@ -119,6 +119,16 @@ def test_pages_workflow_updates_root_metadata_from_correct_versions():
     )
 
 
+def test_pages_workflow_reads_mike_latest_symlink_and_filters_404_sitemap_entries():
+    assert_contains(
+        DEPLOY,
+        'LATEST_DOCS_VERSION="$(readlink latest)"',
+        'python - "$LATEST_DOCS_VERSION/sitemap.xml" sitemap.xml',
+        "if grep -q '/404/' sitemap.xml; then",
+    )
+    assert 'LATEST_DOCS_VERSION="$(cat latest)"' not in DEPLOY
+
+
 def test_docs_build_workflow_validates_without_publishing():
     assert "permissions:\n  contents: read" in DOCS_BUILD
     assert "mkdocs build --strict" in DOCS_BUILD
