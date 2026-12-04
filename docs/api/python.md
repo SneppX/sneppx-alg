@@ -33,30 +33,31 @@ Then import the symbols you need explicitly:
 from SneppX_ALG import Tensor, Linear, Sequential, Model, Optimizer, Trainer
 ```
 
-The package includes a Python implementation; a compiled native extension is
-optional and is not built by this installation command.
+The package includes Python implementations; a compiled native extension is
+optional and is not built by this installation command. The public Tensor is
+NumPy-backed by default, and native tensor access is explicit and CPU-only.
 
 ## Package Structure
 
 ```
 SneppX_ALG/
-  __init__.py                   # Re-exports all public classes
+  __init__.py                   # Re-exports public classes and modules
   interface_bindings/
-    __init__.py                  # Per-algorithm imports
-    tensor.py                    # Tensor class (C-backed or pure NumPy)
-    nn.py                        # Linear, Sequential layers
-    train.py                     # TrainConfig, CUDA optimizer flag
-    optim.py                     # Optimizer wrapper (SGD/AdamW)
+    __init__.py                  # Public Python imports
+    tensor.py                    # NumPy-backed Tensor and explicit native bridge
+    nn.py                        # Linear, Sequential and neural-network modules
+    train.py                     # TrainConfig and pure-Python Trainer
+    optim.py                     # Optimizer implementations (SGD, AdamW, etc.)
     data.py                      # Data pipeline (TextDataset, BPE)
-    algo_arc.py                  # ARCLayer, ARCAdversarialTrainGraph
-    algo_npe.py                  # NPEInstruction, NPEProgram, NPECompiler, NPEVM
-    algo_fm.py                   # FMController, FMSyncNCCL
-    algo_hss.py                  # HSSModel
-    algo_ser.py                  # SERModel
-    checkpoint.py                # Checkpoint coordinator, fault tolerance
-    profiler.py                  # Profiler, Timer decorator
-    model_zoo.py                 # from_pretrained(), model configs
-    quantization.py              # QuantMode, QuantizedLinear
+    algo_arc.py                  # Experimental ARC NumPy helpers
+    algo_npe.py                  # NPE compiler and NumPy VM
+    algo_fm.py                   # In-memory FM helpers and sync callback
+    algo_hss.py                  # Experimental NumPy HSS helper
+    algo_ser.py                  # Experimental NumPy SER helper
+    checkpoint.py                # Binary checkpoint reader and writer
+    profiler.py                  # Profiler, Timer and timeit decorator
+    model_zoo.py                 # Local model metadata and configuration helpers
+    quantization.py              # QuantMode and QuantizedLinear
 ```
 
 ## Core Types
@@ -64,23 +65,26 @@ SneppX_ALG/
 ### Tensor
 
 ```python
+import numpy as np
 from SneppX_ALG import Tensor
 
-t = Tensor(np.random.randn(4, 8).astype(np.float32))
-arr = t.numpy()          # -> np.ndarray
-val = t.item()            # -> float
-t2 = Tensor.zeros(4, 8)
-t3 = Tensor.ones(4, 8)
-t4 = Tensor.randn(4, 8)
-t5 = Tensor.from_numpy(np.array(...))
+a = Tensor(np.array([[1, 2], [3, 4]], dtype=np.float32))
+b = Tensor.ones((2, 2))
+t = Tensor.randn((4, 8))
+arr = t.numpy()  # -> np.ndarray
+scalar = Tensor(np.array(3.0, dtype=np.float32)).item()
+t2 = Tensor.zeros((4, 8))
+t3 = Tensor.ones((4, 8))
+t4 = Tensor.randn((4, 8))
+t5 = Tensor.from_numpy(np.array([[5, 6]], dtype=np.float32))
 
 # Operator overloads
-c = a + b      # __add__
-c = a - b      # __sub__
-c = a * b      # __mul__
-c = a / b      # __truediv__
-c = a @ b      # __matmul__
-c = -a         # __neg__
+c = a + b
+c = a - b
+c = a * b
+c = a / b
+c = a @ b
+c = -a
 ```
 
 ### Explicit Native Tensor Bridge
@@ -132,13 +136,17 @@ sum_tensor = left.native_add(right)
 product = matrix.native_matmul(weights)
 ```
 
-### Model
+### Model and layer composition
+
+The current pure-Python `Model` compatibility wrapper returns its input unchanged; it is not a general neural-network container. Compose actual layers with `Sequential` and `Linear` instead.
 
 ```python
-from SneppX_ALG import Model
+import numpy as np
+from SneppX_ALG import Tensor, Linear, Sequential
 
-model = Model({'input_dim': 8, 'output_dim': 8})
-out = model.forward(np.random.randn(1, 4, 8).astype(np.float32))
+model = Sequential(Linear(8, 32), Linear(32, 8))
+input_tensor = Tensor(np.random.randn(1, 4, 8).astype(np.float32))
+out = model(input_tensor)
 model.train()
 model.eval()
 ```
@@ -147,15 +155,14 @@ model.eval()
 
 ### ARC
 
+The Python ARC helpers are experimental NumPy utilities. The fallback adversarial graph applies random perturbations and a simple linear stack; it is not a certified defense.
+
 ```python
-from SneppX_ALG.interface_bindings.algo_arc import ARCLayer, ARCAdversarialTrainGraph
+import numpy as np
+from SneppX_ALG.interface_bindings.algo_arc import ARCAdversarialTrainGraph
 
-# Defense layer
-layer = ARCLayer(input_dim=16, output_dim=16)
-output = layer.forward(input_array)
-adversarial = layer.simulate_attack(input_array, attack_type=1, epsilon=0.1)
-
-# Adversarial training graph
+x_clean = np.random.rand(2, 4).astype(np.float32)
+weights = [np.eye(4, dtype=np.float32)]
 builder = ARCAdversarialTrainGraph(attack_epsilon=0.1)
 clean_out, adv_out = builder.build(weights, x_clean)
 ```
@@ -163,71 +170,90 @@ clean_out, adv_out = builder.build(weights, x_clean)
 ### NPE + JIT
 
 ```python
-from SneppX_ALG.interface_bindings.algo_npe import NPECompiler, NPEProgram, NPEVM
+import numpy as np
+from SneppX_ALG.interface_bindings.algo_npe import NPECompiler, NPEVM
 
-# Compile a program
 compiler = NPECompiler()
-prog = compiler.compile([])
-opt = compiler.jit_optimize(prog)   # DCE + matmul+relu fusion
+program = compiler.compile(
+    [{"type": "add", "args": ["left", "right"], "dest": "sum"}]
+)
+optimized = compiler.jit_optimize(program)
 
-# Execute in VM
 vm = NPEVM()
-vm.load_program(opt)
-output = vm.run(input_array)
+registers = vm.execute(
+    optimized,
+    {
+        "left": np.array([1.0, 2.0], dtype=np.float32),
+        "right": np.array([3.0, 4.0], dtype=np.float32),
+    },
+)
+result = registers["sum"]
 ```
 
 ### FM + NCCL
 
+The current Python fallback is an in-memory key/value store. `FMSyncNCCL` copies the local array and invokes an optional callback; it does not perform a distributed NCCL collective in this fallback.
+
 ```python
+import numpy as np
 from SneppX_ALG.interface_bindings.algo_fm import FMController, FMSyncNCCL
 
-ctrl = FMController(num_nodes=4, memory_dim=64, memory_capacity=100)
-output = ctrl.forward(node_id=0, input_array)
+memory = FMController(memory_size=1024, key_size=64)
+vector = np.array([0.1, 0.2, 0.3], dtype=np.float32)
+memory.write("embedding-1", vector)
+retrieved = memory.read("embedding-1")
 
-# NCCL sync with callback
-nccl = FMSyncNCCL()
-def my_callback(data, ctx):
-    return data
-result = nccl.sync(data_array, callback=my_callback)
+sync = FMSyncNCCL()
+synced = sync.sync(vector, callback=lambda data: data)
 ```
 
 ### SER
 
-```python
-from SneppX_ALG.interface_bindings import SERModel
+The lightweight NumPy `SERModel` helper currently returns its input unchanged; it is an API scaffold, not a complete mixture-of-experts implementation.
 
-ser = SERModel(num_experts=8, num_active=2, input_dim=32, expert_dim=64, output_dim=32)
+```python
+import numpy as np
+from SneppX_ALG.interface_bindings.algo_ser import SERModel
+
+ser = SERModel(n_layers=2, n_experts=8, d_model=32, k=2)
+input_array = np.random.randn(4, 32).astype(np.float32)
 output = ser.forward(input_array)
-params = ser.parameters()
 ```
 
 ### HSS
 
-```python
-from SneppX_ALG.interface_bindings import HSSModel
+The lightweight NumPy `HSSModel` helper currently returns its input unchanged; it is an API scaffold, not a complete state-space implementation.
 
-hss = HSSModel(state_dim=16, input_dim=8, output_dim=8)
+```python
+import numpy as np
+from SneppX_ALG.interface_bindings.algo_hss import HSSModel
+
+hss = HSSModel(d_model=16, n_layers=2)
+input_array = np.random.randn(4, 8, 16).astype(np.float32)
 output = hss.forward(input_array)
 ```
 
 ## Training
 
+The current Python `Trainer` computes a forward pass and MSE backward pass but does not own or step an optimizer. Apply an optimizer explicitly after `train_step`. The `use_cuda_optimizer` compatibility flag does not turn this Python trainer into a CUDA trainer.
+
 ```python
+import numpy as np
+from SneppX_ALG import Tensor, Linear, Sequential, Trainer
 from SneppX_ALG.interface_bindings.train import TrainConfig
-from SneppX_ALG import Trainer
+from SneppX_ALG.interface_bindings.optim import AdamW
 
-# CPU training
+model = Sequential(Linear(8, 32), Linear(32, 8))
 config = TrainConfig()
-config.learning_rate = 0.01
-config.use_cuda_optimizer = False   # default
+config.learning_rate = 0.001
+trainer = Trainer(model, config)
+optimizer = AdamW(model.parameters(), lr=config.learning_rate)
 
-# CUDA optimizer
-config.use_cuda_optimizer = True    # requires SNEPPX_HAS_CUDA
-
-model = Model({'input_dim': 8, 'output_dim': 8})
-trainer = Trainer(model, config.__dict__)
+input_data = Tensor(np.random.randn(4, 8).astype(np.float32))
+target_data = Tensor(np.random.randn(4, 8).astype(np.float32))
 loss = trainer.train_step(input_data, target_data)
-avg_loss = trainer.evaluate(input_data, target_data)
+optimizer.step()
+optimizer.zero_grad()
 ```
 
 ## Utilities
@@ -235,82 +261,94 @@ avg_loss = trainer.evaluate(input_data, target_data)
 ### Optimizer
 
 ```python
-from SneppX_ALG import Optimizer
+from SneppX_ALG import Linear
+from SneppX_ALG.interface_bindings.optim import AdamW
 
-opt = Optimizer(params, lr=0.001, optimizer_type='adamw', weight_decay=0.01)
-opt.step()
-opt.zero_grad()
+layer = Linear(8, 16)
+optimizer = AdamW(layer.parameters(), lr=0.001, weight_decay=0.01)
+optimizer.step()
+optimizer.zero_grad()
 ```
 
 ### Sequential / Linear
 
 ```python
-from SneppX_ALG import Sequential, Linear
+import numpy as np
+from SneppX_ALG import Tensor, Sequential, Linear
 
 net = Sequential(
     Linear(8, 32),
     Linear(32, 16),
 )
-out = net(np.random.randn(4, 8))
+out = net(Tensor(np.random.randn(4, 8).astype(np.float32)))
 ```
 
 ### Checkpoint
 
 ```python
+import numpy as np
 from SneppX_ALG.interface_bindings.checkpoint import CheckpointWriter, CheckpointReader
 
+values = np.array([1.0, 2.0], dtype=np.float32)
 writer = CheckpointWriter("checkpoint.bin")
-writer.save({"weights": w, "step": 1000})
+writer.write_tensor(values.tobytes(), shape=values.shape, dtype=0)
+writer.write_metadata({"step": 1000})
+writer.close()
 
 reader = CheckpointReader("checkpoint.bin")
-data = reader.load()
+restored = np.frombuffer(reader.read_tensor(0), dtype=np.float32).copy()
+metadata = reader.read_metadata()
+reader.close()
 ```
 
 ### Profiler
 
 ```python
-from SneppX_ALG.interface_bindings.profiler import Profiler, timeit
+from SneppX_ALG.interface_bindings.profiler import Profiler, get_profiler, timeit
 
 profiler = Profiler()
-with profiler.profile("forward"):
-    out = model.forward(data)
+profiler.record("forward", 0.001)
+profiler.print_summary()
 
-@timeit(profiler)
+@timeit("my_func")
 def my_func():
-    pass
+    return 1
+
+my_func()
+global_entry = get_profiler().get("my_func")
 ```
 
 ### Quantization
 
 ```python
-from SneppX_ALG.interface_bindings.quantization import QuantMode, quantize, dequantize, QuantizedLinear
+import numpy as np
+from SneppX_ALG import Linear, Tensor
+from SneppX_ALG.interface_bindings.quantization import QuantMode, QuantizedLinear
 
-qlayer = QuantizedLinear(64, 128, mode=QuantMode.INT8_SYM)
-q_out = qlayer.forward(data)
+float_layer = Linear(64, 128)
+quantized_layer = QuantizedLinear.from_float(float_layer, mode=QuantMode.INT8_SYM)
+data = Tensor(np.random.randn(4, 64).astype(np.float32))
+q_out = quantized_layer.forward(data)
 ```
 
 ### Model Zoo
 
+The metadata-level `from_pretrained()` helper resolves a known model ID to a local configuration/architecture description. It does not download weights or contact Hugging Face. Loading weights from an existing local Hugging Face snapshot is a separate operation in `hf_integration`.
+
 ```python
 from SneppX_ALG.interface_bindings.model_zoo import (
-    get_model_config, from_pretrained, LLMConfig
+    get_model_config,
+    get_model_config_obj,
+    from_pretrained,
+    extend_context,
 )
 
-cfg = get_model_config("llama2-7b")
-model = from_pretrained("meta-llama/Llama-2-7b")
+config = get_model_config("llama2", "7B")
+config_object = get_model_config_obj("llama2", "7B")
+extended_config = extend_context(config, target_len=131072)
 
-# LLMConfig constructors
-cfg = LLMConfig.from_name("llama3", "8B")
-cfg = LLMConfig.from_json('{"family": "llama3", ...}')
-
-# Serialize
-json_str = cfg.to_json()
-
-# Extend context to 128K
-cfg.extend_context(131072)
-
-# MHA forward pass
-output = cfg.forward_mha(hidden_states, attention_mask, position_ids)
+# Local metadata/config lookup only; this does not download model weights.
+model_metadata = from_pretrained("meta-llama/Llama-2-7b-hf")
 ```
 
 ## Autograd & Higher-Order AD

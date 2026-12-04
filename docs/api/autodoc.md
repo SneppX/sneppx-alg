@@ -9,16 +9,16 @@ This page is produced automatically from the `SneppX_ALG` source by
 mirrors the curated [Python API](python.md) guide and is always in sync with the
 installed package.
 
-The C backend (`_SNEPPX_c` / `_SNEPPX_c`) is optional: wrappers use native
-compute where an implementation is available and otherwise fall back to the
-pure-NumPy engine. The post-quantum crypto implementations are experimental
+The C backend (`_SNEPPX_c`) is optional, and backend behavior varies by module:
+some APIs expose explicit native operations, some use Python/NumPy implementations,
+and some require the compiled extension and raise when it is unavailable. Do not
+assume automatic native dispatch or a universal NumPy fallback. The post-quantum crypto implementations are experimental
 and are not yet fully interoperable with finalized FIPS 203–205. See
 [`docs/pqc_kat.md`](../pqc_kat.md) for measured ACVP coverage and known
 signature-format gaps. Release/update signing currently uses Ed25519.
 
 For the full method-level reference, see the curated
-[Python API](python.md) guide. The blocks below surface each public class's
-docstring and constructor signature.
+[Python API](python.md) guide. The blocks below surface selected public classes' docstrings and constructor signatures. For behavior and limitations, use the curated [Python API](python.md) guide.
 
 ## Core tensors & autodiff
 
