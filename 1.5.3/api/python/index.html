@@ -2503,10 +2503,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#model" class="md-nav__link">
+  <a href="#model-and-layer-composition" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Model
+        Model and layer composition
       
     </span>
   </a>
@@ -5446,10 +5446,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#model" class="md-nav__link">
+  <a href="#model-and-layer-composition" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Model
+        Model and layer composition
       
     </span>
   </a>
@@ -5737,47 +5737,51 @@ Release/update signing currently uses Ed25519, not ML-DSA.</p>
 <p>Then import the symbols you need explicitly:</p>
 <div class="highlight"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">SneppX_ALG</span><span class="w"> </span><span class="kn">import</span> <span class="n">Tensor</span><span class="p">,</span> <span class="n">Linear</span><span class="p">,</span> <span class="n">Sequential</span><span class="p">,</span> <span class="n">Model</span><span class="p">,</span> <span class="n">Optimizer</span><span class="p">,</span> <span class="n">Trainer</span>
 </code></pre></div>
-<p>The package includes a Python implementation; a compiled native extension is
-optional and is not built by this installation command.</p>
+<p>The package includes Python implementations; a compiled native extension is
+optional and is not built by this installation command. The public Tensor is
+NumPy-backed by default, and native tensor access is explicit and CPU-only.</p>
 <h2 id="package-structure">Package Structure<a class="headerlink" href="#package-structure" title="Permanent link">&para;</a></h2>
 <div class="highlight"><pre><span></span><code>SneppX_ALG/
-  __init__.py                   # Re-exports all public classes
+  __init__.py                   # Re-exports public classes and modules
   interface_bindings/
-    __init__.py                  # Per-algorithm imports
-    tensor.py                    # Tensor class (C-backed or pure NumPy)
-    nn.py                        # Linear, Sequential layers
-    train.py                     # TrainConfig, CUDA optimizer flag
-    optim.py                     # Optimizer wrapper (SGD/AdamW)
+    __init__.py                  # Public Python imports
+    tensor.py                    # NumPy-backed Tensor and explicit native bridge
+    nn.py                        # Linear, Sequential and neural-network modules
+    train.py                     # TrainConfig and pure-Python Trainer
+    optim.py                     # Optimizer implementations (SGD, AdamW, etc.)
     data.py                      # Data pipeline (TextDataset, BPE)
-    algo_arc.py                  # ARCLayer, ARCAdversarialTrainGraph
-    algo_npe.py                  # NPEInstruction, NPEProgram, NPECompiler, NPEVM
-    algo_fm.py                   # FMController, FMSyncNCCL
-    algo_hss.py                  # HSSModel
-    algo_ser.py                  # SERModel
-    checkpoint.py                # Checkpoint coordinator, fault tolerance
-    profiler.py                  # Profiler, Timer decorator
-    model_zoo.py                 # from_pretrained(), model configs
-    quantization.py              # QuantMode, QuantizedLinear
+    algo_arc.py                  # Experimental ARC NumPy helpers
+    algo_npe.py                  # NPE compiler and NumPy VM
+    algo_fm.py                   # In-memory FM helpers and sync callback
+    algo_hss.py                  # Experimental NumPy HSS helper
+    algo_ser.py                  # Experimental NumPy SER helper
+    checkpoint.py                # Binary checkpoint reader and writer
+    profiler.py                  # Profiler, Timer and timeit decorator
+    model_zoo.py                 # Local model metadata and configuration helpers
+    quantization.py              # QuantMode and QuantizedLinear
 </code></pre></div>
 <h2 id="core-types">Core Types<a class="headerlink" href="#core-types" title="Permanent link">&para;</a></h2>
 <h3 id="tensor">Tensor<a class="headerlink" href="#tensor" title="Permanent link">&para;</a></h3>
-<div class="highlight"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">SneppX_ALG</span><span class="w"> </span><span class="kn">import</span> <span class="n">Tensor</span>
+<div class="highlight"><pre><span></span><code><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">SneppX_ALG</span><span class="w"> </span><span class="kn">import</span> <span class="n">Tensor</span>
 
-<span class="n">t</span> <span class="o">=</span> <span class="n">Tensor</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">randn</span><span class="p">(</span><span class="mi">4</span><span class="p">,</span> <span class="mi">8</span><span class="p">)</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">float32</span><span class="p">))</span>
-<span class="n">arr</span> <span class="o">=</span> <span class="n">t</span><span class="o">.</span><span class="n">numpy</span><span class="p">()</span>          <span class="c1"># -&gt; np.ndarray</span>
-<span class="n">val</span> <span class="o">=</span> <span class="n">t</span><span class="o">.</span><span class="n">item</span><span class="p">()</span>            <span class="c1"># -&gt; float</span>
-<span class="n">t2</span> <span class="o">=</span> <span class="n">Tensor</span><span class="o">.</span><span class="n">zeros</span><span class="p">(</span><span class="mi">4</span><span class="p">,</span> <span class="mi">8</span><span class="p">)</span>
-<span class="n">t3</span> <span class="o">=</span> <span class="n">Tensor</span><span class="o">.</span><span class="n">ones</span><span class="p">(</span><span class="mi">4</span><span class="p">,</span> <span class="mi">8</span><span class="p">)</span>
-<span class="n">t4</span> <span class="o">=</span> <span class="n">Tensor</span><span class="o">.</span><span class="n">randn</span><span class="p">(</span><span class="mi">4</span><span class="p">,</span> <span class="mi">8</span><span class="p">)</span>
-<span class="n">t5</span> <span class="o">=</span> <span class="n">Tensor</span><span class="o">.</span><span class="n">from_numpy</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">(</span><span class="o">...</span><span class="p">))</span>
+<span class="n">a</span> <span class="o">=</span> <span class="n">Tensor</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">],</span> <span class="p">[</span><span class="mi">3</span><span class="p">,</span> <span class="mi">4</span><span class="p">]],</span> <span class="n">dtype</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">float32</span><span class="p">))</span>
+<span class="n">b</span> <span class="o">=</span> <span class="n">Tensor</span><span class="o">.</span><span class="n">ones</span><span class="p">((</span><span class="mi">2</span><span class="p">,</span> <span class="mi">2</span><span class="p">))</span>
+<span class="n">t</span> <span class="o">=</span> <span class="n">Tensor</span><span class="o">.</span><span class="n">randn</span><span class="p">((</span><span class="mi">4</span><span class="p">,</span> <span class="mi">8</span><span class="p">))</span>
+<span class="n">arr</span> <span class="o">=</span> <span class="n">t</span><span class="o">.</span><span class="n">numpy</span><span class="p">()</span>  <span class="c1"># -&gt; np.ndarray</span>
+<span class="n">scalar</span> <span class="o">=</span> <span class="n">Tensor</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">(</span><span class="mf">3.0</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">float32</span><span class="p">))</span><span class="o">.</span><span class="n">item</span><span class="p">()</span>
+<span class="n">t2</span> <span class="o">=</span> <span class="n">Tensor</span><span class="o">.</span><span class="n">zeros</span><span class="p">((</span><span class="mi">4</span><span class="p">,</span> <span class="mi">8</span><span class="p">))</span>
+<span class="n">t3</span> <span class="o">=</span> <span class="n">Tensor</span><span class="o">.</span><span class="n">ones</span><span class="p">((</span><span class="mi">4</span><span class="p">,</span> <span class="mi">8</span><span class="p">))</span>
+<span class="n">t4</span> <span class="o">=</span> <span class="n">Tensor</span><span class="o">.</span><span class="n">randn</span><span class="p">((</span><span class="mi">4</span><span class="p">,</span> <span class="mi">8</span><span class="p">))</span>
+<span class="n">t5</span> <span class="o">=</span> <span class="n">Tensor</span><span class="o">.</span><span class="n">from_numpy</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([[</span><span class="mi">5</span><span class="p">,</span> <span class="mi">6</span><span class="p">]],</span> <span class="n">dtype</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">float32</span><span class="p">))</span>
 
 <span class="c1"># Operator overloads</span>
-<span class="n">c</span> <span class="o">=</span> <span class="n">a</span> <span class="o">+</span> <span class="n">b</span>      <span class="c1"># __add__</span>
-<span class="n">c</span> <span class="o">=</span> <span class="n">a</span> <span class="o">-</span> <span class="n">b</span>      <span class="c1"># __sub__</span>
-<span class="n">c</span> <span class="o">=</span> <span class="n">a</span> <span class="o">*</span> <span class="n">b</span>      <span class="c1"># __mul__</span>
-<span class="n">c</span> <span class="o">=</span> <span class="n">a</span> <span class="o">/</span> <span class="n">b</span>      <span class="c1"># __truediv__</span>
-<span class="n">c</span> <span class="o">=</span> <span class="n">a</span> <span class="o">@</span> <span class="n">b</span>      <span class="c1"># __matmul__</span>
-<span class="n">c</span> <span class="o">=</span> <span class="o">-</span><span class="n">a</span>         <span class="c1"># __neg__</span>
+<span class="n">c</span> <span class="o">=</span> <span class="n">a</span> <span class="o">+</span> <span class="n">b</span>
+<span class="n">c</span> <span class="o">=</span> <span class="n">a</span> <span class="o">-</span> <span class="n">b</span>
+<span class="n">c</span> <span class="o">=</span> <span class="n">a</span> <span class="o">*</span> <span class="n">b</span>
+<span class="n">c</span> <span class="o">=</span> <span class="n">a</span> <span class="o">/</span> <span class="n">b</span>
+<span class="n">c</span> <span class="o">=</span> <span class="n">a</span> <span class="o">@</span> <span class="n">b</span>
+<span class="n">c</span> <span class="o">=</span> <span class="o">-</span><span class="n">a</span>
 </code></pre></div>
 <h3 id="explicit-native-tensor-bridge">Explicit Native Tensor Bridge<a class="headerlink" href="#explicit-native-tensor-bridge" title="Permanent link">&para;</a></h3>
 <p>The public <code>Tensor</code> class remains NumPy-backed by default. The compiled C
@@ -5817,145 +5821,172 @@ does not silently change application behavior or autograd semantics.</p>
 <div class="highlight"><pre><span></span><code><span class="n">sum_tensor</span> <span class="o">=</span> <span class="n">left</span><span class="o">.</span><span class="n">native_add</span><span class="p">(</span><span class="n">right</span><span class="p">)</span>
 <span class="n">product</span> <span class="o">=</span> <span class="n">matrix</span><span class="o">.</span><span class="n">native_matmul</span><span class="p">(</span><span class="n">weights</span><span class="p">)</span>
 </code></pre></div>
-<h3 id="model">Model<a class="headerlink" href="#model" title="Permanent link">&para;</a></h3>
-<div class="highlight"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">SneppX_ALG</span><span class="w"> </span><span class="kn">import</span> <span class="n">Model</span>
+<h3 id="model-and-layer-composition">Model and layer composition<a class="headerlink" href="#model-and-layer-composition" title="Permanent link">&para;</a></h3>
+<p>The current pure-Python <code>Model</code> compatibility wrapper returns its input unchanged; it is not a general neural-network container. Compose actual layers with <code>Sequential</code> and <code>Linear</code> instead.</p>
+<div class="highlight"><pre><span></span><code><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">SneppX_ALG</span><span class="w"> </span><span class="kn">import</span> <span class="n">Tensor</span><span class="p">,</span> <span class="n">Linear</span><span class="p">,</span> <span class="n">Sequential</span>
 
-<span class="n">model</span> <span class="o">=</span> <span class="n">Model</span><span class="p">({</span><span class="s1">'input_dim'</span><span class="p">:</span> <span class="mi">8</span><span class="p">,</span> <span class="s1">'output_dim'</span><span class="p">:</span> <span class="mi">8</span><span class="p">})</span>
-<span class="n">out</span> <span class="o">=</span> <span class="n">model</span><span class="o">.</span><span class="n">forward</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">randn</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">4</span><span class="p">,</span> <span class="mi">8</span><span class="p">)</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">float32</span><span class="p">))</span>
+<span class="n">model</span> <span class="o">=</span> <span class="n">Sequential</span><span class="p">(</span><span class="n">Linear</span><span class="p">(</span><span class="mi">8</span><span class="p">,</span> <span class="mi">32</span><span class="p">),</span> <span class="n">Linear</span><span class="p">(</span><span class="mi">32</span><span class="p">,</span> <span class="mi">8</span><span class="p">))</span>
+<span class="n">input_tensor</span> <span class="o">=</span> <span class="n">Tensor</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">randn</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">4</span><span class="p">,</span> <span class="mi">8</span><span class="p">)</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">float32</span><span class="p">))</span>
+<span class="n">out</span> <span class="o">=</span> <span class="n">model</span><span class="p">(</span><span class="n">input_tensor</span><span class="p">)</span>
 <span class="n">model</span><span class="o">.</span><span class="n">train</span><span class="p">()</span>
 <span class="n">model</span><span class="o">.</span><span class="n">eval</span><span class="p">()</span>
 </code></pre></div>
 <h2 id="algorithm-wrappers">Algorithm Wrappers<a class="headerlink" href="#algorithm-wrappers" title="Permanent link">&para;</a></h2>
 <h3 id="arc">ARC<a class="headerlink" href="#arc" title="Permanent link">&para;</a></h3>
-<div class="highlight"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">SneppX_ALG.interface_bindings.algo_arc</span><span class="w"> </span><span class="kn">import</span> <span class="n">ARCLayer</span><span class="p">,</span> <span class="n">ARCAdversarialTrainGraph</span>
+<p>The Python ARC helpers are experimental NumPy utilities. The fallback adversarial graph applies random perturbations and a simple linear stack; it is not a certified defense.</p>
+<div class="highlight"><pre><span></span><code><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">SneppX_ALG.interface_bindings.algo_arc</span><span class="w"> </span><span class="kn">import</span> <span class="n">ARCAdversarialTrainGraph</span>
 
-<span class="c1"># Defense layer</span>
-<span class="n">layer</span> <span class="o">=</span> <span class="n">ARCLayer</span><span class="p">(</span><span class="n">input_dim</span><span class="o">=</span><span class="mi">16</span><span class="p">,</span> <span class="n">output_dim</span><span class="o">=</span><span class="mi">16</span><span class="p">)</span>
-<span class="n">output</span> <span class="o">=</span> <span class="n">layer</span><span class="o">.</span><span class="n">forward</span><span class="p">(</span><span class="n">input_array</span><span class="p">)</span>
-<span class="n">adversarial</span> <span class="o">=</span> <span class="n">layer</span><span class="o">.</span><span class="n">simulate_attack</span><span class="p">(</span><span class="n">input_array</span><span class="p">,</span> <span class="n">attack_type</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span> <span class="n">epsilon</span><span class="o">=</span><span class="mf">0.1</span><span class="p">)</span>
-
-<span class="c1"># Adversarial training graph</span>
+<span class="n">x_clean</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">rand</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="mi">4</span><span class="p">)</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">float32</span><span class="p">)</span>
+<span class="n">weights</span> <span class="o">=</span> <span class="p">[</span><span class="n">np</span><span class="o">.</span><span class="n">eye</span><span class="p">(</span><span class="mi">4</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">float32</span><span class="p">)]</span>
 <span class="n">builder</span> <span class="o">=</span> <span class="n">ARCAdversarialTrainGraph</span><span class="p">(</span><span class="n">attack_epsilon</span><span class="o">=</span><span class="mf">0.1</span><span class="p">)</span>
 <span class="n">clean_out</span><span class="p">,</span> <span class="n">adv_out</span> <span class="o">=</span> <span class="n">builder</span><span class="o">.</span><span class="n">build</span><span class="p">(</span><span class="n">weights</span><span class="p">,</span> <span class="n">x_clean</span><span class="p">)</span>
 </code></pre></div>
 <h3 id="npe-jit">NPE + JIT<a class="headerlink" href="#npe-jit" title="Permanent link">&para;</a></h3>
-<div class="highlight"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">SneppX_ALG.interface_bindings.algo_npe</span><span class="w"> </span><span class="kn">import</span> <span class="n">NPECompiler</span><span class="p">,</span> <span class="n">NPEProgram</span><span class="p">,</span> <span class="n">NPEVM</span>
+<div class="highlight"><pre><span></span><code><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">SneppX_ALG.interface_bindings.algo_npe</span><span class="w"> </span><span class="kn">import</span> <span class="n">NPECompiler</span><span class="p">,</span> <span class="n">NPEVM</span>
 
-<span class="c1"># Compile a program</span>
 <span class="n">compiler</span> <span class="o">=</span> <span class="n">NPECompiler</span><span class="p">()</span>
-<span class="n">prog</span> <span class="o">=</span> <span class="n">compiler</span><span class="o">.</span><span class="n">compile</span><span class="p">([])</span>
-<span class="n">opt</span> <span class="o">=</span> <span class="n">compiler</span><span class="o">.</span><span class="n">jit_optimize</span><span class="p">(</span><span class="n">prog</span><span class="p">)</span>   <span class="c1"># DCE + matmul+relu fusion</span>
+<span class="n">program</span> <span class="o">=</span> <span class="n">compiler</span><span class="o">.</span><span class="n">compile</span><span class="p">(</span>
+    <span class="p">[{</span><span class="s2">"type"</span><span class="p">:</span> <span class="s2">"add"</span><span class="p">,</span> <span class="s2">"args"</span><span class="p">:</span> <span class="p">[</span><span class="s2">"left"</span><span class="p">,</span> <span class="s2">"right"</span><span class="p">],</span> <span class="s2">"dest"</span><span class="p">:</span> <span class="s2">"sum"</span><span class="p">}]</span>
+<span class="p">)</span>
+<span class="n">optimized</span> <span class="o">=</span> <span class="n">compiler</span><span class="o">.</span><span class="n">jit_optimize</span><span class="p">(</span><span class="n">program</span><span class="p">)</span>
 
-<span class="c1"># Execute in VM</span>
 <span class="n">vm</span> <span class="o">=</span> <span class="n">NPEVM</span><span class="p">()</span>
-<span class="n">vm</span><span class="o">.</span><span class="n">load_program</span><span class="p">(</span><span class="n">opt</span><span class="p">)</span>
-<span class="n">output</span> <span class="o">=</span> <span class="n">vm</span><span class="o">.</span><span class="n">run</span><span class="p">(</span><span class="n">input_array</span><span class="p">)</span>
+<span class="n">registers</span> <span class="o">=</span> <span class="n">vm</span><span class="o">.</span><span class="n">execute</span><span class="p">(</span>
+    <span class="n">optimized</span><span class="p">,</span>
+    <span class="p">{</span>
+        <span class="s2">"left"</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="mf">1.0</span><span class="p">,</span> <span class="mf">2.0</span><span class="p">],</span> <span class="n">dtype</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">float32</span><span class="p">),</span>
+        <span class="s2">"right"</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="mf">3.0</span><span class="p">,</span> <span class="mf">4.0</span><span class="p">],</span> <span class="n">dtype</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">float32</span><span class="p">),</span>
+    <span class="p">},</span>
+<span class="p">)</span>
+<span class="n">result</span> <span class="o">=</span> <span class="n">registers</span><span class="p">[</span><span class="s2">"sum"</span><span class="p">]</span>
 </code></pre></div>
 <h3 id="fm-nccl">FM + NCCL<a class="headerlink" href="#fm-nccl" title="Permanent link">&para;</a></h3>
-<div class="highlight"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">SneppX_ALG.interface_bindings.algo_fm</span><span class="w"> </span><span class="kn">import</span> <span class="n">FMController</span><span class="p">,</span> <span class="n">FMSyncNCCL</span>
+<p>The current Python fallback is an in-memory key/value store. <code>FMSyncNCCL</code> copies the local array and invokes an optional callback; it does not perform a distributed NCCL collective in this fallback.</p>
+<div class="highlight"><pre><span></span><code><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">SneppX_ALG.interface_bindings.algo_fm</span><span class="w"> </span><span class="kn">import</span> <span class="n">FMController</span><span class="p">,</span> <span class="n">FMSyncNCCL</span>
 
-<span class="n">ctrl</span> <span class="o">=</span> <span class="n">FMController</span><span class="p">(</span><span class="n">num_nodes</span><span class="o">=</span><span class="mi">4</span><span class="p">,</span> <span class="n">memory_dim</span><span class="o">=</span><span class="mi">64</span><span class="p">,</span> <span class="n">memory_capacity</span><span class="o">=</span><span class="mi">100</span><span class="p">)</span>
-<span class="n">output</span> <span class="o">=</span> <span class="n">ctrl</span><span class="o">.</span><span class="n">forward</span><span class="p">(</span><span class="n">node_id</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span> <span class="n">input_array</span><span class="p">)</span>
+<span class="n">memory</span> <span class="o">=</span> <span class="n">FMController</span><span class="p">(</span><span class="n">memory_size</span><span class="o">=</span><span class="mi">1024</span><span class="p">,</span> <span class="n">key_size</span><span class="o">=</span><span class="mi">64</span><span class="p">)</span>
+<span class="n">vector</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="mf">0.1</span><span class="p">,</span> <span class="mf">0.2</span><span class="p">,</span> <span class="mf">0.3</span><span class="p">],</span> <span class="n">dtype</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">float32</span><span class="p">)</span>
+<span class="n">memory</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="s2">"embedding-1"</span><span class="p">,</span> <span class="n">vector</span><span class="p">)</span>
+<span class="n">retrieved</span> <span class="o">=</span> <span class="n">memory</span><span class="o">.</span><span class="n">read</span><span class="p">(</span><span class="s2">"embedding-1"</span><span class="p">)</span>
 
-<span class="c1"># NCCL sync with callback</span>
-<span class="n">nccl</span> <span class="o">=</span> <span class="n">FMSyncNCCL</span><span class="p">()</span>
-<span class="k">def</span><span class="w"> </span><span class="nf">my_callback</span><span class="p">(</span><span class="n">data</span><span class="p">,</span> <span class="n">ctx</span><span class="p">):</span>
-    <span class="k">return</span> <span class="n">data</span>
-<span class="n">result</span> <span class="o">=</span> <span class="n">nccl</span><span class="o">.</span><span class="n">sync</span><span class="p">(</span><span class="n">data_array</span><span class="p">,</span> <span class="n">callback</span><span class="o">=</span><span class="n">my_callback</span><span class="p">)</span>
+<span class="n">sync</span> <span class="o">=</span> <span class="n">FMSyncNCCL</span><span class="p">()</span>
+<span class="n">synced</span> <span class="o">=</span> <span class="n">sync</span><span class="o">.</span><span class="n">sync</span><span class="p">(</span><span class="n">vector</span><span class="p">,</span> <span class="n">callback</span><span class="o">=</span><span class="k">lambda</span> <span class="n">data</span><span class="p">:</span> <span class="n">data</span><span class="p">)</span>
 </code></pre></div>
 <h3 id="ser">SER<a class="headerlink" href="#ser" title="Permanent link">&para;</a></h3>
-<div class="highlight"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">SneppX_ALG.interface_bindings</span><span class="w"> </span><span class="kn">import</span> <span class="n">SERModel</span>
+<p>The lightweight NumPy <code>SERModel</code> helper currently returns its input unchanged; it is an API scaffold, not a complete mixture-of-experts implementation.</p>
+<div class="highlight"><pre><span></span><code><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">SneppX_ALG.interface_bindings.algo_ser</span><span class="w"> </span><span class="kn">import</span> <span class="n">SERModel</span>
 
-<span class="n">ser</span> <span class="o">=</span> <span class="n">SERModel</span><span class="p">(</span><span class="n">num_experts</span><span class="o">=</span><span class="mi">8</span><span class="p">,</span> <span class="n">num_active</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span> <span class="n">input_dim</span><span class="o">=</span><span class="mi">32</span><span class="p">,</span> <span class="n">expert_dim</span><span class="o">=</span><span class="mi">64</span><span class="p">,</span> <span class="n">output_dim</span><span class="o">=</span><span class="mi">32</span><span class="p">)</span>
+<span class="n">ser</span> <span class="o">=</span> <span class="n">SERModel</span><span class="p">(</span><span class="n">n_layers</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span> <span class="n">n_experts</span><span class="o">=</span><span class="mi">8</span><span class="p">,</span> <span class="n">d_model</span><span class="o">=</span><span class="mi">32</span><span class="p">,</span> <span class="n">k</span><span class="o">=</span><span class="mi">2</span><span class="p">)</span>
+<span class="n">input_array</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">randn</span><span class="p">(</span><span class="mi">4</span><span class="p">,</span> <span class="mi">32</span><span class="p">)</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">float32</span><span class="p">)</span>
 <span class="n">output</span> <span class="o">=</span> <span class="n">ser</span><span class="o">.</span><span class="n">forward</span><span class="p">(</span><span class="n">input_array</span><span class="p">)</span>
-<span class="n">params</span> <span class="o">=</span> <span class="n">ser</span><span class="o">.</span><span class="n">parameters</span><span class="p">()</span>
 </code></pre></div>
 <h3 id="hss">HSS<a class="headerlink" href="#hss" title="Permanent link">&para;</a></h3>
-<div class="highlight"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">SneppX_ALG.interface_bindings</span><span class="w"> </span><span class="kn">import</span> <span class="n">HSSModel</span>
+<p>The lightweight NumPy <code>HSSModel</code> helper currently returns its input unchanged; it is an API scaffold, not a complete state-space implementation.</p>
+<div class="highlight"><pre><span></span><code><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">SneppX_ALG.interface_bindings.algo_hss</span><span class="w"> </span><span class="kn">import</span> <span class="n">HSSModel</span>
 
-<span class="n">hss</span> <span class="o">=</span> <span class="n">HSSModel</span><span class="p">(</span><span class="n">state_dim</span><span class="o">=</span><span class="mi">16</span><span class="p">,</span> <span class="n">input_dim</span><span class="o">=</span><span class="mi">8</span><span class="p">,</span> <span class="n">output_dim</span><span class="o">=</span><span class="mi">8</span><span class="p">)</span>
+<span class="n">hss</span> <span class="o">=</span> <span class="n">HSSModel</span><span class="p">(</span><span class="n">d_model</span><span class="o">=</span><span class="mi">16</span><span class="p">,</span> <span class="n">n_layers</span><span class="o">=</span><span class="mi">2</span><span class="p">)</span>
+<span class="n">input_array</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">randn</span><span class="p">(</span><span class="mi">4</span><span class="p">,</span> <span class="mi">8</span><span class="p">,</span> <span class="mi">16</span><span class="p">)</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">float32</span><span class="p">)</span>
 <span class="n">output</span> <span class="o">=</span> <span class="n">hss</span><span class="o">.</span><span class="n">forward</span><span class="p">(</span><span class="n">input_array</span><span class="p">)</span>
 </code></pre></div>
 <h2 id="training">Training<a class="headerlink" href="#training" title="Permanent link">&para;</a></h2>
-<div class="highlight"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">SneppX_ALG.interface_bindings.train</span><span class="w"> </span><span class="kn">import</span> <span class="n">TrainConfig</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">SneppX_ALG</span><span class="w"> </span><span class="kn">import</span> <span class="n">Trainer</span>
+<p>The current Python <code>Trainer</code> computes a forward pass and MSE backward pass but does not own or step an optimizer. Apply an optimizer explicitly after <code>train_step</code>. The <code>use_cuda_optimizer</code> compatibility flag does not turn this Python trainer into a CUDA trainer.</p>
+<div class="highlight"><pre><span></span><code><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">SneppX_ALG</span><span class="w"> </span><span class="kn">import</span> <span class="n">Tensor</span><span class="p">,</span> <span class="n">Linear</span><span class="p">,</span> <span class="n">Sequential</span><span class="p">,</span> <span class="n">Trainer</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">SneppX_ALG.interface_bindings.train</span><span class="w"> </span><span class="kn">import</span> <span class="n">TrainConfig</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">SneppX_ALG.interface_bindings.optim</span><span class="w"> </span><span class="kn">import</span> <span class="n">AdamW</span>
 
-<span class="c1"># CPU training</span>
+<span class="n">model</span> <span class="o">=</span> <span class="n">Sequential</span><span class="p">(</span><span class="n">Linear</span><span class="p">(</span><span class="mi">8</span><span class="p">,</span> <span class="mi">32</span><span class="p">),</span> <span class="n">Linear</span><span class="p">(</span><span class="mi">32</span><span class="p">,</span> <span class="mi">8</span><span class="p">))</span>
 <span class="n">config</span> <span class="o">=</span> <span class="n">TrainConfig</span><span class="p">()</span>
-<span class="n">config</span><span class="o">.</span><span class="n">learning_rate</span> <span class="o">=</span> <span class="mf">0.01</span>
-<span class="n">config</span><span class="o">.</span><span class="n">use_cuda_optimizer</span> <span class="o">=</span> <span class="kc">False</span>   <span class="c1"># default</span>
+<span class="n">config</span><span class="o">.</span><span class="n">learning_rate</span> <span class="o">=</span> <span class="mf">0.001</span>
+<span class="n">trainer</span> <span class="o">=</span> <span class="n">Trainer</span><span class="p">(</span><span class="n">model</span><span class="p">,</span> <span class="n">config</span><span class="p">)</span>
+<span class="n">optimizer</span> <span class="o">=</span> <span class="n">AdamW</span><span class="p">(</span><span class="n">model</span><span class="o">.</span><span class="n">parameters</span><span class="p">(),</span> <span class="n">lr</span><span class="o">=</span><span class="n">config</span><span class="o">.</span><span class="n">learning_rate</span><span class="p">)</span>
 
-<span class="c1"># CUDA optimizer</span>
-<span class="n">config</span><span class="o">.</span><span class="n">use_cuda_optimizer</span> <span class="o">=</span> <span class="kc">True</span>    <span class="c1"># requires SNEPPX_HAS_CUDA</span>
-
-<span class="n">model</span> <span class="o">=</span> <span class="n">Model</span><span class="p">({</span><span class="s1">'input_dim'</span><span class="p">:</span> <span class="mi">8</span><span class="p">,</span> <span class="s1">'output_dim'</span><span class="p">:</span> <span class="mi">8</span><span class="p">})</span>
-<span class="n">trainer</span> <span class="o">=</span> <span class="n">Trainer</span><span class="p">(</span><span class="n">model</span><span class="p">,</span> <span class="n">config</span><span class="o">.</span><span class="vm">__dict__</span><span class="p">)</span>
+<span class="n">input_data</span> <span class="o">=</span> <span class="n">Tensor</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">randn</span><span class="p">(</span><span class="mi">4</span><span class="p">,</span> <span class="mi">8</span><span class="p">)</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">float32</span><span class="p">))</span>
+<span class="n">target_data</span> <span class="o">=</span> <span class="n">Tensor</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">randn</span><span class="p">(</span><span class="mi">4</span><span class="p">,</span> <span class="mi">8</span><span class="p">)</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">float32</span><span class="p">))</span>
 <span class="n">loss</span> <span class="o">=</span> <span class="n">trainer</span><span class="o">.</span><span class="n">train_step</span><span class="p">(</span><span class="n">input_data</span><span class="p">,</span> <span class="n">target_data</span><span class="p">)</span>
-<span class="n">avg_loss</span> <span class="o">=</span> <span class="n">trainer</span><span class="o">.</span><span class="n">evaluate</span><span class="p">(</span><span class="n">input_data</span><span class="p">,</span> <span class="n">target_data</span><span class="p">)</span>
+<span class="n">optimizer</span><span class="o">.</span><span class="n">step</span><span class="p">()</span>
+<span class="n">optimizer</span><span class="o">.</span><span class="n">zero_grad</span><span class="p">()</span>
 </code></pre></div>
 <h2 id="utilities">Utilities<a class="headerlink" href="#utilities" title="Permanent link">&para;</a></h2>
 <h3 id="optimizer">Optimizer<a class="headerlink" href="#optimizer" title="Permanent link">&para;</a></h3>
-<div class="highlight"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">SneppX_ALG</span><span class="w"> </span><span class="kn">import</span> <span class="n">Optimizer</span>
+<div class="highlight"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">SneppX_ALG</span><span class="w"> </span><span class="kn">import</span> <span class="n">Linear</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">SneppX_ALG.interface_bindings.optim</span><span class="w"> </span><span class="kn">import</span> <span class="n">AdamW</span>
 
-<span class="n">opt</span> <span class="o">=</span> <span class="n">Optimizer</span><span class="p">(</span><span class="n">params</span><span class="p">,</span> <span class="n">lr</span><span class="o">=</span><span class="mf">0.001</span><span class="p">,</span> <span class="n">optimizer_type</span><span class="o">=</span><span class="s1">'adamw'</span><span class="p">,</span> <span class="n">weight_decay</span><span class="o">=</span><span class="mf">0.01</span><span class="p">)</span>
-<span class="n">opt</span><span class="o">.</span><span class="n">step</span><span class="p">()</span>
-<span class="n">opt</span><span class="o">.</span><span class="n">zero_grad</span><span class="p">()</span>
+<span class="n">layer</span> <span class="o">=</span> <span class="n">Linear</span><span class="p">(</span><span class="mi">8</span><span class="p">,</span> <span class="mi">16</span><span class="p">)</span>
+<span class="n">optimizer</span> <span class="o">=</span> <span class="n">AdamW</span><span class="p">(</span><span class="n">layer</span><span class="o">.</span><span class="n">parameters</span><span class="p">(),</span> <span class="n">lr</span><span class="o">=</span><span class="mf">0.001</span><span class="p">,</span> <span class="n">weight_decay</span><span class="o">=</span><span class="mf">0.01</span><span class="p">)</span>
+<span class="n">optimizer</span><span class="o">.</span><span class="n">step</span><span class="p">()</span>
+<span class="n">optimizer</span><span class="o">.</span><span class="n">zero_grad</span><span class="p">()</span>
 </code></pre></div>
 <h3 id="sequential-linear">Sequential / Linear<a class="headerlink" href="#sequential-linear" title="Permanent link">&para;</a></h3>
-<div class="highlight"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">SneppX_ALG</span><span class="w"> </span><span class="kn">import</span> <span class="n">Sequential</span><span class="p">,</span> <span class="n">Linear</span>
+<div class="highlight"><pre><span></span><code><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">SneppX_ALG</span><span class="w"> </span><span class="kn">import</span> <span class="n">Tensor</span><span class="p">,</span> <span class="n">Sequential</span><span class="p">,</span> <span class="n">Linear</span>
 
 <span class="n">net</span> <span class="o">=</span> <span class="n">Sequential</span><span class="p">(</span>
     <span class="n">Linear</span><span class="p">(</span><span class="mi">8</span><span class="p">,</span> <span class="mi">32</span><span class="p">),</span>
     <span class="n">Linear</span><span class="p">(</span><span class="mi">32</span><span class="p">,</span> <span class="mi">16</span><span class="p">),</span>
 <span class="p">)</span>
-<span class="n">out</span> <span class="o">=</span> <span class="n">net</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">randn</span><span class="p">(</span><span class="mi">4</span><span class="p">,</span> <span class="mi">8</span><span class="p">))</span>
+<span class="n">out</span> <span class="o">=</span> <span class="n">net</span><span class="p">(</span><span class="n">Tensor</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">randn</span><span class="p">(</span><span class="mi">4</span><span class="p">,</span> <span class="mi">8</span><span class="p">)</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">float32</span><span class="p">)))</span>
 </code></pre></div>
 <h3 id="checkpoint">Checkpoint<a class="headerlink" href="#checkpoint" title="Permanent link">&para;</a></h3>
-<div class="highlight"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">SneppX_ALG.interface_bindings.checkpoint</span><span class="w"> </span><span class="kn">import</span> <span class="n">CheckpointWriter</span><span class="p">,</span> <span class="n">CheckpointReader</span>
+<div class="highlight"><pre><span></span><code><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">SneppX_ALG.interface_bindings.checkpoint</span><span class="w"> </span><span class="kn">import</span> <span class="n">CheckpointWriter</span><span class="p">,</span> <span class="n">CheckpointReader</span>
 
+<span class="n">values</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="mf">1.0</span><span class="p">,</span> <span class="mf">2.0</span><span class="p">],</span> <span class="n">dtype</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">float32</span><span class="p">)</span>
 <span class="n">writer</span> <span class="o">=</span> <span class="n">CheckpointWriter</span><span class="p">(</span><span class="s2">"checkpoint.bin"</span><span class="p">)</span>
-<span class="n">writer</span><span class="o">.</span><span class="n">save</span><span class="p">({</span><span class="s2">"weights"</span><span class="p">:</span> <span class="n">w</span><span class="p">,</span> <span class="s2">"step"</span><span class="p">:</span> <span class="mi">1000</span><span class="p">})</span>
+<span class="n">writer</span><span class="o">.</span><span class="n">write_tensor</span><span class="p">(</span><span class="n">values</span><span class="o">.</span><span class="n">tobytes</span><span class="p">(),</span> <span class="n">shape</span><span class="o">=</span><span class="n">values</span><span class="o">.</span><span class="n">shape</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>
+<span class="n">writer</span><span class="o">.</span><span class="n">write_metadata</span><span class="p">({</span><span class="s2">"step"</span><span class="p">:</span> <span class="mi">1000</span><span class="p">})</span>
+<span class="n">writer</span><span class="o">.</span><span class="n">close</span><span class="p">()</span>
 
 <span class="n">reader</span> <span class="o">=</span> <span class="n">CheckpointReader</span><span class="p">(</span><span class="s2">"checkpoint.bin"</span><span class="p">)</span>
-<span class="n">data</span> <span class="o">=</span> <span class="n">reader</span><span class="o">.</span><span class="n">load</span><span class="p">()</span>
+<span class="n">restored</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">frombuffer</span><span class="p">(</span><span class="n">reader</span><span class="o">.</span><span class="n">read_tensor</span><span class="p">(</span><span class="mi">0</span><span class="p">),</span> <span class="n">dtype</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">float32</span><span class="p">)</span><span class="o">.</span><span class="n">copy</span><span class="p">()</span>
+<span class="n">metadata</span> <span class="o">=</span> <span class="n">reader</span><span class="o">.</span><span class="n">read_metadata</span><span class="p">()</span>
+<span class="n">reader</span><span class="o">.</span><span class="n">close</span><span class="p">()</span>
 </code></pre></div>
 <h3 id="profiler">Profiler<a class="headerlink" href="#profiler" title="Permanent link">&para;</a></h3>
-<div class="highlight"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">SneppX_ALG.interface_bindings.profiler</span><span class="w"> </span><span class="kn">import</span> <span class="n">Profiler</span><span class="p">,</span> <span class="n">timeit</span>
+<div class="highlight"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">SneppX_ALG.interface_bindings.profiler</span><span class="w"> </span><span class="kn">import</span> <span class="n">Profiler</span><span class="p">,</span> <span class="n">get_profiler</span><span class="p">,</span> <span class="n">timeit</span>
 
 <span class="n">profiler</span> <span class="o">=</span> <span class="n">Profiler</span><span class="p">()</span>
-<span class="k">with</span> <span class="n">profiler</span><span class="o">.</span><span class="n">profile</span><span class="p">(</span><span class="s2">"forward"</span><span class="p">):</span>
-    <span class="n">out</span> <span class="o">=</span> <span class="n">model</span><span class="o">.</span><span class="n">forward</span><span class="p">(</span><span class="n">data</span><span class="p">)</span>
+<span class="n">profiler</span><span class="o">.</span><span class="n">record</span><span class="p">(</span><span class="s2">"forward"</span><span class="p">,</span> <span class="mf">0.001</span><span class="p">)</span>
+<span class="n">profiler</span><span class="o">.</span><span class="n">print_summary</span><span class="p">()</span>
 
-<span class="nd">@timeit</span><span class="p">(</span><span class="n">profiler</span><span class="p">)</span>
+<span class="nd">@timeit</span><span class="p">(</span><span class="s2">"my_func"</span><span class="p">)</span>
 <span class="k">def</span><span class="w"> </span><span class="nf">my_func</span><span class="p">():</span>
-    <span class="k">pass</span>
+    <span class="k">return</span> <span class="mi">1</span>
+
+<span class="n">my_func</span><span class="p">()</span>
+<span class="n">global_entry</span> <span class="o">=</span> <span class="n">get_profiler</span><span class="p">()</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"my_func"</span><span class="p">)</span>
 </code></pre></div>
 <h3 id="quantization">Quantization<a class="headerlink" href="#quantization" title="Permanent link">&para;</a></h3>
-<div class="highlight"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">SneppX_ALG.interface_bindings.quantization</span><span class="w"> </span><span class="kn">import</span> <span class="n">QuantMode</span><span class="p">,</span> <span class="n">quantize</span><span class="p">,</span> <span class="n">dequantize</span><span class="p">,</span> <span class="n">QuantizedLinear</span>
+<div class="highlight"><pre><span></span><code><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">SneppX_ALG</span><span class="w"> </span><span class="kn">import</span> <span class="n">Linear</span><span class="p">,</span> <span class="n">Tensor</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">SneppX_ALG.interface_bindings.quantization</span><span class="w"> </span><span class="kn">import</span> <span class="n">QuantMode</span><span class="p">,</span> <span class="n">QuantizedLinear</span>
 
-<span class="n">qlayer</span> <span class="o">=</span> <span class="n">QuantizedLinear</span><span class="p">(</span><span class="mi">64</span><span class="p">,</span> <span class="mi">128</span><span class="p">,</span> <span class="n">mode</span><span class="o">=</span><span class="n">QuantMode</span><span class="o">.</span><span class="n">INT8_SYM</span><span class="p">)</span>
-<span class="n">q_out</span> <span class="o">=</span> <span class="n">qlayer</span><span class="o">.</span><span class="n">forward</span><span class="p">(</span><span class="n">data</span><span class="p">)</span>
+<span class="n">float_layer</span> <span class="o">=</span> <span class="n">Linear</span><span class="p">(</span><span class="mi">64</span><span class="p">,</span> <span class="mi">128</span><span class="p">)</span>
+<span class="n">quantized_layer</span> <span class="o">=</span> <span class="n">QuantizedLinear</span><span class="o">.</span><span class="n">from_float</span><span class="p">(</span><span class="n">float_layer</span><span class="p">,</span> <span class="n">mode</span><span class="o">=</span><span class="n">QuantMode</span><span class="o">.</span><span class="n">INT8_SYM</span><span class="p">)</span>
+<span class="n">data</span> <span class="o">=</span> <span class="n">Tensor</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">randn</span><span class="p">(</span><span class="mi">4</span><span class="p">,</span> <span class="mi">64</span><span class="p">)</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">float32</span><span class="p">))</span>
+<span class="n">q_out</span> <span class="o">=</span> <span class="n">quantized_layer</span><span class="o">.</span><span class="n">forward</span><span class="p">(</span><span class="n">data</span><span class="p">)</span>
 </code></pre></div>
 <h3 id="model-zoo">Model Zoo<a class="headerlink" href="#model-zoo" title="Permanent link">&para;</a></h3>
+<p>The metadata-level <code>from_pretrained()</code> helper resolves a known model ID to a local configuration/architecture description. It does not download weights or contact Hugging Face. Loading weights from an existing local Hugging Face snapshot is a separate operation in <code>hf_integration</code>.</p>
 <div class="highlight"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">SneppX_ALG.interface_bindings.model_zoo</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span>
-    <span class="n">get_model_config</span><span class="p">,</span> <span class="n">from_pretrained</span><span class="p">,</span> <span class="n">LLMConfig</span>
+    <span class="n">get_model_config</span><span class="p">,</span>
+    <span class="n">get_model_config_obj</span><span class="p">,</span>
+    <span class="n">from_pretrained</span><span class="p">,</span>
+    <span class="n">extend_context</span><span class="p">,</span>
 <span class="p">)</span>
 
-<span class="n">cfg</span> <span class="o">=</span> <span class="n">get_model_config</span><span class="p">(</span><span class="s2">"llama2-7b"</span><span class="p">)</span>
-<span class="n">model</span> <span class="o">=</span> <span class="n">from_pretrained</span><span class="p">(</span><span class="s2">"meta-llama/Llama-2-7b"</span><span class="p">)</span>
+<span class="n">config</span> <span class="o">=</span> <span class="n">get_model_config</span><span class="p">(</span><span class="s2">"llama2"</span><span class="p">,</span> <span class="s2">"7B"</span><span class="p">)</span>
+<span class="n">config_object</span> <span class="o">=</span> <span class="n">get_model_config_obj</span><span class="p">(</span><span class="s2">"llama2"</span><span class="p">,</span> <span class="s2">"7B"</span><span class="p">)</span>
+<span class="n">extended_config</span> <span class="o">=</span> <span class="n">extend_context</span><span class="p">(</span><span class="n">config</span><span class="p">,</span> <span class="n">target_len</span><span class="o">=</span><span class="mi">131072</span><span class="p">)</span>
 
-<span class="c1"># LLMConfig constructors</span>
-<span class="n">cfg</span> <span class="o">=</span> <span class="n">LLMConfig</span><span class="o">.</span><span class="n">from_name</span><span class="p">(</span><span class="s2">"llama3"</span><span class="p">,</span> <span class="s2">"8B"</span><span class="p">)</span>
-<span class="n">cfg</span> <span class="o">=</span> <span class="n">LLMConfig</span><span class="o">.</span><span class="n">from_json</span><span class="p">(</span><span class="s1">'{"family": "llama3", ...}'</span><span class="p">)</span>
-
-<span class="c1"># Serialize</span>
-<span class="n">json_str</span> <span class="o">=</span> <span class="n">cfg</span><span class="o">.</span><span class="n">to_json</span><span class="p">()</span>
-
-<span class="c1"># Extend context to 128K</span>
-<span class="n">cfg</span><span class="o">.</span><span class="n">extend_context</span><span class="p">(</span><span class="mi">131072</span><span class="p">)</span>
-
-<span class="c1"># MHA forward pass</span>
-<span class="n">output</span> <span class="o">=</span> <span class="n">cfg</span><span class="o">.</span><span class="n">forward_mha</span><span class="p">(</span><span class="n">hidden_states</span><span class="p">,</span> <span class="n">attention_mask</span><span class="p">,</span> <span class="n">position_ids</span><span class="p">)</span>
+<span class="c1"># Local metadata/config lookup only; this does not download model weights.</span>
+<span class="n">model_metadata</span> <span class="o">=</span> <span class="n">from_pretrained</span><span class="p">(</span><span class="s2">"meta-llama/Llama-2-7b-hf"</span><span class="p">)</span>
 </code></pre></div>
 <h2 id="autograd-higher-order-ad">Autograd &amp; Higher-Order AD<a class="headerlink" href="#autograd-higher-order-ad" title="Permanent link">&para;</a></h2>
 <p>The <code>SneppX_ALG.interface_bindings.autograd_ops</code> module provides a tape-based
