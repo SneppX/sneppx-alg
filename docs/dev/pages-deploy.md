@@ -14,18 +14,28 @@ branch. Do not edit generated site output as a substitute for source changes.
 
 ## Current automation
 
-This repository contains three GitHub Actions workflows:
+The repository has independent CI and documentation workflows:
 
 - `.github/workflows/ci.yml`: CPU-safe Python tests and a native build/test job.
-- `.github/workflows/lint-docs.yml`: selected source parsing, README integrity,
-  and MkDocs YAML parsing.
-- `.github/workflows/docs-pages.yml`: installs the documentation extra, runs
-  `mkdocs build --strict`, then publishes the current package version plus the `latest` alias through `mike`, preserving older version directories and avoiding a force push.
+- `.github/workflows/lint-docs.yml`: source parsing, README integrity, SEO,
+  navigation, and selected documentation checks.
+- `.github/workflows/docs-build.yml`: validation-branch/PR build that generates
+  Doxygen and Git-browser data, validates tutorial notebooks, and runs
+  `mkdocs build --strict` without publishing anything.
+- `.github/workflows/docs-pages.yml`: full strict build and GitHub Pages publish.
 
-The deployment workflow is triggered by documentation/configuration changes
-on `main` or manually through **Actions → Publish documentation to GitHub Pages**.
-A successful YAML lint is not a successful site build; check the deployment
-workflow and the published URL separately.
+A successful YAML lint is not a successful site build. Verify the strict build,
+all applicable CI workflows for the exact source commit, and the published URL
+separately.
+
+The Pages workflow runs on every `main` push so changes to native source files,
+branches, and tags cannot silently leave Doxygen or the branch-aware Git browser
+stale. A normal `main` push publishes the `dev` documentation preview; it does
+not promote the source package version to `latest`. A published, non-prerelease
+GitHub Release builds its matching versioned docs. The `latest` alias is aligned
+to the latest stable version actually published on PyPI, and only when that
+version's documentation directory exists. A manual workflow dispatch also builds
+the `dev` preview; it cannot promote an unreleased source version to `latest`.
 
 ## Build prerequisites
 
