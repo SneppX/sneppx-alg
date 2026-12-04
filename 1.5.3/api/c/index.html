@@ -6,7 +6,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="SneppX-ALG C API reference: tensor, autograd, kernel and security functions with their SNEPPX_ signatures and return conventions.">
+        <meta name="description" content="Index to the authoritative native C API headers and generated Doxygen reference for SneppX-ALG.">
       
       
         <meta name="author" content="Ammar [SNEPPX]">
@@ -129,7 +129,7 @@
         "@context": "https://schema.org",
         "@type": "TechArticle",
         "headline": "C API",
-        "description": "SneppX-ALG C API reference: tensor, autograd, kernel and security functions with their SNEPPX_ signatures and return conventions.",
+        "description": "Index to the authoritative native C API headers and generated Doxygen reference for SneppX-ALG.",
         "url": "https://sneppx.github.io/sneppx-alg/1.5.3/api/c/",
         "inLanguage": "en",
         "author": { "@id": "https://github.com/SneppX#organization" },
@@ -142,7 +142,7 @@
   
 <meta property="og:type" content="website" />
 <meta property="og:title" content="C API - SneppX-ALG" />
-<meta property="og:description" content="SneppX-ALG C API reference: tensor, autograd, kernel and security functions with their SNEPPX_ signatures and return conventions." />
+<meta property="og:description" content="Index to the authoritative native C API headers and generated Doxygen reference for SneppX-ALG." />
 <meta property="og:image" content="https://sneppx.github.io/sneppx-alg/1.5.3/assets/images/social/api/c.png" />
 <meta property="og:image:type" content="image/png" />
 <meta property="og:image:width" content="1200" />
@@ -150,7 +150,7 @@
 <meta property="og:url" content="https://sneppx.github.io/sneppx-alg/1.5.3/api/c/" />
 <meta property="twitter:card" content="summary_large_image" />
 <meta property="twitter:title" content="C API - SneppX-ALG" />
-<meta property="twitter:description" content="SneppX-ALG C API reference: tensor, autograd, kernel and security functions with their SNEPPX_ signatures and return conventions." />
+<meta property="twitter:description" content="Index to the authoritative native C API headers and generated Doxygen reference for SneppX-ALG." />
 <meta property="twitter:image" content="https://sneppx.github.io/sneppx-alg/1.5.3/assets/images/social/api/c.png" />
 </head>
   
@@ -2486,154 +2486,10 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#tensor-api" class="md-nav__link">
+  <a href="#browse-the-generated-reference" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Tensor API
-      
-    </span>
-  </a>
-  
-    <nav class="md-nav" aria-label="Tensor API">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
-  <a href="#types" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Types
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#creation" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Creation
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#shape-operations" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Shape Operations
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#arithmetic" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Arithmetic
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#matmul" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Matmul
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#reduction" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Reduction
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#unary" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Unary
-      
-    </span>
-  </a>
-  
-</li>
-        
-      </ul>
-    </nav>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#autodiff-api" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Autodiff API
-      
-    </span>
-  </a>
-  
-    <nav class="md-nav" aria-label="Autodiff API">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
-  <a href="#tape" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Tape
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#variable" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Variable
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#gradient-ops" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Gradient Ops
-      
-    </span>
-  </a>
-  
-</li>
-        
-      </ul>
-    </nav>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#optimizer-api" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Optimizer API
+        Browse the generated reference
       
     </span>
   </a>
@@ -2641,104 +2497,32 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#algorithm-apis" class="md-nav__link">
+  <a href="#include-paths" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Algorithm APIs
+        Include paths
       
     </span>
   </a>
-  
-    <nav class="md-nav" aria-label="Algorithm APIs">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
-  <a href="#hss" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        HSS
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#ser" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        SER
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#arc" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        ARC
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#npe" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        NPE
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#fm" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        FM
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#model-zoo" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Model Zoo
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#cuda-trainer-bridge" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        CUDA Trainer Bridge
-      
-    </span>
-  </a>
-  
-</li>
-        
-      </ul>
-    </nav>
   
 </li>
       
         <li class="md-nav__item">
-  <a href="#utility-api" class="md-nav__link">
+  <a href="#native-header-map" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Utility API
+        Native header map
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#build-configuration" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Build configuration
       
     </span>
   </a>
@@ -5317,154 +5101,10 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#tensor-api" class="md-nav__link">
+  <a href="#browse-the-generated-reference" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Tensor API
-      
-    </span>
-  </a>
-  
-    <nav class="md-nav" aria-label="Tensor API">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
-  <a href="#types" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Types
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#creation" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Creation
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#shape-operations" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Shape Operations
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#arithmetic" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Arithmetic
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#matmul" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Matmul
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#reduction" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Reduction
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#unary" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Unary
-      
-    </span>
-  </a>
-  
-</li>
-        
-      </ul>
-    </nav>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#autodiff-api" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Autodiff API
-      
-    </span>
-  </a>
-  
-    <nav class="md-nav" aria-label="Autodiff API">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
-  <a href="#tape" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Tape
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#variable" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Variable
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#gradient-ops" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Gradient Ops
-      
-    </span>
-  </a>
-  
-</li>
-        
-      </ul>
-    </nav>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#optimizer-api" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Optimizer API
+        Browse the generated reference
       
     </span>
   </a>
@@ -5472,104 +5112,32 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#algorithm-apis" class="md-nav__link">
+  <a href="#include-paths" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Algorithm APIs
+        Include paths
       
     </span>
   </a>
-  
-    <nav class="md-nav" aria-label="Algorithm APIs">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
-  <a href="#hss" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        HSS
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#ser" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        SER
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#arc" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        ARC
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#npe" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        NPE
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#fm" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        FM
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#model-zoo" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Model Zoo
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#cuda-trainer-bridge" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        CUDA Trainer Bridge
-      
-    </span>
-  </a>
-  
-</li>
-        
-      </ul>
-    </nav>
   
 </li>
       
         <li class="md-nav__item">
-  <a href="#utility-api" class="md-nav__link">
+  <a href="#native-header-map" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Utility API
+        Native header map
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#build-configuration" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Build configuration
       
     </span>
   </a>
@@ -5603,276 +5171,110 @@
 
 
 <h1 id="c-api-reference">C API Reference<a class="headerlink" href="#c-api-reference" title="Permanent link">&para;</a></h1>
-<p>Full C API for all SNEPPX-Algo components.</p>
-<blockquote>
-<p><strong>Commenting Standard</strong>: All public <code>SNEPPX_*</code> functions in this API follow the four-layer commenting standard in <a href="../../COMMENTING/">COMMENTING.md</a>. Every function has a <code>@brief/@param/@return</code> Doxygen block, and every source file has a Layer-1 header block.</p>
-</blockquote>
-<h2 id="tensor-api">Tensor API<a class="headerlink" href="#tensor-api" title="Permanent link">&para;</a></h2>
-<p><strong>Header</strong>: <code>#include "SNEPPX_tensor.h"</code></p>
-<h3 id="types">Types<a class="headerlink" href="#types" title="Permanent link">&para;</a></h3>
-<div class="highlight"><pre><span></span><code><span class="k">typedef</span><span class="w"> </span><span class="k">struct</span><span class="w"> </span><span class="nc">SNEPPXTensor</span><span class="w"> </span><span class="n">SNEPPXTensor</span><span class="p">;</span>
-<span class="k">typedef</span><span class="w"> </span><span class="k">enum</span><span class="w"> </span><span class="p">{</span>
-<span class="w">    </span><span class="n">SNEPPX_BOOL</span><span class="p">,</span>
-<span class="w">    </span><span class="n">SNEPPX_INT8</span><span class="p">,</span>
-<span class="w">    </span><span class="n">SNEPPX_INT16</span><span class="p">,</span>
-<span class="w">    </span><span class="n">SNEPPX_INT32</span><span class="p">,</span>
-<span class="w">    </span><span class="n">SNEPPX_INT64</span><span class="p">,</span>
-<span class="w">    </span><span class="n">SNEPPX_UINT8</span><span class="p">,</span>
-<span class="w">    </span><span class="n">SNEPPX_FLOAT16</span><span class="p">,</span>
-<span class="w">    </span><span class="n">SNEPPX_BFLOAT16</span><span class="p">,</span>
-<span class="w">    </span><span class="n">SNEPPX_FLOAT32</span><span class="p">,</span>
-<span class="w">    </span><span class="n">SNEPPX_FLOAT64</span><span class="p">,</span>
-<span class="w">    </span><span class="n">SNEPPX_FLOAT8</span><span class="p">,</span>
-<span class="w">    </span><span class="n">SNEPPX_COMPLEX64</span><span class="p">,</span>
-<span class="w">    </span><span class="n">SNEPPX_COMPLEX128</span><span class="p">,</span>
-<span class="p">}</span><span class="w"> </span><span class="n">SNEPPXDType</span><span class="p">;</span>
-</code></pre></div>
-<h3 id="creation">Creation<a class="headerlink" href="#creation" title="Permanent link">&para;</a></h3>
-<div class="highlight"><pre><span></span><code><span class="n">SNEPPXTensor</span><span class="o">*</span><span class="w"> </span><span class="nf">SNEPPX_tensor_create</span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="kt">size_t</span><span class="o">*</span><span class="w"> </span><span class="n">shape</span><span class="p">,</span><span class="w"> </span><span class="kt">size_t</span><span class="w"> </span><span class="n">ndim</span><span class="p">,</span><span class="w"> </span><span class="n">SNEPPXDtype</span><span class="w"> </span><span class="n">dtype</span><span class="p">);</span>
-<span class="n">SNEPPXTensor</span><span class="o">*</span><span class="w"> </span><span class="nf">SNEPPX_tensor_zeros</span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="kt">size_t</span><span class="o">*</span><span class="w"> </span><span class="n">shape</span><span class="p">,</span><span class="w"> </span><span class="kt">size_t</span><span class="w"> </span><span class="n">ndim</span><span class="p">,</span><span class="w"> </span><span class="n">SNEPPXDtype</span><span class="w"> </span><span class="n">dtype</span><span class="p">);</span>
-<span class="n">SNEPPXTensor</span><span class="o">*</span><span class="w"> </span><span class="nf">SNEPPX_tensor_ones</span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="kt">size_t</span><span class="o">*</span><span class="w"> </span><span class="n">shape</span><span class="p">,</span><span class="w"> </span><span class="kt">size_t</span><span class="w"> </span><span class="n">ndim</span><span class="p">,</span><span class="w"> </span><span class="n">SNEPPXDtype</span><span class="w"> </span><span class="n">dtype</span><span class="p">);</span>
-<span class="n">SNEPPXTensor</span><span class="o">*</span><span class="w"> </span><span class="nf">SNEPPX_tensor_full</span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="kt">size_t</span><span class="o">*</span><span class="w"> </span><span class="n">shape</span><span class="p">,</span><span class="w"> </span><span class="kt">size_t</span><span class="w"> </span><span class="n">ndim</span><span class="p">,</span><span class="w"> </span><span class="n">SNEPPXDtype</span><span class="w"> </span><span class="n">dtype</span><span class="p">,</span><span class="w"> </span><span class="kt">double</span><span class="w"> </span><span class="n">value</span><span class="p">);</span>
-<span class="n">SNEPPXTensor</span><span class="o">*</span><span class="w"> </span><span class="nf">SNEPPX_tensor_randn</span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="kt">size_t</span><span class="o">*</span><span class="w"> </span><span class="n">shape</span><span class="p">,</span><span class="w"> </span><span class="kt">size_t</span><span class="w"> </span><span class="n">ndim</span><span class="p">,</span><span class="w"> </span><span class="n">SNEPPXDtype</span><span class="w"> </span><span class="n">dtype</span><span class="p">);</span>
-<span class="n">SNEPPXTensor</span><span class="o">*</span><span class="w"> </span><span class="nf">SNEPPX_tensor_from_buffer</span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="kt">void</span><span class="o">*</span><span class="w"> </span><span class="n">data</span><span class="p">,</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="kt">size_t</span><span class="o">*</span><span class="w"> </span><span class="n">shape</span><span class="p">,</span><span class="w"> </span><span class="kt">size_t</span><span class="w"> </span><span class="n">ndim</span><span class="p">,</span><span class="w"> </span><span class="n">SNEPPXDtype</span><span class="w"> </span><span class="n">dtype</span><span class="p">);</span>
-<span class="n">SNEPPXTensor</span><span class="o">*</span><span class="w"> </span><span class="nf">SNEPPX_tensor_arange</span><span class="p">(</span><span class="kt">double</span><span class="w"> </span><span class="n">start</span><span class="p">,</span><span class="w"> </span><span class="kt">double</span><span class="w"> </span><span class="n">step</span><span class="p">,</span><span class="w"> </span><span class="kt">size_t</span><span class="w"> </span><span class="n">n</span><span class="p">,</span><span class="w"> </span><span class="n">SNEPPXDtype</span><span class="w"> </span><span class="n">dtype</span><span class="p">);</span>
-<span class="n">SNEPPXTensor</span><span class="o">*</span><span class="w"> </span><span class="nf">SNEPPX_tensor_identity</span><span class="p">(</span><span class="kt">size_t</span><span class="w"> </span><span class="n">n</span><span class="p">,</span><span class="w"> </span><span class="n">SNEPPXDtype</span><span class="w"> </span><span class="n">dtype</span><span class="p">);</span>
-<span class="n">SNEPPXTensor</span><span class="o">*</span><span class="w"> </span><span class="nf">SNEPPX_tensor_copy</span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="n">SNEPPXTensor</span><span class="o">*</span><span class="w"> </span><span class="n">src</span><span class="p">);</span>
-</code></pre></div>
-<h3 id="shape-operations">Shape Operations<a class="headerlink" href="#shape-operations" title="Permanent link">&para;</a></h3>
-<div class="highlight"><pre><span></span><code><span class="n">SNEPPXTensor</span><span class="o">*</span><span class="w"> </span><span class="nf">SNEPPX_tensor_reshape</span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="n">SNEPPXTensor</span><span class="o">*</span><span class="w"> </span><span class="n">a</span><span class="p">,</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="kt">size_t</span><span class="o">*</span><span class="w"> </span><span class="n">shape</span><span class="p">,</span><span class="w"> </span><span class="kt">size_t</span><span class="w"> </span><span class="n">ndim</span><span class="p">);</span>
-<span class="n">SNEPPXTensor</span><span class="o">*</span><span class="w"> </span><span class="nf">SNEPPX_tensor_transpose</span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="n">SNEPPXTensor</span><span class="o">*</span><span class="w"> </span><span class="n">a</span><span class="p">);</span>
-<span class="n">SNEPPXTensor</span><span class="o">*</span><span class="w"> </span><span class="nf">SNEPPX_tensor_permute</span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="n">SNEPPXTensor</span><span class="o">*</span><span class="w"> </span><span class="n">a</span><span class="p">,</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="kt">int32_t</span><span class="o">*</span><span class="w"> </span><span class="n">axes</span><span class="p">,</span><span class="w"> </span><span class="kt">size_t</span><span class="w"> </span><span class="n">ndim</span><span class="p">);</span>
-<span class="n">SNEPPXTensor</span><span class="o">*</span><span class="w"> </span><span class="nf">SNEPPX_tensor_expand</span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="n">SNEPPXTensor</span><span class="o">*</span><span class="w"> </span><span class="n">a</span><span class="p">,</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="kt">size_t</span><span class="o">*</span><span class="w"> </span><span class="n">shape</span><span class="p">,</span><span class="w"> </span><span class="kt">size_t</span><span class="w"> </span><span class="n">ndim</span><span class="p">);</span>
-<span class="n">SNEPPXTensor</span><span class="o">*</span><span class="w"> </span><span class="nf">SNEPPX_tensor_squeeze</span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="n">SNEPPXTensor</span><span class="o">*</span><span class="w"> </span><span class="n">a</span><span class="p">);</span>
-<span class="n">SNEPPXTensor</span><span class="o">*</span><span class="w"> </span><span class="nf">SNEPPX_tensor_unsqueeze</span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="n">SNEPPXTensor</span><span class="o">*</span><span class="w"> </span><span class="n">a</span><span class="p">,</span><span class="w"> </span><span class="kt">int32_t</span><span class="w"> </span><span class="n">axis</span><span class="p">);</span>
-<span class="n">SNEPPXTensor</span><span class="o">*</span><span class="w"> </span><span class="nf">SNEPPX_tensor_slice</span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="n">SNEPPXTensor</span><span class="o">*</span><span class="w"> </span><span class="n">a</span><span class="p">,</span><span class="w"> </span><span class="kt">size_t</span><span class="w"> </span><span class="n">dim</span><span class="p">,</span><span class="w"> </span><span class="kt">size_t</span><span class="w"> </span><span class="n">start</span><span class="p">,</span><span class="w"> </span><span class="kt">size_t</span><span class="w"> </span><span class="n">end</span><span class="p">);</span>
-<span class="n">SNEPPXTensor</span><span class="o">*</span><span class="w"> </span><span class="nf">SNEPPX_tensor_pad</span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="n">SNEPPXTensor</span><span class="o">*</span><span class="w"> </span><span class="n">a</span><span class="p">,</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="kt">size_t</span><span class="o">*</span><span class="w"> </span><span class="n">pad_before</span><span class="p">,</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="kt">size_t</span><span class="o">*</span><span class="w"> </span><span class="n">pad_after</span><span class="p">,</span><span class="w"> </span><span class="kt">size_t</span><span class="w"> </span><span class="n">ndim</span><span class="p">);</span>
-</code></pre></div>
-<h3 id="arithmetic">Arithmetic<a class="headerlink" href="#arithmetic" title="Permanent link">&para;</a></h3>
-<div class="highlight"><pre><span></span><code><span class="n">SNEPPXTensor</span><span class="o">*</span><span class="w"> </span><span class="nf">SNEPPX_tensor_add</span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="n">SNEPPXTensor</span><span class="o">*</span><span class="w"> </span><span class="n">a</span><span class="p">,</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="n">SNEPPXTensor</span><span class="o">*</span><span class="w"> </span><span class="n">b</span><span class="p">);</span>
-<span class="n">SNEPPXTensor</span><span class="o">*</span><span class="w"> </span><span class="nf">SNEPPX_tensor_sub</span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="n">SNEPPXTensor</span><span class="o">*</span><span class="w"> </span><span class="n">a</span><span class="p">,</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="n">SNEPPXTensor</span><span class="o">*</span><span class="w"> </span><span class="n">b</span><span class="p">);</span>
-<span class="n">SNEPPXTensor</span><span class="o">*</span><span class="w"> </span><span class="nf">SNEPPX_tensor_mul</span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="n">SNEPPXTensor</span><span class="o">*</span><span class="w"> </span><span class="n">a</span><span class="p">,</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="n">SNEPPXTensor</span><span class="o">*</span><span class="w"> </span><span class="n">b</span><span class="p">);</span>
-<span class="n">SNEPPXTensor</span><span class="o">*</span><span class="w"> </span><span class="nf">SNEPPX_tensor_div</span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="n">SNEPPXTensor</span><span class="o">*</span><span class="w"> </span><span class="n">a</span><span class="p">,</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="n">SNEPPXTensor</span><span class="o">*</span><span class="w"> </span><span class="n">b</span><span class="p">);</span>
-<span class="n">SNEPPXTensor</span><span class="o">*</span><span class="w"> </span><span class="nf">SNEPPX_tensor_pow</span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="n">SNEPPXTensor</span><span class="o">*</span><span class="w"> </span><span class="n">a</span><span class="p">,</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="n">SNEPPXTensor</span><span class="o">*</span><span class="w"> </span><span class="n">b</span><span class="p">);</span>
-<span class="n">SNEPPXTensor</span><span class="o">*</span><span class="w"> </span><span class="nf">SNEPPX_tensor_neg</span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="n">SNEPPXTensor</span><span class="o">*</span><span class="w"> </span><span class="n">a</span><span class="p">);</span>
-<span class="n">SNEPPXTensor</span><span class="o">*</span><span class="w"> </span><span class="nf">SNEPPX_tensor_sqrt</span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="n">SNEPPXTensor</span><span class="o">*</span><span class="w"> </span><span class="n">a</span><span class="p">);</span>
-</code></pre></div>
-<h3 id="matmul">Matmul<a class="headerlink" href="#matmul" title="Permanent link">&para;</a></h3>
-<div class="highlight"><pre><span></span><code><span class="n">SNEPPXTensor</span><span class="o">*</span><span class="w"> </span><span class="nf">SNEPPX_tensor_matmul</span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="n">SNEPPXTensor</span><span class="o">*</span><span class="w"> </span><span class="n">a</span><span class="p">,</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="n">SNEPPXTensor</span><span class="o">*</span><span class="w"> </span><span class="n">b</span><span class="p">);</span>
-<span class="n">SNEPPXTensor</span><span class="o">*</span><span class="w"> </span><span class="nf">SNEPPX_tensor_batch_matmul</span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="n">SNEPPXTensor</span><span class="o">*</span><span class="w"> </span><span class="n">a</span><span class="p">,</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="n">SNEPPXTensor</span><span class="o">*</span><span class="w"> </span><span class="n">b</span><span class="p">);</span>
-</code></pre></div>
-<h3 id="reduction">Reduction<a class="headerlink" href="#reduction" title="Permanent link">&para;</a></h3>
-<div class="highlight"><pre><span></span><code><span class="n">SNEPPXTensor</span><span class="o">*</span><span class="w"> </span><span class="nf">SNEPPX_tensor_sum</span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="n">SNEPPXTensor</span><span class="o">*</span><span class="w"> </span><span class="n">a</span><span class="p">,</span><span class="w"> </span><span class="kt">size_t</span><span class="w"> </span><span class="n">dim</span><span class="p">);</span>
-<span class="n">SNEPPXTensor</span><span class="o">*</span><span class="w"> </span><span class="nf">SNEPPX_tensor_mean</span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="n">SNEPPXTensor</span><span class="o">*</span><span class="w"> </span><span class="n">a</span><span class="p">,</span><span class="w"> </span><span class="kt">size_t</span><span class="w"> </span><span class="n">dim</span><span class="p">);</span>
-<span class="n">SNEPPXTensor</span><span class="o">*</span><span class="w"> </span><span class="nf">SNEPPX_tensor_var</span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="n">SNEPPXTensor</span><span class="o">*</span><span class="w"> </span><span class="n">a</span><span class="p">,</span><span class="w"> </span><span class="kt">size_t</span><span class="w"> </span><span class="n">dim</span><span class="p">);</span>
-<span class="kt">float</span><span class="w"> </span><span class="nf">SNEPPX_tensor_max</span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="n">SNEPPXTensor</span><span class="o">*</span><span class="w"> </span><span class="n">a</span><span class="p">);</span>
-<span class="kt">float</span><span class="w"> </span><span class="nf">SNEPPX_tensor_min</span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="n">SNEPPXTensor</span><span class="o">*</span><span class="w"> </span><span class="n">a</span><span class="p">);</span>
-<span class="kt">size_t</span><span class="w"> </span><span class="nf">SNEPPX_tensor_argmax</span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="n">SNEPPXTensor</span><span class="o">*</span><span class="w"> </span><span class="n">a</span><span class="p">);</span>
-<span class="kt">size_t</span><span class="w"> </span><span class="nf">SNEPPX_tensor_argmin</span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="n">SNEPPXTensor</span><span class="o">*</span><span class="w"> </span><span class="n">a</span><span class="p">);</span>
-</code></pre></div>
-<h3 id="unary">Unary<a class="headerlink" href="#unary" title="Permanent link">&para;</a></h3>
-<div class="highlight"><pre><span></span><code><span class="n">SNEPPXTensor</span><span class="o">*</span><span class="w"> </span><span class="nf">SNEPPX_tensor_exp</span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="n">SNEPPXTensor</span><span class="o">*</span><span class="w"> </span><span class="n">a</span><span class="p">);</span>
-<span class="n">SNEPPXTensor</span><span class="o">*</span><span class="w"> </span><span class="nf">SNEPPX_tensor_log</span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="n">SNEPPXTensor</span><span class="o">*</span><span class="w"> </span><span class="n">a</span><span class="p">);</span>
-<span class="n">SNEPPXTensor</span><span class="o">*</span><span class="w"> </span><span class="nf">SNEPPX_tensor_sigmoid</span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="n">SNEPPXTensor</span><span class="o">*</span><span class="w"> </span><span class="n">a</span><span class="p">);</span>
-<span class="n">SNEPPXTensor</span><span class="o">*</span><span class="w"> </span><span class="nf">SNEPPX_tensor_relu</span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="n">SNEPPXTensor</span><span class="o">*</span><span class="w"> </span><span class="n">a</span><span class="p">);</span>
-<span class="n">SNEPPXTensor</span><span class="o">*</span><span class="w"> </span><span class="nf">SNEPPX_tensor_gelu</span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="n">SNEPPXTensor</span><span class="o">*</span><span class="w"> </span><span class="n">a</span><span class="p">);</span>
-<span class="n">SNEPPXTensor</span><span class="o">*</span><span class="w"> </span><span class="nf">SNEPPX_tensor_silu</span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="n">SNEPPXTensor</span><span class="o">*</span><span class="w"> </span><span class="n">a</span><span class="p">);</span>
-<span class="n">SNEPPXTensor</span><span class="o">*</span><span class="w"> </span><span class="nf">SNEPPX_tensor_softmax</span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="n">SNEPPXTensor</span><span class="o">*</span><span class="w"> </span><span class="n">a</span><span class="p">,</span><span class="w"> </span><span class="kt">size_t</span><span class="w"> </span><span class="n">dim</span><span class="p">);</span>
-<span class="n">SNEPPXTensor</span><span class="o">*</span><span class="w"> </span><span class="nf">SNEPPX_tensor_layer_norm</span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="n">SNEPPXTensor</span><span class="o">*</span><span class="w"> </span><span class="n">a</span><span class="p">,</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="n">SNEPPXTensor</span><span class="o">*</span><span class="w"> </span><span class="n">gamma</span><span class="p">,</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="n">SNEPPXTensor</span><span class="o">*</span><span class="w"> </span><span class="n">beta</span><span class="p">,</span><span class="w"> </span><span class="kt">float</span><span class="w"> </span><span class="n">eps</span><span class="p">);</span>
-</code></pre></div>
-<hr />
-<h2 id="autodiff-api">Autodiff API<a class="headerlink" href="#autodiff-api" title="Permanent link">&para;</a></h2>
-<p><strong>Header</strong>: <code>#include "SNEPPX_autodiff.h"</code></p>
-<h3 id="tape">Tape<a class="headerlink" href="#tape" title="Permanent link">&para;</a></h3>
-<div class="highlight"><pre><span></span><code><span class="n">SNEPPXTape</span><span class="o">*</span><span class="w"> </span><span class="nf">SNEPPX_tape_create</span><span class="p">(</span><span class="kt">void</span><span class="p">);</span>
-<span class="kt">void</span><span class="w"> </span><span class="nf">SNEPPX_tape_destroy</span><span class="p">(</span><span class="n">SNEPPXTape</span><span class="o">*</span><span class="w"> </span><span class="n">tape</span><span class="p">);</span>
-<span class="kt">void</span><span class="w"> </span><span class="nf">SNEPPX_tape_record</span><span class="p">(</span><span class="n">SNEPPXTape</span><span class="o">*</span><span class="w"> </span><span class="n">tape</span><span class="p">,</span><span class="w"> </span><span class="n">SNEPPXVariable</span><span class="o">*</span><span class="w"> </span><span class="n">var</span><span class="p">);</span>
-<span class="kt">void</span><span class="w"> </span><span class="nf">SNEPPX_tape_backward</span><span class="p">(</span><span class="n">SNEPPXTape</span><span class="o">*</span><span class="w"> </span><span class="n">tape</span><span class="p">,</span><span class="w"> </span><span class="n">SNEPPXVariable</span><span class="o">*</span><span class="w"> </span><span class="n">loss</span><span class="p">);</span>
-<span class="kt">void</span><span class="w"> </span><span class="nf">SNEPPX_tape_zero_grad</span><span class="p">(</span><span class="n">SNEPPXTape</span><span class="o">*</span><span class="w"> </span><span class="n">tape</span><span class="p">);</span>
-<span class="kt">float</span><span class="w"> </span><span class="nf">SNEPPX_tape_global_norm</span><span class="p">(</span><span class="n">SNEPPXTape</span><span class="o">*</span><span class="w"> </span><span class="n">tape</span><span class="p">);</span>
-<span class="kt">void</span><span class="w"> </span><span class="nf">SNEPPX_tape_clip_grad_norm</span><span class="p">(</span><span class="n">SNEPPXTape</span><span class="o">*</span><span class="w"> </span><span class="n">tape</span><span class="p">,</span><span class="w"> </span><span class="kt">float</span><span class="w"> </span><span class="n">max_norm</span><span class="p">);</span>
-</code></pre></div>
-<h3 id="variable">Variable<a class="headerlink" href="#variable" title="Permanent link">&para;</a></h3>
-<div class="highlight"><pre><span></span><code><span class="n">SNEPPXVariable</span><span class="o">*</span><span class="w"> </span><span class="nf">SNEPPX_variable_create</span><span class="p">(</span><span class="n">SNEPPXTensor</span><span class="o">*</span><span class="w"> </span><span class="n">data</span><span class="p">,</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">requires_grad</span><span class="p">);</span>
-<span class="kt">void</span><span class="w"> </span><span class="nf">SNEPPX_variable_destroy</span><span class="p">(</span><span class="n">SNEPPXVariable</span><span class="o">*</span><span class="w"> </span><span class="n">var</span><span class="p">);</span>
-<span class="kt">void</span><span class="w"> </span><span class="nf">SNEPPX_variable_set_requires_grad</span><span class="p">(</span><span class="n">SNEPPXVariable</span><span class="o">*</span><span class="w"> </span><span class="n">var</span><span class="p">,</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">requires_grad</span><span class="p">);</span>
-<span class="n">SNEPPXVariable</span><span class="o">*</span><span class="w"> </span><span class="nf">SNEPPX_variable_detach</span><span class="p">(</span><span class="n">SNEPPXVariable</span><span class="o">*</span><span class="w"> </span><span class="n">var</span><span class="p">);</span>
-<span class="n">SNEPPXVariable</span><span class="o">*</span><span class="w"> </span><span class="nf">SNEPPX_variable_copy</span><span class="p">(</span><span class="n">SNEPPXVariable</span><span class="o">*</span><span class="w"> </span><span class="n">var</span><span class="p">);</span>
-<span class="kt">void</span><span class="w"> </span><span class="nf">SNEPPX_variable_zero_grad</span><span class="p">(</span><span class="n">SNEPPXVariable</span><span class="o">*</span><span class="w"> </span><span class="n">var</span><span class="p">);</span>
-<span class="kt">float</span><span class="w"> </span><span class="nf">SNEPPX_variable_item</span><span class="p">(</span><span class="n">SNEPPXVariable</span><span class="o">*</span><span class="w"> </span><span class="n">var</span><span class="p">);</span>
-<span class="kt">size_t</span><span class="w"> </span><span class="nf">SNEPPX_variable_numel</span><span class="p">(</span><span class="n">SNEPPXVariable</span><span class="o">*</span><span class="w"> </span><span class="n">var</span><span class="p">);</span>
-</code></pre></div>
-<h3 id="gradient-ops">Gradient Ops<a class="headerlink" href="#gradient-ops" title="Permanent link">&para;</a></h3>
-<div class="highlight"><pre><span></span><code><span class="n">SNEPPXVariable</span><span class="o">*</span><span class="w"> </span><span class="nf">SNEPPX_add</span><span class="p">(</span><span class="n">SNEPPXTape</span><span class="o">*</span><span class="w"> </span><span class="n">tape</span><span class="p">,</span><span class="w"> </span><span class="n">SNEPPXVariable</span><span class="o">*</span><span class="w"> </span><span class="n">a</span><span class="p">,</span><span class="w"> </span><span class="n">SNEPPXVariable</span><span class="o">*</span><span class="w"> </span><span class="n">b</span><span class="p">);</span>
-<span class="n">SNEPPXVariable</span><span class="o">*</span><span class="w"> </span><span class="nf">SNEPPX_sub</span><span class="p">(</span><span class="n">SNEPPXTape</span><span class="o">*</span><span class="w"> </span><span class="n">tape</span><span class="p">,</span><span class="w"> </span><span class="n">SNEPPXVariable</span><span class="o">*</span><span class="w"> </span><span class="n">a</span><span class="p">,</span><span class="w"> </span><span class="n">SNEPPXVariable</span><span class="o">*</span><span class="w"> </span><span class="n">b</span><span class="p">);</span>
-<span class="n">SNEPPXVariable</span><span class="o">*</span><span class="w"> </span><span class="nf">SNEPPX_mul</span><span class="p">(</span><span class="n">SNEPPXTape</span><span class="o">*</span><span class="w"> </span><span class="n">tape</span><span class="p">,</span><span class="w"> </span><span class="n">SNEPPXVariable</span><span class="o">*</span><span class="w"> </span><span class="n">a</span><span class="p">,</span><span class="w"> </span><span class="n">SNEPPXVariable</span><span class="o">*</span><span class="w"> </span><span class="n">b</span><span class="p">);</span>
-<span class="n">SNEPPXVariable</span><span class="o">*</span><span class="w"> </span><span class="nf">SNEPPX_div</span><span class="p">(</span><span class="n">SNEPPXTape</span><span class="o">*</span><span class="w"> </span><span class="n">tape</span><span class="p">,</span><span class="w"> </span><span class="n">SNEPPXVariable</span><span class="o">*</span><span class="w"> </span><span class="n">a</span><span class="p">,</span><span class="w"> </span><span class="n">SNEPPXVariable</span><span class="o">*</span><span class="w"> </span><span class="n">b</span><span class="p">);</span>
-<span class="n">SNEPPXVariable</span><span class="o">*</span><span class="w"> </span><span class="nf">SNEPPX_matmul</span><span class="p">(</span><span class="n">SNEPPXTape</span><span class="o">*</span><span class="w"> </span><span class="n">tape</span><span class="p">,</span><span class="w"> </span><span class="n">SNEPPXVariable</span><span class="o">*</span><span class="w"> </span><span class="n">a</span><span class="p">,</span><span class="w"> </span><span class="n">SNEPPXVariable</span><span class="o">*</span><span class="w"> </span><span class="n">b</span><span class="p">);</span>
-<span class="n">SNEPPXVariable</span><span class="o">*</span><span class="w"> </span><span class="nf">SNEPPX_mse_loss</span><span class="p">(</span><span class="n">SNEPPXTape</span><span class="o">*</span><span class="w"> </span><span class="n">tape</span><span class="p">,</span><span class="w"> </span><span class="n">SNEPPXVariable</span><span class="o">*</span><span class="w"> </span><span class="n">pred</span><span class="p">,</span><span class="w"> </span><span class="n">SNEPPXVariable</span><span class="o">*</span><span class="w"> </span><span class="n">target</span><span class="p">);</span>
-<span class="n">SNEPPXVariable</span><span class="o">*</span><span class="w"> </span><span class="nf">SNEPPX_relu</span><span class="p">(</span><span class="n">SNEPPXTape</span><span class="o">*</span><span class="w"> </span><span class="n">tape</span><span class="p">,</span><span class="w"> </span><span class="n">SNEPPXVariable</span><span class="o">*</span><span class="w"> </span><span class="n">a</span><span class="p">);</span>
-<span class="n">SNEPPXVariable</span><span class="o">*</span><span class="w"> </span><span class="nf">SNEPPX_sigmoid</span><span class="p">(</span><span class="n">SNEPPXTape</span><span class="o">*</span><span class="w"> </span><span class="n">tape</span><span class="p">,</span><span class="w"> </span><span class="n">SNEPPXVariable</span><span class="o">*</span><span class="w"> </span><span class="n">a</span><span class="p">);</span>
-<span class="n">SNEPPXVariable</span><span class="o">*</span><span class="w"> </span><span class="nf">SNEPPX_tanh</span><span class="p">(</span><span class="n">SNEPPXTape</span><span class="o">*</span><span class="w"> </span><span class="n">tape</span><span class="p">,</span><span class="w"> </span><span class="n">SNEPPXVariable</span><span class="o">*</span><span class="w"> </span><span class="n">a</span><span class="p">);</span>
-<span class="n">SNEPPXVariable</span><span class="o">*</span><span class="w"> </span><span class="nf">SNEPPX_softmax</span><span class="p">(</span><span class="n">SNEPPXTape</span><span class="o">*</span><span class="w"> </span><span class="n">tape</span><span class="p">,</span><span class="w"> </span><span class="n">SNEPPXVariable</span><span class="o">*</span><span class="w"> </span><span class="n">a</span><span class="p">,</span><span class="w"> </span><span class="kt">size_t</span><span class="w"> </span><span class="n">dim</span><span class="p">);</span>
-<span class="n">SNEPPXVariable</span><span class="o">*</span><span class="w"> </span><span class="nf">SNEPPX_layer_norm</span><span class="p">(</span><span class="n">SNEPPXTape</span><span class="o">*</span><span class="w"> </span><span class="n">tape</span><span class="p">,</span><span class="w"> </span><span class="n">SNEPPXVariable</span><span class="o">*</span><span class="w"> </span><span class="n">a</span><span class="p">,</span><span class="w"> </span><span class="n">SNEPPXVariable</span><span class="o">*</span><span class="w"> </span><span class="n">gamma</span><span class="p">,</span><span class="w"> </span><span class="n">SNEPPXVariable</span><span class="o">*</span><span class="w"> </span><span class="n">beta</span><span class="p">,</span><span class="w"> </span><span class="kt">float</span><span class="w"> </span><span class="n">eps</span><span class="p">);</span>
-<span class="n">SNEPPXVariable</span><span class="o">*</span><span class="w"> </span><span class="nf">SNEPPX_dropout</span><span class="p">(</span><span class="n">SNEPPXTape</span><span class="o">*</span><span class="w"> </span><span class="n">tape</span><span class="p">,</span><span class="w"> </span><span class="n">SNEPPXVariable</span><span class="o">*</span><span class="w"> </span><span class="n">a</span><span class="p">,</span><span class="w"> </span><span class="kt">float</span><span class="w"> </span><span class="n">rate</span><span class="p">,</span><span class="w"> </span><span class="kt">unsigned</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">seed</span><span class="p">);</span>
-<span class="n">SNEPPXVariable</span><span class="o">*</span><span class="w"> </span><span class="nf">SNEPPX_concat</span><span class="p">(</span><span class="n">SNEPPXTape</span><span class="o">*</span><span class="w"> </span><span class="n">tape</span><span class="p">,</span><span class="w"> </span><span class="n">SNEPPXVariable</span><span class="o">**</span><span class="w"> </span><span class="n">vars</span><span class="p">,</span><span class="w"> </span><span class="kt">size_t</span><span class="w"> </span><span class="n">num_vars</span><span class="p">,</span><span class="w"> </span><span class="kt">size_t</span><span class="w"> </span><span class="n">dim</span><span class="p">);</span>
-<span class="n">SNEPPXVariable</span><span class="o">*</span><span class="w"> </span><span class="nf">SNEPPX_conv2d</span><span class="p">(</span><span class="n">SNEPPXTape</span><span class="o">*</span><span class="w"> </span><span class="n">tape</span><span class="p">,</span><span class="w"> </span><span class="n">SNEPPXVariable</span><span class="o">*</span><span class="w"> </span><span class="n">input</span><span class="p">,</span><span class="w"> </span><span class="n">SNEPPXVariable</span><span class="o">*</span><span class="w"> </span><span class="n">kernel</span><span class="p">,</span><span class="w"> </span><span class="kt">size_t</span><span class="w"> </span><span class="n">stride</span><span class="p">,</span><span class="w"> </span><span class="kt">size_t</span><span class="w"> </span><span class="n">pad</span><span class="p">);</span>
-<span class="kt">void</span><span class="w"> </span><span class="nf">SNEPPX_no_grad_enter</span><span class="p">(</span><span class="kt">void</span><span class="p">);</span>
-<span class="kt">void</span><span class="w"> </span><span class="nf">SNEPPX_no_grad_exit</span><span class="p">(</span><span class="kt">void</span><span class="p">);</span>
-</code></pre></div>
-<hr />
-<h2 id="optimizer-api">Optimizer API<a class="headerlink" href="#optimizer-api" title="Permanent link">&para;</a></h2>
-<p><strong>Header</strong>: <code>#include "SNEPPX_optimizer.h"</code></p>
-<div class="highlight"><pre><span></span><code><span class="k">typedef</span><span class="w"> </span><span class="k">enum</span><span class="w"> </span><span class="p">{</span>
-<span class="w">    </span><span class="n">SNEPPX_OPTIMIZER_SGD</span><span class="p">,</span>
-<span class="w">    </span><span class="n">SNEPPX_OPTIMIZER_ADAM</span><span class="p">,</span>
-<span class="w">    </span><span class="n">SNEPPX_OPTIMIZER_ADAMW</span><span class="p">,</span>
-<span class="w">    </span><span class="n">SNEPPX_OPTIMIZER_RMSPROP</span><span class="p">,</span>
-<span class="w">    </span><span class="n">SNEPPX_OPTIMIZER_ADAGRAD</span><span class="p">,</span>
-<span class="p">}</span><span class="w"> </span><span class="n">SNEPPXOptimizerType</span><span class="p">;</span>
+<p>The native C API is declared in the headers under <code>include/neural_core/</code>. Those headers are the source of truth for function signatures, parameter types, ownership, and return conventions.</p>
+<p>This page deliberately does <strong>not</strong> duplicate function prototypes. The previous hand-maintained prototype list had drifted from the actual headers, including incorrect include names, argument types, and function signatures. Duplicating declarations in Markdown creates a second API surface that can silently become wrong.</p>
+<h2 id="browse-the-generated-reference">Browse the generated reference<a class="headerlink" href="#browse-the-generated-reference" title="Permanent link">&para;</a></h2>
+<p>The GitHub Pages workflow runs Doxygen from the checked-in headers and publishes the generated HTML reference.</p>
+<p><a href="../">Open the generated C/C++ API reference</a></p>
+<p>The generated output is written to <code>docs/api/doxygen/html/index.html</code> during the documentation build. It is generated content and is not committed to the source tree.</p>
+<h2 id="include-paths">Include paths<a class="headerlink" href="#include-paths" title="Permanent link">&para;</a></h2>
+<p>For an in-tree CMake build, the repository's <code>include/</code> directory is the public include root. For example:</p>
+<div class="highlight"><pre><span></span><code><span class="cp">#include</span><span class="w"> </span><span class="cpf">"neural_core/kernel/multidimensional_tensor_engine.h"</span>
+<span class="cp">#include</span><span class="w"> </span><span class="cpf">"neural_core/kernel/automatic_differentiation_framework.h"</span>
 
-<span class="n">SNEPPXOptimizerConfig</span><span class="w"> </span><span class="nf">SNEPPX_optimizer_config_default</span><span class="p">(</span><span class="kt">void</span><span class="p">);</span>
-<span class="n">SNEPPXOptimizer</span><span class="o">*</span><span class="w"> </span><span class="nf">SNEPPX_optimizer_create</span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="n">SNEPPXOptimizerConfig</span><span class="o">*</span><span class="w"> </span><span class="n">config</span><span class="p">);</span>
-<span class="kt">void</span><span class="w"> </span><span class="nf">SNEPPX_optimizer_destroy</span><span class="p">(</span><span class="n">SNEPPXOptimizer</span><span class="o">*</span><span class="w"> </span><span class="n">opt</span><span class="p">);</span>
-<span class="kt">void</span><span class="w"> </span><span class="nf">SNEPPX_optimizer_step</span><span class="p">(</span><span class="n">SNEPPXOptimizer</span><span class="o">*</span><span class="w"> </span><span class="n">opt</span><span class="p">,</span><span class="w"> </span><span class="n">SNEPPXTensor</span><span class="o">**</span><span class="w"> </span><span class="n">params</span><span class="p">,</span><span class="w"> </span><span class="n">SNEPPXTensor</span><span class="o">**</span><span class="w"> </span><span class="n">grads</span><span class="p">,</span><span class="w"> </span><span class="kt">size_t</span><span class="w"> </span><span class="n">num_params</span><span class="p">);</span>
+<span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;stddef.h&gt;</span>
 
-<span class="c1">// Factory functions</span>
-<span class="n">SNEPPXOptimizer</span><span class="o">*</span><span class="w"> </span><span class="nf">SNEPPX_sgd_create</span><span class="p">(</span><span class="kt">float</span><span class="w"> </span><span class="n">lr</span><span class="p">,</span><span class="w"> </span><span class="kt">float</span><span class="w"> </span><span class="n">momentum</span><span class="p">,</span><span class="w"> </span><span class="kt">float</span><span class="w"> </span><span class="n">weight_decay</span><span class="p">);</span>
-<span class="n">SNEPPXOptimizer</span><span class="o">*</span><span class="w"> </span><span class="nf">SNEPPX_adam_create</span><span class="p">(</span><span class="kt">float</span><span class="w"> </span><span class="n">lr</span><span class="p">,</span><span class="w"> </span><span class="kt">float</span><span class="w"> </span><span class="n">beta1</span><span class="p">,</span><span class="w"> </span><span class="kt">float</span><span class="w"> </span><span class="n">beta2</span><span class="p">,</span><span class="w"> </span><span class="kt">float</span><span class="w"> </span><span class="n">eps</span><span class="p">,</span><span class="w"> </span><span class="kt">float</span><span class="w"> </span><span class="n">weight_decay</span><span class="p">);</span>
-<span class="n">SNEPPXOptimizer</span><span class="o">*</span><span class="w"> </span><span class="nf">SNEPPX_adamw_create</span><span class="p">(</span><span class="kt">float</span><span class="w"> </span><span class="n">lr</span><span class="p">,</span><span class="w"> </span><span class="kt">float</span><span class="w"> </span><span class="n">beta1</span><span class="p">,</span><span class="w"> </span><span class="kt">float</span><span class="w"> </span><span class="n">beta2</span><span class="p">,</span><span class="w"> </span><span class="kt">float</span><span class="w"> </span><span class="n">eps</span><span class="p">,</span><span class="w"> </span><span class="kt">float</span><span class="w"> </span><span class="n">weight_decay</span><span class="p">);</span>
-<span class="n">SNEPPXOptimizer</span><span class="o">*</span><span class="w"> </span><span class="nf">SNEPPX_rmsprop_create</span><span class="p">(</span><span class="kt">float</span><span class="w"> </span><span class="n">lr</span><span class="p">,</span><span class="w"> </span><span class="kt">float</span><span class="w"> </span><span class="n">alpha</span><span class="p">,</span><span class="w"> </span><span class="kt">float</span><span class="w"> </span><span class="n">eps</span><span class="p">,</span><span class="w"> </span><span class="kt">float</span><span class="w"> </span><span class="n">momentum</span><span class="p">,</span><span class="w"> </span><span class="kt">float</span><span class="w"> </span><span class="n">weight_decay</span><span class="p">);</span>
-<span class="n">SNEPPXOptimizer</span><span class="o">*</span><span class="w"> </span><span class="nf">SNEPPX_adagrad_create</span><span class="p">(</span><span class="kt">float</span><span class="w"> </span><span class="n">lr</span><span class="p">,</span><span class="w"> </span><span class="kt">float</span><span class="w"> </span><span class="n">eps</span><span class="p">,</span><span class="w"> </span><span class="kt">float</span><span class="w"> </span><span class="n">weight_decay</span><span class="p">);</span>
+<span class="kt">int</span><span class="w"> </span><span class="nf">main</span><span class="p">(</span><span class="kt">void</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="kt">size_t</span><span class="w"> </span><span class="n">shape</span><span class="p">[]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="mi">2</span><span class="p">,</span><span class="w"> </span><span class="mi">2</span><span class="p">};</span>
+<span class="w">    </span><span class="n">SNEPPXTensor</span><span class="w"> </span><span class="o">*</span><span class="n">tensor</span><span class="w"> </span><span class="o">=</span>
+<span class="w">        </span><span class="n">SNEPPX_tensor_zeros</span><span class="p">(</span><span class="n">shape</span><span class="p">,</span><span class="w"> </span><span class="mi">2</span><span class="p">,</span><span class="w"> </span><span class="n">SNEPPX_FLOAT32</span><span class="p">);</span>
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">tensor</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="nb">NULL</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span>
+<span class="w">    </span><span class="p">}</span>
 
-<span class="c1">// LR Schedulers</span>
-<span class="n">SNEPPXLRScheduler</span><span class="o">*</span><span class="w"> </span><span class="nf">SNEPPX_lr_scheduler_step_lr</span><span class="p">(</span><span class="kt">float</span><span class="o">*</span><span class="w"> </span><span class="n">lr_ptr</span><span class="p">,</span><span class="w"> </span><span class="kt">float</span><span class="w"> </span><span class="n">gamma</span><span class="p">,</span><span class="w"> </span><span class="kt">size_t</span><span class="w"> </span><span class="n">step_size</span><span class="p">);</span>
-<span class="n">SNEPPXLRScheduler</span><span class="o">*</span><span class="w"> </span><span class="nf">SNEPPX_lr_scheduler_cosine</span><span class="p">(</span><span class="kt">float</span><span class="o">*</span><span class="w"> </span><span class="n">lr_ptr</span><span class="p">,</span><span class="w"> </span><span class="kt">float</span><span class="w"> </span><span class="n">min_lr</span><span class="p">,</span><span class="w"> </span><span class="kt">float</span><span class="w"> </span><span class="n">max_lr</span><span class="p">,</span><span class="w"> </span><span class="kt">size_t</span><span class="w"> </span><span class="n">total_steps</span><span class="p">);</span>
-<span class="kt">void</span><span class="w"> </span><span class="nf">SNEPPX_lr_scheduler_destroy</span><span class="p">(</span><span class="n">SNEPPXLRScheduler</span><span class="o">*</span><span class="w"> </span><span class="n">sched</span><span class="p">);</span>
-<span class="kt">void</span><span class="w"> </span><span class="nf">SNEPPX_lr_scheduler_step</span><span class="p">(</span><span class="n">SNEPPXLRScheduler</span><span class="o">*</span><span class="w"> </span><span class="n">sched</span><span class="p">,</span><span class="w"> </span><span class="kt">float</span><span class="w"> </span><span class="n">current_loss</span><span class="p">);</span>
+<span class="w">    </span><span class="n">SNEPPX_tensor_destroy</span><span class="p">(</span><span class="n">tensor</span><span class="p">);</span>
+<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+<span class="p">}</span>
 </code></pre></div>
-<hr />
-<h2 id="algorithm-apis">Algorithm APIs<a class="headerlink" href="#algorithm-apis" title="Permanent link">&para;</a></h2>
-<h3 id="hss">HSS<a class="headerlink" href="#hss" title="Permanent link">&para;</a></h3>
-<p><strong>Header</strong>: <code>#include "SNEPPX_hss.h"</code></p>
-<div class="highlight"><pre><span></span><code><span class="n">SNEPPXHSSConfig</span><span class="w"> </span><span class="nf">SNEPPX_hss_config_default</span><span class="p">(</span><span class="kt">void</span><span class="p">);</span>
-<span class="n">SNEPPXHSSLayer</span><span class="o">*</span><span class="w"> </span><span class="nf">SNEPPX_hss_layer_create</span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="n">SNEPPXHSSConfig</span><span class="o">*</span><span class="w"> </span><span class="n">config</span><span class="p">,</span><span class="w"> </span><span class="kt">unsigned</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">seed</span><span class="p">);</span>
-<span class="kt">void</span><span class="w"> </span><span class="nf">SNEPPX_hss_layer_destroy</span><span class="p">(</span><span class="n">SNEPPXHSSLayer</span><span class="o">*</span><span class="w"> </span><span class="n">layer</span><span class="p">);</span>
-<span class="n">SNEPPXHSSModel</span><span class="o">*</span><span class="w"> </span><span class="nf">SNEPPX_hss_model_create</span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="n">SNEPPXHSSConfig</span><span class="o">*</span><span class="w"> </span><span class="n">config</span><span class="p">,</span><span class="w"> </span><span class="kt">unsigned</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">seed</span><span class="p">);</span>
-<span class="kt">void</span><span class="w"> </span><span class="nf">SNEPPX_hss_model_destroy</span><span class="p">(</span><span class="n">SNEPPXHSSModel</span><span class="o">*</span><span class="w"> </span><span class="n">model</span><span class="p">);</span>
-<span class="kt">int</span><span class="w"> </span><span class="nf">SNEPPX_hss_forward</span><span class="p">(</span><span class="n">SNEPPXHSSModel</span><span class="o">*</span><span class="w"> </span><span class="n">model</span><span class="p">,</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="n">SNEPPXTensor</span><span class="o">*</span><span class="w"> </span><span class="n">input</span><span class="p">,</span><span class="w"> </span><span class="n">SNEPPXTensor</span><span class="o">**</span><span class="w"> </span><span class="n">output</span><span class="p">);</span>
-<span class="kt">int</span><span class="w"> </span><span class="nf">SNEPPX_hss_build_train_graph</span><span class="p">(</span><span class="n">SNEPPXHSSModel</span><span class="o">*</span><span class="w"> </span><span class="n">model</span><span class="p">,</span><span class="w"> </span><span class="n">SNEPPXTape</span><span class="o">*</span><span class="w"> </span><span class="n">tape</span><span class="p">,</span><span class="w"> </span><span class="n">SNEPPXVariable</span><span class="o">*</span><span class="w"> </span><span class="n">input</span><span class="p">,</span><span class="w"> </span><span class="n">SNEPPXVariable</span><span class="o">**</span><span class="w"> </span><span class="n">params</span><span class="p">,</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">n_params</span><span class="p">,</span><span class="w"> </span><span class="n">SNEPPXVariable</span><span class="o">**</span><span class="w"> </span><span class="n">output</span><span class="p">);</span>
-<span class="n">SNEPPXTensor</span><span class="o">**</span><span class="w"> </span><span class="nf">SNEPPX_hss_get_params</span><span class="p">(</span><span class="n">SNEPPXHSSModel</span><span class="o">*</span><span class="w"> </span><span class="n">model</span><span class="p">,</span><span class="w"> </span><span class="kt">int</span><span class="o">*</span><span class="w"> </span><span class="n">n</span><span class="p">);</span>
-</code></pre></div>
-<h3 id="ser">SER<a class="headerlink" href="#ser" title="Permanent link">&para;</a></h3>
-<p><strong>Header</strong>: <code>#include "SNEPPX_ser.h"</code></p>
-<div class="highlight"><pre><span></span><code><span class="n">SNEPPXSERConfig</span><span class="w"> </span><span class="nf">SNEPPX_ser_config_default</span><span class="p">(</span><span class="kt">void</span><span class="p">);</span>
-<span class="n">SNEPPXExpert</span><span class="o">*</span><span class="w"> </span><span class="nf">SNEPPX_expert_create</span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="n">SNEPPXSERConfig</span><span class="o">*</span><span class="w"> </span><span class="n">config</span><span class="p">,</span><span class="w"> </span><span class="kt">unsigned</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">seed</span><span class="p">,</span><span class="w"> </span><span class="n">SNEPPXActivation</span><span class="w"> </span><span class="n">activation</span><span class="p">);</span>
-<span class="kt">void</span><span class="w"> </span><span class="nf">SNEPPX_expert_destroy</span><span class="p">(</span><span class="n">SNEPPXExpert</span><span class="o">*</span><span class="w"> </span><span class="n">expert</span><span class="p">);</span>
-<span class="n">SNEPPXSERLayer</span><span class="o">*</span><span class="w"> </span><span class="nf">SNEPPX_ser_layer_create</span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="n">SNEPPXSERConfig</span><span class="o">*</span><span class="w"> </span><span class="n">config</span><span class="p">,</span><span class="w"> </span><span class="kt">unsigned</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">seed</span><span class="p">);</span>
-<span class="kt">void</span><span class="w"> </span><span class="nf">SNEPPX_ser_layer_destroy</span><span class="p">(</span><span class="n">SNEPPXSERLayer</span><span class="o">*</span><span class="w"> </span><span class="n">layer</span><span class="p">);</span>
-<span class="kt">int</span><span class="w"> </span><span class="nf">SNEPPX_ser_forward</span><span class="p">(</span><span class="n">SNEPPXSERLayer</span><span class="o">*</span><span class="w"> </span><span class="n">layer</span><span class="p">,</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="n">SNEPPXTensor</span><span class="o">*</span><span class="w"> </span><span class="n">input</span><span class="p">,</span><span class="w"> </span><span class="n">SNEPPXTensor</span><span class="o">**</span><span class="w"> </span><span class="n">output</span><span class="p">);</span>
-<span class="kt">float</span><span class="w"> </span><span class="nf">SNEPPX_ser_load_balance_loss</span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="n">SNEPPXSERLayer</span><span class="o">*</span><span class="w"> </span><span class="n">layer</span><span class="p">,</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="n">SNEPPXTensor</span><span class="o">*</span><span class="w"> </span><span class="n">routing_weights</span><span class="p">);</span>
-<span class="kt">int</span><span class="w"> </span><span class="nf">SNEPPX_ser_route_mlp_gated</span><span class="p">(</span><span class="n">SNEPPXSERLayer</span><span class="o">*</span><span class="w"> </span><span class="n">layer</span><span class="p">,</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="n">SNEPPXTensor</span><span class="o">*</span><span class="w"> </span><span class="n">input</span><span class="p">,</span><span class="w"> </span><span class="n">SNEPPXTensor</span><span class="o">**</span><span class="w"> </span><span class="n">routing_weights</span><span class="p">);</span>
-<span class="n">SNEPPXSERModel</span><span class="o">*</span><span class="w"> </span><span class="nf">SNEPPX_ser_model_create</span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="n">SNEPPXSERConfig</span><span class="o">*</span><span class="w"> </span><span class="n">config</span><span class="p">,</span><span class="w"> </span><span class="kt">unsigned</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">seed</span><span class="p">,</span><span class="w"> </span><span class="kt">size_t</span><span class="w"> </span><span class="n">num_layers</span><span class="p">);</span>
-<span class="kt">void</span><span class="w"> </span><span class="nf">SNEPPX_ser_model_destroy</span><span class="p">(</span><span class="n">SNEPPXSERModel</span><span class="o">*</span><span class="w"> </span><span class="n">model</span><span class="p">);</span>
-</code></pre></div>
-<h3 id="arc">ARC<a class="headerlink" href="#arc" title="Permanent link">&para;</a></h3>
-<p><strong>Header</strong>: <code>#include "SNEPPX_arc.h"</code></p>
-<div class="highlight"><pre><span></span><code><span class="n">SNEPPXARCConfig</span><span class="w"> </span><span class="nf">SNEPPX_arc_config_default</span><span class="p">(</span><span class="kt">void</span><span class="p">);</span>
-<span class="n">SNEPPXARCLayer</span><span class="o">*</span><span class="w"> </span><span class="nf">SNEPPX_arc_layer_create</span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="n">SNEPPXARCConfig</span><span class="o">*</span><span class="w"> </span><span class="n">config</span><span class="p">,</span><span class="w"> </span><span class="kt">size_t</span><span class="w"> </span><span class="n">input_dim</span><span class="p">,</span><span class="w"> </span><span class="kt">size_t</span><span class="w"> </span><span class="n">output_dim</span><span class="p">,</span><span class="w"> </span><span class="kt">unsigned</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">seed</span><span class="p">);</span>
-<span class="kt">void</span><span class="w"> </span><span class="nf">SNEPPX_arc_layer_destroy</span><span class="p">(</span><span class="n">SNEPPXARCLayer</span><span class="o">*</span><span class="w"> </span><span class="n">layer</span><span class="p">);</span>
-<span class="kt">int</span><span class="w"> </span><span class="nf">SNEPPX_arc_forward</span><span class="p">(</span><span class="n">SNEPPXARCLayer</span><span class="o">*</span><span class="w"> </span><span class="n">layer</span><span class="p">,</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="n">SNEPPXTensor</span><span class="o">*</span><span class="w"> </span><span class="n">input</span><span class="p">,</span><span class="w"> </span><span class="n">SNEPPXTensor</span><span class="o">**</span><span class="w"> </span><span class="n">output</span><span class="p">,</span><span class="w"> </span><span class="kt">float</span><span class="w"> </span><span class="n">metrics</span><span class="p">[</span><span class="mi">4</span><span class="p">]);</span>
-<span class="kt">float</span><span class="w"> </span><span class="nf">SNEPPX_arc_guard_score</span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="n">SNEPPXARCLayer</span><span class="o">*</span><span class="w"> </span><span class="n">layer</span><span class="p">,</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="n">SNEPPXTensor</span><span class="o">*</span><span class="w"> </span><span class="n">input</span><span class="p">);</span>
-<span class="kt">float</span><span class="w"> </span><span class="nf">SNEPPX_arc_verify_score</span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="n">SNEPPXARCLayer</span><span class="o">*</span><span class="w"> </span><span class="n">layer</span><span class="p">,</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="n">SNEPPXTensor</span><span class="o">*</span><span class="w"> </span><span class="n">output</span><span class="p">);</span>
-<span class="kt">int</span><span class="w"> </span><span class="nf">SNEPPX_arc_simulate_attack</span><span class="p">(</span><span class="n">SNEPPXARCLayer</span><span class="o">*</span><span class="w"> </span><span class="n">layer</span><span class="p">,</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="n">SNEPPXTensor</span><span class="o">*</span><span class="w"> </span><span class="n">input</span><span class="p">,</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">attack_type</span><span class="p">,</span><span class="w"> </span><span class="kt">float</span><span class="w"> </span><span class="n">eps</span><span class="p">,</span><span class="w"> </span><span class="n">SNEPPXTensor</span><span class="o">**</span><span class="w"> </span><span class="n">adversarial</span><span class="p">);</span>
-<span class="kt">int</span><span class="w"> </span><span class="nf">SNEPPX_arc_build_adversarial_train_graph</span><span class="p">(</span><span class="n">SNEPPXARCModel</span><span class="o">*</span><span class="w"> </span><span class="n">model</span><span class="p">,</span><span class="w"> </span><span class="n">SNEPPXTape</span><span class="o">*</span><span class="w"> </span><span class="n">tape</span><span class="p">,</span>
-<span class="w">    </span><span class="n">SNEPPXVariable</span><span class="o">*</span><span class="w"> </span><span class="n">input</span><span class="p">,</span><span class="w"> </span><span class="n">SNEPPXVariable</span><span class="o">**</span><span class="w"> </span><span class="n">weights</span><span class="p">,</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">n_weights</span><span class="p">,</span>
-<span class="w">    </span><span class="n">SNEPPXVariable</span><span class="o">**</span><span class="w"> </span><span class="n">clean_out</span><span class="p">,</span><span class="w"> </span><span class="n">SNEPPXVariable</span><span class="o">**</span><span class="w"> </span><span class="n">adv_out</span><span class="p">);</span>
-</code></pre></div>
-<h3 id="npe">NPE<a class="headerlink" href="#npe" title="Permanent link">&para;</a></h3>
-<p><strong>Header</strong>: <code>#include "SNEPPX_npe.h"</code></p>
-<div class="highlight"><pre><span></span><code><span class="n">SNEPPXNPEConfig</span><span class="w"> </span><span class="nf">SNEPPX_npe_config_default</span><span class="p">(</span><span class="kt">void</span><span class="p">);</span>
-<span class="n">SNEPPXNPEProgram</span><span class="o">*</span><span class="w"> </span><span class="nf">SNEPPX_npe_program_create</span><span class="p">(</span><span class="kt">size_t</span><span class="w"> </span><span class="n">max_instructions</span><span class="p">);</span>
-<span class="kt">void</span><span class="w"> </span><span class="nf">SNEPPX_npe_program_destroy</span><span class="p">(</span><span class="n">SNEPPXNPEProgram</span><span class="o">*</span><span class="w"> </span><span class="n">prog</span><span class="p">);</span>
-<span class="kt">void</span><span class="w"> </span><span class="nf">SNEPPX_npe_program_append</span><span class="p">(</span><span class="n">SNEPPXNPEProgram</span><span class="o">*</span><span class="w"> </span><span class="n">prog</span><span class="p">,</span><span class="w"> </span><span class="n">SNEPPXNPEInstruction</span><span class="w"> </span><span class="n">inst</span><span class="p">);</span>
-<span class="n">SNEPPXNPEVM</span><span class="o">*</span><span class="w"> </span><span class="nf">SNEPPX_npe_vm_create</span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="n">SNEPPXNPEConfig</span><span class="o">*</span><span class="w"> </span><span class="n">config</span><span class="p">);</span>
-<span class="kt">void</span><span class="w"> </span><span class="nf">SNEPPX_npe_vm_destroy</span><span class="p">(</span><span class="n">SNEPPXNPEVM</span><span class="o">*</span><span class="w"> </span><span class="n">vm</span><span class="p">);</span>
-<span class="kt">void</span><span class="w"> </span><span class="nf">SNEPPX_npe_vm_load</span><span class="p">(</span><span class="n">SNEPPXNPEVM</span><span class="o">*</span><span class="w"> </span><span class="n">vm</span><span class="p">,</span><span class="w"> </span><span class="n">SNEPPXNPEProgram</span><span class="o">*</span><span class="w"> </span><span class="n">program</span><span class="p">);</span>
-<span class="kt">int</span><span class="w"> </span><span class="nf">SNEPPX_npe_vm_run</span><span class="p">(</span><span class="n">SNEPPXNPEVM</span><span class="o">*</span><span class="w"> </span><span class="n">vm</span><span class="p">,</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="n">SNEPPXTensor</span><span class="o">*</span><span class="w"> </span><span class="n">input</span><span class="p">,</span><span class="w"> </span><span class="n">SNEPPXTensor</span><span class="o">**</span><span class="w"> </span><span class="n">output</span><span class="p">);</span>
-<span class="kt">int</span><span class="w"> </span><span class="nf">SNEPPX_npe_vm_step</span><span class="p">(</span><span class="n">SNEPPXNPEVM</span><span class="o">*</span><span class="w"> </span><span class="n">vm</span><span class="p">,</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="n">SNEPPXTensor</span><span class="o">*</span><span class="w"> </span><span class="n">input</span><span class="p">,</span><span class="w"> </span><span class="n">SNEPPXTensor</span><span class="o">**</span><span class="w"> </span><span class="n">output</span><span class="p">);</span>
-<span class="kt">int</span><span class="w"> </span><span class="nf">SNEPPX_npe_vm_optimize</span><span class="p">(</span><span class="n">SNEPPXNPEVM</span><span class="o">*</span><span class="w"> </span><span class="n">vm</span><span class="p">);</span>
-
-<span class="c1">// JIT pipeline</span>
-<span class="n">SNEPPXNPEProgram</span><span class="o">*</span><span class="w"> </span><span class="nf">SNEPPX_npe_jit_pipeline_compose</span><span class="p">(</span><span class="n">SNEPPXNPEProgram</span><span class="o">*</span><span class="w"> </span><span class="n">input</span><span class="p">);</span>
-<span class="kt">int</span><span class="w"> </span><span class="nf">SNEPPX_npe_jit_dce</span><span class="p">(</span><span class="n">SNEPPXNPEProgram</span><span class="o">*</span><span class="w"> </span><span class="n">prog</span><span class="p">);</span>
-<span class="kt">int</span><span class="w"> </span><span class="nf">SNEPPX_npe_jit_constant_fold</span><span class="p">(</span><span class="n">SNEPPXNPEProgram</span><span class="o">*</span><span class="w"> </span><span class="n">prog</span><span class="p">);</span>
-<span class="kt">int</span><span class="w"> </span><span class="nf">SNEPPX_npe_jit_fuse</span><span class="p">(</span><span class="n">SNEPPXNPEProgram</span><span class="o">*</span><span class="w"> </span><span class="n">prog</span><span class="p">);</span>
-
-<span class="c1">// Compilers</span>
-<span class="n">SNEPPXNPEProgram</span><span class="o">*</span><span class="w"> </span><span class="nf">SNEPPX_npe_compile_mlp</span><span class="p">(</span><span class="kt">size_t</span><span class="w"> </span><span class="n">input_dim</span><span class="p">,</span><span class="w"> </span><span class="kt">size_t</span><span class="w"> </span><span class="n">hidden_dim</span><span class="p">);</span>
-<span class="n">SNEPPXNPEProgram</span><span class="o">*</span><span class="w"> </span><span class="nf">SNEPPX_npe_compile_attention</span><span class="p">(</span><span class="kt">size_t</span><span class="w"> </span><span class="n">dim</span><span class="p">);</span>
-<span class="kt">int</span><span class="w"> </span><span class="nf">SNEPPX_npe_verify_program</span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="n">SNEPPXNPEProgram</span><span class="o">*</span><span class="w"> </span><span class="n">prog</span><span class="p">);</span>
-</code></pre></div>
-<h3 id="fm">FM<a class="headerlink" href="#fm" title="Permanent link">&para;</a></h3>
-<p><strong>Header</strong>: <code>#include "SNEPPX_fm.h"</code></p>
-<div class="highlight"><pre><span></span><code><span class="n">SNEPPXFMConfig</span><span class="w"> </span><span class="nf">SNEPPX_fm_config_default</span><span class="p">(</span><span class="kt">void</span><span class="p">);</span>
-<span class="n">SNEPPXFMMemoryBank</span><span class="o">*</span><span class="w"> </span><span class="nf">SNEPPX_fm_memory_bank_create</span><span class="p">(</span><span class="kt">size_t</span><span class="w"> </span><span class="n">capacity</span><span class="p">,</span><span class="w"> </span><span class="kt">size_t</span><span class="w"> </span><span class="n">dim</span><span class="p">);</span>
-<span class="kt">void</span><span class="w"> </span><span class="nf">SNEPPX_fm_memory_bank_destroy</span><span class="p">(</span><span class="n">SNEPPXFMMemoryBank</span><span class="o">*</span><span class="w"> </span><span class="n">bank</span><span class="p">);</span>
-<span class="kt">int</span><span class="w"> </span><span class="nf">SNEPPX_fm_memory_bank_query</span><span class="p">(</span><span class="n">SNEPPXFMMemoryBank</span><span class="o">*</span><span class="w"> </span><span class="n">bank</span><span class="p">,</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="n">SNEPPXTensor</span><span class="o">*</span><span class="w"> </span><span class="n">key</span><span class="p">,</span><span class="w"> </span><span class="n">SNEPPXTensor</span><span class="o">**</span><span class="w"> </span><span class="n">value</span><span class="p">,</span><span class="w"> </span><span class="kt">float</span><span class="o">*</span><span class="w"> </span><span class="n">similarity</span><span class="p">);</span>
-<span class="kt">int</span><span class="w"> </span><span class="nf">SNEPPX_fm_memory_bank_write</span><span class="p">(</span><span class="n">SNEPPXFMMemoryBank</span><span class="o">*</span><span class="w"> </span><span class="n">bank</span><span class="p">,</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="n">SNEPPXTensor</span><span class="o">*</span><span class="w"> </span><span class="n">key</span><span class="p">,</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="n">SNEPPXTensor</span><span class="o">*</span><span class="w"> </span><span class="n">value</span><span class="p">);</span>
-<span class="n">SNEPPXFMNode</span><span class="o">*</span><span class="w"> </span><span class="nf">SNEPPX_fm_node_create</span><span class="p">(</span><span class="kt">size_t</span><span class="w"> </span><span class="n">node_id</span><span class="p">,</span><span class="w"> </span><span class="kt">size_t</span><span class="w"> </span><span class="n">mem_capacity</span><span class="p">,</span><span class="w"> </span><span class="kt">size_t</span><span class="w"> </span><span class="n">mem_dim</span><span class="p">);</span>
-<span class="kt">void</span><span class="w"> </span><span class="nf">SNEPPX_fm_node_destroy</span><span class="p">(</span><span class="n">SNEPPXFMNode</span><span class="o">*</span><span class="w"> </span><span class="n">node</span><span class="p">);</span>
-<span class="n">SNEPPXFMController</span><span class="o">*</span><span class="w"> </span><span class="nf">SNEPPX_fm_controller_create</span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="n">SNEPPXFMConfig</span><span class="o">*</span><span class="w"> </span><span class="n">config</span><span class="p">);</span>
-<span class="kt">void</span><span class="w"> </span><span class="nf">SNEPPX_fm_controller_destroy</span><span class="p">(</span><span class="n">SNEPPXFMController</span><span class="o">*</span><span class="w"> </span><span class="n">ctrl</span><span class="p">);</span>
-<span class="kt">int</span><span class="w"> </span><span class="nf">SNEPPX_fm_sync_all_reduce</span><span class="p">(</span><span class="n">SNEPPXFMController</span><span class="o">*</span><span class="w"> </span><span class="n">ctrl</span><span class="p">,</span><span class="w"> </span><span class="n">SNEPPXFMNode</span><span class="o">**</span><span class="w"> </span><span class="n">nodes</span><span class="p">,</span><span class="w"> </span><span class="kt">size_t</span><span class="w"> </span><span class="n">num_nodes</span><span class="p">,</span><span class="w"> </span><span class="kt">float</span><span class="w"> </span><span class="n">privacy_epsilon</span><span class="p">);</span>
-<span class="kt">int</span><span class="w"> </span><span class="nf">SNEPPX_fm_sync_nccl</span><span class="p">(</span><span class="n">SNEPPXFMController</span><span class="o">*</span><span class="w"> </span><span class="n">ctrl</span><span class="p">,</span><span class="w"> </span><span class="n">SNEPPXFMSyncCallback</span><span class="w"> </span><span class="n">callback</span><span class="p">,</span><span class="w"> </span><span class="kt">void</span><span class="o">*</span><span class="w"> </span><span class="n">context</span><span class="p">);</span>
-<span class="n">SNEPPXTensor</span><span class="o">*</span><span class="w"> </span><span class="nf">SNEPPX_fm_compress_gradients</span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="n">SNEPPXTensor</span><span class="o">*</span><span class="w"> </span><span class="n">grad</span><span class="p">,</span><span class="w"> </span><span class="kt">float</span><span class="w"> </span><span class="n">compression_ratio</span><span class="p">);</span>
-<span class="kt">int</span><span class="w"> </span><span class="nf">SNEPPX_fm_forward</span><span class="p">(</span><span class="n">SNEPPXFMController</span><span class="o">*</span><span class="w"> </span><span class="n">ctrl</span><span class="p">,</span><span class="w"> </span><span class="kt">size_t</span><span class="w"> </span><span class="n">node_id</span><span class="p">,</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="n">SNEPPXTensor</span><span class="o">*</span><span class="w"> </span><span class="n">input</span><span class="p">,</span><span class="w"> </span><span class="n">SNEPPXTensor</span><span class="o">**</span><span class="w"> </span><span class="n">output</span><span class="p">);</span>
-</code></pre></div>
-<h3 id="model-zoo">Model Zoo<a class="headerlink" href="#model-zoo" title="Permanent link">&para;</a></h3>
-<p><strong>Header</strong>: <code>#include "model_zoo.h"</code></p>
-<div class="highlight"><pre><span></span><code><span class="k">typedef</span><span class="w"> </span><span class="k">enum</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">SNEPPX_MODEL_LLAMA_2</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="n">SNEPPX_MODEL_LLAMA_3</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span>
-<span class="w">               </span><span class="n">SNEPPX_MODEL_MISTRAL</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">2</span><span class="p">,</span><span class="w"> </span><span class="n">SNEPPX_MODEL_QWEN_2</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">3</span><span class="p">,</span>
-<span class="w">               </span><span class="n">SNEPPX_MODEL_DEEPSEEK_V2</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">4</span><span class="p">,</span><span class="w"> </span><span class="n">SNEPPX_MODEL_UNKNOWN</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">255</span>
-<span class="p">}</span><span class="w"> </span><span class="n">SNEPPXModelFamily</span><span class="p">;</span>
-
-<span class="c1">// Config structs: SNEPPXLlamaConfig, SNEPPXMistralConfig,</span>
-<span class="c1">//                 SNEPPXQwen2Config, SNEPPXDeepSeekV2Config</span>
-<span class="c1">// Wrapper:        SNEPPXLLMConfig (tagged union)</span>
-
-<span class="c1">// Create preset config by family + size (e.g. "llama3", "8B")</span>
-<span class="kt">int</span><span class="w"> </span><span class="nf">SNEPPX_llm_config_from_name</span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="kt">char</span><span class="o">*</span><span class="w"> </span><span class="n">family</span><span class="p">,</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="kt">char</span><span class="o">*</span><span class="w"> </span><span class="n">size</span><span class="p">,</span>
-<span class="w">                                 </span><span class="n">SNEPPXLLMConfig</span><span class="o">*</span><span class="w"> </span><span class="n">out</span><span class="p">);</span>
-
-<span class="c1">// Serialize to JSON (caller must free)</span>
-<span class="kt">char</span><span class="o">*</span><span class="w"> </span><span class="nf">SNEPPX_llm_config_to_json</span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="n">SNEPPXLLMConfig</span><span class="o">*</span><span class="w"> </span><span class="n">cfg</span><span class="p">);</span>
-
-<span class="c1">// Parse from JSON</span>
-<span class="kt">int</span><span class="w"> </span><span class="nf">SNEPPX_llm_config_from_json</span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="kt">char</span><span class="o">*</span><span class="w"> </span><span class="n">json</span><span class="p">,</span><span class="w"> </span><span class="n">SNEPPXLLMConfig</span><span class="o">*</span><span class="w"> </span><span class="n">out</span><span class="p">);</span>
-
-<span class="c1">// Extend context to target_len using NTK-aware/YaRN scaling</span>
-<span class="kt">int</span><span class="w"> </span><span class="nf">SNEPPX_llm_config_extend_context</span><span class="p">(</span><span class="n">SNEPPXLLMConfig</span><span class="o">*</span><span class="w"> </span><span class="n">cfg</span><span class="p">,</span><span class="w"> </span><span class="kt">size_t</span><span class="w"> </span><span class="n">target_len</span><span class="p">);</span>
-
-<span class="c1">// Weight name mapping</span>
-<span class="k">const</span><span class="w"> </span><span class="kt">char</span><span class="o">*</span><span class="w"> </span><span class="nf">SNEPPX_llm_weight_prefix</span><span class="p">(</span><span class="n">SNEPPXModelFamily</span><span class="w"> </span><span class="n">family</span><span class="p">);</span>
-<span class="kt">int</span><span class="w"> </span><span class="nf">SNEPPX_llm_num_weight_tensors</span><span class="p">(</span><span class="n">SNEPPXModelFamily</span><span class="w"> </span><span class="n">family</span><span class="p">,</span><span class="w"> </span><span class="kt">size_t</span><span class="w"> </span><span class="n">num_layers</span><span class="p">);</span>
-</code></pre></div>
-<h3 id="cuda-trainer-bridge">CUDA Trainer Bridge<a class="headerlink" href="#cuda-trainer-bridge" title="Permanent link">&para;</a></h3>
-<p><strong>Header</strong>: <code>#include "trainer_cuda.h"</code></p>
-<div class="highlight"><pre><span></span><code><span class="kt">int</span><span class="w"> </span><span class="nf">SNEPPX_trainer_cuda_available</span><span class="p">(</span><span class="kt">void</span><span class="p">);</span>
-<span class="kt">int</span><span class="w"> </span><span class="nf">SNEPPX_trainer_cuda_init</span><span class="p">(</span><span class="kt">size_t</span><span class="w"> </span><span class="n">mem_pool_size</span><span class="p">);</span>
-<span class="kt">void</span><span class="w"> </span><span class="nf">SNEPPX_trainer_cuda_shutdown</span><span class="p">(</span><span class="kt">void</span><span class="p">);</span>
-<span class="kt">int</span><span class="w"> </span><span class="nf">SNEPPX_trainer_cuda_transfer</span><span class="p">(</span><span class="kt">void</span><span class="o">*</span><span class="w"> </span><span class="n">dst</span><span class="p">,</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="kt">void</span><span class="o">*</span><span class="w"> </span><span class="n">src</span><span class="p">,</span><span class="w"> </span><span class="kt">size_t</span><span class="w"> </span><span class="n">bytes</span><span class="p">);</span>
-<span class="kt">int</span><span class="w"> </span><span class="nf">SNEPPX_trainer_cuda_to_host</span><span class="p">(</span><span class="kt">void</span><span class="o">*</span><span class="w"> </span><span class="n">dst</span><span class="p">,</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="kt">void</span><span class="o">*</span><span class="w"> </span><span class="n">src</span><span class="p">,</span><span class="w"> </span><span class="kt">size_t</span><span class="w"> </span><span class="n">bytes</span><span class="p">);</span>
-<span class="kt">int</span><span class="w"> </span><span class="nf">SNEPPX_trainer_cuda_optimizer_step</span><span class="p">(</span><span class="kt">float</span><span class="o">*</span><span class="w"> </span><span class="n">params</span><span class="p">,</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="kt">float</span><span class="o">*</span><span class="w"> </span><span class="n">grads</span><span class="p">,</span><span class="w"> </span><span class="kt">size_t</span><span class="w"> </span><span class="n">n</span><span class="p">,</span><span class="w"> </span><span class="kt">float</span><span class="w"> </span><span class="n">lr</span><span class="p">,</span><span class="w"> </span><span class="kt">float</span><span class="w"> </span><span class="n">weight_decay</span><span class="p">);</span>
-</code></pre></div>
-<hr />
-<h2 id="utility-api">Utility API<a class="headerlink" href="#utility-api" title="Permanent link">&para;</a></h2>
-<p><strong>Header</strong>: <code>#include "SNEPPX_memory.h"</code></p>
-<div class="highlight"><pre><span></span><code><span class="kt">void</span><span class="o">*</span><span class="w"> </span><span class="nf">SNEPPX_malloc</span><span class="p">(</span><span class="kt">size_t</span><span class="w"> </span><span class="n">size</span><span class="p">,</span><span class="w"> </span><span class="kt">size_t</span><span class="w"> </span><span class="n">alignment</span><span class="p">);</span>
-<span class="kt">void</span><span class="w"> </span><span class="nf">SNEPPX_free</span><span class="p">(</span><span class="kt">void</span><span class="o">*</span><span class="w"> </span><span class="n">ptr</span><span class="p">,</span><span class="w"> </span><span class="kt">size_t</span><span class="w"> </span><span class="n">size</span><span class="p">);</span>
-<span class="kt">void</span><span class="o">*</span><span class="w"> </span><span class="nf">SNEPPX_calloc</span><span class="p">(</span><span class="kt">size_t</span><span class="w"> </span><span class="n">count</span><span class="p">,</span><span class="w"> </span><span class="kt">size_t</span><span class="w"> </span><span class="n">size</span><span class="p">,</span><span class="w"> </span><span class="kt">size_t</span><span class="w"> </span><span class="n">alignment</span><span class="p">);</span>
-<span class="kt">void</span><span class="w"> </span><span class="nf">SNEPPX_secure_zero</span><span class="p">(</span><span class="kt">void</span><span class="o">*</span><span class="w"> </span><span class="n">ptr</span><span class="p">,</span><span class="w"> </span><span class="kt">size_t</span><span class="w"> </span><span class="n">size</span><span class="p">);</span>
-</code></pre></div>
+<p>Use the exact declarations and documented ownership rules in the generated reference before calling other functions. Do not infer that similarly named Python and C APIs have identical semantics.</p>
+<h2 id="native-header-map">Native header map<a class="headerlink" href="#native-header-map" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>API area</th>
+<th>Authoritative header</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Tensor storage, dtypes, devices, layouts, and operations</td>
+<td><code>include/neural_core/kernel/multidimensional_tensor_engine.h</code></td>
+</tr>
+<tr>
+<td>Autodiff variables, tapes, and gradient operations</td>
+<td><code>include/neural_core/kernel/automatic_differentiation_framework.h</code></td>
+</tr>
+<tr>
+<td>Optimizers and learning-rate schedulers</td>
+<td><code>include/neural_core/kernel/gradient_optimization_suite.h</code></td>
+</tr>
+<tr>
+<td>HSS model and state-space operations</td>
+<td><code>include/neural_core/architecture/hierarchical_state_space.h</code></td>
+</tr>
+<tr>
+<td>Sparse expert routing</td>
+<td><code>include/neural_core/architecture/sparse_expert_routing.h</code></td>
+</tr>
+<tr>
+<td>Adversarial robustness certification</td>
+<td><code>include/neural_core/architecture/adversarial_robustness_certification.h</code></td>
+</tr>
+<tr>
+<td>Neural programming engine and VM</td>
+<td><code>include/neural_core/architecture/neural_programming_engine.h</code></td>
+</tr>
+<tr>
+<td>Fractal memory orchestration</td>
+<td><code>include/neural_core/architecture/fractal_memory_orchestrator.h</code></td>
+</tr>
+<tr>
+<td>Distributed operations</td>
+<td><code>include/neural_core/architecture/distributed.h</code></td>
+</tr>
+<tr>
+<td>Checkpoint coordination and persistence</td>
+<td><code>include/neural_core/kernel/checkpoint.h</code></td>
+</tr>
+<tr>
+<td>Profiling and timing</td>
+<td><code>include/neural_core/kernel/profiler.h</code></td>
+</tr>
+<tr>
+<td>Quantization primitives</td>
+<td><code>include/neural_core/kernel/quantization.h</code></td>
+</tr>
+<tr>
+<td>Model configuration and weight metadata</td>
+<td><code>include/neural_core/kernel/model_zoo.h</code></td>
+</tr>
+<tr>
+<td>CUDA trainer integration</td>
+<td><code>include/neural_core/kernel/trainer_cuda.h</code></td>
+</tr>
+<tr>
+<td>Memory allocation and secure zeroing</td>
+<td><code>include/neural_core/kernel/polymorphic_memory_allocator.h</code></td>
+</tr>
+<tr>
+<td>Cryptographic primitives umbrella</td>
+<td><code>include/neural_core/security/cryptographic_primitives_bundle.h</code></td>
+</tr>
+</tbody>
+</table>
+<h2 id="build-configuration">Build configuration<a class="headerlink" href="#build-configuration" title="Permanent link">&para;</a></h2>
+<p>The Python extension is optional. Configure the native project with <code>-DSNEPPX_BUILD_PYTHON=ON</code> when you need the pybind11 module. CUDA, tests, and other optional backends are controlled by their corresponding CMake options; a successful CPU build does not imply that optional accelerator backends are enabled.</p>
+<p>See the root <code>CMakeLists.txt</code>, the header-specific Doxygen entries, and the <a href="../python/">Python API reference</a> for the separate Python surface.</p>
 
 
 
