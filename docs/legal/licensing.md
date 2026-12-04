@@ -72,6 +72,10 @@ material retain their upstream license terms. Preserve copyright, attribution,
 patent, and NOTICE requirements. A dependency's license is not replaced by
 the repository's MIT OR Apache-2.0 expression.
 
+Uncleared branding images are retained in the repository for site rendering
+but are excluded from Python source distributions and CPack source archives
+until their provenance and redistribution rights are confirmed.
+
 The dependency audit is a dated snapshot, not a permanent warranty of the
 current dependency graph. Re-run the SBOM and license inventory for every
 release candidate and inspect optional extras, platform-specific packages,

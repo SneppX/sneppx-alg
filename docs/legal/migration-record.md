@@ -49,7 +49,9 @@ excerpt, generated file, or third-party component.
 3. Confirm the original creation/provenance and ownership of the logo and social
    preview images. Historical Git account attribution alone is insufficient.
 4. Refresh Python/Rust SBOMs and dependency license inventory, including
-   optional NVIDIA/SDK/EULA and platform-specific components.
+   optional NVIDIA/SDK/EULA and platform-specific components. Unverified logo
+   and social-preview assets are excluded from source package inputs pending
+   provenance and redistribution clearance.
 5. Validate actual wheel, sdist, Rust crate, and playground ZIP contents,
    including full license texts and upstream notices.
 6. Obtain qualified legal review of the final license and contributor terms.

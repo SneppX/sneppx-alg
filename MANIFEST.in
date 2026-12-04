@@ -33,7 +33,7 @@ recursive-include ctm_tools *.py
 recursive-include tests/python *.py
 
 # Include docs
-recursive-include docs *.md *.rst *.jpeg *.jpg *.png *.svg
+recursive-include docs *.md *.rst
 
 # Include native extensions
 global-include *.pyd *.so *.dylib *.dll
