@@ -10,7 +10,8 @@ repo_name: SneppX/sneppx-alg
 edit_uri: edit/main/docs/
 
 copyright: >
-  SneppX-ALG contributors. See the repository license for terms.
+  Software: MIT OR Apache-2.0. Eligible documentation prose: CC BY 4.0.
+  Third-party material retains its own terms; see LICENSES.md.
 
 exclude_docs: |
   README.md
@@ -245,6 +246,7 @@ nav:
       - Community hub: community/index.md
       - Contributing: contributing.md
       - Licensing and copyright: legal/licensing.md
+      - License migration record: legal/migration-record.md
       - Copyright review: legal/rights-audit.md
       - Dependency audit: legal/dependency-audit.md
       - Contributor agreement draft (not adopted): legal/contributor-agreement-draft.md

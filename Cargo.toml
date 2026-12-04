@@ -6,4 +6,4 @@ members = ["net/distributed", "lib/rust"]
 version = "1.1.1"
 edition = "2021"
 authors = ["Ammar [SNEPPX] <algoSNEPPX@gmail.com>"]
-license = "MIT"
+license = "MIT OR Apache-2.0"

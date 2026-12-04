@@ -12,8 +12,9 @@ repo_name: SneppX/sneppx-alg
 edit_uri: edit/main/docs/
 
 copyright: >
-  Built with the SNEPPX-Algo documentation stack. Content licensed under the
-  repository's MIT license.
+  Documentation prose expressly covered by the documentation policy is licensed
+  under CC BY 4.0. Software examples remain MIT OR Apache-2.0 where eligible;
+  third-party material retains its own terms. See LICENSES.md.
 
 extra:
   palette:

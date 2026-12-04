@@ -6,92 +6,99 @@ description: "Non-binding discussion draft for future code and documentation con
 
 **Status: DRAFT — NOT ADOPTED.**
 
-**This document is a discussion draft only. It is not an operative agreement, does not change the current MIT license, and does not ask any contributor to sign anything.** It requires qualified legal review and explicit maintainer approval before it can become part of the contribution process.
+This document is a discussion draft only. It is not an operative agreement,
+does not change the license of any contribution, and does not ask anyone to
+sign. It requires qualified legal review, maintainer approval, and a recorded
+effective date before use.
 
-## 1. Purpose and scope
+## 1. Purpose and prospective scope
 
-The proposed agreement is intended to support a future licensing model in which project-authored source code may be distributed under **MIT OR Apache-2.0**, and project-authored documentation may be distributed under **CC BY 4.0**.
+The proposed agreement is intended to support this licensing model:
 
-It would apply only to contributions submitted after a separately announced effective date and accepted under the final agreement. It would not apply retroactively to existing contributions.
+- Software contributions: **MIT OR Apache-2.0**, with recipients free to choose
+  either license.
+- Documentation contributions: **CC BY 4.0**, only for documentation prose and
+  other expressly identified eligible documentation material.
 
-## 2. Copyright license for code contributions
+It would apply only to contributions submitted after the final agreement's
+effective date and accepted under that agreement. It would not apply
+retroactively to existing contributions.
 
-The contributor would retain ownership of copyright in each contribution.
+## 2. Copyright ownership
 
-The contributor would grant SNEPPX and recipients of the project a non-exclusive, worldwide, perpetual, irrevocable, royalty-free, no-charge, sublicensable license to reproduce, prepare derivative works of, publicly display, publicly perform, distribute, and otherwise use the contribution, in source or object form, **solely under MIT and/or Apache-2.0**.
+The contributor retains ownership of copyright in each contribution. The
+agreement must not assign copyright to SneppX or imply an employment
+relationship.
 
-This grant would allow the project to offer recipients either license for the covered code. It would not authorize proprietary-only relicensing or a separate paid commercial license.
+## 3. Software copyright grant
 
-## 3. Patent license
+For a software contribution the contributor owns or is authorized to submit,
+the contributor would grant SneppX and recipients a non-exclusive, worldwide,
+perpetual, irrevocable, royalty-free, no-charge, sublicensable copyright
+license to reproduce, modify, prepare derivative works, publicly display,
+publicly perform, distribute, and otherwise use the contribution in source or
+object form under **either MIT or Apache-2.0, at each recipient's choice**.
 
-For each contribution, the contributor would grant a patent license under patent claims the contributor owns or controls that are necessarily infringed by the contribution alone or by its combination with the project to which it was submitted.
+The grant must not be written as "MIT and Apache-2.0" or ambiguous "and/or"
+language. It must expressly authorize distribution under each alternative.
 
-The final agreement should include a carefully reviewed patent-litigation termination clause, consistent with the Apache-2.0 patent provisions. The clause must be limited to the relevant contribution and must not purport to grant rights in patents the contributor does not control.
+## 4. Apache patent grant
 
-## 4. Separate documentation license
+For contributions distributed under Apache-2.0, the contributor would grant
+the patent license described in Section 3 of Apache License 2.0, limited to
+patent claims the contributor owns or controls and that are necessarily
+infringed by the contribution alone or by its combination with the work to
+which it was submitted. The agreement must preserve Apache-2.0's patent
+litigation termination condition.
 
-Documentation authored by the contributor could be licensed under **CC BY 4.0** through a separate, explicit grant.
+## 5. Documentation grant
 
-The documentation grant would exclude:
+For documentation prose and other eligible documentation material, the
+contributor would separately grant a worldwide, royalty-free, non-exclusive,
+irrevocable license under CC BY 4.0. Executable code, code snippets intended
+for reuse, source comments, API docstrings, third-party material, and
+excluded legal or policy documents must not be swept into this grant.
 
-- Source code, executable examples, and code snippets, which remain under the applicable code license
-- Third-party text, images, diagrams, datasets, fonts, and other material not owned or controlled by the contributor
-- Project trademarks, logos, and branding
-- Confidential or employer-owned material for which the contributor lacks permission
+## 6. Contributor representations
 
-The final agreement should define documentation narrowly enough that code and embedded third-party material are not accidentally relicensed.
+The final agreement should require the contributor to confirm that:
 
-## 5. Contributor representations
+- They are the author or have authority to submit and license the contribution.
+- They have disclosed employer, client, institutional, or other third-party
+  ownership restrictions and obtained any required permission.
+- The contribution does not knowingly include confidential information,
+  secrets, or material whose license terms conflict with the proposed grant.
+- All copied, adapted, generated, or externally sourced material is identified
+  with its source, license, and required notices.
+- AI-assisted material is disclosed with enough provenance to assess the
+  applicable service terms and the rights in any source material.
 
-The contributor would represent that:
+## 7. Exclusions
 
-1. They are the author of the contribution or have authority to submit it under the agreement.
-2. They have obtained any required employer, client, contractor, or co-author permissions.
-3. They have identified third-party material, its source, version, and license, and have supplied required notices.
-4. They have not knowingly included confidential information, secrets, or material whose terms conflict with the proposed grants.
-5. Any AI-assisted or generated material has been disclosed as required by the project's contribution policy, and the contributor has reviewed it and has authority to submit it under the agreement.
+The grant must exclude third-party code, dependencies, data, NIST test vectors,
+images, fonts, screenshots, trademarks, confidential information, and any
+other material the contributor does not own or control. Such material may be
+included only after its applicable terms and permissions are documented.
 
-A contribution containing third-party material would not grant SNEPPX rights beyond those actually held by the contributor.
+## 8. Records and acceptance
 
-## 6. Attribution and notices
-
-The project would preserve copyright notices, license texts, attribution requirements, and other notices required by upstream licenses. The agreement would not remove an author's right to be identified where applicable law or an upstream license requires it.
-
-## 7. No copyright assignment
-
-The proposed agreement is a license, not an assignment. Contributors would retain copyright ownership and remain free to use their own contributions elsewhere, subject to any third-party rights and the licenses already granted to recipients.
-
-## 8. Commercial-use policy
-
-SNEPPX will not offer a proprietary-only or paid commercial license for the project.
-
-MIT and Apache-2.0 are permissive open-source licenses and permit downstream commercial use. The project cannot prohibit recipients from exercising permissions already granted by those licenses.
+The final process should retain the agreement version, contributor identity,
+acceptance timestamp, and contribution references. Acceptance must be
+affirmative and recorded; a commit author field or ordinary pull-request
+submission must not be treated as proof of acceptance unless the final
+agreement expressly and validly establishes that mechanism.
 
 ## 9. No retroactive effect
 
-The agreement would not change the terms for code or documentation submitted before its effective date. Existing contributions remain governed by the license grant that applied when they were submitted unless the relevant rights holders separately provide additional written permission.
+No additional license is applied to a past contribution merely because this
+draft is published or a new license file is added. Existing MIT grants remain
+valid. Additional rights for existing contributions require separate,
+documented permission from the relevant rights holders.
 
-## 10. Acceptance process
+## 10. Adoption requirements
 
-Before adoption, maintainers must:
-
-1. Obtain qualified legal review of the final text, including patent, employer, contractor, privacy, and jurisdictional provisions.
-2. Publish the final agreement and effective date in the repository.
-3. Explain which contribution types it covers and how contributors accept it.
-4. Obtain explicit acceptance for each covered new contribution.
-5. Keep a durable record of the accepted agreement version and contribution.
-
-Until those steps are complete, the existing MIT-only contribution process remains in force and no CLA signature is required.
-
-## 11. Questions for legal review
-
-- Confirm enforceability of the code and patent grants in relevant jurisdictions.
-- Confirm the exact relationship between the code grant and MIT OR Apache-2.0 distribution.
-- Confirm the separate CC BY 4.0 grant and exclusions for code and third-party content.
-- Confirm treatment of employer-owned, contractor-authored, joint, and AI-assisted contributions.
-- Confirm electronic acceptance, record retention, contributor identity, and privacy requirements.
-- Confirm that the agreement does not conflict with existing MIT grants or any upstream license.
-
----
-
-**Current status:** not adopted. The repository's only active project license remains MIT. This draft must not be treated as legal advice or as a condition of contributing.
+Before adoption, obtain qualified legal review of enforceability, governing
+law, contributor eligibility and capacity, patent language, privacy and record
+retention, and the exact electronic acceptance flow. Publish a final version,
+effective date, and implementation procedure. Until then, this draft is
+non-binding and must not be cited as evidence of a contribution grant.

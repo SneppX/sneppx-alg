@@ -3,7 +3,7 @@
 [![PyPI version](https://img.shields.io/pypi/v/sneppx-alg)](https://pypi.org/project/sneppx-alg/)
 [![Python versions](https://img.shields.io/pypi/pyversions/sneppx-alg)](https://pypi.org/project/sneppx-alg/)
 [![CI](https://github.com/SneppX/sneppx-alg/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/SneppX/sneppx-alg/actions/workflows/ci.yml)
-[![MIT License](https://img.shields.io/github/license/SneppX/sneppx-alg)](https://github.com/SneppX/sneppx-alg/blob/main/LICENSE)
+[![License: MIT OR Apache-2.0](https://img.shields.io/badge/license-MIT%20OR%20Apache--2.0-blue.svg)](LICENSES.md)
 
 **A machine-learning framework you can read end to end: a native C/C++ core,
 Python tensor and autograd APIs, and interactive docs that show how each piece
@@ -148,4 +148,17 @@ before making changes.
 
 ## License
 
-SneppX-ALG's project-authored code and documentation are currently distributed under the [MIT License](https://github.com/SneppX/sneppx-alg/blob/main/LICENSE). The MIT License permits commercial use by recipients; the project does not offer a separate proprietary or paid commercial license. See the [licensing policy](https://sneppx.github.io/sneppx-alg/latest/legal/licensing/) and [copyright review](https://sneppx.github.io/sneppx-alg/latest/legal/rights-audit/) for the current scope and status.
+**Software:** recipients may choose either the [MIT License](LICENSE) or the
+[Apache License, Version 2.0](LICENSE-APACHE). These are alternatives (MIT OR
+Apache-2.0), not cumulative requirements.
+
+**Documentation:** eligible project-authored prose, tutorials, and explanatory
+diagrams are licensed separately under [CC BY 4.0](LICENSE-DOCS). Executable
+examples, source code, code snippets, API comments, third-party excerpts,
+datasets, and assets retain their separately stated terms.
+
+Read [LICENSES.md](LICENSES.md) and the
+[licensing policy](https://sneppx.github.io/sneppx-alg/latest/legal/licensing/)
+for the exact scope, exclusions, attribution rules, and contributor-rights
+conditions. Existing MIT grants remain valid. Third-party components are not
+relicensed by these project notices.
