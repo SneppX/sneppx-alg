@@ -4,15 +4,13 @@ title = "SneppX-ALG secret scan"
 useDefault = true
 
 # Fake credentials are intentionally embedded in documentation (curl examples)
-# and regression fixtures for the scanners themselves. Those paths are public
-# test data, not deployable secrets, so exclude them from the scan. Everything
+# and regression fixtures for the scanners themselves.  Those paths are public
+# test data, not deployable secrets, so exclude them from the scan.  Everything
 # else (including all source and configuration files) uses the default rules.
 [allowlist]
 description = "Documentation examples and scanner regression fixtures"
 paths = [
   '''^docs/API_REFERENCE\.md$''',
-  # Generated development API reference contains only documented sample credentials.
-  '''^dev/API_REFERENCE/index\.html$''',
   '''^sonar-project\.properties$''',
   '''^tests/python/test_scan_secrets\.py$''',
   '''^tests/python/test_secrets_redact\.py$''',
@@ -20,9 +18,10 @@ paths = [
   '''^tests/python/test_ai_safety_ext\.py$''',
   '''^tests/python/test_model_hub_bootstrap\.py$''',
   '''^tests/python/test_model_hub_cors\.py$''',
-  # Versioned MkDocs output on the gh-pages history embeds the same fake
-  # docs credentials in generated HTML and the search index.
+  # Versioned and dev-preview MkDocs output on gh-pages embeds the same fake
+  # documentation credentials in generated HTML and the search index.
   '''^[0-9]+\.[0-9]+(\.[0-9]+)?/API_REFERENCE/index\.html$''',
+  '''^dev/API_REFERENCE/index\.html$''',
   '''^[0-9]+\.[0-9]+(\.[0-9]+)?/search/search_index\.json$''',
   '''(^|/)(__pycache__|build|dist|site)/''',
   '''\.(pyc|pyd|so|dll|exe|zip|tar|gz|whl|png|jpg|jpeg|gif|pdf|bin)$''',

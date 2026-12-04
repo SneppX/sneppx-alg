@@ -113,10 +113,20 @@ def test_pages_workflow_only_deploys_from_main_or_stable_release():
 def test_pages_workflow_updates_root_metadata_from_correct_versions():
     assert_contains(
         DEPLOY,
-        'cp "$LATEST_DOCS_VERSION/sitemap.xml" sitemap.xml',
+        'python - "$LATEST_DOCS_VERSION/sitemap.xml" sitemap.xml',
         'cp "$DEPLOYED_DOCS_VERSION/llms.txt" llms.txt',
         'cp -R "$DEPLOYED_DOCS_VERSION/git-browser-data" git-browser-data',
     )
+
+
+def test_pages_workflow_reads_mike_latest_symlink_and_filters_404_sitemap_entries():
+    assert_contains(
+        DEPLOY,
+        'LATEST_DOCS_VERSION="$(readlink latest)"',
+        'python - "$LATEST_DOCS_VERSION/sitemap.xml" sitemap.xml',
+        "if grep -q '/404/' sitemap.xml; then",
+    )
+    assert 'LATEST_DOCS_VERSION="$(cat latest)"' not in DEPLOY
 
 
 def test_docs_build_workflow_validates_without_publishing():

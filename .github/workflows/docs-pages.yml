@@ -147,7 +147,7 @@ jobs:
           git fetch origin gh-pages:gh-pages
           git switch gh-pages
           test -L latest
-          LATEST_DOCS_VERSION="$(cat latest)"
+          LATEST_DOCS_VERSION="$(readlink latest)"
           case "$LATEST_DOCS_VERSION" in
             ""|*[!0-9.]*)
               echo "::error::Invalid latest documentation target: $LATEST_DOCS_VERSION"
@@ -178,8 +178,25 @@ jobs:
           </body>
           </html>
           EOF
-          cp "$LATEST_DOCS_VERSION/sitemap.xml" sitemap.xml
+          python - "$LATEST_DOCS_VERSION/sitemap.xml" sitemap.xml <<'PY'
+          import sys
+          from xml.etree import ElementTree as ET
+
+          source, destination = sys.argv[1:]
+          tree = ET.parse(source)
+          root = tree.getroot()
+          namespace = "{http://www.sitemaps.org/schemas/sitemap/0.9}"
+          for url in list(root):
+              location = url.find(f"{namespace}loc")
+              if location is not None and location.text and "/404/" in location.text:
+                  root.remove(url)
+          tree.write(destination, encoding="utf-8", xml_declaration=True)
+          PY
           grep -q "https://sneppx.github.io/sneppx-alg/$LATEST_DOCS_VERSION/" sitemap.xml
+          if grep -q '/404/' sitemap.xml; then
+            echo "::error::The root sitemap must not index the 404 page."
+            exit 1
+          fi
           printf '%s\n' 'User-agent: *' 'Allow: /' '' 'Sitemap: https://sneppx.github.io/sneppx-alg/sitemap.xml' > robots.txt
           grep -Fqx 'User-agent: *' robots.txt
           grep -Fqx 'Sitemap: https://sneppx.github.io/sneppx-alg/sitemap.xml' robots.txt

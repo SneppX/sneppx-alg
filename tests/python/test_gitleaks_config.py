@@ -29,6 +29,7 @@ def test_gitleaks_allowlist_is_fixture_only():
         "tests/python/__pycache__/x.pyc",
         "1.5.3/API_REFERENCE/index.html",
         "1.5.2/search/search_index.json",
+        "dev/API_REFERENCE/index.html",
     ]
     for fixture in fixtures:
         assert any(p.search(fixture) for p in patterns), fixture
