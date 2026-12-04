@@ -26,4 +26,4 @@ Fixes #<!-- issue number -->
 
 ---
 
-*By submitting this PR, I agree my contributions are licensed under the MIT License.*
+Please disclose contribution ownership, employer/client restrictions, copied or AI-assisted material, and third-party licenses in the full PR template. Any separate dual-license contributor agreement must be accepted and recorded independently; opening a PR does not accept the draft agreement.

@@ -4,7 +4,7 @@ description: "Run SneppX-ALG Python tensor, autograd and neural-network examples
 
 # In-browser Python playground
 
-Run SneppX-ALG Python code locally in your browser with [Pyodide](https://pyodide.org). The first run downloads the Python runtime and NumPy, then loads the pure-Python package archive. The archive includes the project's `LICENSE` and `COPYING` notices; Pyodide and NumPy are fetched separately and are not bundled in that archive.
+Run SneppX-ALG Python code locally in your browser with [Pyodide](https://pyodide.org). The first run downloads the Python runtime and NumPy, then loads the pure-Python package archive. The archive includes the project's MIT `LICENSE` and `COPYING` notices and the alternative `LICENSE-APACHE` text; Pyodide and NumPy are fetched separately and are not bundled in that archive.
 
 <div id="sx-playground" class="sx-playground" data-zip="../assets/sneppx_py.zip">
 

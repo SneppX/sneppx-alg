@@ -43,6 +43,6 @@ LABEL org.opencontainers.image.version="${SNEPPX_VERSION}"
 LABEL org.opencontainers.image.authors="Ammar [SNEPPX] <algoSNEPPX@gmail.com>"
 LABEL org.opencontainers.image.source="https://github.com/SneppX/sneppx-alg"
 LABEL org.opencontainers.image.documentation="https://sneppx.github.io/sneppx-alg/"
-LABEL org.opencontainers.image.licenses="MIT"
+LABEL org.opencontainers.image.licenses="MIT OR Apache-2.0"
 
 ENTRYPOINT ["python3", "-c", "import sneppx_alg; print(f'SNEPPX-ALG v{sneppx_alg.__version__} ready')"]

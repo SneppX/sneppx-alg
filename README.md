@@ -161,4 +161,6 @@ Read [LICENSES.md](LICENSES.md) and the
 [licensing policy](https://sneppx.github.io/sneppx-alg/latest/legal/licensing/)
 for the exact scope, exclusions, attribution rules, and contributor-rights
 conditions. Existing MIT grants remain valid. Third-party components are not
-relicensed by these project notices.
+relicensed by these project notices. Project logos, social-preview artwork, and
+other brand assets are excluded unless a file-level notice expressly grants
+reuse rights.

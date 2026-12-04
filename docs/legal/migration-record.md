@@ -1,7 +1,7 @@
 # Licensing migration record
 
-**Candidate baseline:** `02c7ff397b695f69470231222e36d623d046c40f`  
-**Working branch:** `licensing/mit-or-apache-docs-cc-by-4.0`  
+**Candidate baseline:** `02c7ff397b695f69470231222e36d623d046c40f`
+**Working branch:** `validation/licensing-mit-apache-docs-cc-by-4.0`
 **Status:** Migration candidate; not yet merged or released.
 
 ## Approved project direction
@@ -31,7 +31,8 @@ excerpt, generated file, or third-party component.
 - Historical logo addition:
   `94980a06e2ffe1242a659b7fdc8a58f24ab37854`.
 - Browser playground ZIP at the candidate baseline: 221 ZIP entries, comprising
-  219 package entries and two MIT notice files. Archive structure and notices
+  219 package entries and two MIT notice files. A candidate archive update has
+  been prepared to add the Apache-2.0 text and a corresponding integrity test. Archive structure and notices
   were inspected; every source file still requires provenance review before
   blanket relicensing.
 - Contributor Covenant 2.1 attribution is retained and its upstream CC BY 4.0
@@ -48,7 +49,9 @@ excerpt, generated file, or third-party component.
 3. Confirm the original creation/provenance and ownership of the logo and social
    preview images. Historical Git account attribution alone is insufficient.
 4. Refresh Python/Rust SBOMs and dependency license inventory, including
-   optional NVIDIA/SDK/EULA and platform-specific components.
+   optional NVIDIA/SDK/EULA and platform-specific components. Unverified logo
+   and social-preview assets are excluded from source package inputs pending
+   provenance and redistribution clearance.
 5. Validate actual wheel, sdist, Rust crate, and playground ZIP contents,
    including full license texts and upstream notices.
 6. Obtain qualified legal review of the final license and contributor terms.

@@ -12,9 +12,19 @@ license = "MIT OR Apache-2.0"
 license-files = ["LICENSE", "COPYING", "LICENSE-APACHE"]
 authors = [{ name = "Ammar [SNEPPX]", email = "algoSNEPPX@gmail.com" }]
 keywords = [
-  "ai", "machine-learning", "deep-learning", "tensor", "autograd",
-  "neural-network", "c", "cpp", "python", "numpy", "scientific-computing",
-  "quantization", "open-source",
+  "ai",
+  "machine-learning",
+  "deep-learning",
+  "tensor",
+  "autograd",
+  "neural-network",
+  "c",
+  "cpp",
+  "python",
+  "numpy",
+  "scientific-computing",
+  "quantization",
+  "open-source",
 ]
 
 classifiers = [

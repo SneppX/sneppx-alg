@@ -578,6 +578,13 @@ install(
     PATTERN "*.h"
 )
 install(
+    FILES
+        "${CMAKE_SOURCE_DIR}/LICENSE"
+        "${CMAKE_SOURCE_DIR}/LICENSE-APACHE"
+        "${CMAKE_SOURCE_DIR}/LICENSES.md"
+    DESTINATION "${CMAKE_INSTALL_DATADIR}/licenses/SNEPPX-ALG"
+)
+install(
     EXPORT SNEPPXTargets
     FILE SNEPPXTargets.cmake
     DESTINATION ${CMAKE_INSTALL_LIBDIR}/cmake/SNEPPX
@@ -588,7 +595,7 @@ set(CPACK_PACKAGE_NAME "SNEPPX-Algo")
 set(CPACK_PACKAGE_VERSION "${PROJECT_VERSION}")
 set(CPACK_PACKAGE_VENDOR "Ammar [SNEPPX]")
 set(CPACK_PACKAGE_DESCRIPTION_SUMMARY "Cognitive architecture for secure AI")
-set(CPACK_RESOURCE_FILE_LICENSE "${CMAKE_SOURCE_DIR}/LICENSE")
+set(CPACK_RESOURCE_FILE_LICENSE "${CMAKE_SOURCE_DIR}/LICENSES.md")
 set(CPACK_RESOURCE_FILE_README "${CMAKE_SOURCE_DIR}/README.md")
 set(CPACK_SOURCE_GENERATOR "TGZ;ZIP")
 set(CPACK_GENERATOR "TGZ;ZIP")
@@ -597,6 +604,9 @@ set(CPACK_SOURCE_IGNORE_FILES
     "/build_py/"
     "/build_bench/"
     "/.git/"
+    "/docs/logo\\.jpeg"
+    "/docs/assets/social-preview\\.png"
+    "/.github/social-preview\\.png"
     "/target/"
     ".*.tar.gz"
     ".*.zip"

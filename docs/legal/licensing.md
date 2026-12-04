@@ -21,7 +21,10 @@ cumulative conditions.
 The MIT option preserves the permissions already granted under the MIT License.
 The Apache-2.0 option includes an express contributor patent grant and carries
 additional redistribution, notice, and patent-litigation provisions. The
-Apache license does not grant rights to project trademarks.
+Apache license does not grant rights to project trademarks. Project logos,
+social-preview artwork, and other branding assets are excluded from this new
+MIT OR Apache-2.0 grant unless a file-level notice expressly licenses them.
+This does not revoke any rights already granted under the existing MIT license.
 
 The root Python package, standalone Python bindings, Model Hub package, Cargo
 workspace, and Rust crates use the same SPDX expression. Each distributable
@@ -31,8 +34,10 @@ license texts.
 
 ## Documentation: CC BY 4.0
 
-Only eligible project-authored documentation prose, tutorials, explanatory
-diagrams, and original written guides are covered by
+Only eligible project-authored Markdown and reStructuredText documentation
+pages under docs/ (excluding docs/legal/, policy files, and any page or passage
+identified as third-party or otherwise excluded below), together with original
+diagrams that are individually identified as project-authored, are covered by
 [Creative Commons Attribution 4.0 International](../../LICENSE-DOCS).
 
 When sharing covered material, provide appropriate credit, link to the license,
@@ -69,6 +74,10 @@ Third-party dependencies, assets, datasets, generated outputs, and copied
 material retain their upstream license terms. Preserve copyright, attribution,
 patent, and NOTICE requirements. A dependency's license is not replaced by
 the repository's MIT OR Apache-2.0 expression.
+
+Uncleared branding images are retained in the repository for site rendering
+but are excluded from Python source distributions and CPack source archives
+until their provenance and redistribution rights are confirmed.
 
 The dependency audit is a dated snapshot, not a permanent warranty of the
 current dependency graph. Re-run the SBOM and license inventory for every

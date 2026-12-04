@@ -16,7 +16,7 @@ The project is in active development. The Python API, native code, optional back
 - [Autograd guide](autograd-guide.md): reverse-mode and higher-order differentiation.
 - [API explorer](api-explorer.md): browse the documented API.
 - [Contributing](contributing.md): development setup and contribution workflow.
-- [Licensing and copyright](legal/licensing.md): current MIT terms, contributor rights, and the future licensing policy.
+- [Licensing and copyright](legal/licensing.md): software dual licensing, documentation scope, and contributor rights.
 
 ## Project areas
 
@@ -73,4 +73,4 @@ Build options and platform-specific requirements are documented in the [build gu
 - [Source code and issue tracker](https://github.com/SneppX/sneppx-alg)
 - [Release notes](changelog/index.md)
 - [Framework parity roadmap](roadmap/tensorflow-pytorch-parity.md)
-- [License](https://github.com/SneppX/sneppx-alg/blob/main/LICENSE)
+- [License overview](https://github.com/SneppX/sneppx-alg/blob/main/LICENSES.md)

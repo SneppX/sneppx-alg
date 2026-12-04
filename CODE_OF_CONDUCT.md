@@ -74,7 +74,7 @@ This Code of Conduct is adapted from the [Contributor Covenant][homepage], versi
 
 Community Impact Guidelines were inspired by [Mozilla's code of conduct enforcement ladder][Mozilla CoC].
 
-Contributor Covenant 2.1 is licensed under the Creative Commons Attribution 4.0 International License (CC BY 4.0). This adaptation retains the upstream attribution; see https://creativecommons.org/licenses/by/4.0/ for the license terms. The CC BY 4.0 notice applies to the adapted Contributor Covenant material, not to unrelated project code or other material in this repository.
+Contributor Covenant 2.1 is licensed under the Creative Commons Attribution 4.0 International License (CC BY 4.0). This adaptation retains the upstream attribution; see <https://creativecommons.org/licenses/by/4.0/> for the license terms. The CC BY 4.0 notice applies to the adapted Contributor Covenant material, not to unrelated project code or other material in this repository.
 
 For answers to common questions about this code of conduct, see the FAQ at [https://www.contributor-covenant.org/faq][FAQ]. Translations are available at [https://www.contributor-covenant.org/translations][translations].
 
