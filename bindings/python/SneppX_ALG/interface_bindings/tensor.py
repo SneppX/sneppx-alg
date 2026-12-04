@@ -145,8 +145,13 @@ class _CTensorData:
         self._data = bytearray(self.nbytes)
 
     def _copy_from(self, arr: np.ndarray):
+        payload = np.asarray(arr).tobytes(order="C")
+        if len(payload) != self.nbytes:
+            raise ValueError(
+                f"tensor storage expects {self.nbytes} bytes, got {len(payload)}"
+            )
         if self.nbytes > 0:
-            self._data[:] = arr.tobytes()
+            self._data[:] = payload
 
     def to_numpy(self):
         _, _, np_dt = DTYPE_MAP.get(self.dtype, (None, 4, np.float32))
@@ -172,11 +177,18 @@ class Tensor(NativeTensorOps):
     """
 
     def __init__(
-        self, data=None, shape=None, dtype="float32", device="cpu", requires_grad=False
+        self, data=None, shape=None, dtype=None, device=None, requires_grad=False
     ):
-        self.device = device
+        source_tensor = isinstance(data, Tensor)
+        resolved_dtype = (
+            data.dtype if source_tensor and dtype is None else _resolve_dtype(dtype)
+        )
+        resolved_device = (
+            data.device if source_tensor and device is None else (device or "cpu")
+        )
+        self.device = resolved_device
         self.layout = "strided"
-        self.dtype = _resolve_dtype(dtype)
+        self.dtype = resolved_dtype
         self.requires_grad = requires_grad
         self.grad = None
         self._grad_fn = None
@@ -185,7 +197,7 @@ class Tensor(NativeTensorOps):
         ):
             shape = shape or (1,)
             self._data = _CTensorData(
-                shape, self.dtype, is_cuda=(device.startswith("cuda"))
+                shape, self.dtype, is_cuda=self.device.startswith("cuda")
             )
             arr = np.full(shape, data, dtype=_numpy_dtype(self.dtype))
             self._data._copy_from(arr)
@@ -193,25 +205,38 @@ class Tensor(NativeTensorOps):
         elif isinstance(data, (list, tuple)):
             arr = np.array(data, dtype=_numpy_dtype(self.dtype))
             self._data = _CTensorData(
-                arr.shape, self.dtype, is_cuda=(device.startswith("cuda"))
+                arr.shape, self.dtype, is_cuda=self.device.startswith("cuda")
             )
             self._data._copy_from(arr)
             self.shape = arr.shape
         elif isinstance(data, np.ndarray):
-            dt = _resolve_dtype(dtype) or _resolve_dtype(str(data.dtype))
+            dt = _resolve_dtype(data.dtype) if dtype is None else _resolve_dtype(dtype)
+            self.dtype = dt
             self._data = _CTensorData(
-                data.shape, dt, is_cuda=(device.startswith("cuda"))
+                data.shape, dt, is_cuda=self.device.startswith("cuda")
             )
-            self._data._copy_from(data.astype(_numpy_dtype(dt)))
+            self._data._copy_from(data.astype(_numpy_dtype(dt), copy=False))
             self.shape = tuple(data.shape)
         elif isinstance(data, Tensor):
-            self._data = data._data
-            self.device = data.device
+            # Preserve the historical aliasing contract for same-dtype/device
+            # construction. Use clone() for independent storage or pass a
+            # different dtype/device to request a converted copy.
+            if self.dtype == data.dtype and self.device == data.device:
+                self._data = data._data
+            else:
+                self._data = _CTensorData(
+                    data.shape,
+                    self.dtype,
+                    is_cuda=self.device.startswith("cuda"),
+                )
+                self._data._copy_from(
+                    data.data.astype(_numpy_dtype(self.dtype), copy=False)
+                )
             self.shape = data.shape
         else:
             shape = shape or (1,)
             self._data = _CTensorData(
-                shape, self.dtype, is_cuda=(device.startswith("cuda"))
+                shape, self.dtype, is_cuda=self.device.startswith("cuda")
             )
             self.shape = shape
 
@@ -260,9 +285,8 @@ class Tensor(NativeTensorOps):
 
     @data.setter
     def data(self, arr: np.ndarray):
-        self._data = _CTensorData(
-            arr.shape, _resolve_dtype(str(arr.dtype)), is_cuda=self._data._is_cuda
-        )
+        arr = np.asarray(arr, dtype=_numpy_dtype(self.dtype))
+        self._data = _CTensorData(arr.shape, self.dtype, is_cuda=self._data._is_cuda)
         self._data._copy_from(arr)
         self.shape = arr.shape
 
@@ -417,12 +441,6 @@ class Tensor(NativeTensorOps):
             self.device = device
             return self
 
-    def clone(self):
-        t = Tensor(self, device=self.device, dtype=self.dtype)
-        t._data = _CTensorData(self.shape, self.dtype, is_cuda=self._data._is_cuda)
-        t._data._data[:] = self._data._data[:]
-        return t
-
     def to_sparse(self, layout="sparse_coo", k=None):
         """Convert a dense tensor to a sparse tensor (2-D supported)."""
         if k is not None:
@@ -480,8 +498,15 @@ class Tensor(NativeTensorOps):
         return t
 
     def copy_(self, src: "Tensor"):
-        if self.shape == src.shape:
-            self._data._data[:] = src._data._data[:]
+        if not isinstance(src, Tensor):
+            raise TypeError("copy_ expects a Tensor source")
+        self._check_device_match(src)
+        if self.shape != src.shape:
+            raise ValueError(
+                f"copy_ expects matching shapes, got {self.shape} and {src.shape}"
+            )
+        values = src.data.astype(_numpy_dtype(self.dtype), copy=False)
+        self._data._copy_from(values)
         return self
 
     def fill_(self, value):
@@ -1206,8 +1231,7 @@ class Tensor(NativeTensorOps):
 
     @staticmethod
     def from_numpy(arr: np.ndarray, dtype=None):
-        dt = _resolve_dtype(dtype) or _resolve_dtype(str(arr.dtype))
-        return Tensor(arr, dtype=dt)
+        return Tensor(arr, dtype=dtype)
 
 
 def cat(tensors: List[Tensor], dim=0) -> Tensor:

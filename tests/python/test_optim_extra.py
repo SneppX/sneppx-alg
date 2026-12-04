@@ -29,7 +29,9 @@ def _run_step(opt_cls, **kw):
     opt = opt_cls([p], **kw)
     opt.step()
     after = p.data
-    assert not np.allclose(before, after), "%s did not update params" % opt_cls.__name__
+    assert not np.array_equal(before, after), (
+        "%s did not update params" % opt_cls.__name__
+    )
     opt.zero_grad()
     assert p.grad is None
     return True

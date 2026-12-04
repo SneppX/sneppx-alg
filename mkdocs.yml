@@ -12,6 +12,10 @@ edit_uri: edit/main/docs/
 copyright: >
   SneppX-ALG contributors. See the repository license for terms.
 
+exclude_docs: |
+  ^README[.]md$
+  ^404[.]md$
+
 theme:
   name: material
   custom_dir: overrides
@@ -49,7 +53,6 @@ theme:
     - search.share
     - back-to-top
   readme_file: false
-  exclude_docs: README.md
 extra_css:
   - stylesheets/extra.css
   - stylesheets/run-snippet.css
@@ -156,6 +159,7 @@ nav:
       - Benchmarks: benchmarks.md
       - Cookbook:
           - Index: cookbook/index.md
+          - Quick recipes: cookbook.md
           - Tensors: cookbook/tensors.md
           - Models and layers: cookbook/models_layers.md
           - Training: cookbook/training.md
@@ -202,7 +206,9 @@ nav:
       - Threat modeling: security/threat_modeling_overview.md
       - Compliance status: compliance/compliance_overview.md
       - Incident response: incident_response/ir_framework_overview.md
-      - Historical audit archive: security/audits/index.md
+      - Historical audit archive:
+          - Audit archive index: security/audits/index.md
+          - November 22, 2026 snapshot: security/audits/2026-11-22.md
       - Security layer architecture: architecture/security_layers_s0s9.md
   - API and architecture:
       - Python API: api/python.md
@@ -246,6 +252,7 @@ nav:
       - Build system: build.md
       - Code walkthrough: code-walkthrough.md
       - Commenting standard: COMMENTING.md
+      - Formatting policy: FORMATTING.md
       - Code review guide: CODE_REVIEW_GUIDE.md
       - Contributor tiers: CONTRIBUTOR_TIERS.md
       - Good first issues: GOOD_FIRST_ISSUES.md

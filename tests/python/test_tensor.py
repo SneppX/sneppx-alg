@@ -1,6 +1,7 @@
 """Comprehensive tests for Tensor operations (pure NumPy or C backend)."""
 
 import numpy as np
+import pytest
 from SneppX_ALG.interface_bindings import Tensor, Dtype, Device, Layout, _HAS_C_BACKEND
 from SneppX_ALG.interface_bindings.tensor import DTYPE_MAP
 
@@ -81,6 +82,72 @@ def test_float8_storage_roundtrip():
     assert tensor.dtype_name == "float8"
     assert tensor.data.dtype == np.uint8
     assert np.array_equal(tensor.data, values)
+
+
+def test_numpy_construction_infers_dtype_when_unspecified():
+    cases = (
+        (np.array([1.25, 2.5], dtype=np.float64), "float64"),
+        (np.array([1, 2], dtype=np.int64), "int64"),
+        (np.array([1.25 + 2j, 3.5 - 4j], dtype=np.complex128), "complex128"),
+    )
+    for values, expected_dtype in cases:
+        tensor = Tensor(values)
+        assert tensor.dtype_name == expected_dtype
+        assert tensor.data.dtype == values.dtype
+        np.testing.assert_array_equal(tensor.data, values)
+
+        from_numpy = Tensor.from_numpy(values)
+        assert from_numpy.dtype_name == expected_dtype
+        np.testing.assert_array_equal(from_numpy.data, values)
+
+
+def test_tensor_constructor_preserves_dtype_and_alias_contract():
+    source = Tensor(np.array([1.5, 2.5], dtype=np.float64))
+    alias = Tensor(source)
+
+    assert alias.dtype_name == "float64"
+    assert alias.data.dtype == np.float64
+    source.fill_(7.0)
+    np.testing.assert_array_equal(alias.data, [7.0, 7.0])
+
+    converted = Tensor(source, dtype="float32")
+    assert converted.dtype_name == "float32"
+    assert converted.data.dtype == np.float32
+    source.fill_(9.0)
+    np.testing.assert_array_equal(converted.data, [7.0, 7.0])
+
+
+def test_copy_casts_to_destination_dtype_and_preserves_storage_size():
+    destination = Tensor(np.zeros(2, dtype=np.float32))
+    source = Tensor(np.array([1.25, 2.5], dtype=np.float64))
+
+    returned = destination.copy_(source)
+
+    assert returned is destination
+    assert destination.dtype_name == "float32"
+    assert destination.data.dtype == np.float32
+    np.testing.assert_allclose(destination.data, [1.25, 2.5])
+    assert len(destination._data._data) == destination._data.nbytes == 8
+
+
+def test_copy_rejects_shape_mismatch_without_mutating_destination():
+    destination = Tensor(np.array([1.0, 2.0], dtype=np.float32))
+    before = destination.data.copy()
+
+    with pytest.raises(ValueError, match="matching shapes"):
+        destination.copy_(Tensor([3.0, 4.0, 5.0]))
+
+    np.testing.assert_array_equal(destination.data, before)
+
+
+def test_data_setter_preserves_tensor_dtype_invariant():
+    tensor = Tensor.zeros((2,), dtype="float32")
+    tensor.data = np.array([1.25, 2.5], dtype=np.float64)
+
+    assert tensor.dtype_name == "float32"
+    assert tensor.data.dtype == np.float32
+    np.testing.assert_allclose(tensor.data, [1.25, 2.5])
+    assert len(tensor._data._data) == tensor._data.nbytes
 
 
 def test_create():

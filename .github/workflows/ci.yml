@@ -134,3 +134,39 @@ jobs:
           HTTP_BIN="$(find build/ci -type f -name http_server_demo -perm -111 -print -quit)"
           test -n "$HTTP_BIN"
           SNEPPX_HTTP_BIN="$HTTP_BIN" python -m pytest tests/python/test_http_api.py -q -p no:cacheprovider
+
+  docs-build:
+    name: Strict documentation build (no publish)
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Install Doxygen and Graphviz
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y doxygen graphviz
+      - name: Set up Python
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+        with:
+          python-version: "3.11"
+      - name: Install documentation dependencies
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -e ".[docs]"
+          python -m pip check
+      - name: Fetch all repository branches and tags
+        run: git fetch --force origin '+refs/heads/*:refs/remotes/origin/*' --tags
+      - name: Generate C/C++ API reference
+        run: |
+          doxygen Doxyfile
+          test -s docs/api/doxygen/html/index.html
+      - name: Generate branch-aware Git browser data
+        run: python scripts/build_git_browser_index.py --output docs/git-browser-data
+      - name: Validate and build the site
+        run: |
+          python scripts/validate_mkdocs_nav.py
+          test -s docs/git-browser-data/index.json
+          mkdocs build --strict
