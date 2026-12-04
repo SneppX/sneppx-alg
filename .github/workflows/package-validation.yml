@@ -52,7 +52,7 @@ jobs:
           set -euo pipefail
           DIST_DIR="$RUNNER_TEMP/dist/$BUILD_LABEL"
           mkdir -p "$DIST_DIR"
-          python -m build --sdist --wheel --outdir "$DIST_DIR" "$PROJECT_PATH"
+          python scripts/build_python_artifacts.py "$PROJECT_PATH" "$DIST_DIR"
           find "$DIST_DIR" -maxdepth 1 -type f -printf '%f\n' | sort
 
       - name: Rebuild a wheel from the source distribution

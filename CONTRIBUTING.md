@@ -167,7 +167,7 @@ See `CODE_OF_CONDUCT.md`. All contributors must follow it.
 
 The project's intended software license expression is **MIT OR Apache-2.0**:
 recipients may choose either license. Eligible project-authored documentation
-is separately licensed under **CC BY 4.0**. Read LICENSES.md and
+is separately licensed under **CC BY 4.0**. Read LICENSE and
 docs/legal/licensing.md for exact scope and exclusions.
 
 Contributors retain copyright. No copyright assignment is requested or implied.

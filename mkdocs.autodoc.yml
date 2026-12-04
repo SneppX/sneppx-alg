@@ -14,7 +14,7 @@ edit_uri: edit/main/docs/
 copyright: >
   Documentation prose expressly covered by the documentation policy is licensed
   under CC BY 4.0. Software examples remain MIT OR Apache-2.0 where eligible;
-  third-party material retains its own terms. See LICENSES.md.
+  third-party material retains its own terms. See LICENSE.
 
 extra:
   palette:

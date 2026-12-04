@@ -9,7 +9,7 @@ description = "Experimental native C/C++ machine-learning framework with Python 
 readme = "README.md"
 requires-python = ">=3.9"
 license = "MIT OR Apache-2.0"
-license-files = ["LICENSE", "COPYING", "LICENSE-APACHE"]
+license-files = ["LICENSE"]
 authors = [{ name = "Ammar [SNEPPX]", email = "algoSNEPPX@gmail.com" }]
 keywords = [
   "ai",
@@ -47,7 +47,7 @@ Repository = "https://github.com/SneppX/sneppx-alg"
 Documentation = "https://sneppx.github.io/sneppx-alg/"
 "Bug Tracker" = "https://github.com/SneppX/sneppx-alg/issues"
 "Release Notes" = "https://github.com/SneppX/sneppx-alg/releases"
-"License" = "https://github.com/SneppX/sneppx-alg/blob/main/LICENSES.md"
+"License" = "https://github.com/SneppX/sneppx-alg/blob/main/LICENSE"
 
 [project.scripts]
 sneppx-train = "SneppX_ALG.interface_bindings.train_cli:main"

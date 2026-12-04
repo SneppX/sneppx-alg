@@ -11,7 +11,7 @@ edit_uri: edit/main/docs/
 
 copyright: >
   Software: MIT OR Apache-2.0. Eligible documentation prose: CC BY 4.0.
-  Third-party material retains its own terms; see LICENSES.md.
+  Third-party material retains its own terms; see LICENSE.
 
 exclude_docs: |
   README.md
