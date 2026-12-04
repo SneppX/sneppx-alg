@@ -62,9 +62,7 @@ test:
 about:
   home: https://github.com/SneppX/sneppx-alg
   license: MIT OR Apache-2.0
-  license_file:
-    - LICENSE
-    - LICENSE-APACHE
+  license_file: LICENSE
   summary: "Experimental native C/C++ machine-learning framework with Python tensor and autograd APIs"
   description: |
     SneppX-ALG is Alpha-stage software with a native C/C++ codebase and Python

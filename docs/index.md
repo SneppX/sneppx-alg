@@ -73,4 +73,4 @@ Build options and platform-specific requirements are documented in the [build gu
 - [Source code and issue tracker](https://github.com/SneppX/sneppx-alg)
 - [Release notes](changelog/index.md)
 - [Framework parity roadmap](roadmap/tensorflow-pytorch-parity.md)
-- [License overview](https://github.com/SneppX/sneppx-alg/blob/main/LICENSES.md)
+- [License overview](https://github.com/SneppX/sneppx-alg/blob/main/LICENSE)

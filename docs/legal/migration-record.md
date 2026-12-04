@@ -1,66 +1,44 @@
 # Licensing migration record
 
-**Candidate baseline:** `02c7ff397b695f69470231222e36d623d046c40f`
-**Working branch:** `validation/licensing-mit-apache-docs-cc-by-4.0`
-**Status:** Migration candidate; not yet merged or released.
+**Main baseline:** `aa52afea7316d300dca69595eb4f491d6b4f3ee3`
+**Working branch:** `validation/single-license-file-mainline-20261204`
+**Status:** The MIT OR Apache-2.0 software direction and CC BY 4.0 documentation scope are already present on main. This branch validates consolidating project-owned license material into one canonical root file. It is not merged or released.
 
 ## Approved project direction
 
-- Software: MIT OR Apache-2.0. Recipients may choose either license.
-- Eligible project-authored documentation prose: CC BY 4.0.
-- Third-party code, dependencies, test vectors, datasets, images, and other
-  externally owned material retain their original terms.
-- Copyright remains with its respective rights holder. No copyright assignment
-  is part of this migration.
-- Existing MIT grants remain valid and are not revoked.
+- Software: MIT OR Apache-2.0. Recipients may choose either license; the choices are alternatives, not cumulative requirements.
+- Eligible project-authored documentation prose and individually identified original diagrams: CC BY 4.0.
+- Third-party code, dependencies, test vectors, datasets, images, and other externally owned material retain their original terms.
+- Copyright remains with its respective rights holder. No copyright assignment is part of this migration.
+- Existing MIT grants remain valid and are not revoked or retroactively replaced.
 
 ## Historical account identity
 
-The maintainer has confirmed that the historical GitHub account `ARIX-Algo`
-is also their account. This resolves the GitHub-account identity mapping for
-the original repository foundation and the historical rebrand commits. It does
-not independently establish the provenance of every binary asset, copied
-excerpt, generated file, or third-party component.
+The maintainer has confirmed that the historical GitHub account `ARIX-Algo` is also their account. This resolves the GitHub-account identity mapping for the original repository foundation and historical rebrand commits. It does not independently establish the provenance of every binary asset, copied excerpt, generated file, or third-party component.
 
-## Evidence reviewed for this candidate
+## Single-file consolidation candidate
 
-- Original repository foundation commit:
-  `9d7bb3a541e30f3b0a62f0c37115e8b04ab333fe`.
-- Rebrand commit:
-  `7578a37d7b10c2ea0cab6f444fb40fca1541b078`.
-- Historical logo addition:
-  `94980a06e2ffe1242a659b7fdc8a58f24ab37854`.
-- Browser playground ZIP at the candidate baseline: 221 ZIP entries, comprising
-  219 package entries and two MIT notice files. A candidate archive update has
-  been prepared to add the Apache-2.0 text and a corresponding integrity test. Archive structure and notices
-  were inspected; every source file still requires provenance review before
-  blanket relicensing.
-- Contributor Covenant 2.1 attribution is retained and its upstream CC BY 4.0
-  license is explicitly linked.
-- The dependency/license audit remains a dated inventory. It must be refreshed
-  against the exact release dependency graph and platform artifacts.
+The candidate uses the root `LICENSE` as the canonical source-tree license document. It contains the complete MIT and Apache-2.0 license texts, followed by a clearly scoped CC BY 4.0 documentation notice linking to the canonical Creative Commons legal code.
 
-## Remaining release blockers
+The candidate aligns the distribution surfaces:
 
-1. Obtain a final, operative contributor grant and affirmative acceptance
-   mechanism before accepting external contributions under both software
-   licenses or CC BY 4.0. The published agreement file is still a draft.
-2. Complete source-level review of all 219 playground package entries.
-3. Confirm the original creation/provenance and ownership of the logo and social
-   preview images. Historical Git account attribution alone is insufficient.
-4. Refresh Python/Rust SBOMs and dependency license inventory, including
-   optional NVIDIA/SDK/EULA and platform-specific components. Unverified logo
-   and social-preview assets are excluded from source package inputs pending
-   provenance and redistribution clearance.
-5. Validate actual wheel, sdist, Rust crate, and playground ZIP contents,
-   including full license texts and upstream notices.
-6. Obtain qualified legal review of the final license and contributor terms.
+- Python wheels and source distributions use one `LICENSE`; the nested bindings and Model Hub build roots stage the same canonical file before packaging.
+- Rust workspace members inherit the root `license-file` path, which Cargo resolves relative to the workspace root.
+- CMake install and CPack metadata point to the canonical `LICENSE`.
+- Conda metadata names only the canonical `LICENSE`.
+- The browser playground archive is regenerated with one canonical `LICENSE`, and its integrity test compares the archived bytes with the repository file.
 
-## Effective-date rule
+The playground source archive contains 219 package entries. This inventory is not proof that every source file has cleared provenance or can be relicensed.
 
-This candidate branch does not change the public default branch or any
-published release. The migration becomes effective only after the candidate
-has passed all required CI and packaging checks, the remaining rights and
-contributor-grant blockers have been resolved, the final legal text has been
-reviewed, and the authorized change is merged. No release or package
-publication is authorized by this record.
+## Rights and release blockers
+
+1. The contributor-agreement document remains a draft. Do not treat it as adopted or as an effective grant from external contributors.
+2. Complete source-level provenance review of the 219 playground package entries.
+3. Confirm the original creation and redistribution rights for the logo and social-preview images. Historical account attribution alone is insufficient.
+4. Refresh Python and Rust SBOMs and dependency-license inventories against the exact release dependency graph, including optional NVIDIA/SDK/EULA and platform-specific components.
+5. Preserve upstream terms for NIST ACVP vectors, third-party excerpts, datasets, and all externally licensed assets.
+6. Obtain qualified legal review of the final license scope and contributor terms.
+
+## Effective-date and publication rule
+
+This validation branch does not change the public default branch or any published release. The consolidated file becomes the repository's active source-tree notice only after all required CI and packaging checks pass and the authorized change is merged. It does not retroactively alter prior grants or third-party rights. No GitHub release, PyPI publication, or package publication is authorized by this record.

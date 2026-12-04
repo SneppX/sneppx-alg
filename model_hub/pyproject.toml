@@ -9,7 +9,7 @@ description = "SNEPPX Model Hub — centralized model registry with search, vers
 readme = "README.md"
 requires-python = ">=3.9"
 license = "MIT OR Apache-2.0"
-license-files = ["LICENSE", "COPYING", "LICENSE-APACHE"]
+license-files = ["LICENSE"]
 authors = [{ name = "Ammar [SNEPPX]", email = "algoSNEPPX@gmail.com" }]
 keywords = [
   "ai",

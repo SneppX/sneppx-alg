@@ -62,4 +62,4 @@ API details, feature status, and the [distributed support matrix](https://sneppx
 - [Documentation](https://sneppx.github.io/sneppx-alg/)
 - [Issue tracker](https://github.com/SneppX/sneppx-alg/issues)
 - [Discussions](https://github.com/SneppX/sneppx-alg/discussions)
-- [License overview](https://github.com/SneppX/sneppx-alg/blob/main/LICENSES.md)
+- [License overview](https://github.com/SneppX/sneppx-alg/blob/main/LICENSE)
