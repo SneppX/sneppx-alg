@@ -92,7 +92,7 @@ test("reduced-motion preference preserves non-animated site controls", () => {
   const source = read("docs/javascripts/extra.js");
   assert.ok(source.includes('var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;'));
   assert.ok(source.includes('behavior: reduceMotion ? "auto" : "smooth"'));
-  assert.ok(source.includes("if (reduceMotion || typeof IntersectionObserver !== \"function\")"));
+  assert.ok(source.includes('if (reduceMotion || typeof IntersectionObserver !== "function")'));
   assert.ok(!source.includes('if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {'));
 });
 
