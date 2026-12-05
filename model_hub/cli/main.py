@@ -451,7 +451,10 @@ def cmd_login(args: argparse.Namespace):
         try:
             _store_access_token(token)
         except OSError as e:
-            print(f"Login succeeded, but secure token storage failed: {e}", file=sys.stderr)
+            print(
+                f"Login succeeded, but secure token storage failed: {e}",
+                file=sys.stderr,
+            )
             sys.exit(1)
         print(f"Logged in as {args.username}")
     else:
@@ -634,7 +637,13 @@ def main():
     # login
     p_login = sub.add_parser("login", help="Login to the hub")
     p_login.add_argument("username", type=str)
-    p_login.add_argument("password", type=str, nargs="?", default=None, help="Legacy positional password; omit to be prompted securely")
+    p_login.add_argument(
+        "password",
+        type=str,
+        nargs="?",
+        default=None,
+        help="Legacy positional password; omit to be prompted securely",
+    )
     p_login.set_defaults(func=cmd_login)
 
     # keys
