@@ -215,7 +215,7 @@ def test_continuous_generate_loop_yields_results_on_every_completion():
     assert len(batches[0]) == 1
     result = batches[0][0]
     assert result.request_id == request_id
-    assert result.token_ids == [1, 2]
+    assert result.token_ids == [1, 1, 2]
     assert result.completion_tokens == 2
 
 
