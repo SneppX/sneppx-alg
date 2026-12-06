@@ -200,6 +200,47 @@ def test_privacy_budget_serialize():
     print("  test_privacy_budget_serialize PASS")
 
 
+@pytest.mark.parametrize(
+    ("epsilon", "delta"),
+    [
+        (-0.1, 0.0),
+        (float("nan"), 0.0),
+        (float("inf"), 0.0),
+        (0.0, -0.1),
+        (0.0, float("nan")),
+        (0.0, float("inf")),
+        (True, 0.0),
+        (0.0, False),
+    ],
+)
+def test_privacy_budget_rejects_invalid_spend_values(epsilon, delta):
+    budget = PrivacyBudget(epsilon=1.0, delta=1e-5)
+    with pytest.raises(ValueError):
+        budget.check(epsilon, delta)
+    with pytest.raises(ValueError):
+        budget.spend(epsilon, delta)
+
+
+@pytest.mark.parametrize(
+    ("field", "value"),
+    [
+        ("spent_epsilon", -0.1),
+        ("spent_epsilon", float("nan")),
+        ("spent_epsilon", float("inf")),
+        ("spent_epsilon", 1.1),
+        ("spent_delta", -0.1),
+        ("spent_delta", float("nan")),
+        ("spent_delta", float("inf")),
+        ("spent_delta", 2e-5),
+    ],
+)
+def test_privacy_budget_restore_rejects_invalid_spent_values(field, value):
+    state = PrivacyBudget(epsilon=1.0, delta=1e-5).to_dict()
+    state[field] = value
+    with pytest.raises(ValueError):
+        PrivacyBudget.from_dict(state)
+
+
 # ===========================================================================
 #  RDP Accountant
 # ===========================================================================
