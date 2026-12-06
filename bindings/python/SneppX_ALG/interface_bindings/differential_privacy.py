@@ -96,6 +96,10 @@ class PrivacyBudget:
         self._spent_delta = 0.0
 
     def check(self, epsilon: float, delta: float = 0.0) -> bool:
+        if isinstance(epsilon, bool) or not math.isfinite(epsilon) or epsilon < 0:
+            raise ValueError("epsilon spend must be finite and non-negative")
+        if isinstance(delta, bool) or not math.isfinite(delta) or delta < 0:
+            raise ValueError("delta spend must be finite and non-negative")
         return (
             self._spent_epsilon + epsilon <= self._total_epsilon
             and self._spent_delta + delta <= self._total_delta
@@ -133,8 +137,26 @@ class PrivacyBudget:
     @classmethod
     def from_dict(cls, d: dict) -> "PrivacyBudget":
         budget = cls(d["total_epsilon"], d["total_delta"])
-        budget._spent_epsilon = d["spent_epsilon"]
-        budget._spent_delta = d["spent_delta"]
+        spent_epsilon = d["spent_epsilon"]
+        spent_delta = d["spent_delta"]
+        if (
+            isinstance(spent_epsilon, bool)
+            or not math.isfinite(spent_epsilon)
+            or spent_epsilon < 0
+        ):
+            raise ValueError("spent_epsilon must be finite and non-negative")
+        if (
+            isinstance(spent_delta, bool)
+            or not math.isfinite(spent_delta)
+            or spent_delta < 0
+        ):
+            raise ValueError("spent_delta must be finite and non-negative")
+        if spent_epsilon > budget._total_epsilon:
+            raise ValueError("spent_epsilon cannot exceed total_epsilon")
+        if spent_delta > budget._total_delta:
+            raise ValueError("spent_delta cannot exceed total_delta")
+        budget._spent_epsilon = spent_epsilon
+        budget._spent_delta = spent_delta
         return budget
 
 
