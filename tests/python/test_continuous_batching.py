@@ -9,6 +9,7 @@ from SneppX_ALG.interface_bindings.continuous_batching import (
     SchedulerConfig,
     ScheduledRequest,
     RequestStatus,
+    continuous_generate_loop,
 )
 
 
@@ -192,6 +193,30 @@ def test_get_batch_respects_max_total_tokens():
     for req in batch:
         s.complete(req.id, [9], "x")
     assert {req.id for req in s.get_batch()} == {b}
+
+
+def test_continuous_generate_loop_yields_results_on_every_completion():
+    scheduler = ContinuousBatchScheduler()
+    request_id = scheduler.submit("hello", [1], max_new_tokens=2)
+
+    def model_fn(input_ids, positions):
+        return [[len(tokens)] for tokens in input_ids], [None] * len(input_ids)
+
+    batches = list(
+        continuous_generate_loop(
+            model_fn,
+            scheduler,
+            lambda token_ids: " ".join(str(token) for token in token_ids),
+            max_steps=2,
+        )
+    )
+
+    assert len(batches) == 1
+    assert len(batches[0]) == 1
+    result = batches[0][0]
+    assert result.request_id == request_id
+    assert result.token_ids == [1, 2]
+    assert result.completion_tokens == 2
 
 
 if __name__ == "__main__":

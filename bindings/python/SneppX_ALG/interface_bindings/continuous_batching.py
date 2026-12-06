@@ -236,11 +236,13 @@ def continuous_generate_loop(
                 scheduler.complete(req.id, req.generated_tokens, text)
 
         results = scheduler.get_results()
-        if results and step % 10 == 0:
+        if results:
             yield results
 
     remaining = list(scheduler._running.values())
     for req in remaining:
         text = tokenizer_decode(req.generated_tokens)
         scheduler.complete(req.id, req.generated_tokens, text)
-    yield scheduler.get_results()
+    results = scheduler.get_results()
+    if results:
+        yield results
