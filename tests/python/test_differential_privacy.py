@@ -269,8 +269,6 @@ def test_dpsgd_clipping():
         noise_multiplier=0.0,
         max_grad_norm=0.5,
         num_samples=100,
-        epsilon=1.0,
-        delta=1e-5,
     )
     x = Tensor.randn((16, 4))
     targets = Tensor.ones((16, 3))
@@ -483,19 +481,23 @@ def test_dpsgd_epsilon_is_enforced():
         dpsgd.step(per_sample)
 
 
-def test_dpsgd_zero_noise_skips_enforcement():
-    """noise_multiplier=0 has no DP guarantee, so budget checks are moot."""
+@pytest.mark.parametrize("privacy_config", ["epsilon", "budget", "accountant"])
+def test_dpsgd_zero_noise_rejected_when_privacy_accounting_configured(
+    privacy_config,
+):
+    """Zero-noise clipping must not be presented as privacy-budgeted DP-SGD."""
     linear = Linear(2, 1)
-    dpsgd = DPSGD(
-        SGD(linear.parameters(), lr=0.01),
-        noise_multiplier=0.0,
-        max_grad_norm=1.0,
-        num_samples=100,
-        epsilon=1.0,
-        delta=1e-5,
-    )
-    x = Tensor.randn((4, 2))
-    targets = Tensor.ones((4, 1))
-    outputs = linear(x)
-    per_sample = [outputs[i : i + 1].mse_loss(targets[i : i + 1]) for i in range(4)]
-    dpsgd.step(per_sample)  # must not raise
+    config = {
+        "epsilon": {"epsilon": 1.0},
+        "budget": {"budget": PrivacyBudget(1.0)},
+        "accountant": {"accountant": RDPAccountant(delta=1e-5)},
+    }[privacy_config]
+
+    with pytest.raises(ValueError, match="noise_multiplier must be > 0"):
+        DPSGD(
+            SGD(linear.parameters(), lr=0.01),
+            noise_multiplier=0.0,
+            max_grad_norm=1.0,
+            num_samples=100,
+            **config,
+        )

@@ -281,6 +281,12 @@ class DPSGD:
             raise ValueError("epsilon must be finite and positive")
         if not math.isfinite(delta) or not 0 < delta < 1:
             raise ValueError("delta must be finite and in (0, 1)")
+        if noise_multiplier == 0 and (
+            accountant is not None or epsilon is not None or budget is not None
+        ):
+            raise ValueError(
+                "noise_multiplier must be > 0 when privacy accounting or a budget is configured"
+            )
         if num_samples is not None and (
             not isinstance(num_samples, int) or num_samples <= 0
         ):
@@ -324,7 +330,17 @@ class DPSGD:
 
     def _check_budget(self, batch_size: int):
         """Return a preflight accountant state or reject before model updates."""
-        if self._accountant is None or self._noise_mult <= 0:
+        if self._noise_mult <= 0:
+            if (
+                self._accountant is not None
+                or self._epsilon is not None
+                or self._budget is not None
+            ):
+                raise ValueError(
+                    "noise_multiplier must be > 0 when privacy accounting or a budget is configured"
+                )
+            return None
+        if self._accountant is None:
             return None
         import copy
 
