@@ -315,31 +315,29 @@ def run_mlkem_keygen(crypto: Any, vector: Dict[str, Any]) -> Optional[bool]:
     return None
 
 
-def run_mlkem_self_roundtrip(crypto: Any, vector: Dict[str, Any]) -> Optional[bool]:
-    """Run an ML-KEM encaps/decaps roundtrip self-parity check.
+def run_kyber768_cpa_self_parity(crypto: Any, vector: Dict[str, Any]) -> Optional[bool]:
+    """Run self-parity for the experimental Kyber-768-like CPA prototype.
 
-    Generates a fresh keypair, encapsulates to it, then decapsulates and
-    verifies the recovered shared secret matches.  Returns True on success,
-    False on failure, None if the parameter set is unsupported.
+    This is not an ML-KEM KAT, a CCA-security test, or FIPS 203
+    interoperability. Parameter sets other than the fixed 768-like variant
+    are explicitly skipped.
     """
-    _require_test_rng(crypto)
     variant = ml_kem_variant_for_parameter_set(vector.get("parameterSet", ""))
-    if variant is None:
+    if variant != 3:
         return None
-    pk_size, sk_size = _FIPS203_SIZES[variant]
-
+    _require_test_rng(crypto)
     crypto.random_set_seed(h2b(vector["d"]))
     try:
         pk, sk = crypto.kyber_keygen(variant)
     finally:
         crypto.random_clear_seed()
-
-    if len(pk) != pk_size or len(sk) != sk_size:
+    if len(pk) != 1184 or len(sk) != 1216:
         return False
-
-    ct, ss1 = crypto.kyber_encaps(pk, variant)
-    ss2 = crypto.kyber_decaps(ct, sk, variant)
-    return ss1 == ss2
+    ct, message1 = crypto.kyber_encaps(pk, variant)
+    if len(ct) != 1088 or len(message1) != 32:
+        return False
+    message2 = crypto.kyber_decaps(ct, sk, variant)
+    return message1 == message2
 
 
 def interop_report(
@@ -389,7 +387,7 @@ def interop_report(
 def run_all_pqc_kats(crypto: Any) -> Dict[str, Any]:
     """Run every PQC KAT suite and return an aggregate interop report.
 
-    Returns ``{"sha3_256", "mlkem_keygen", "mlkem_roundtrip",
+    Returns ``{"sha3_256", "mlkem_keygen", "kyber768_cpa_self_parity",
     "mldsa_sigver", "mldsa_keygen", "slhdsa_sigver", "slhdsa_keygen",
     "overall"}`` where each entry is an ``interop_report()`` dict and
     ``overall`` is the merged report across all suites.
@@ -397,9 +395,9 @@ def run_all_pqc_kats(crypto: Any) -> Dict[str, Any]:
     runners = {
         "sha3_256": (sha3_256_vectors(), run_sha3_256_kat),
         "mlkem_keygen": (mlkem_keygen_vectors(), run_mlkem_keygen),
-        "mlkem_roundtrip": (
+        "kyber768_cpa_self_parity": (
             load_kat("mlkem_roundtrip_seeds.json")["vectors"],
-            run_mlkem_self_roundtrip,
+            run_kyber768_cpa_self_parity,
         ),
         "mldsa_sigver": (mldsa_sigver_vectors(), run_mldsa_sigver),
         "mldsa_keygen": (mldsa_keygen_vectors(), run_mldsa_keygen),
@@ -455,7 +453,7 @@ __all__ = [
     "mlkem_keygen_vectors",
     "ml_kem_variant_for_parameter_set",
     "run_mlkem_keygen",
-    "run_mlkem_self_roundtrip",
+    "run_kyber768_cpa_self_parity",
     "interop_report",
     "run_all_pqc_kats",
 ]

@@ -19,7 +19,7 @@ Test suites (availability depends on build configuration):
 | suite | tests | what it proves |
 |---|---|---|
 | `tests/python/test_acvp_sha3.py` | 4 | **C `sha3_256` == NIST official KATs** (40 byte-aligned SHA3-256 AFT vectors from `SHA3-256-2.0`), C==hashlib on the same messages, FIPS 202 empty-string KAT |
-| `tests/python/test_acvp_mlkem.py` | conditional | Official keyGen byte-comparison is explicitly skipped because the test RNG cannot inject both `d` and `z`; separate seeded C self-roundtrip checks remain. No FIPS validation is claimed. |
+| `tests/python/test_acvp_mlkem.py` | conditional | Official ML-KEM keyGen byte-comparison is explicitly skipped because the test RNG cannot inject both `d` and `z`; a separate self-parity check exercises only the experimental 768-like CPA prototype. It is not a KEM or FIPS 203 test. |
 | `tests/python/test_acvp_slhdsa.py` | conditional | Twelve official signature-verification samples (one per parameter set, empty context); nine invalid and three valid. Invalid signatures must be rejected; valid ones expose the known fixed-parameter mismatch. KeyGen byte-comparison is skipped because the API cannot inject all three NIST seed inputs. |
 | `tests/python/test_acvp_mldsa.py` | conditional | Four official invalid signature-verification samples with empty context; all must be rejected. C roundtrip/tamper tests remain. KeyGen byte-comparison requires a test-only extension. |
 
@@ -30,7 +30,7 @@ official NIST ACVP vectors did not match the cited upstream records and
 contained synthetic placeholder values. Those current-tree fixtures were
 replaced with subsets reconstructed from the pinned NIST `prompt.json` and
 `expectedResults.json` files, joined by test-group and test IDs. The SHA3-256
-subset was verified against upstream expected digests. ML-KEM self-roundtrip
+subset was verified against upstream expected digests. Kyber CPA prototype self-parity
 seeds are now stored separately and explicitly are not NIST encap/decap KATs.
 The earlier incorrect files remain only in Git history; they are no longer
 part of the current source tree.
@@ -69,7 +69,7 @@ decisions against NIST's `testPassed` flags.
   on all 40 vendored byte-aligned vectors).
 - **ML-KEM (Kyber)**: official keyGen byte-comparison is skipped because the
   test RNG accepts one seed but FIPS 203 requires independent `d` and `z`.
-  The `mlkem_roundtrip_seeds.json` suite is project self-parity, not an ACVP
+  The `kyber768_cpa_self_parity_seeds.json` suite is project self-parity, not an ACVP
   encapsulation/decapsulation KAT. The implementation is not FIPS validated.
 - **ML-DSA**: four supported NIST-invalid, empty-context signatures are all
   rejected. The subset excludes contexts and pre-hash cases the API cannot

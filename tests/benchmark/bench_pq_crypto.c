@@ -21,7 +21,7 @@
  */
 
 /* ------------------------------------------------------------------ */
-/*  Kyber KEM benchmarks                                               */
+/*  Kyber CPA prototype benchmarks                                               */
 /* ------------------------------------------------------------------ */
 static void bench_kyber_keygen(void)
 {
@@ -36,7 +36,7 @@ static void bench_kyber_encaps(void)
     uint8_t pk[KYBER_PUBLICKEYBYTES], sk[KYBER_SECRETKEYBYTES], ct[KYBER_CIPHERTEXTBYTES], ss[KYBER_SSBYTES];
     SNEPPX_kyber_keygen(pk, sk, 3);
     BENCH_START(bs, 1000, 100, { SNEPPX_kyber_encaps(ct, ss, pk, 3); });
-    bench_print("Kyber-768 encaps", &bs);
+    bench_print("Kyber-768 CPA encrypt", &bs);
 }
 static void bench_kyber_decaps(void)
 {
@@ -45,7 +45,7 @@ static void bench_kyber_decaps(void)
     SNEPPX_kyber_keygen(pk, sk, 3);
     SNEPPX_kyber_encaps(ct, ss, pk, 3);
     BENCH_START(bs, 1000, 100, { SNEPPX_kyber_decaps(ss, ct, sk, 3); });
-    bench_print("Kyber-768 decaps", &bs);
+    bench_print("Kyber-768 CPA decrypt", &bs);
 }
 
 /* ------------------------------------------------------------------ */

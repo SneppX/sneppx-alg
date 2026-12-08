@@ -1,10 +1,8 @@
-"""Key-encapsulation bindings — experimental round-3 Kyber and X25519.
+"""Fail-closed ML-KEM facade and X25519 bindings.
 
-The Kyber implementation follows round-3 parameters and is not byte-compatible
-with finalized FIPS 203 (ML-KEM); it is not FIPS-validated.
-
-Wraps the C implementations in ``security/crypto/c/`` with pure-Python
-fallback via the ``cryptography`` package.
+No standards-compliant ML-KEM backend is available. The low-level Kyber CPA
+prototype is research-only and must not be used as a KEM. X25519 uses the
+``cryptography`` backend.
 """
 
 import os
@@ -33,10 +31,11 @@ def _require_kyber_backend() -> None:
 
 
 class KyberKEM:
-    """Experimental CRYSTALS-Kyber round-3 post-quantum KEM.
+    """Fail-closed ML-KEM facade.
 
-    Not byte-compatible with finalized FIPS 203 ML-KEM; not FIPS-validated.
-    Security levels: 512 (≈ AES-128), 768 (≈ AES-192), 1024 (≈ AES-256).
+    Parameter identifiers are retained for compatibility, but no
+    standards-compliant ML-KEM backend is available. All operations raise
+    RuntimeError rather than using the experimental CPA prototype.
     """
 
     MODE_ML_KEM_512 = 512
@@ -46,13 +45,6 @@ class KyberKEM:
     def __init__(self, mode: int = MODE_ML_KEM_1024):
         self.mode = mode
         self._has_c = _HAS_C
-
-    def _params(self):
-        if self.mode == self.MODE_ML_KEM_512:
-            return 800, 1632, 768
-        if self.mode == self.MODE_ML_KEM_768:
-            return 1184, 2400, 1088
-        return 1568, 3168, 1568
 
     def keypair(self, seed: Optional[bytes] = None) -> Tuple[bytes, bytes]:
         _require_kyber_backend()

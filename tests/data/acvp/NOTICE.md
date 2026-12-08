@@ -19,9 +19,9 @@ The JSON fixtures record their exact upstream path and source revision in each f
 - `mlkem_keygen_kat.json`: three ML-KEM key-generation vectors, one for each parameter set, combining NIST prompt and expected-result records by test ID.
 - `slhdsa_keygen_kat.json`: twelve SLH-DSA key-generation vectors, one for each parameter set. The current C key-generation API cannot accept the three NIST seed inputs independently, so these vectors are retained for provenance/format checks and are reported as unsupported by the byte-comparison runner.
 - `slhdsa_sigver_kat.json`: twelve SLH-DSA signature-verification vectors, one per parameter set, selected from external, pure-prehash groups with empty context.
-- `mlkem_roundtrip_seeds.json`: six project self-parity cases using `d` inputs taken from NIST ML-KEM key-generation prompts. These are **not** NIST encapsulation/decapsulation vectors and contain no NIST expected encapsulation outputs.
+- `mlkem_roundtrip_seeds.json`: six project self-parity cases for the experimental fixed 768-like CPA prototype, using `d` inputs taken from NIST ML-KEM key-generation prompts. These are **not** an ML-KEM implementation, NIST encapsulation/decapsulation vectors, or a CCA-security test.
 
-The selected NIST cryptographic input/output values are preserved; the JSON shape is adapted to the local test harness and only the stated subsets are included. The ML-KEM self-parity file is project test data derived from NIST key-generation inputs, not a NIST test-vector set.
+The selected NIST cryptographic input/output values are preserved; the JSON shape is adapted to the local test harness and only the stated subsets are included. The Kyber CPA self-parity file is project test data derived from NIST key-generation inputs, not an ML-KEM implementation or NIST test-vector set.
 
 ## NIST licensing and attribution
 

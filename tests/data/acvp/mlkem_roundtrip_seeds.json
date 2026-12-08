@@ -1,7 +1,7 @@
 {
-  "source": "Project self-parity cases derived from d inputs in usnistgov/ACVP-Server@c719d09ba78c58c8a2083f0967c23fafb2e088bc ML-KEM keyGen prompt.json; not NIST encapsulation/decapsulation expected-result vectors",
+  "source": "Project self-parity cases for the experimental Kyber-768-like CPA prototype, derived from d inputs in usnistgov/ACVP-Server@c719d09ba78c58c8a2083f0967c23fafb2e088bc ML-KEM keyGen prompt.json; not NIST encapsulation/decapsulation expected-result vectors",
   "source_commit": "c719d09ba78c58c8a2083f0967c23fafb2e088bc",
-  "algorithm": "ML-KEM self-roundtrip",
+  "algorithm": "SneppX experimental Kyber-768 CPA self-parity",
   "count": 6,
   "vectors": [
     {

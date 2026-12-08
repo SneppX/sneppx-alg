@@ -42,17 +42,18 @@ All crypto source files follow the four-layer commenting standard in [COMMENTING
 | BLAKE3    | Reference | Fast hashing | Reference test vectors |
 | Argon2id  | RFC 9106 | Secure KDF | Test vectors + timing defense |
 | Secure Random | OS CPRG | Entropy | Windows CNG / Linux getrandom |
-| Kyber-512/768/1024 | Round-3 Kyber (ML-KEM lineage) | PQ key encapsulation | Experimental; not byte-compatible with FIPS 203; see report |
+| Kyber-768-like prototype | Round-3 research code | CPA public-key encryption only | Fixed k=3; not a KEM, not CCA-secure, not FIPS 203; research-only |
 | Dilithium-2/3/5 | Round-3 Dilithium (ML-DSA lineage) | PQ digital signatures | Experimental; not byte-compatible with FIPS 204 |
 | SPHINCS+-128/192/256 | Round-3 SPHINCS+ (SLH-DSA lineage) | Stateless PQ signatures | Experimental; not byte-compatible with FIPS 205 |
 
 > **PQC validation limitations.** The repository includes official NIST ACVP
 > sample vectors and a harness, but this does not establish FIPS validation or
-> full standards interoperability. SHA3-256 vectors match; ML-KEM checks include
-> key-generation comparisons and encapsulation/decapsulation tests. The current
-> ML-DSA and SLH-DSA C implementations reject invalid vectors but cannot yet
-> verify all valid finalized FIPS signatures because their signature formats
-> remain pre-finalization. See [`docs/pqc_kat.md`](pqc_kat.md) for the detailed
+> full standards interoperability. SHA3-256 vectors match. Official ML-KEM
+> keyGen byte-comparison is skipped; a separate self-parity test covers only
+> the experimental Kyber-768-like CPA prototype and is not an ML-KEM KAT. The
+> current ML-DSA and SLH-DSA C implementations reject invalid vectors but cannot
+> yet verify all valid finalized FIPS signatures because their signature
+> formats remain pre-finalization. See [`docs/pqc_kat.md`](pqc_kat.md) for the detailed
 > per-algorithm interop report. PQC remains experimental and should not be used
 > as the sole protection for production secrets.
 
@@ -72,10 +73,10 @@ SNEPPX_chacha20_poly1305_encrypt(ct, &ctlen, pt, ptlen, key, nonce, aad, aadlen)
 // Argon2id key derivation
 SNEPPX_s0_argon2id_hash(hash, hashlen, pwd, pwdlen, salt, saltlen, t_cost, m_cost);
 
-// Kyber key encapsulation (CCA-secure via Fujisaki-Okamoto transform)
-SNEPPX_kyber_keypair(pk, sk, variant);
-SNEPPX_kyber_encaps(ct, ss, pk, variant);
-SNEPPX_kyber_decaps(ss, ct, sk, variant);
+// Research-only Kyber-768-like CPA prototype; not a KEM or production primitive.
+SNEPPX_kyber_keygen(pk, sk, KYBER_VARIANT_768);
+SNEPPX_kyber_encaps(ct, message, pk, KYBER_VARIANT_768);
+SNEPPX_kyber_decaps(message, ct, sk, KYBER_VARIANT_768);
 
 // Dilithium signatures
 SNEPPX_dilithium_keypair(pk, sk, variant);
@@ -92,7 +93,7 @@ SNEPPX_sphincsplus_verify(sig, siglen, msg, msglen, pk, variant);
 
 1. **Ed25519 verification**: historical documentation records 304/306 vectors passing. Re-run the current RFC 8032 vector suite and reconcile the remaining failures before claiming full compliance.
 2. **Argon2 timing**: historical tests reported timing variation on some hardware. Noise injection is not a substitute for constant-time design or side-channel analysis.
-3. **PQ primitives**: the ML-KEM checks are partial; ML-DSA and SLH-DSA valid-signature interoperability remains incomplete for finalized FIPS formats.
+3. **PQ primitives**: no standards-compliant FIPS 203 ML-KEM backend is available. The Kyber CPA prototype is research-only; ML-DSA and SLH-DSA valid-signature interoperability remains incomplete for finalized FIPS formats.
 
 ## S1 — Secure Memory (partial)
 

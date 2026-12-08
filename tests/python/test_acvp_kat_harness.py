@@ -76,7 +76,7 @@ def test_mlkem_keygen_is_skipped_until_both_seed_inputs_are_supported():
     assert kat.run_mlkem_keygen(Crypto(), vector) is None
 
 
-def test_mlkem_roundtrip_keygen_exception_is_not_a_skip():
+def test_kyber768_cpa_self_parity_keygen_exception_is_not_a_skip():
     cleared = []
 
     class Crypto:
@@ -89,9 +89,9 @@ def test_mlkem_roundtrip_keygen_exception_is_not_a_skip():
         def kyber_keygen(self, _variant):
             raise RuntimeError("native keygen failed")
 
-    vector = {"parameterSet": "ML-KEM-512", "d": "00"}
+    vector = {"parameterSet": "ML-KEM-768", "d": "00"}
     with pytest.raises(RuntimeError, match="native keygen failed"):
-        kat.run_mlkem_self_roundtrip(Crypto(), vector)
+        kat.run_kyber768_cpa_self_parity(Crypto(), vector)
     assert cleared == [True]
 
 
@@ -155,7 +155,7 @@ def test_acvp_fixtures_pin_nist_sources_and_distinguish_project_data():
     assert slh_results.count(True) == 3
 
     roundtrip = kat.load_kat("mlkem_roundtrip_seeds.json")
-    assert roundtrip["algorithm"] == "ML-KEM self-roundtrip"
+    assert roundtrip["algorithm"] == "SneppX experimental Kyber-768 CPA self-parity"
     assert "not NIST encapsulation/decapsulation" in roundtrip["source"]
     assert roundtrip["source_commit"] == pinned
     assert roundtrip["count"] == len(roundtrip["vectors"]) == 6

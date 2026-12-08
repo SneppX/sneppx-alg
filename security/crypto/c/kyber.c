@@ -1,6 +1,7 @@
 #include "kyber.h"
 #include "cryptographic_random_generator.h"
 #include "drbg.h"
+#include "neural_core/security/protected_memory_manager.h"
 #include <stdint.h>
 #include <stdlib.h>
 #include <string.h>
@@ -8,7 +9,6 @@
 #define KYBER_N 256
 #define KYBER_Q 3329
 #define KYBER_QINV -3327
-#define KYBER_K 3
 #define KYBER_ETA1 2
 #define KYBER_ETA2 2
 #define KYBER_DU 10
@@ -30,14 +30,12 @@
  *
  */
 
-static int16_t zetas[128];
-static int init_ntt = 0;
 
 /* Kyber NTT twiddles: zetas[i] = 2^16 * 17^brv7(i) mod q, i = 0..127
  * (the round-3 pqcrystals reference table). The original
  * table here was 336 entries and corrupted after index 63, which
  * silently broke poly_mul and made decapsulation fail. */
-static const int16_t zetas_rom[128] = {
+static const int16_t zetas[128] = {
     -1044, -758,  -359,  -1517, 1493,  1422,  287,   202,   -171,  622,  1577,  182,   962,   -1202, -1474, 1468,
     573,   -1325, 264,   383,   -829,  1458,  -1602, -130,  -681,  1017, 732,   608,   -1542, 411,   -205,  -1571,
     1223,  652,   -552,  1015,  -1293, 1491,  -282,  -1544, 516,   -8,   -320,  -666,  -1618, -1162, 126,   1469,
@@ -46,17 +44,6 @@ static const int16_t zetas_rom[128] = {
     -246,  778,   1159,  -147,  -777,  1483,  -602,  1119,  -1590, 644,  -872,  349,   418,   329,   -156,  -75,
     817,   1097,  603,   610,   1322,  -1285, -1465, 384,   -1215, -136, 1218,  -1335, -874,  220,   -1187, -1659,
     -1185, -1530, -1278, 794,   -1510, -854,  -870,  478,   -108,  -308, 996,   991,   958,   -1460, 1522,  1628};
-
-static int kyber_init_ntt(void)
-{
-    if (!init_ntt)
-    {
-        for (int i = 0; i < 128; i++)
-            zetas[i] = zetas_rom[i];
-        init_ntt = 1;
-    }
-    return 1;
-}
 
 static int16_t fq_reduce(int32_t a)
 {
@@ -321,16 +308,26 @@ static void kyber_expand_a(int16_t* a, const uint8_t rho[32], int k)
     free(buf);
 }
 
-static void cpa_pke_keygen(uint8_t pk[KYBER_PUBLICKEYBYTES], uint8_t sk[KYBER_SECRETKEYBYTES])
+static int cpa_pke_keygen(uint8_t pk[KYBER_PUBLICKEYBYTES], uint8_t sk[KYBER_SECRETKEYBYTES])
 {
-    kyber_init_ntt();
-    uint8_t seed[32], rho[32];
-    SNEPPX_random_bytes(seed, 32);
-    SNEPPX_random_bytes(rho, 32);
-    int16_t* a = (int16_t*) malloc(KYBER_K * KYBER_K * 256 * sizeof(int16_t));
+    uint8_t seed[32] = {0}, rho[32] = {0};
+    int16_t* a = NULL;
     int16_t s[KYBER_K * 256], e[KYBER_K * 256];
+
+    if (SNEPPX_random_bytes(seed, sizeof(seed)) != 0 ||
+        SNEPPX_random_bytes(rho, sizeof(rho)) != 0)
+    {
+        SNEPPX_secure_zero(seed, sizeof(seed));
+        SNEPPX_secure_zero(rho, sizeof(rho));
+        return -1;
+    }
+    a = (int16_t*) malloc(KYBER_K * KYBER_K * 256 * sizeof(int16_t));
     if (!a)
-        return;
+    {
+        SNEPPX_secure_zero(seed, sizeof(seed));
+        SNEPPX_secure_zero(rho, sizeof(rho));
+        return -1;
+    }
     kyber_expand_a(a, rho, KYBER_K);
     for (int i = 0; i < KYBER_K; i++)
     {
@@ -345,53 +342,64 @@ static void cpa_pke_keygen(uint8_t pk[KYBER_PUBLICKEYBYTES], uint8_t sk[KYBER_SE
             int16_t prod[256];
             poly_mul(prod, a + (i * KYBER_K + j) * 256, s + j * 256);
             poly_add(t, t, prod);
+            SNEPPX_secure_zero(prod, sizeof(prod));
         }
         int16_t tmp[256];
         poly_sub(tmp, t, e + i * 256);
         poly_tobytes(pk + i * 384 + 32, tmp);
+        SNEPPX_secure_zero(t, sizeof(t));
+        SNEPPX_secure_zero(tmp, sizeof(tmp));
     }
     memcpy(pk, rho, 32);
     memcpy(sk, seed, 32);
     memcpy(sk + 32, pk, KYBER_PUBLICKEYBYTES);
+    SNEPPX_secure_zero(seed, sizeof(seed));
+    SNEPPX_secure_zero(rho, sizeof(rho));
+    SNEPPX_secure_zero(s, sizeof(s));
+    SNEPPX_secure_zero(e, sizeof(e));
+    SNEPPX_secure_zero(a, KYBER_K * KYBER_K * 256 * sizeof(int16_t));
     free(a);
-}
-
-/**
- * @brief Generate Kyber.
- *
- * @param pk [out] Pk value.
- * @param sk [out] Sk value.
- *
- * @return 0 on success, -1 on error.
- */
-int SNEPPX_kyber_keygen(uint8_t* pk, uint8_t* sk, int variant)
-{
-    if (!pk || !sk)
-        return -1;
-    (void) variant;
-    cpa_pke_keygen(pk, sk);
     return 0;
 }
 
-/**
- * @brief Encapsulate Kyber.
- *
- * @param ct [out] Ct value.
- * @param ss [out] Ss value.
- * @param pk [in] Pk value.
- *
- * @return 0 on success, -1 on error.
- */
-int SNEPPX_kyber_encaps(uint8_t* ct, uint8_t* ss, const uint8_t* pk, int variant)
+/* The implementation has one fixed k=3 parameter set; reject all others. */
+static int kyber_variant_supported(int variant)
 {
-    if (!ct || !ss || !pk)
+    return variant == KYBER_VARIANT_768;
+}
+
+int SNEPPX_kyber_keygen(uint8_t* pk, uint8_t* sk, int variant)
+{
+    if (!pk || !sk || !kyber_variant_supported(variant))
         return -1;
-    (void) variant;
-    int k = KYBER_K;
-    int u_compressed_bytes = k * KYBER_N * KYBER_DU / 8;
-    uint8_t coin[32], m[32];
-    SNEPPX_random_bytes(coin, 32);
-    SNEPPX_random_bytes(m, 32);
+    SNEPPX_secure_zero(pk, KYBER_PUBLICKEYBYTES);
+    SNEPPX_secure_zero(sk, KYBER_SECRETKEYBYTES);
+    if (cpa_pke_keygen(pk, sk) != 0)
+    {
+        SNEPPX_secure_zero(pk, KYBER_PUBLICKEYBYTES);
+        SNEPPX_secure_zero(sk, KYBER_SECRETKEYBYTES);
+        return -1;
+    }
+    return 0;
+}
+
+/* Research-only CPA encryption. The output is a message, not a KEM secret. */
+int SNEPPX_kyber_encaps(uint8_t* ct, uint8_t* message, const uint8_t* pk, int variant)
+{
+    if (!ct || !message || !pk || !kyber_variant_supported(variant))
+        return -1;
+    SNEPPX_secure_zero(ct, KYBER_CIPHERTEXTBYTES);
+    SNEPPX_secure_zero(message, KYBER_SSBYTES);
+    uint8_t coin[32] = {0}, m[32] = {0};
+    if (SNEPPX_random_bytes(coin, sizeof(coin)) != 0 ||
+        SNEPPX_random_bytes(m, sizeof(m)) != 0)
+    {
+        SNEPPX_secure_zero(coin, sizeof(coin));
+        SNEPPX_secure_zero(m, sizeof(m));
+        return -1;
+    }
+    const int k = KYBER_K;
+    const int u_compressed_bytes = k * KYBER_N * KYBER_DU / 8;
     int16_t mp[256];
     poly_frommsg(mp, m);
     int16_t* sp = (int16_t*) calloc(k * 256, sizeof(int16_t));
@@ -399,8 +407,10 @@ int SNEPPX_kyber_encaps(uint8_t* ct, uint8_t* ss, const uint8_t* pk, int variant
     int16_t epp[256];
     if (!sp || !ep)
     {
-        free(sp);
-        free(ep);
+        free(sp); free(ep);
+        SNEPPX_secure_zero(coin, sizeof(coin));
+        SNEPPX_secure_zero(m, sizeof(m));
+        SNEPPX_secure_zero(mp, sizeof(mp));
         return -1;
     }
     for (int i = 0; i < k; i++)
@@ -412,11 +422,16 @@ int SNEPPX_kyber_encaps(uint8_t* ct, uint8_t* ss, const uint8_t* pk, int variant
     int16_t* a = (int16_t*) malloc(k * k * 256 * sizeof(int16_t));
     if (!a)
     {
-        free(sp);
-        free(ep);
+        SNEPPX_secure_zero(sp, k * 256 * sizeof(int16_t));
+        SNEPPX_secure_zero(ep, k * 256 * sizeof(int16_t));
+        free(sp); free(ep);
+        SNEPPX_secure_zero(coin, sizeof(coin));
+        SNEPPX_secure_zero(m, sizeof(m));
+        SNEPPX_secure_zero(mp, sizeof(mp));
+        SNEPPX_secure_zero(epp, sizeof(epp));
         return -1;
     }
-    uint8_t rho[32];
+    uint8_t rho[32] = {0};
     memcpy(rho, pk, 32);
     kyber_expand_a(a, rho, k);
     int16_t* u = (int16_t*) calloc(k * 256, sizeof(int16_t));
@@ -424,9 +439,14 @@ int SNEPPX_kyber_encaps(uint8_t* ct, uint8_t* ss, const uint8_t* pk, int variant
     memset(v, 0, sizeof(v));
     if (!u)
     {
-        free(sp);
-        free(ep);
-        free(a);
+        SNEPPX_secure_zero(sp, k * 256 * sizeof(int16_t));
+        SNEPPX_secure_zero(ep, k * 256 * sizeof(int16_t));
+        free(sp); free(ep); free(a);
+        SNEPPX_secure_zero(coin, sizeof(coin));
+        SNEPPX_secure_zero(m, sizeof(m));
+        SNEPPX_secure_zero(mp, sizeof(mp));
+        SNEPPX_secure_zero(epp, sizeof(epp));
+        SNEPPX_secure_zero(rho, sizeof(rho));
         return -1;
     }
     for (int i = 0; i < k; i++)
@@ -437,16 +457,23 @@ int SNEPPX_kyber_encaps(uint8_t* ct, uint8_t* ss, const uint8_t* pk, int variant
             int16_t prod[256];
             poly_mul(prod, a + (j * k + i) * 256, sp + j * 256);
             poly_add(t, t, prod);
+            SNEPPX_secure_zero(prod, sizeof(prod));
         }
         poly_add(u + i * 256, t, ep + i * 256);
+        SNEPPX_secure_zero(t, sizeof(t));
     }
     int16_t* pkpoly = (int16_t*) calloc(k * 256, sizeof(int16_t));
     if (!pkpoly)
     {
-        free(sp);
-        free(ep);
-        free(a);
-        free(u);
+        SNEPPX_secure_zero(sp, k * 256 * sizeof(int16_t));
+        SNEPPX_secure_zero(ep, k * 256 * sizeof(int16_t));
+        SNEPPX_secure_zero(u, k * 256 * sizeof(int16_t));
+        free(sp); free(ep); free(a); free(u);
+        SNEPPX_secure_zero(coin, sizeof(coin));
+        SNEPPX_secure_zero(m, sizeof(m));
+        SNEPPX_secure_zero(mp, sizeof(mp));
+        SNEPPX_secure_zero(epp, sizeof(epp));
+        SNEPPX_secure_zero(rho, sizeof(rho));
         return -1;
     }
     for (int i = 0; i < k; i++)
@@ -456,50 +483,53 @@ int SNEPPX_kyber_encaps(uint8_t* ct, uint8_t* ss, const uint8_t* pk, int variant
         int16_t t[256] = {0};
         poly_mul(t, pkpoly + i * 256, sp + i * 256);
         poly_add(v, v, t);
+        SNEPPX_secure_zero(t, sizeof(t));
     }
     poly_add(v, v, epp);
     poly_add(v, v, mp);
     for (int i = 0; i < k; i++)
         poly_compress(ct + i * (KYBER_N * KYBER_DU / 8), u + i * 256, KYBER_DU);
     poly_compress(ct + u_compressed_bytes, v, KYBER_DV);
-    memcpy(ss, m, 32);
-    free(sp);
-    free(ep);
-    free(a);
-    free(u);
-    free(pkpoly);
+    memcpy(message, m, KYBER_SSBYTES);
+    SNEPPX_secure_zero(coin, sizeof(coin));
+    SNEPPX_secure_zero(m, sizeof(m));
+    SNEPPX_secure_zero(mp, sizeof(mp));
+    SNEPPX_secure_zero(epp, sizeof(epp));
+    SNEPPX_secure_zero(v, sizeof(v));
+    SNEPPX_secure_zero(sp, k * 256 * sizeof(int16_t));
+    SNEPPX_secure_zero(ep, k * 256 * sizeof(int16_t));
+    SNEPPX_secure_zero(u, k * 256 * sizeof(int16_t));
+    SNEPPX_secure_zero(pkpoly, k * 256 * sizeof(int16_t));
+    SNEPPX_secure_zero(a, k * k * 256 * sizeof(int16_t));
+    SNEPPX_secure_zero(rho, sizeof(rho));
+    free(sp); free(ep); free(a); free(u); free(pkpoly);
     return 0;
 }
 
-/**
- * @brief Decapsulate Kyber.
- *
- * @param ss [out] Ss value.
- * @param ct [in] Ct value.
- * @param sk [in] Sk value.
- *
- * @return 0 on success, -1 on error.
- */
-int SNEPPX_kyber_decaps(uint8_t* ss, const uint8_t* ct, const uint8_t* sk, int variant)
+/* Research-only CPA decryption; this does not perform KEM decapsulation. */
+int SNEPPX_kyber_decaps(uint8_t* message, const uint8_t* ct, const uint8_t* sk, int variant)
 {
-    if (!ss || !ct || !sk)
+    if (!message || !ct || !sk || !kyber_variant_supported(variant))
         return -1;
-    (void) variant;
-    int k = KYBER_K;
-    int u_compressed_bytes = k * KYBER_N * KYBER_DU / 8;
+    SNEPPX_secure_zero(message, KYBER_SSBYTES);
+    const int k = KYBER_K;
+    const int u_compressed_bytes = k * KYBER_N * KYBER_DU / 8;
     uint8_t pk[KYBER_PUBLICKEYBYTES];
     memcpy(pk, sk + 32, KYBER_PUBLICKEYBYTES);
     int16_t* u = (int16_t*) calloc(k * 256, sizeof(int16_t));
     int16_t v[256];
     memset(v, 0, sizeof(v));
     if (!u)
+    {
+        SNEPPX_secure_zero(pk, sizeof(pk));
         return -1;
+    }
     for (int i = 0; i < k; i++)
         poly_decompress(u + i * 256, ct + i * (KYBER_N * KYBER_DU / 8), KYBER_DU);
     poly_decompress(v, ct + u_compressed_bytes, KYBER_DV);
     int16_t s[4 * 256];
     memset(s, 0, sizeof(s));
-    uint8_t seed[32];
+    uint8_t seed[32] = {0};
     memcpy(seed, sk, 32);
     for (int i = 0; i < k; i++)
         poly_getnoise(s + i * 256, seed, (uint8_t) i);
@@ -509,9 +539,16 @@ int SNEPPX_kyber_decaps(uint8_t* ss, const uint8_t* ct, const uint8_t* sk, int v
         int16_t t[256] = {0};
         poly_mul(t, s + i * 256, u + i * 256);
         poly_sub(m, m, t);
+        SNEPPX_secure_zero(t, sizeof(t));
     }
     poly_add(m, m, v);
-    poly_tomsg(ss, m);
+    poly_tomsg(message, m);
+    SNEPPX_secure_zero(seed, sizeof(seed));
+    SNEPPX_secure_zero(s, sizeof(s));
+    SNEPPX_secure_zero(m, sizeof(m));
+    SNEPPX_secure_zero(v, sizeof(v));
+    SNEPPX_secure_zero(pk, sizeof(pk));
+    SNEPPX_secure_zero(u, k * 256 * sizeof(int16_t));
     free(u);
     return 0;
 }

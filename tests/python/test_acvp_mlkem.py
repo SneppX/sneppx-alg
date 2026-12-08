@@ -74,7 +74,7 @@ def test_mlkem_interop_report(crypto):
     assert report["mismatches"] == []
 
 
-# ML-KEM project self-roundtrip seed coverage -----------------------------------
+# Experimental Kyber CPA prototype self-parity coverage -----------------------------------
 
 
 def _roundtrip_vectors():
@@ -84,25 +84,25 @@ def _roundtrip_vectors():
     return vecs
 
 
-def test_mlkem_roundtrip_seed_vectors_run_without_crash(crypto):
+def test_kyber768_cpa_self_parity_only_runs_supported_variant(crypto):
     vecs = _roundtrip_vectors()
     for v in vecs:
         variant = kat.ml_kem_variant_for_parameter_set(v["parameterSet"])
-        assert variant in (2, 3, 4), v["parameterSet"]
-        assert kat.run_mlkem_self_roundtrip(crypto, v) is True, (
-            f"ML-KEM encaps/decaps roundtrip failed "
-            f"(tcId={v['tcId']}, {v['parameterSet']})"
-        )
+        result = kat.run_kyber768_cpa_self_parity(crypto, v)
+        if variant == 3:
+            assert result is True, f"Kyber-768-like CPA self-parity failed (tcId={v['tcId']})"
+        else:
+            assert result is None, f"unsupported parameter set was not skipped: {v['parameterSet']}"
 
 
-def test_mlkem_roundtrip_interop_report(crypto):
+def test_kyber768_cpa_self_parity_report(crypto):
     vecs = _roundtrip_vectors()
-    report = kat.interop_report(crypto, vecs, kat.run_mlkem_self_roundtrip)
-    assert report["skipped"] == 0
-    assert report["total"] == len(vecs)
-    assert (
-        report["agreement"] == 1.0
-    ), f"encaps/decaps self-parity should be 1.0, got {report['agreement']}"
+    report = kat.interop_report(crypto, vecs, kat.run_kyber768_cpa_self_parity)
+    assert report["skipped"] == 4
+    assert report["total"] == 2
+    assert report["agreed"] == 2
+    assert report["mismatches"] == []
+    assert report["agreement"] == 1.0
 
 
 # Aggregate PQC KAT runner -------------------------------------------------------
@@ -113,7 +113,7 @@ def test_run_all_pqc_kats(crypto):
     assert "overall" in report
     assert "sha3_256" in report
     assert "mlkem_keygen" in report
-    assert "mlkem_roundtrip" in report
+    assert "kyber768_cpa_self_parity" in report
     assert "mldsa_sigver" in report
     assert "mldsa_keygen" in report
     assert "slhdsa_sigver" in report
