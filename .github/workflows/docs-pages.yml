@@ -87,6 +87,47 @@ jobs:
           python scripts/validate_mkdocs_nav.py
           test -s docs/git-browser-data/index.json
           mkdocs build --strict
+          test -s site/sitemap.xml
+          python - <<'PY'
+          from pathlib import Path
+          from xml.etree import ElementTree as ET
+
+          sitemap = Path("site/sitemap.xml")
+          tree = ET.parse(sitemap)
+          root = tree.getroot()
+          namespace = "{http://www.sitemaps.org/schemas/sitemap/0.9}"
+          seen = set()
+          duplicates = []
+          for entry in list(root):
+              location = entry.find(f"{namespace}loc")
+              if location is None or not location.text:
+                  raise SystemExit("Sitemap contains a URL entry without a location")
+              url = location.text.strip()
+              if url in seen:
+                  root.remove(entry)
+                  duplicates.append(url)
+              else:
+                  seen.add(url)
+          if not seen:
+              raise SystemExit("Generated sitemap contains no URLs")
+          tree.write(sitemap, encoding="utf-8", xml_declaration=True)
+          print(f"Sitemap URLs: {len(seen)}; duplicate entries removed: {len(duplicates)}")
+          PY
+          python - <<'PY'
+          from pathlib import Path
+          from xml.etree import ElementTree as ET
+
+          root = ET.parse(Path("site/sitemap.xml")).getroot()
+          namespace = "{http://www.sitemaps.org/schemas/sitemap/0.9}"
+          urls = [
+              item.find(f"{namespace}loc").text.strip()
+              for item in root
+              if item.find(f"{namespace}loc") is not None
+              and item.find(f"{namespace}loc").text
+          ]
+          if not urls or len(urls) != len(set(urls)):
+              raise SystemExit("Generated sitemap is empty or contains duplicate URLs")
+          PY
           test -s site/index.html
           test -s site/api/doxygen/html/index.html
 
@@ -186,10 +227,18 @@ jobs:
           tree = ET.parse(source)
           root = tree.getroot()
           namespace = "{http://www.sitemaps.org/schemas/sitemap/0.9}"
+          seen = set()
           for url in list(root):
               location = url.find(f"{namespace}loc")
-              if location is not None and location.text and "/404/" in location.text:
+              if location is None or not location.text:
+                  raise SystemExit("Stable sitemap contains a URL entry without a location")
+              canonical_url = location.text.strip()
+              if "/404/" in canonical_url or canonical_url in seen:
                   root.remove(url)
+                  continue
+              seen.add(canonical_url)
+          if not seen:
+              raise SystemExit("Stable sitemap contains no indexable URLs")
           tree.write(destination, encoding="utf-8", xml_declaration=True)
           PY
           grep -q "https://sneppx.github.io/sneppx-alg/$LATEST_DOCS_VERSION/" sitemap.xml
@@ -208,7 +257,20 @@ jobs:
             <meta charset="utf-8">
             <meta name="viewport" content="width=device-width, initial-scale=1">
             <meta name="robots" content="index,follow">
+            <meta name="description" content="SneppX-ALG is an experimental open-source native C/C++ machine-learning framework with Python tensor, autograd, and neural-network APIs. Explore installation guides, examples, architecture, and API references.">
             <link rel="canonical" href="https://sneppx.github.io/sneppx-alg/latest/">
+            <meta property="og:type" content="website">
+            <meta property="og:site_name" content="SneppX-ALG">
+            <meta property="og:title" content="SneppX-ALG | Native C/C++ Machine-Learning Framework">
+            <meta property="og:description" content="Experimental open-source native C/C++ machine-learning framework with Python tensor, autograd, and neural-network APIs.">
+            <meta property="og:url" content="https://sneppx.github.io/sneppx-alg/latest/">
+            <meta property="og:image" content="https://sneppx.github.io/sneppx-alg/latest/assets/images/social/index.png">
+            <meta property="og:image:type" content="image/png">
+            <meta property="og:image:alt" content="SneppX-ALG documentation">
+            <meta name="twitter:card" content="summary_large_image">
+            <meta name="twitter:title" content="SneppX-ALG | Native C/C++ Machine-Learning Framework">
+            <meta name="twitter:description" content="Experimental open-source native C/C++ machine-learning framework with Python tensor, autograd, and neural-network APIs.">
+            <meta name="twitter:image" content="https://sneppx.github.io/sneppx-alg/latest/assets/images/social/index.png">
             <meta http-equiv="refresh" content="0; url=/sneppx-alg/latest/">
             <title>SneppX-ALG documentation</title>
             <script>window.location.replace("/sneppx-alg/latest/");</script>
@@ -220,6 +282,24 @@ jobs:
           EOF
           grep -Fq 'url=/sneppx-alg/latest/' index.html
           grep -Fq 'window.location.replace("/sneppx-alg/latest/")' index.html
+          grep -Fq '<meta name="description"' index.html
+          grep -Fq '<meta property="og:title"' index.html
+          grep -Fq '<meta name="twitter:card"' index.html
+          python - <<'PY'
+          from pathlib import Path
+          from xml.etree import ElementTree as ET
+
+          root = ET.parse(Path("sitemap.xml")).getroot()
+          namespace = "{http://www.sitemaps.org/schemas/sitemap/0.9}"
+          urls = [
+              item.find(f"{namespace}loc").text.strip()
+              for item in root
+              if item.find(f"{namespace}loc") is not None
+              and item.find(f"{namespace}loc").text
+          ]
+          if not urls or len(urls) != len(set(urls)):
+              raise SystemExit("Published root sitemap is empty or contains duplicate URLs")
+          PY
           git add robots.txt sitemap.xml 404.html javascripts/git-browser-highlighter.js javascripts/git-browser.js stylesheets/git-browser.css git-browser-data index.html llms.txt
           if ! git diff --cached --quiet; then
             git commit -m "docs: sync root metadata with stable documentation"
