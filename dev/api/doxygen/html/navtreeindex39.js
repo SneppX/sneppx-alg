@@ -1,8 +1,5 @@
 var NAVTREEINDEX39 =
 {
-"structSNEPPXSERModel.html#a8cc8b339365cf317e5c233c7a1a9373e":[1,0,381,0],
-"structSNEPPXSERModel.html#ada08ece8efa82bdd6e8e577fcde828d2":[1,0,381,1],
-"structSNEPPXSFRAdamWState.html":[1,0,383],
 "structSNEPPXSFRAdamWState.html#a0c2623102b8ea2e33477c7a61afe6bf3":[1,0,383,6],
 "structSNEPPXSFRAdamWState.html#a18e463fe4f3927963eb96c99e32132d7":[1,0,383,3],
 "structSNEPPXSFRAdamWState.html#a42f1709caf357483249e4b45e5d778bf":[1,0,383,5],
@@ -249,5 +246,8 @@ var NAVTREEINDEX39 =
 "structSNEPPXSevSnpAttestation.html":[1,0,382],
 "structSNEPPXSevSnpAttestation.html#a18ac1b13e1f387d23b37eec1621a7ecf":[1,0,382,0],
 "structSNEPPXSevSnpAttestation.html#a2786e67653c2ff13d65eb1b62a65164e":[1,0,382,7],
-"structSNEPPXSevSnpAttestation.html#a464619074d1f5c74d398ece7833ca551":[1,0,382,4]
+"structSNEPPXSevSnpAttestation.html#a464619074d1f5c74d398ece7833ca551":[1,0,382,4],
+"structSNEPPXSevSnpAttestation.html#a8297878b29400742591233b884f9f831":[1,0,382,6],
+"structSNEPPXSevSnpAttestation.html#ab337fdb7bbeaf7621ea99491c29203f8":[1,0,382,5],
+"structSNEPPXSevSnpAttestation.html#ac0e33147810974a25c8e010e2aa205e2":[1,0,382,1]
 };

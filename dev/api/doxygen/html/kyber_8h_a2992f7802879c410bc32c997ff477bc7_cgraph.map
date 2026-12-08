@@ -1,0 +1,60 @@
+<map id="SNEPPX_kyber_encaps" name="SNEPPX_kyber_encaps">
+<area shape="rect" id="Node000001" title=" " alt="" coords="5,265,174,293"/>
+<area shape="rect" id="Node000002" href="$kyber_8c.html#a8f8700c2c90d65dcfbef0f1c167684e3" title=" " alt="" coords="249,31,376,58"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="93,264,109,225,135,173,172,117,195,91,220,69,237,61,233,65,223,73,198,95,176,120,140,175,114,228,98,266"/>
+<area shape="rect" id="Node000011" href="$kyber_8c.html#a6da15bb617bfe6dd0d88d17fe99602ec" title=" " alt="" coords="222,135,404,162"/>
+<area shape="poly" id="edge11_Node000001_Node000011" title=" " alt="" coords="103,263,152,219,185,194,220,173,239,166,235,170,223,178,188,199,156,223,107,267"/>
+<area shape="rect" id="Node000012" href="$kyber_8c.html#afc0b9e3f818ce1c26dfac91ef9ec0584" title=" " alt="" coords="273,187,353,214"/>
+<area shape="poly" id="edge12_Node000001_Node000012" title=" " alt="" coords="123,263,221,225,260,214,256,217,223,230,126,267"/>
+<area shape="rect" id="Node000014" href="$kyber_8c.html#af70f986c49ff866ba91a4a7d7aa0b4a1" title=" " alt="" coords="253,239,372,266"/>
+<area shape="poly" id="edge14_Node000001_Node000014" title=" " alt="" coords="173,267,240,260,235,263,175,272"/>
+<area shape="rect" id="Node000015" href="$kyber_8c.html#ad44e45f8e15c7768704903034758bebd" title=" " alt="" coords="251,291,374,318"/>
+<area shape="poly" id="edge15_Node000001_Node000015" title=" " alt="" coords="174,286,238,294,234,297,175,291"/>
+<area shape="rect" id="Node000016" href="$kyber_8c.html#abb4a42b142719b85f4cbab07a5574968" title=" " alt="" coords="255,343,370,370"/>
+<area shape="poly" id="edge16_Node000001_Node000016" title=" " alt="" coords="125,291,223,327,248,337,243,338,221,332,126,296"/>
+<area shape="rect" id="Node000017" href="$kyber_8c.html#a222ae20e1d9cec263e77a68e728586e2" title=" " alt="" coords="257,83,369,110"/>
+<area shape="poly" id="edge17_Node000001_Node000017" title=" " alt="" coords="97,263,143,195,178,155,220,121,244,111,240,114,223,125,182,159,147,198,101,266"/>
+<area shape="rect" id="Node000018" href="$kyber_8c.html#ae1ce286fff588786141b6d7a1459e501" title=" " alt="" coords="272,395,354,422"/>
+<area shape="poly" id="edge21_Node000001_Node000018" title=" " alt="" coords="105,291,156,335,188,359,223,379,260,396,255,396,220,384,185,363,153,339,105,296"/>
+<area shape="rect" id="Node000025" href="$random_8c.html#ad67f0bfefe50eb90169a001f7d98625f" title="Perform Random Bytes." alt="" coords="227,447,399,474"/>
+<area shape="poly" id="edge31_Node000001_Node000025" title=" " alt="" coords="100,291,147,359,182,398,223,432,235,440,230,440,220,436,179,402,143,362,98,296"/>
+<area shape="rect" id="Node000026" href="$secure__mem_8c.html#a4a569860d5860e1b3641d69352e02055" title="Perform Secure Zero." alt="" coords="234,499,392,526"/>
+<area shape="poly" id="edge32_Node000001_Node000026" title=" " alt="" coords="96,291,114,330,140,382,176,437,199,462,223,484,232,492,227,491,220,488,195,466,172,440,135,385,109,333,95,296"/>
+<area shape="rect" id="Node000003" href="$drbg_8c.html#a2ad9b0b9a552c93bd57bdb432427330e" title="Destroy DRBG context and wipe sensitive data." alt="" coords="456,5,621,33"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="376,35,443,29,439,32,378,40"/>
+<area shape="rect" id="Node000004" href="$drbg_8c.html#ac0cc4ee4212c37574be163aa80a06573" title="Generate random bytes from DRBG." alt="" coords="452,109,625,137"/>
+<area shape="poly" id="edge3_Node000002_Node000004" title=" " alt="" coords="368,56,405,69,453,94,474,103,469,104,451,99,403,74,370,61"/>
+<area shape="rect" id="Node000010" href="$drbg_8c.html#a5e2c38fb90ee53833024fadcb50aae16" title="Initialize a DRBG context with entropy." alt="" coords="470,57,607,85"/>
+<area shape="poly" id="edge9_Node000002_Node000010" title=" " alt="" coords="376,49,457,60,453,63,378,55"/>
+<area shape="rect" id="Node000005" href="$drbg_8c.html#a57f9c1fd87fa5865cb60da90b060172e" title=" " alt="" coords="691,84,772,112"/>
+<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="625,109,679,104,674,106,627,114"/>
+<area shape="rect" id="Node000006" href="$sha512__hashing__implementation_8h.html#aa8ee2776ad34b6d29c058cda57d39b67" title="Compute SHA&#45;512 hash of input." alt="" coords="843,32,1011,60"/>
+<area shape="poly" id="edge5_Node000005_Node000006" title=" " alt="" coords="771,85,860,63,855,65,773,90"/>
+<area shape="rect" id="Node000007" href="$sha512_8c.html#a83ce3650029d22afeb2d9b907d0b0229" title="Initialize Sha512." alt="" coords="850,84,1004,112"/>
+<area shape="poly" id="edge6_Node000005_Node000007" title=" " alt="" coords="772,95,837,97,832,99,773,100"/>
+<area shape="rect" id="Node000008" href="$sha512_8c.html#aa45949b67a1004337c069d0dcb624528" title="Compute SHA&#45;512 hash of input." alt="" coords="838,136,1016,164"/>
+<area shape="poly" id="edge7_Node000005_Node000008" title=" " alt="" coords="772,106,860,131,855,132,772,111"/>
+<area shape="rect" id="Node000009" href="$sha512_8c.html#a72fe9a3a390a374405999461c75de575" title=" " alt="" coords="1064,136,1203,164"/>
+<area shape="poly" id="edge8_Node000008_Node000009" title=" " alt="" coords="1016,147,1051,149,1046,150,1017,152"/>
+<area shape="poly" id="edge10_Node000010_Node000005" title=" " alt="" coords="607,78,678,89,673,91,608,83"/>
+<area shape="rect" id="Node000013" href="$kyber_8c.html#abf47fea04728f19b562d29ece322e2c7" title=" " alt="" coords="496,187,581,214"/>
+<area shape="poly" id="edge13_Node000012_Node000013" title=" " alt="" coords="353,198,483,199,478,202,354,203"/>
+<area shape="poly" id="edge18_Node000017_Node000003" title=" " alt="" coords="367,80,403,67,451,43,474,37,470,40,453,48,405,72,370,84"/>
+<area shape="poly" id="edge19_Node000017_Node000004" title=" " alt="" coords="369,101,439,110,434,112,370,106"/>
+<area shape="poly" id="edge20_Node000017_Node000010" title=" " alt="" coords="368,88,457,79,453,82,370,93"/>
+<area shape="rect" id="Node000019" href="$kyber_8c.html#ae65a83fdeb589a5eef5b409fcefb2810" title=" " alt="" coords="500,447,577,474"/>
+<area shape="poly" id="edge22_Node000018_Node000019" title=" " alt="" coords="354,415,488,448,482,449,354,420"/>
+<area shape="rect" id="Node000022" href="$kyber_8c.html#a071c0d5a5669a2d55971d5e8482d5b82" title=" " alt="" coords="506,395,572,422"/>
+<area shape="poly" id="edge25_Node000018_Node000022" title=" " alt="" coords="354,406,492,408,487,409,354,411"/>
+<area shape="rect" id="Node000024" href="$kyber_8c.html#abd602e31e017ba3dd8df08b227c1bd25" title=" " alt="" coords="519,343,558,370"/>
+<area shape="poly" id="edge28_Node000018_Node000024" title=" " alt="" coords="353,397,506,363,501,365,355,402"/>
+<area shape="rect" id="Node000020" href="$kyber_8c.html#a4be40bad95cc307e6689e9a2dc37859c" title=" " alt="" coords="702,395,761,422"/>
+<area shape="poly" id="edge23_Node000019_Node000020" title=" " alt="" coords="577,448,684,421,689,420,578,453"/>
+<area shape="rect" id="Node000021" href="$kyber_8c.html#a55a8a71a7ff9af848de8891ad2acff8c" title=" " alt="" coords="874,395,980,422"/>
+<area shape="poly" id="edge24_Node000020_Node000021" title=" " alt="" coords="762,406,861,408,855,409,762,411"/>
+<area shape="poly" id="edge27_Node000022_Node000020" title=" " alt="" coords="572,406,689,408,684,409,572,411"/>
+<area shape="rect" id="Node000023" href="$kyber_8c.html#af941477739974dab8ef3d319368c95cf" title=" " alt="" coords="673,343,790,370"/>
+<area shape="poly" id="edge26_Node000022_Node000023" title=" " alt="" coords="572,397,660,376,665,374,573,402"/>
+<area shape="poly" id="edge30_Node000024_Node000020" title=" " alt="" coords="559,359,690,396,684,397,559,364"/>
+<area shape="poly" id="edge29_Node000024_Node000023" title=" " alt="" coords="559,354,660,356,655,357,559,359"/>
+</map>

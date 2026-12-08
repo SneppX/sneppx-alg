@@ -5393,7 +5393,7 @@ crypto backend (<code>_SNEPPX_c.crypto</code>), plus vendored official vectors:
 <tr>
 <td><code>tests/python/test_acvp_mlkem.py</code></td>
 <td>conditional</td>
-<td>Official keyGen byte-comparison is explicitly skipped because the test RNG cannot inject both <code>d</code> and <code>z</code>; separate seeded C self-roundtrip checks remain. No FIPS validation is claimed.</td>
+<td>Official ML-KEM keyGen byte-comparison is explicitly skipped because the test RNG cannot inject both <code>d</code> and <code>z</code>; a separate self-parity check exercises only the experimental 768-like CPA prototype. It is not a KEM or FIPS 203 test.</td>
 </tr>
 <tr>
 <td><code>tests/python/test_acvp_slhdsa.py</code></td>
@@ -5413,7 +5413,7 @@ official NIST ACVP vectors did not match the cited upstream records and
 contained synthetic placeholder values. Those current-tree fixtures were
 replaced with subsets reconstructed from the pinned NIST <code>prompt.json</code> and
 <code>expectedResults.json</code> files, joined by test-group and test IDs. The SHA3-256
-subset was verified against upstream expected digests. ML-KEM self-roundtrip
+subset was verified against upstream expected digests. Kyber CPA prototype self-parity
 seeds are now stored separately and explicitly are not NIST encap/decap KATs.
 The earlier incorrect files remain only in Git history; they are no longer
 part of the current source tree.</p>
@@ -5445,7 +5445,7 @@ decisions against NIST's <code>testPassed</code> flags.</p>
   on all 40 vendored byte-aligned vectors).</li>
 <li><strong>ML-KEM (Kyber)</strong>: official keyGen byte-comparison is skipped because the
   test RNG accepts one seed but FIPS 203 requires independent <code>d</code> and <code>z</code>.
-  The <code>mlkem_roundtrip_seeds.json</code> suite is project self-parity, not an ACVP
+  The <code>kyber768_cpa_self_parity_seeds.json</code> suite is project self-parity, not an ACVP
   encapsulation/decapsulation KAT. The implementation is not FIPS validated.</li>
 <li><strong>ML-DSA</strong>: four supported NIST-invalid, empty-context signatures are all
   rejected. The subset excludes contexts and pre-hash cases the API cannot

@@ -42,7 +42,7 @@ var searchData=
   ['count_39',['count',['../classSNEPPX_1_1SNEPPXObfStringPool.html#ad707af941b75044b169187747310acca',1,'SNEPPX::SNEPPXObfStringPool']]],
   ['count_5factive_5fpatterns_40',['count_active_patterns',['../prompt__filter_8c.html#afb419c5125914bcd92347fac31f2f52c',1,'prompt_filter.c']]],
   ['count_5fpairs_41',['count_pairs',['../tokenizer_8c.html#a3e1fd79fcd441338811d5123b81dae54',1,'tokenizer.c']]],
-  ['cpa_5fpke_5fkeygen_42',['cpa_pke_keygen',['../kyber_8c.html#ad045649ef7aee4e0f2a95498aecdd501',1,'kyber.c']]],
+  ['cpa_5fpke_5fkeygen_42',['cpa_pke_keygen',['../kyber_8c.html#a33460b6a99c53ef6f798c46a23998bef',1,'kyber.c']]],
   ['crc32_5fc_43',['crc32_c',['../integrity__monitor_8c.html#a3bd963555e881fce9f9d896632d4a49b',1,'integrity_monitor.c']]],
   ['crypto_5ftest_5fcheck_5fcipher_5fmode_44',['crypto_test_check_cipher_mode',['../s9__extensions_8c.html#a68f2f39227619d4d68aaf2bea0229bcc',1,'s9_extensions.c']]],
   ['crypto_5ftest_5fcheck_5fentropy_5fsource_45',['crypto_test_check_entropy_source',['../s9__extensions_8c.html#a62c4387201f3579790a7628fdb1d6d61',1,'s9_extensions.c']]],

@@ -1,8 +1,5 @@
 var NAVTREEINDEX17 =
 {
-"multidimensional__tensor__engine_8h.html#ab0293d2fb02dd37e6f120533e7104d1b":[2,0,0,0,1,15,90],
-"multidimensional__tensor__engine_8h.html#ab1c4f9070e0648da76507cec47ea89a9":[2,0,0,0,1,15,51],
-"multidimensional__tensor__engine_8h.html#ab304e494ae590b3cf08d4ff51aa3c1f3":[2,0,0,0,1,15,12],
 "multidimensional__tensor__engine_8h.html#ab653f6008f6dfe9acd18debb39223c2d":[2,0,0,0,1,15,121],
 "multidimensional__tensor__engine_8h.html#ab7e86c0bf43bf3301103f99c354de81a":[2,0,0,0,1,15,87],
 "multidimensional__tensor__engine_8h.html#abb2abe19b3c2add35ef6f21b4b236734":[2,0,0,0,1,15,15],
@@ -249,5 +246,8 @@ var NAVTREEINDEX17 =
 "noise__protocol__extended_8h.html#ab4470220da4bdb347331550c246b5506a1221461a5a1e9f6858f93d7a241eb429":[2,0,2,8,2,0,7,6],
 "noise__protocol__extended_8h.html#ab4470220da4bdb347331550c246b5506a12a9815387705f370ce510efd061e510":[2,0,2,8,2,0,7,29],
 "noise__protocol__extended_8h.html#ab4470220da4bdb347331550c246b5506a174b77f714b8f78b244b40c48d10a284":[2,0,2,8,2,0,7,25],
-"noise__protocol__extended_8h.html#ab4470220da4bdb347331550c246b5506a1844694213519b5d10cad156d5304a1c":[2,0,2,8,2,0,7,12]
+"noise__protocol__extended_8h.html#ab4470220da4bdb347331550c246b5506a1844694213519b5d10cad156d5304a1c":[2,0,2,8,2,0,7,12],
+"noise__protocol__extended_8h.html#ab4470220da4bdb347331550c246b5506a1eea48a64ead7ce7afd1acfe96fc000b":[2,0,2,8,2,0,7,24],
+"noise__protocol__extended_8h.html#ab4470220da4bdb347331550c246b5506a28cd4d25cebc41519d830c4f5811399e":[2,0,2,8,2,0,7,19],
+"noise__protocol__extended_8h.html#ab4470220da4bdb347331550c246b5506a2fc91880b48bf9f3f1670962b63386fd":[2,0,2,8,2,0,7,10]
 };

@@ -6257,10 +6257,10 @@ Core  Secure Engine  Engine  Sec   San    Sec   Sec    Verif  Report
 <td>Windows CNG / Linux getrandom</td>
 </tr>
 <tr>
-<td>Kyber-512/768/1024</td>
-<td>Round-3 Kyber (ML-KEM lineage)</td>
-<td>PQ key encapsulation</td>
-<td>Experimental; not byte-compatible with FIPS 203; see report</td>
+<td>Kyber-768-like prototype</td>
+<td>Round-3 research code</td>
+<td>CPA public-key encryption only</td>
+<td>Fixed k=3; not a KEM, not CCA-secure, not FIPS 203; research-only</td>
 </tr>
 <tr>
 <td>Dilithium-2/3/5</td>
@@ -6279,11 +6279,12 @@ Core  Secure Engine  Engine  Sec   San    Sec   Sec    Verif  Report
 <blockquote>
 <p><strong>PQC validation limitations.</strong> The repository includes official NIST ACVP
 sample vectors and a harness, but this does not establish FIPS validation or
-full standards interoperability. SHA3-256 vectors match; ML-KEM checks include
-key-generation comparisons and encapsulation/decapsulation tests. The current
-ML-DSA and SLH-DSA C implementations reject invalid vectors but cannot yet
-verify all valid finalized FIPS signatures because their signature formats
-remain pre-finalization. See <a href="../pqc_kat/"><code>docs/pqc_kat.md</code></a> for the detailed
+full standards interoperability. SHA3-256 vectors match. Official ML-KEM
+keyGen byte-comparison is skipped; a separate self-parity test covers only
+the experimental Kyber-768-like CPA prototype and is not an ML-KEM KAT. The
+current ML-DSA and SLH-DSA C implementations reject invalid vectors but cannot
+yet verify all valid finalized FIPS signatures because their signature
+formats remain pre-finalization. See <a href="../pqc_kat/"><code>docs/pqc_kat.md</code></a> for the detailed
 per-algorithm interop report. PQC remains experimental and should not be used
 as the sole protection for production secrets.</p>
 </blockquote>
@@ -6301,10 +6302,10 @@ as the sole protection for production secrets.</p>
 <span class="c1">// Argon2id key derivation</span>
 <span class="n">SNEPPX_s0_argon2id_hash</span><span class="p">(</span><span class="n">hash</span><span class="p">,</span><span class="w"> </span><span class="n">hashlen</span><span class="p">,</span><span class="w"> </span><span class="n">pwd</span><span class="p">,</span><span class="w"> </span><span class="n">pwdlen</span><span class="p">,</span><span class="w"> </span><span class="n">salt</span><span class="p">,</span><span class="w"> </span><span class="n">saltlen</span><span class="p">,</span><span class="w"> </span><span class="n">t_cost</span><span class="p">,</span><span class="w"> </span><span class="n">m_cost</span><span class="p">);</span>
 
-<span class="c1">// Kyber key encapsulation (CCA-secure via Fujisaki-Okamoto transform)</span>
-<span class="n">SNEPPX_kyber_keypair</span><span class="p">(</span><span class="n">pk</span><span class="p">,</span><span class="w"> </span><span class="n">sk</span><span class="p">,</span><span class="w"> </span><span class="n">variant</span><span class="p">);</span>
-<span class="n">SNEPPX_kyber_encaps</span><span class="p">(</span><span class="n">ct</span><span class="p">,</span><span class="w"> </span><span class="n">ss</span><span class="p">,</span><span class="w"> </span><span class="n">pk</span><span class="p">,</span><span class="w"> </span><span class="n">variant</span><span class="p">);</span>
-<span class="n">SNEPPX_kyber_decaps</span><span class="p">(</span><span class="n">ss</span><span class="p">,</span><span class="w"> </span><span class="n">ct</span><span class="p">,</span><span class="w"> </span><span class="n">sk</span><span class="p">,</span><span class="w"> </span><span class="n">variant</span><span class="p">);</span>
+<span class="c1">// Research-only Kyber-768-like CPA prototype; not a KEM or production primitive.</span>
+<span class="n">SNEPPX_kyber_keygen</span><span class="p">(</span><span class="n">pk</span><span class="p">,</span><span class="w"> </span><span class="n">sk</span><span class="p">,</span><span class="w"> </span><span class="n">KYBER_VARIANT_768</span><span class="p">);</span>
+<span class="n">SNEPPX_kyber_encaps</span><span class="p">(</span><span class="n">ct</span><span class="p">,</span><span class="w"> </span><span class="n">message</span><span class="p">,</span><span class="w"> </span><span class="n">pk</span><span class="p">,</span><span class="w"> </span><span class="n">KYBER_VARIANT_768</span><span class="p">);</span>
+<span class="n">SNEPPX_kyber_decaps</span><span class="p">(</span><span class="n">message</span><span class="p">,</span><span class="w"> </span><span class="n">ct</span><span class="p">,</span><span class="w"> </span><span class="n">sk</span><span class="p">,</span><span class="w"> </span><span class="n">KYBER_VARIANT_768</span><span class="p">);</span>
 
 <span class="c1">// Dilithium signatures</span>
 <span class="n">SNEPPX_dilithium_keypair</span><span class="p">(</span><span class="n">pk</span><span class="p">,</span><span class="w"> </span><span class="n">sk</span><span class="p">,</span><span class="w"> </span><span class="n">variant</span><span class="p">);</span>
@@ -6320,7 +6321,7 @@ as the sole protection for production secrets.</p>
 <ol>
 <li><strong>Ed25519 verification</strong>: historical documentation records 304/306 vectors passing. Re-run the current RFC 8032 vector suite and reconcile the remaining failures before claiming full compliance.</li>
 <li><strong>Argon2 timing</strong>: historical tests reported timing variation on some hardware. Noise injection is not a substitute for constant-time design or side-channel analysis.</li>
-<li><strong>PQ primitives</strong>: the ML-KEM checks are partial; ML-DSA and SLH-DSA valid-signature interoperability remains incomplete for finalized FIPS formats.</li>
+<li><strong>PQ primitives</strong>: no standards-compliant FIPS 203 ML-KEM backend is available. The Kyber CPA prototype is research-only; ML-DSA and SLH-DSA valid-signature interoperability remains incomplete for finalized FIPS formats.</li>
 </ol>
 <h2 id="s1-secure-memory-partial">S1 — Secure Memory (partial)<a class="headerlink" href="#s1-secure-memory-partial" title="Permanent link">&para;</a></h2>
 <p><strong>Status</strong>: Partial; independent audit required
