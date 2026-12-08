@@ -320,5 +320,4 @@ static void init_crypto(py::module& m)
                        throw std::runtime_error("experimental kyber_decaps failed");
                    return py::bytes(reinterpret_cast<char*>(message.data()), message.size());
                });
-
 }

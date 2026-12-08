@@ -26,3 +26,11 @@ paths = [
   '''(^|/)(__pycache__|build|dist|site)/''',
   '''\.(pyc|pyd|so|dll|exe|zip|tar|gz|whl|png|jpg|jpeg|gif|pdf|bin)$''',
 ]
+
+# A report-section identifier was classified as a generic API key in one
+# historical commit. Scope this exception to that exact commit, file and text.
+[[allowlists]]
+description = "False positive: static ACVP report labels, not credentials"
+commits = ["aca42ccc7c42a812ec116a1ea1e2b6a5241e8931"]
+paths = ['''^bindings/python/SneppX_ALG/interface_bindings/acvp_kat\.py$''']
+regexes = ['''mlkem_keygen", "kyber768_cpa_self_parity''']

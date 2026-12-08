@@ -30,7 +30,6 @@
  *
  */
 
-
 /* Kyber NTT twiddles: zetas[i] = 2^16 * 17^brv7(i) mod q, i = 0..127
  * (the round-3 pqcrystals reference table). The original
  * table here was 336 entries and corrupted after index 63, which
@@ -423,7 +422,8 @@ int SNEPPX_kyber_encaps(uint8_t* ct, uint8_t* message, const uint8_t* pk, int va
     {
         SNEPPX_secure_zero(sp, k * 256 * sizeof(int16_t));
         SNEPPX_secure_zero(ep, k * 256 * sizeof(int16_t));
-        free(sp); free(ep);
+        free(sp);
+        free(ep);
         SNEPPX_secure_zero(coin, sizeof(coin));
         SNEPPX_secure_zero(m, sizeof(m));
         SNEPPX_secure_zero(mp, sizeof(mp));
