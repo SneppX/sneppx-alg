@@ -90,9 +90,13 @@ def test_kyber768_cpa_self_parity_only_runs_supported_variant(crypto):
         variant = kat.ml_kem_variant_for_parameter_set(v["parameterSet"])
         result = kat.run_kyber768_cpa_self_parity(crypto, v)
         if variant == 3:
-            assert result is True, f"Kyber-768-like CPA self-parity failed (tcId={v['tcId']})"
+            assert (
+                result is True
+            ), f"Kyber-768-like CPA self-parity failed (tcId={v['tcId']})"
         else:
-            assert result is None, f"unsupported parameter set was not skipped: {v['parameterSet']}"
+            assert (
+                result is None
+            ), f"unsupported parameter set was not skipped: {v['parameterSet']}"
 
 
 def test_kyber768_cpa_self_parity_report(crypto):

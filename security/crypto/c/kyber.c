@@ -314,8 +314,7 @@ static int cpa_pke_keygen(uint8_t pk[KYBER_PUBLICKEYBYTES], uint8_t sk[KYBER_SEC
     int16_t* a = NULL;
     int16_t s[KYBER_K * 256], e[KYBER_K * 256];
 
-    if (SNEPPX_random_bytes(seed, sizeof(seed)) != 0 ||
-        SNEPPX_random_bytes(rho, sizeof(rho)) != 0)
+    if (SNEPPX_random_bytes(seed, sizeof(seed)) != 0 || SNEPPX_random_bytes(rho, sizeof(rho)) != 0)
     {
         SNEPPX_secure_zero(seed, sizeof(seed));
         SNEPPX_secure_zero(rho, sizeof(rho));
@@ -391,8 +390,7 @@ int SNEPPX_kyber_encaps(uint8_t* ct, uint8_t* message, const uint8_t* pk, int va
     SNEPPX_secure_zero(ct, KYBER_CIPHERTEXTBYTES);
     SNEPPX_secure_zero(message, KYBER_SSBYTES);
     uint8_t coin[32] = {0}, m[32] = {0};
-    if (SNEPPX_random_bytes(coin, sizeof(coin)) != 0 ||
-        SNEPPX_random_bytes(m, sizeof(m)) != 0)
+    if (SNEPPX_random_bytes(coin, sizeof(coin)) != 0 || SNEPPX_random_bytes(m, sizeof(m)) != 0)
     {
         SNEPPX_secure_zero(coin, sizeof(coin));
         SNEPPX_secure_zero(m, sizeof(m));
@@ -407,7 +405,8 @@ int SNEPPX_kyber_encaps(uint8_t* ct, uint8_t* message, const uint8_t* pk, int va
     int16_t epp[256];
     if (!sp || !ep)
     {
-        free(sp); free(ep);
+        free(sp);
+        free(ep);
         SNEPPX_secure_zero(coin, sizeof(coin));
         SNEPPX_secure_zero(m, sizeof(m));
         SNEPPX_secure_zero(mp, sizeof(mp));
@@ -441,7 +440,9 @@ int SNEPPX_kyber_encaps(uint8_t* ct, uint8_t* message, const uint8_t* pk, int va
     {
         SNEPPX_secure_zero(sp, k * 256 * sizeof(int16_t));
         SNEPPX_secure_zero(ep, k * 256 * sizeof(int16_t));
-        free(sp); free(ep); free(a);
+        free(sp);
+        free(ep);
+        free(a);
         SNEPPX_secure_zero(coin, sizeof(coin));
         SNEPPX_secure_zero(m, sizeof(m));
         SNEPPX_secure_zero(mp, sizeof(mp));
@@ -468,7 +469,10 @@ int SNEPPX_kyber_encaps(uint8_t* ct, uint8_t* message, const uint8_t* pk, int va
         SNEPPX_secure_zero(sp, k * 256 * sizeof(int16_t));
         SNEPPX_secure_zero(ep, k * 256 * sizeof(int16_t));
         SNEPPX_secure_zero(u, k * 256 * sizeof(int16_t));
-        free(sp); free(ep); free(a); free(u);
+        free(sp);
+        free(ep);
+        free(a);
+        free(u);
         SNEPPX_secure_zero(coin, sizeof(coin));
         SNEPPX_secure_zero(m, sizeof(m));
         SNEPPX_secure_zero(mp, sizeof(mp));
@@ -502,7 +506,11 @@ int SNEPPX_kyber_encaps(uint8_t* ct, uint8_t* message, const uint8_t* pk, int va
     SNEPPX_secure_zero(pkpoly, k * 256 * sizeof(int16_t));
     SNEPPX_secure_zero(a, k * k * 256 * sizeof(int16_t));
     SNEPPX_secure_zero(rho, sizeof(rho));
-    free(sp); free(ep); free(a); free(u); free(pkpoly);
+    free(sp);
+    free(ep);
+    free(a);
+    free(u);
+    free(pkpoly);
     return 0;
 }
 

@@ -278,42 +278,47 @@ static void init_crypto(py::module& m)
 
     // Experimental fixed-size Kyber-768-like CPA prototype only.
     // This is not an ML-KEM KEM and must not be used for production secrets.
-    crypto.def("kyber_keygen", [](int variant) {
-        if (variant != KYBER_VARIANT_768)
-            throw std::runtime_error("only experimental Kyber-768-like variant is supported");
-        std::vector<uint8_t> pk(KYBER_PUBLICKEYBYTES), sk(KYBER_SECRETKEYBYTES);
-        if (SNEPPX_kyber_keygen(pk.data(), sk.data(), variant) != 0)
-            throw std::runtime_error("experimental kyber_keygen failed");
-        return py::make_tuple(py::bytes(reinterpret_cast<char*>(pk.data()), pk.size()),
-                              py::bytes(reinterpret_cast<char*>(sk.data()), sk.size()));
-    });
+    crypto.def("kyber_keygen",
+               [](int variant)
+               {
+                   if (variant != KYBER_VARIANT_768)
+                       throw std::runtime_error("only experimental Kyber-768-like variant is supported");
+                   std::vector<uint8_t> pk(KYBER_PUBLICKEYBYTES), sk(KYBER_SECRETKEYBYTES);
+                   if (SNEPPX_kyber_keygen(pk.data(), sk.data(), variant) != 0)
+                       throw std::runtime_error("experimental kyber_keygen failed");
+                   return py::make_tuple(py::bytes(reinterpret_cast<char*>(pk.data()), pk.size()),
+                                         py::bytes(reinterpret_cast<char*>(sk.data()), sk.size()));
+               });
 
-    crypto.def("kyber_encaps", [](py::bytes pk_bytes, int variant) {
-        if (variant != KYBER_VARIANT_768)
-            throw std::runtime_error("only experimental Kyber-768-like variant is supported");
-        std::string pk = pk_bytes;
-        if (pk.size() != KYBER_PUBLICKEYBYTES)
-            throw std::runtime_error("experimental Kyber public key has an invalid size");
-        std::vector<uint8_t> ct(KYBER_CIPHERTEXTBYTES), message(KYBER_SSBYTES);
-        if (SNEPPX_kyber_encaps(ct.data(), message.data(),
-                                reinterpret_cast<const uint8_t*>(pk.data()), variant) != 0)
-            throw std::runtime_error("experimental kyber_encaps failed");
-        return py::make_tuple(py::bytes(reinterpret_cast<char*>(ct.data()), ct.size()),
-                              py::bytes(reinterpret_cast<char*>(message.data()), message.size()));
-    });
+    crypto.def("kyber_encaps",
+               [](py::bytes pk_bytes, int variant)
+               {
+                   if (variant != KYBER_VARIANT_768)
+                       throw std::runtime_error("only experimental Kyber-768-like variant is supported");
+                   std::string pk = pk_bytes;
+                   if (pk.size() != KYBER_PUBLICKEYBYTES)
+                       throw std::runtime_error("experimental Kyber public key has an invalid size");
+                   std::vector<uint8_t> ct(KYBER_CIPHERTEXTBYTES), message(KYBER_SSBYTES);
+                   if (SNEPPX_kyber_encaps(ct.data(), message.data(), reinterpret_cast<const uint8_t*>(pk.data()),
+                                           variant) != 0)
+                       throw std::runtime_error("experimental kyber_encaps failed");
+                   return py::make_tuple(py::bytes(reinterpret_cast<char*>(ct.data()), ct.size()),
+                                         py::bytes(reinterpret_cast<char*>(message.data()), message.size()));
+               });
 
-    crypto.def("kyber_decaps", [](py::bytes ct_bytes, py::bytes sk_bytes, int variant) {
-        if (variant != KYBER_VARIANT_768)
-            throw std::runtime_error("only experimental Kyber-768-like variant is supported");
-        std::string ct = ct_bytes, sk = sk_bytes;
-        if (ct.size() != KYBER_CIPHERTEXTBYTES || sk.size() != KYBER_SECRETKEYBYTES)
-            throw std::runtime_error("experimental Kyber ciphertext or secret key has an invalid size");
-        std::vector<uint8_t> message(KYBER_SSBYTES);
-        if (SNEPPX_kyber_decaps(message.data(),
-                                reinterpret_cast<const uint8_t*>(ct.data()),
-                                reinterpret_cast<const uint8_t*>(sk.data()), variant) != 0)
-            throw std::runtime_error("experimental kyber_decaps failed");
-        return py::bytes(reinterpret_cast<char*>(message.data()), message.size());
-    });
+    crypto.def("kyber_decaps",
+               [](py::bytes ct_bytes, py::bytes sk_bytes, int variant)
+               {
+                   if (variant != KYBER_VARIANT_768)
+                       throw std::runtime_error("only experimental Kyber-768-like variant is supported");
+                   std::string ct = ct_bytes, sk = sk_bytes;
+                   if (ct.size() != KYBER_CIPHERTEXTBYTES || sk.size() != KYBER_SECRETKEYBYTES)
+                       throw std::runtime_error("experimental Kyber ciphertext or secret key has an invalid size");
+                   std::vector<uint8_t> message(KYBER_SSBYTES);
+                   if (SNEPPX_kyber_decaps(message.data(), reinterpret_cast<const uint8_t*>(ct.data()),
+                                           reinterpret_cast<const uint8_t*>(sk.data()), variant) != 0)
+                       throw std::runtime_error("experimental kyber_decaps failed");
+                   return py::bytes(reinterpret_cast<char*>(message.data()), message.size());
+               });
 
 }

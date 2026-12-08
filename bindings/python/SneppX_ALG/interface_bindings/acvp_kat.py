@@ -387,10 +387,8 @@ def interop_report(
 def run_all_pqc_kats(crypto: Any) -> Dict[str, Any]:
     """Run every PQC KAT suite and return an aggregate interop report.
 
-    Returns ``{"sha3_256", "mlkem_keygen", "kyber768_cpa_self_parity",
-    "mldsa_sigver", "mldsa_keygen", "slhdsa_sigver", "slhdsa_keygen",
-    "overall"}`` where each entry is an ``interop_report()`` dict and
-    ``overall`` is the merged report across all suites.
+    Returns an aggregate mapping with SHA3-256, ML-KEM key-generation,
+    Kyber-768 CPA self-parity, ML-DSA, SLH-DSA, and overall reports.
     """
     runners = {
         "sha3_256": (sha3_256_vectors(), run_sha3_256_kat),

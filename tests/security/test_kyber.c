@@ -29,9 +29,8 @@ TEST(test_kyber, suite)
         SNEPPX_kyber_encaps(&ct_guard[1], &msg_guard[1], &pk_guard[1], KYBER_VARIANT_512) != -1 ||
         SNEPPX_kyber_decaps(&msg_guard[1], &ct_guard[1], &sk_guard[1], KYBER_VARIANT_1024) != -1)
         FAIL() << "unsupported Kyber parameter sets must fail";
-    if (pk_guard[0] != 0xA5 || pk_guard[1] != 0x11 || pk_guard[2] != 0x5A ||
-        sk_guard[0] != 0xC3 || sk_guard[1] != 0x22 || sk_guard[2] != 0x3C ||
-        ct_guard[0] != 0x96 || ct_guard[1] != 0x33 || ct_guard[2] != 0x69 ||
-        msg_guard[0] != 0xF0 || msg_guard[1] != 0x44 || msg_guard[2] != 0x0F)
+    if (pk_guard[0] != 0xA5 || pk_guard[1] != 0x11 || pk_guard[2] != 0x5A || sk_guard[0] != 0xC3 ||
+        sk_guard[1] != 0x22 || sk_guard[2] != 0x3C || ct_guard[0] != 0x96 || ct_guard[1] != 0x33 ||
+        ct_guard[2] != 0x69 || msg_guard[0] != 0xF0 || msg_guard[1] != 0x44 || msg_guard[2] != 0x0F)
         FAIL() << "unsupported variants modified undersized output buffers";
 }
