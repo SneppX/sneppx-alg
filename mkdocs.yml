@@ -151,6 +151,7 @@ markdown_extensions:
 nav:
   - Get started:
       - Project overview: index.md
+      - Native C/C++ ML framework: native-cpp-machine-learning-framework.md
       - Getting started: getting-started.md
       - Source build quick start: guide/quickstart.md
       - Project scope and limitations: why-sneppx-alg.md
