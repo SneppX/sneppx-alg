@@ -42,6 +42,24 @@ jobs:
         run: python -m pytest tests/test_site_seo.py -q -p no:cacheprovider
       - name: Validate MkDocs navigation
         run: python -m pytest tests/test_validate_mkdocs_nav.py -q -p no:cacheprovider && python scripts/validate_mkdocs_nav.py
+      - name: Validate CTM link checker and audit documentation links
+        run: |
+          python -m pytest tests/python/test_ctm_new_tools.py -q -p no:cacheprovider
+          python ctm_tools/py/ctm_doc_links.py docs --format json > /tmp/docs-link-audit.json
+          python - <<'PY'
+          import json
+          from pathlib import Path
+
+          report = json.loads(Path("/tmp/docs-link-audit.json").read_text(encoding="utf-8"))
+          checked = report["links_checked"]
+          issues = report["issues"]
+          if checked == 0:
+              raise SystemExit("Documentation link audit found no links; refusing an empty audit.")
+          print(f"Documentation relative Markdown links checked: {checked}")
+          print(f"Potential broken relative targets: {report['broken']}")
+          for issue in issues:
+              print(f"  {issue['path']}:{issue['line']} -> {issue['target']}")
+          PY
       - name: Validate C API header references
         run: python -m pytest tests/test_validate_c_api_docs.py -q -p no:cacheprovider && python scripts/validate_c_api_docs.py
       - name: README integrity test
