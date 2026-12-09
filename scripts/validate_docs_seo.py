@@ -61,6 +61,9 @@ def validate_page_seo(
     image_root: Path,
 ) -> List[str]:
     """Validate canonical, description, and social metadata for one generated page."""
+    if Path(page_label).name.lower() == "404.html":
+        return []
+
     social_present = any(
         _meta_values(html, key)
         for key in ("og:title", "og:description", "og:url", "og:image", "twitter:card")
@@ -180,8 +183,7 @@ def main() -> int:
             args.stable_dir,
         )
         if any(
-            _meta_values(html, key)
-            for key in ("og:title", "og:description", "og:url")
+            _meta_values(html, key) for key in ("og:title", "og:description", "og:url")
         ):
             validated_pages += 1
         errors.extend(page_errors)

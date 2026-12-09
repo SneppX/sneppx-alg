@@ -146,9 +146,30 @@ def test_docs_seo_validator_rejects_canonical_mismatch(tmp_path):
 def test_docs_seo_validator_skips_pages_without_social_metadata(tmp_path):
     html = "<html><head><title>Doxygen reference</title></head></html>"
 
-    assert validate_page_seo(
-        html,
-        "1.5.2/api/index.html",
-        "https://sneppx.github.io/sneppx-alg/1.5.2/",
-        tmp_path,
-    ) == []
+    assert (
+        validate_page_seo(
+            html,
+            "1.5.2/api/index.html",
+            "https://sneppx.github.io/sneppx-alg/1.5.2/",
+            tmp_path,
+        )
+        == []
+    )
+
+
+def test_docs_seo_validator_skips_404_document(tmp_path):
+    html = (
+        "<html><head>"
+        '<meta property="og:image" content="https://example.com/404.png">'
+        "</head></html>"
+    )
+
+    assert (
+        validate_page_seo(
+            html,
+            "1.5.2/404.html",
+            "https://sneppx.github.io/sneppx-alg/1.5.2/",
+            tmp_path,
+        )
+        == []
+    )
