@@ -5621,18 +5621,19 @@
 <li><strong>CMake</strong> 3.16+</li>
 <li><strong>C11 compiler</strong> (MSVC 2022, GCC 11+, Clang 14+)</li>
 <li><strong>C++20</strong> compiler (required by the native build)</li>
-<li><strong>Python 3.11+</strong> for bindings and test runner (optional)</li>
+<li><strong>Python 3.9+</strong> for the package and bindings; use a supported version from the CI matrix</li>
 <li><strong>Git</strong> with GPG or Ed25519 signing configured</li>
 </ul>
 <h2 id="quick-start">Quick Start<a class="headerlink" href="#quick-start" title="Permanent link">&para;</a></h2>
 <div class="highlight"><pre><span></span><code>git<span class="w"> </span>clone<span class="w"> </span>https://github.com/SneppX/sneppx-alg.git
 <span class="nb">cd</span><span class="w"> </span>sneppx-alg
-cmake<span class="w"> </span>--preset<span class="w"> </span>debug
-cmake<span class="w"> </span>--build<span class="w"> </span>build<span class="w"> </span>--config<span class="w"> </span>Debug<span class="w"> </span>-j<span class="k">$(</span>nproc<span class="k">)</span>
-<span class="nb">cd</span><span class="w"> </span>build<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>ctest<span class="w"> </span>--output-on-failure
+cmake<span class="w"> </span>-S<span class="w"> </span>.<span class="w"> </span>-B<span class="w"> </span>build<span class="w"> </span>-DCMAKE_BUILD_TYPE<span class="o">=</span>Debug<span class="w"> </span>-DSNEPPX_BUILD_TESTS<span class="o">=</span>ON
+cmake<span class="w"> </span>--build<span class="w"> </span>build<span class="w"> </span>--config<span class="w"> </span>Debug
+ctest<span class="w"> </span>--test-dir<span class="w"> </span>build<span class="w"> </span>-C<span class="w"> </span>Debug<span class="w"> </span>--output-on-failure
 </code></pre></div>
+<p>This uses CMake's default generator and works without assuming Ninja or a Unix-only <code>nproc</code> command. If you use the repository's CMake presets, their build directories are under <code>build/&lt;preset&gt;</code>; use <code>cmake --build --preset debug</code> and <code>ctest --preset debug</code> rather than running CTest from <code>build/</code>. CMake preset support depends on your installed CMake version; the generic commands above remain the compatibility path for the project's minimum CMake version.</p>
 <h2 id="branching-model">Branching Model<a class="headerlink" href="#branching-model" title="Permanent link">&para;</a></h2>
-<p>SNEPPX-Algo uses a <strong>track-based Git Flow</strong>. See <code>docs/BRANCHING_STRATEGY.md</code> for full details.</p>
+<p>SneppX-ALG uses a <strong>track-based Git Flow</strong>. See <code>docs/BRANCHING_STRATEGY.md</code> for full details.</p>
 <h3 id="branch-types">Branch Types<a class="headerlink" href="#branch-types" title="Permanent link">&para;</a></h3>
 <table>
 <thead>
@@ -5776,9 +5777,9 @@ config/                   # Model zoo configs
 <h2 id="testing">Testing<a class="headerlink" href="#testing" title="Permanent link">&para;</a></h2>
 <ul>
 <li><strong>C tests</strong>: <code>ctest --output-on-failure</code></li>
-<li><strong>Python tests</strong>: <code>$env:PYTHONPATH = "bindings/python"; python tests/python/test_*.py</code></li>
-<li>All new features must include tests</li>
-<li>Pre-existing failures: Argon2id (1 timing edge case), Ed25519 (2 verification edge cases)</li>
+<li><strong>Python smoke test (PowerShell)</strong>: <code>$env:PYTHONPATH = "bindings/python"; python -m pytest tests/python/test_tensor.py -q -p no:cacheprovider</code></li>
+<li><strong>Python smoke test (Linux/macOS)</strong>: <code>PYTHONPATH=bindings/python python -m pytest tests/python/test_tensor.py -q -p no:cacheprovider</code></li>
+<li>All new features must include focused regression tests. See <a href="../TESTING/">TESTING.md</a> for supported commands and the CI matrix.</li>
 </ul>
 <h2 id="build-targets">Build Targets<a class="headerlink" href="#build-targets" title="Permanent link">&para;</a></h2>
 <table>

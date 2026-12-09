@@ -173,7 +173,7 @@
     <div data-md-component="skip">
       
         
-        <a href="#sneppx-algo-style-guide" class="md-skip">
+        <a href="#sneppx-alg-style-guide" class="md-skip">
           Skip to content
         </a>
       
@@ -5658,7 +5658,7 @@
   
 
 
-<h1 id="sneppx-algo-style-guide">SNEPPX-Algo Style Guide<a class="headerlink" href="#sneppx-algo-style-guide" title="Permanent link">&para;</a></h1>
+<h1 id="sneppx-alg-style-guide">SneppX-ALG Style Guide<a class="headerlink" href="#sneppx-alg-style-guide" title="Permanent link">&para;</a></h1>
 <h2 id="c-style">C Style<a class="headerlink" href="#c-style" title="Permanent link">&para;</a></h2>
 <h3 id="naming">Naming<a class="headerlink" href="#naming" title="Permanent link">&para;</a></h3>
 <ul>
@@ -5718,7 +5718,7 @@
 <li>Document ownership transfer</li>
 </ul>
 <h2 id="c-style_1">C++ Style<a class="headerlink" href="#c-style_1" title="Permanent link">&para;</a></h2>
-<p>Used only for S2 obfuscation engine and pybind11 bindings.</p>
+<p>C++20 is used in native implementation and interface layers, including security and RAII wrappers. Do not assume C++ is limited to obfuscation or Python bindings.</p>
 <ul>
 <li><strong>Namespace</strong>: <code>SNEPPX</code></li>
 <li><strong>Class names</strong>: PascalCase</li>
@@ -5734,8 +5734,8 @@
 <h2 id="python-style">Python Style<a class="headerlink" href="#python-style" title="Permanent link">&para;</a></h2>
 <ul>
 <li>PEP 8 compliant</li>
-<li>Line length: 88 columns (Black default)</li>
-<li>Formatter: Black (required)</li>
+<li>Line length: 88 columns (Ruff formatter default)</li>
+<li>Formatter: Ruff <code>ruff format</code>, pinned by <code>.pre-commit-config.yaml</code></li>
 <li>Type hints on all public functions</li>
 <li>Docstrings: Google style</li>
 <li>Tests use pytest</li>

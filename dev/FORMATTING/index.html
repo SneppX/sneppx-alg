@@ -5359,13 +5359,14 @@
 <li>C, C++, headers, and CUDA: <code>clang-format</code>, using the root <code>.clang-format</code></li>
 <li>Python: Ruff lint fixes and Ruff formatting</li>
 <li>CMake: gersemi</li>
-<li>JavaScript, TypeScript, JSON, YAML, HTML, CSS, and Markdown: Prettier</li>
+<li>JavaScript, TypeScript, JSON, YAML, HTML, and CSS: Prettier</li>
+<li>Markdown: markdownlint with the repository's <code>.markdownlint.yaml</code> configuration</li>
 <li>TOML: Taplo</li>
 <li>Shell scripts: shfmt, followed by ShellCheck validation</li>
 <li>Rust: <code>cargo fmt</code> for the root workspace and rustfmt for the security source</li>
 <li>Go: gofmt</li>
 <li>Jupyter notebooks: nbqa with Ruff formatting for code cells</li>
-<li>All tracked text files: trailing-whitespace, end-of-file, and LF line-ending checks</li>
+<li>Applicable tracked text files: trailing-whitespace and end-of-file checks; line-ending checks exclude workflow files and PowerShell scripts, which have repository-specific handling</li>
 </ul>
 <p>Generated documentation, build output, binary assets, and third-party/vendor directories are not rewritten by source formatters. Assembly, Lean, and standalone C# files receive the repository-wide whitespace and line-ending checks; they are not passed through an unrelated formatter.</p>
 <h2 id="run-locally">Run locally<a class="headerlink" href="#run-locally" title="Permanent link">&para;</a></h2>

@@ -5416,14 +5416,14 @@
 
 
 <h1 id="contributing">Contributing<a class="headerlink" href="#contributing" title="Permanent link">&para;</a></h1>
-<p>We welcome contributions! Here's how to get started.</p>
+<p>Contributions are welcome. Anyone may open issues and Discussions, fork the repository, and submit a pull request without first earning a contributor tier. Tiers describe additional upstream permissions, not eligibility to participate.</p>
 <h2 id="development-setup">Development setup<a class="headerlink" href="#development-setup" title="Permanent link">&para;</a></h2>
 <div class="highlight"><pre><span></span><code>git<span class="w"> </span>clone<span class="w"> </span>https://github.com/SneppX/sneppx-alg.git
 <span class="nb">cd</span><span class="w"> </span>sneppx-alg
-pip<span class="w"> </span>install<span class="w"> </span>-e<span class="w"> </span>.
+python<span class="w"> </span>-m<span class="w"> </span>pip<span class="w"> </span>install<span class="w"> </span>-e<span class="w"> </span><span class="s2">".[dev]"</span>
 </code></pre></div>
 <h2 id="running-tests">Running tests<a class="headerlink" href="#running-tests" title="Permanent link">&para;</a></h2>
-<p>Per-file only (full suite hangs):</p>
+<p>Start with a focused test file. The full native/Python test matrix and platform-specific guidance are documented in <a href="../TESTING/">TESTING.md</a>:</p>
 <div class="highlight"><pre><span></span><code><span class="nv">$env:PYTHONPATH</span> <span class="p">=</span> <span class="s2">"bindings/python"</span>
 <span class="n">python</span> <span class="n">-m</span> <span class="n">pytest</span> <span class="n">tests</span><span class="p">/</span><span class="n">python</span><span class="p">/</span><span class="n">test_tensor</span><span class="p">.</span><span class="n">py</span> <span class="n">-q</span> <span class="n">-p</span> <span class="n">no</span><span class="p">:</span><span class="n">cacheprovider</span>
 </code></pre></div>
@@ -5438,17 +5438,18 @@ pip<span class="w"> </span>install<span class="w"> </span>-e<span class="w"> </s
 </ul>
 <h2 id="pull-request-process">Pull request process<a class="headerlink" href="#pull-request-process" title="Permanent link">&para;</a></h2>
 <ol>
-<li>Fork the repo</li>
-<li>Create a feature branch</li>
-<li>Make your changes with per-file tests</li>
-<li>Commit with a clear message</li>
-<li>Push and open a PR</li>
+<li>Fork the repository and create a focused feature branch.</li>
+<li>Check the issue or ask a maintainer which base branch to target.</li>
+<li>Explain the behavior change and link the related issue.</li>
+<li>Run focused tests and formatting checks.</li>
+<li>Open a PR from your fork and respond to review feedback.</li>
 </ol>
+<p>A contributor-tier promotion is not required to submit a PR. Upstream write access, approvals, and merge permissions are controlled separately by maintainers and GitHub repository permissions.</p>
 <h2 id="good-first-issues">Good first issues<a class="headerlink" href="#good-first-issues" title="Permanent link">&para;</a></h2>
-<p>Look for issues labeled <code>good first issue</code> or <code>help wanted</code>.</p>
+<p>Look for issues labeled <code>good first issue</code>. This live list may be empty; <code>help wanted</code> does not automatically mean a task is beginner-level. If no suitable issue exists, ask in Discussions for a small, well-scoped starter task.</p>
 <h2 id="documentation">Documentation<a class="headerlink" href="#documentation" title="Permanent link">&para;</a></h2>
 <p>Docs use MkDocs Material. To preview:</p>
-<div class="highlight"><pre><span></span><code>pip<span class="w"> </span>install<span class="w"> </span>mkdocs-material<span class="w"> </span>mkdocs-material<span class="o">[</span>imaging<span class="o">]</span><span class="w"> </span>mike
+<div class="highlight"><pre><span></span><code>python<span class="w"> </span>-m<span class="w"> </span>pip<span class="w"> </span>install<span class="w"> </span>-e<span class="w"> </span><span class="s2">".[docs]"</span>
 mkdocs<span class="w"> </span>serve
 </code></pre></div>
 
