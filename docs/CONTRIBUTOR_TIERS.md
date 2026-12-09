@@ -2,24 +2,23 @@
 description: "The five-tier contributor ladder for SneppX-ALG, with the prerequisites, review gates and repository privileges at each tier."
 ---
 
-# SNEPPX-Algo Contributor Tiers
+# SneppX-ALG Contributor Tiers
 
 > *Security-first AI infrastructure requires trust, not just code. Every contributor earns their access through demonstrated competence.*
 
-This document defines the five-tier contribution ladder. Each tier has specific prerequisites, gates, and privileges.
+This document defines the five-tier trust and permissions ladder. It governs upstream write access, review authority, and merge privileges. It does not restrict public contributions: anyone may fork the repository and submit a pull request for maintainer review.
 
 ---
 
 ## Overview
 
-```
-TIER    ROLE              PRs    REVIEWS   MERGE    ACCESS
-T1      Explorer          0      0         No       Issues, discussions
-T2      Contributor       1+     0         No       Submit PRs, vote on issues
-T3      Senior            5+     10+       No       Approve PRs, mentor T1/T2
-T4      Maintainer        100+   50+       Yes      Merge PRs, manage releases
-T5      Core              Leadership        Yes      Full commit, governance
-```
+| Tier | Role | Public PR path | Reviews | Merge | Additional access |
+|------|------|----------------|---------|-------|-------------------|
+| T1 | Explorer | From a fork | 0 | No | Issues and Discussions |
+| T2 | Contributor | From a fork or authorized upstream branch | 0 | No | Issue assignment, contributor recognition |
+| T3 | Senior | From a fork or authorized upstream branch | 10+ | No | Review and mentorship |
+| T4 | Maintainer | From a fork or authorized upstream branch | 50+ | Yes | Module direction and release administration |
+| T5 | Core | All authorized paths | Leadership | Yes | Governance and full repository access |
 
 ---
 
@@ -43,9 +42,10 @@ T5      Core              Leadership        Yes      Full commit, governance
 
 ### Privileges
 
-- Report bugs, request features
+- Report bugs and request features
 - Comment on issues and discussions
-- No PR submission rights
+- Submit pull requests from a personal fork
+- No direct push to upstream branches and no merge rights
 
 ### Badge
 
@@ -80,8 +80,9 @@ T5      Core              Leadership        Yes      Full commit, governance
 
 ### Privileges
 
-- Submit pull requests
-- Assigned to issues
+- Submit pull requests (also available to all external contributors from forks)
+- May be assigned to issues
+- Upstream write access is granted separately by a maintainer and GitHub permissions
 - Name listed in `AUTHORS`
 - **Badge**: Tier 2 — Contributor
 

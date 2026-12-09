@@ -6,6 +6,10 @@ description: "The track-based Git Flow branching model SneppX-ALG uses, how bran
 
 SneppX-ALG follows a **track-based Git Flow** model adapted for security-first development. Every branch type maps to a contributor tier. Pushes and pull requests are checked by the CI workflow in `.github/workflows/ci.yml`.
 
+## Enforcement status
+
+The branch matrix below describes the intended workflow, not a guarantee that GitHub currently enforces every rule. On the last repository check (2026-12-09), the `main` branch API reported `protected=false`; verify GitHub Rulesets and branch-protection settings before relying on push or approval restrictions. Authorized maintainers may use direct pushes under BDFL approval. External contributors should submit fork-based pull requests; contributor tiers do not gate PR eligibility.
+
 ---
 
 ## Branch Overview

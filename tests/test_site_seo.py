@@ -4,6 +4,7 @@ import re
 import yaml
 
 from scripts.dedupe_social_metadata import deduplicate_social_metadata
+from scripts.validate_docs_seo import validate_page_seo
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -87,3 +88,67 @@ def test_social_metadata_deduper_is_idempotent():
     assert removed == 0
     assert second_removed == 0
     assert second_pass == cleaned
+
+
+def _valid_seo_page(prefix):
+    image = f"{prefix}assets/images/social/index.png"
+    description = "Experimental native C/C++ machine-learning documentation."
+    return (
+        "<html><head>"
+        "<title>SneppX-ALG</title>"
+        f'<link rel="canonical" href="{prefix}">'
+        f'<meta name="description" content="{description}">'
+        '<meta property="og:title" content="SneppX-ALG">'
+        f'<meta property="og:description" content="{description}">'
+        f'<meta property="og:url" content="{prefix}">'
+        f'<meta property="og:image" content="{image}">'
+        '<meta name="twitter:card" content="summary_large_image">'
+        '<meta name="twitter:title" content="SneppX-ALG">'
+        f'<meta name="twitter:description" content="{description}">'
+        f'<meta name="twitter:image" content="{image}">'
+        "</head></html>"
+    )
+
+
+def test_docs_seo_validator_accepts_consistent_canonical_and_image(tmp_path):
+    prefix = "https://sneppx.github.io/sneppx-alg/1.5.2/"
+    image_root = tmp_path / "1.5.2"
+    image = image_root / "assets/images/social/index.png"
+    image.parent.mkdir(parents=True)
+    image.touch()
+
+    errors = validate_page_seo(
+        _valid_seo_page(prefix),
+        "1.5.2/index.html",
+        prefix,
+        image_root,
+    )
+
+    assert errors == []
+
+
+def test_docs_seo_validator_rejects_canonical_mismatch(tmp_path):
+    prefix = "https://sneppx.github.io/sneppx-alg/1.5.2/"
+    image_root = tmp_path / "1.5.2"
+    image = image_root / "assets/images/social/index.png"
+    image.parent.mkdir(parents=True)
+    image.touch()
+    html = _valid_seo_page(prefix).replace(
+        f'<meta property="og:url" content="{prefix}">',
+        f'<meta property="og:url" content="{prefix}other/">',
+    )
+
+    errors = validate_page_seo(html, "1.5.2/index.html", prefix, image_root)
+
+    assert any("canonical URL and og:url do not match" in error for error in errors)
+
+
+def test_docs_seo_validator_skips_pages_without_social_metadata(tmp_path):
+    html = "<html><head><title>Doxygen reference</title></head></html>"
+
+    assert validate_page_seo(
+        html,
+        "1.5.2/api/index.html",
+        "https://sneppx.github.io/sneppx-alg/1.5.2/",
+        tmp_path,
+    ) == []

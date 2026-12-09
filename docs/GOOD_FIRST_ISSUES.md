@@ -1,20 +1,21 @@
 ---
-description: "Approachable, well-scoped tasks for first-time SneppX-ALG contributors, each labelled good first issue with pointers to the relevant code."
+description: "How to find beginner-friendly SneppX-ALG issues, choose a scoped task, and make a first contribution from a fork."
 ---
 
 # Good First Issues — sneppx-alg
 
-New to the codebase? This page lists approachable, well-scoped tasks that are a
-great way to make your first contribution. Each one is labeled
+New to the codebase? Start with the live
 [`good first issue`](https://github.com/SneppX/sneppx-alg/issues?q=is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22)
-on GitHub.
+list. The label may be empty at times. The beginner-friendly areas below are
+suggestions, not pre-approved GitHub issues; ask a maintainer to confirm scope
+before starting a substantial task.
 
 ## How to pick one
 
 1. Browse the [open good-first-issue list](https://github.com/SneppX/sneppx-alg/issues?q=is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22).
 2. Pick something that matches your skills (Python, C, docs, tests).
-3. Comment "I'd like to work on this" so maintainers can assign it to you.
-4. Fork, branch, implement, test, open a PR.
+3. Comment that you would like to work on it and wait for a maintainer to confirm scope if the change is substantial.
+4. Fork, create a focused branch, implement, test, and open a PR. No contributor-tier promotion is required.
 
 ## Beginner-friendly areas
 
@@ -60,5 +61,4 @@ on GitHub.
 
 ## Not sure where to start?
 
-Look for issues labeled `good first issue` or `documentation`. If none fit,
-open a discussion and ask — maintainers are happy to point you at something.
+Look for issues labeled `good first issue` or `documentation`. If the live list is empty or the available tasks are too advanced, open a Discussion and ask for a small, well-scoped starter task. The `help wanted` label does not automatically mean a task is beginner-level.

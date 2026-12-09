@@ -2,7 +2,7 @@
 description: "SneppX-ALG coding style guide for C and C++: naming with the SNEPPX_ prefix, struct layout, error returns and formatting rules."
 ---
 
-# SNEPPX-Algo Style Guide
+# SneppX-ALG Style Guide
 
 ## C Style
 
@@ -68,7 +68,7 @@ void SNEPPX_tensor_destroy(SNEPPXTensor* t);
 
 ## C++ Style
 
-Used only for S2 obfuscation engine and pybind11 bindings.
+C++20 is used in native implementation and interface layers, including security and RAII wrappers. Do not assume C++ is limited to obfuscation or Python bindings.
 
 - **Namespace**: `SNEPPX`
 - **Class names**: PascalCase
@@ -84,8 +84,8 @@ Used only for S2 obfuscation engine and pybind11 bindings.
 ## Python Style
 
 - PEP 8 compliant
-- Line length: 88 columns (Black default)
-- Formatter: Black (required)
+- Line length: 88 columns (Ruff formatter default)
+- Formatter: Ruff `ruff format`, pinned by `.pre-commit-config.yaml`
 - Type hints on all public functions
 - Docstrings: Google style
 - Tests use pytest

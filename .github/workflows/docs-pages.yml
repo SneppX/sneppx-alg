@@ -186,6 +186,7 @@ jobs:
       - name: Publish root metadata from the correct documentation versions
         run: |
           cp scripts/dedupe_social_metadata.py "$RUNNER_TEMP/dedupe_social_metadata.py"
+          cp scripts/validate_docs_seo.py "$RUNNER_TEMP/validate_docs_seo.py"
           git fetch origin gh-pages:gh-pages
           git switch gh-pages
           test -L latest
@@ -288,6 +289,7 @@ jobs:
           grep -Fq '<meta name="description"' index.html
           grep -Fq '<meta property="og:title"' index.html
           grep -Fq '<meta name="twitter:card"' index.html
+          python "$RUNNER_TEMP/validate_docs_seo.py" "$LATEST_DOCS_VERSION" --root-page index.html --root-alias latest
           python - <<'PY'
           from pathlib import Path
           from xml.etree import ElementTree as ET

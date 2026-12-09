@@ -7,13 +7,14 @@ This repository uses pinned formatters and validation hooks so formatting is rep
 - C, C++, headers, and CUDA: `clang-format`, using the root `.clang-format`
 - Python: Ruff lint fixes and Ruff formatting
 - CMake: gersemi
-- JavaScript, TypeScript, JSON, YAML, HTML, CSS, and Markdown: Prettier
+- JavaScript, TypeScript, JSON, YAML, HTML, and CSS: Prettier
+- Markdown: markdownlint with the repository's `.markdownlint.yaml` configuration
 - TOML: Taplo
 - Shell scripts: shfmt, followed by ShellCheck validation
 - Rust: `cargo fmt` for the root workspace and rustfmt for the security source
 - Go: gofmt
 - Jupyter notebooks: nbqa with Ruff formatting for code cells
-- All tracked text files: trailing-whitespace, end-of-file, and LF line-ending checks
+- Applicable tracked text files: trailing-whitespace and end-of-file checks; line-ending checks exclude workflow files and PowerShell scripts, which have repository-specific handling
 
 Generated documentation, build output, binary assets, and third-party/vendor directories are not rewritten by source formatters. Assembly, Lean, and standalone C# files receive the repository-wide whitespace and line-ending checks; they are not passed through an unrelated formatter.
 

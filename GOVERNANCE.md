@@ -1,6 +1,6 @@
 # Governance
 
-SNEPPX-Algo is a **BDFL (Benevolent Dictator For Life) + Maintainer Council** project.
+SneppX-ALG is a **BDFL (Benevolent Dictator For Life) + Maintainer Council** project.
 
 ---
 
@@ -95,9 +95,17 @@ Senior Contributors (Tier 3) provide code review and mentorship.
 
 ---
 
+## Public Contributions
+
+Anyone may open issues and Discussions, fork the repository, and submit pull requests. A contributor-tier promotion is not required to propose or submit a change. The tier ladder describes additional trust and permissions—such as upstream branch write access, review authority, issue assignment, and merge rights—not eligibility to participate.
+
+All pull requests are reviewed under `docs/CODE_REVIEW_GUIDE.md`. Maintainers decide whether a contribution is accepted and which GitHub permissions, if any, are granted. A public fork-based PR does not grant write access to the upstream repository.
+
+---
+
 ## Contributors
 
-Contributors (Tier 2) submit production-quality code.
+Tier 2 is a recognized contributor trust level; it is not a prerequisite for submitting a pull request.
 
 ### Powers
 

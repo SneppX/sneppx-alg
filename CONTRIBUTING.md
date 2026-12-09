@@ -1,43 +1,42 @@
-# Contributing to SNEPPX-Algo
+# Contributing to SneppX-ALG
 
-> *Security-first AI infrastructure requires trust, not just code. Every contributor earns their access through demonstrated competence.*
+> *Secure software grows through clear reviews, reproducible tests, and welcoming contribution paths. New contributors are welcome.*
 
-This guide describes the contribution framework, tier system, and workflow.
+This guide explains how to build, test, and contribute to SneppX-ALG. Contributor tiers describe trust and upstream permissions; they do not prevent anyone from proposing a change.
 
 ---
+
+## Public contribution path
+
+Anyone may report issues, join Discussions, fork this repository, and submit a pull request. You do not need a contributor-tier promotion to open a PR. Tiers describe additional trust and upstream permissions such as direct branch writes, review authority, and merge access.
 
 ## Quick Start
 
 ```bash
-# Clone
 git clone https://github.com/SneppX/sneppx-alg.git
 cd sneppx-alg
-
-# Build
-cmake -B build -G Ninja -DCMAKE_BUILD_TYPE=Release
+cmake -S . -B build -DCMAKE_BUILD_TYPE=Release -DSNEPPX_BUILD_TESTS=ON
 cmake --build build --config Release
-
-# Test
-cd build && ctest -C Release --output-on-failure
+ctest --test-dir build -C Release --output-on-failure
 ```
 
 ---
 
 ## Contributor Tiers
 
-SNEPPX-Algo uses a **five-tier merit-based system**. See `docs/CONTRIBUTOR_TIERS.md` for full details.
+SneppX-ALG uses a **five-tier merit-based system**. See `docs/CONTRIBUTOR_TIERS.md` for full details.
 
 | Tier | Role | Can Submit PRs | Can Merge |
 |------|------|---------------|-----------|
-| T1 | Explorer | No | No |
+| T1 | Explorer | Yes (from a fork) | No |
 | T2 | Contributor | Yes | No |
 | T3 | Senior | Yes | No (can approve) |
 | T4 | Maintainer | Yes | Yes |
 | T5 | Core | Yes | Yes (full access) |
 
-All source files must follow the four-layer commenting standard in [docs/COMMENTING.md](docs/COMMENTING.md). Run `sneppx-format --docs` to verify before submitting.
+Source changes must follow the four-layer commenting standard in [docs/COMMENTING.md](docs/COMMENTING.md). The extended `sneppx-format --docs` check is provided by the optional `sneppx-toolkit[all]` developer tools; it is not installed by the base package.
 
-Start at Tier 1 (Explorer) by reading the docs, building the project, and submitting an issue.
+No tier is required to submit a PR from a fork. Tier promotion is a separate process for contributors seeking additional upstream permissions.
 
 ---
 
@@ -47,20 +46,26 @@ Start at Tier 1 (Explorer) by reading the docs, building the project, and submit
 
 Open an issue describing the bug or feature. For significant changes (Tier 3+), write a Design Document first at `docs/proposals/<feature>.md`.
 
-### 2. Branch
+### 2. Fork and branch
+
+Fork the repository on GitHub, clone your fork, and add the upstream remote:
 
 ```bash
+git clone https://github.com/<your-account>/sneppx-alg.git
+cd sneppx-alg
+git remote add upstream https://github.com/SneppX/sneppx-alg.git
 git checkout -b feature/<track>-<name>
 ```
 
-Track prefixes: `python`, `c-core`, `security`, `cuda`, `algo`, `docs`, `infra`
+Check the issue or ask a maintainer which base branch to target. Track prefixes: `python`, `c-core`, `security`, `cuda`, `algo`, `docs`, `infra`.
 
-### 3. Develop
+### 3. Develop and test
 
-- Follow `docs/STYLE_GUIDE.md`
-- Run linter: `pre-commit run --all-files`
-- Run tests: `ctest -C Release --output-on-failure`
-- Sign commits: `git commit -S`
+- Follow `docs/STYLE_GUIDE.md` and `docs/FORMATTING.md`.
+- Install and run the configured hooks: `python -m pip install pre-commit` then `pre-commit run --all-files`.
+- For a native CPU build, run the CMake and CTest commands in Quick Start.
+- For a focused Python smoke test, set `PYTHONPATH=bindings/python` and run `python -m pytest tests/python/test_tensor.py -q -p no:cacheprovider`.
+- Sign commits when required by the target branch or maintainer review policy (`git commit -S`).
 
 ### 4. Submit PR
 
@@ -68,10 +73,10 @@ Open a PR using the template at `docs/PR_TEMPLATE.md`. Reference the issue and d
 
 ### 5. Review
 
-- Tier 2 contributors need 1 approval from a Senior+
-- Tier 3+ contributors may also approve lower-tier PRs
-- Security-related changes require an L3 security review
-- See `docs/CODE_REVIEW_GUIDE.md` for detailed review criteria
+- Every PR receives correctness, style, and test review under `docs/CODE_REVIEW_GUIDE.md`.
+- Tier-specific approval and review privileges apply to contributors who hold those tiers; they do not gate a first PR from a fork.
+- Security-related changes require an L3 security review.
+- Maintainers decide the required approvals and merge readiness.
 
 ### 6. Merge
 
@@ -105,8 +110,6 @@ Every PR must pass before merge:
 ```
 
 ---
-
-## Learning Paths
 
 ## Branching Strategy
 

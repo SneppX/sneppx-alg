@@ -179,3 +179,11 @@ def test_docs_api_reference_links_to_repository_configuration():
 
 def test_adamw_parameter_has_a_type_annotation():
     assert_contains(OPTIM, "ParameterInput =", "params: ParameterInput")
+
+
+def test_pages_workflow_validates_root_and_stable_seo_metadata():
+    assert_contains(
+        DEPLOY,
+        'python "$RUNNER_TEMP/validate_docs_seo.py" "$LATEST_DOCS_VERSION" '
+        "--root-page index.html --root-alias latest",
+    )

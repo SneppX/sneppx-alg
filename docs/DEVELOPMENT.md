@@ -9,7 +9,7 @@ description: "Development workflow for SneppX-ALG: environment setup, the track-
 - **CMake** 3.16+
 - **C11 compiler** (MSVC 2022, GCC 11+, Clang 14+)
 - **C++20** compiler (required by the native build)
-- **Python 3.11+** for bindings and test runner (optional)
+- **Python 3.9+** for the package and bindings; use a supported version from the CI matrix
 - **Git** with GPG or Ed25519 signing configured
 
 ## Quick Start
@@ -17,14 +17,16 @@ description: "Development workflow for SneppX-ALG: environment setup, the track-
 ```bash
 git clone https://github.com/SneppX/sneppx-alg.git
 cd sneppx-alg
-cmake --preset debug
-cmake --build build --config Debug -j$(nproc)
-cd build && ctest --output-on-failure
+cmake -S . -B build -DCMAKE_BUILD_TYPE=Debug -DSNEPPX_BUILD_TESTS=ON
+cmake --build build --config Debug
+ctest --test-dir build -C Debug --output-on-failure
 ```
+
+This uses CMake's default generator and works without assuming Ninja or a Unix-only `nproc` command. If you use the repository's CMake presets, their build directories are under `build/<preset>`; use `cmake --build --preset debug` and `ctest --preset debug` rather than running CTest from `build/`. CMake preset support depends on your installed CMake version; the generic commands above remain the compatibility path for the project's minimum CMake version.
 
 ## Branching Model
 
-SNEPPX-Algo uses a **track-based Git Flow**. See `docs/BRANCHING_STRATEGY.md` for full details.
+SneppX-ALG uses a **track-based Git Flow**. See `docs/BRANCHING_STRATEGY.md` for full details.
 
 ### Branch Types
 
@@ -92,9 +94,9 @@ config/                   # Model zoo configs
 ## Testing
 
 - **C tests**: `ctest --output-on-failure`
-- **Python tests**: `$env:PYTHONPATH = "bindings/python"; python tests/python/test_*.py`
-- All new features must include tests
-- Pre-existing failures: Argon2id (1 timing edge case), Ed25519 (2 verification edge cases)
+- **Python smoke test (PowerShell)**: `$env:PYTHONPATH = "bindings/python"; python -m pytest tests/python/test_tensor.py -q -p no:cacheprovider`
+- **Python smoke test (Linux/macOS)**: `PYTHONPATH=bindings/python python -m pytest tests/python/test_tensor.py -q -p no:cacheprovider`
+- All new features must include focused regression tests. See [TESTING.md](TESTING.md) for supported commands and the CI matrix.
 
 ## Build Targets
 
