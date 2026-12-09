@@ -185,6 +185,7 @@ jobs:
 
       - name: Publish root metadata from the correct documentation versions
         run: |
+          cp scripts/dedupe_social_metadata.py "$RUNNER_TEMP/dedupe_social_metadata.py"
           git fetch origin gh-pages:gh-pages
           git switch gh-pages
           test -L latest
@@ -196,6 +197,8 @@ jobs:
               ;;
           esac
           test -s "$LATEST_DOCS_VERSION/sitemap.xml"
+          python "$RUNNER_TEMP/dedupe_social_metadata.py" "$LATEST_DOCS_VERSION"
+          python "$RUNNER_TEMP/dedupe_social_metadata.py" --check "$LATEST_DOCS_VERSION"
           test -s "$DEPLOYED_DOCS_VERSION/llms.txt"
           mkdir -p javascripts stylesheets
           cp "$DEPLOYED_DOCS_VERSION/javascripts/git-browser-highlighter.js" javascripts/git-browser-highlighter.js
@@ -300,7 +303,7 @@ jobs:
           if not urls or len(urls) != len(set(urls)):
               raise SystemExit("Published root sitemap is empty or contains duplicate URLs")
           PY
-          git add robots.txt sitemap.xml 404.html javascripts/git-browser-highlighter.js javascripts/git-browser.js stylesheets/git-browser.css git-browser-data index.html llms.txt
+          git add "$LATEST_DOCS_VERSION" robots.txt sitemap.xml 404.html javascripts/git-browser-highlighter.js javascripts/git-browser.js stylesheets/git-browser.css git-browser-data index.html llms.txt
           if ! git diff --cached --quiet; then
             git commit -m "docs: sync root metadata with stable documentation"
             git push origin gh-pages

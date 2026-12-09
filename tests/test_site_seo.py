@@ -3,6 +3,8 @@ import re
 
 import yaml
 
+from scripts.dedupe_social_metadata import deduplicate_social_metadata
+
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -53,3 +55,36 @@ def test_mkdocs_excludes_custom_404_and_warns_about_omitted_navigation_pages():
     targets = set(_nav_targets(config["nav"]))
     assert {"FORMATTING.md", "cookbook.md", "security/audits/2026-11-22.md"} <= targets
     assert "exclude_docs" not in config["theme"]
+
+
+
+def test_social_metadata_deduper_keeps_last_declarations():
+    html = (
+        '<head><meta property="og:title" content="old">'
+        '<meta name="twitter:title" content="old">'
+        '<meta property="og:title" content="current">'
+        '<meta property="twitter:title" content="current">'
+        '<meta name="description" content="keep this">'
+        "</head>"
+    )
+    cleaned, removed = deduplicate_social_metadata(html)
+
+    assert removed == 2
+    assert cleaned.count("og:title") == 1
+    assert cleaned.count("twitter:title") == 1
+    assert 'content="current"' in cleaned
+    assert 'content="old"' not in cleaned
+    assert 'name="description"' in cleaned
+
+
+def test_social_metadata_deduper_is_idempotent():
+    html = (
+        '<head><meta property="og:title" content="one">'
+        '<meta name="twitter:title" content="two"></head>'
+    )
+    cleaned, removed = deduplicate_social_metadata(html)
+    second_pass, second_removed = deduplicate_social_metadata(cleaned)
+
+    assert removed == 0
+    assert second_removed == 0
+    assert second_pass == cleaned
