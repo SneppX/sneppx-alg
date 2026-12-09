@@ -303,7 +303,8 @@ jobs:
           if not urls or len(urls) != len(set(urls)):
               raise SystemExit("Published root sitemap is empty or contains duplicate URLs")
           PY
-          git add "$LATEST_DOCS_VERSION" robots.txt sitemap.xml 404.html javascripts/git-browser-highlighter.js javascripts/git-browser.js stylesheets/git-browser.css git-browser-data index.html llms.txt
+          git add "$LATEST_DOCS_VERSION"
+          git add robots.txt sitemap.xml 404.html javascripts/git-browser-highlighter.js javascripts/git-browser.js stylesheets/git-browser.css git-browser-data index.html llms.txt
           if ! git diff --cached --quiet; then
             git commit -m "docs: sync root metadata with stable documentation"
             git push origin gh-pages

@@ -57,7 +57,6 @@ def test_mkdocs_excludes_custom_404_and_warns_about_omitted_navigation_pages():
     assert "exclude_docs" not in config["theme"]
 
 
-
 def test_social_metadata_deduper_keeps_last_declarations():
     html = (
         '<head><meta property="og:title" content="old">'

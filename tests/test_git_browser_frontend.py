@@ -74,6 +74,10 @@ def test_pages_workflow_stages_root_browser_assets():
     )
 
 
+def test_pages_workflow_stages_latest_stable_version_html():
+    assert_contains(DEPLOY, 'git add "$LATEST_DOCS_VERSION"')
+
+
 def test_root_fallback_uses_root_browser_assets_not_versioned_paths():
     assert_contains(
         DEPLOY,

@@ -46,7 +46,11 @@ def main() -> int:
     parser = argparse.ArgumentParser(
         description="Remove duplicate Open Graph and Twitter metadata from generated HTML."
     )
-    parser.add_argument("root", type=Path, help="Generated documentation version directory.")
+    parser.add_argument(
+        "root",
+        type=Path,
+        help="Generated documentation version directory.",
+    )
     parser.add_argument(
         "--check",
         action="store_true",
