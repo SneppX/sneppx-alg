@@ -7,7 +7,7 @@ useDefault = true
 # and regression fixtures for the scanners themselves.  Those paths are public
 # test data, not deployable secrets, so exclude them from the scan.  Everything
 # else (including all source and configuration files) uses the default rules.
-[allowlist]
+[[allowlists]]
 description = "Documentation examples and scanner regression fixtures"
 paths = [
   '''^docs/API_REFERENCE\.md$''',
