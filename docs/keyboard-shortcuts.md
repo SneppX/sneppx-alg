@@ -93,7 +93,7 @@ Outside the editor, **Tab** and **Shift + Tab** move through interactive control
 - Reduced-motion preferences disable smooth scrolling.
 - The Python playground runs in browser WebAssembly. It does not provide CUDA, native extension modules or server-side execution.
 
-See the repository-level [shortcutsforsite.md](https://github.com/SneppX/sneppx-alg/blob/main/shortcutsforsite.md) for the complete inventory.
+See the repository-level [shortcutsforsite.md](https://github.com/SneppX/sneppx-alg/blob/main/docs/shortcutsforsite.md) for the complete inventory.
 
 ## Python code blocks
 
