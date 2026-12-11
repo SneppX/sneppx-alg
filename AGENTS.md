@@ -1,13 +1,11 @@
 # SNEPPX Algo — Agent Guide
 
-## 🚫 Machine Constraints (CRITICAL — Read Before Any LLM Work)
+## Testing Scope
 
-- **No local LLM inference**: This machine has no GPU and limited RAM. NEVER run, test, or validate any LLM model tests (`test_llama_models.py`, `test_model_implementations.py`, `test_vision_transformers.py`, `test_inference_server.py`, `test_generation.py`) — they will hang or crash the machine.
-- **No CUDA**: CUDA tests (`test_cuda.py`, `test_cuda_kernels.py`) cannot run here. Skip them.
-- **No GPU-dependent ops**: Anything requiring a CUDA device or large model weights (>500MB) should not be executed.
-- **Python-only testing**: Only run Python-level unit tests that use NumPy/Tensor backends. All tests under `tests/python/` that don't import LLM or CUDA modules are safe.
-- **Safe test list** (always run these for regression): `test_tensor.py`, `test_nn.py`, `test_optim.py`, `test_data.py`, `test_quantization.py`, `test_checkpoint.py`, `test_profiler.py`, `test_model_zoo.py`, `test_autograd_ops.py`, `test_autograd_grad_api.py`, `test_autograd_grad_mode.py`, `test_schedulers.py`, `test_amp.py`, `test_grad_checkpoint.py`, `test_tokenizer.py`, `test_data_loader.py`, `test_advanced_ops.py`, `test_augmentation.py`, `test_pruning.py`, `test_distillation.py`, `test_higher_order_ad.py`, `test_higher_order_ad2.py`, `test_higher_order_ad3.py`, `test_higher_order_ad4.py`, `test_higher_order_ad5.py`, `test_jvp_vjp.py`, `test_gap_fill.py`, `test_norm.py`, `test_functional_ns.py`, `test_state_dict.py`, `test_sparse.py`, `test_phase2_ops.py`, `test_losses.py`, `test_optimizers.py`, `test_nn_modules.py`, `test_ctc.py`, `test_init.py`, `test_grad_checkpoint.py`, `test_scalar_ops.py`, `test_loss_diff.py`, `test_functional_diff.py`, `test_activation_autograd.py`, `test_trainable.py`, `test_conv2d_autograd.py`, `test_embedding_layernorm_autograd.py`.
-- **NEVER attempt**: `from transformers import ...`, `from llama_cpp import ...`, `torch.cuda.is_available()`, or any HuggingFace `from_pretrained()` call.
+- Run Python unit tests per file (see the commands below). The complete suite, along with tests that need model weights, accelerators, or a running inference server, is exercised by CI and dedicated environments rather than by local per-commit checks.
+- Local checks use the NumPy/Tensor backends. Any test under `tests/python/` that does not import model-serving or accelerator modules is suitable for local runs.
+- **Core regression list** (run these for regression): `test_tensor.py`, `test_nn.py`, `test_optim.py`, `test_data.py`, `test_quantization.py`, `test_checkpoint.py`, `test_profiler.py`, `test_model_zoo.py`, `test_autograd_ops.py`, `test_autograd_grad_api.py`, `test_autograd_grad_mode.py`, `test_schedulers.py`, `test_amp.py`, `test_grad_checkpoint.py`, `test_tokenizer.py`, `test_data_loader.py`, `test_advanced_ops.py`, `test_augmentation.py`, `test_pruning.py`, `test_distillation.py`, `test_higher_order_ad.py`, `test_higher_order_ad2.py`, `test_higher_order_ad3.py`, `test_higher_order_ad4.py`, `test_higher_order_ad5.py`, `test_jvp_vjp.py`, `test_gap_fill.py`, `test_norm.py`, `test_functional_ns.py`, `test_state_dict.py`, `test_sparse.py`, `test_phase2_ops.py`, `test_losses.py`, `test_optimizers.py`, `test_nn_modules.py`, `test_ctc.py`, `test_init.py`, `test_scalar_ops.py`, `test_loss_diff.py`, `test_functional_diff.py`, `test_activation_autograd.py`, `test_trainable.py`, `test_conv2d_autograd.py`, `test_embedding_layernorm_autograd.py`.
+- Do not add imports of `transformers`, `llama_cpp`, or `from_pretrained()` calls to the core regression tests. Keep them dependency-light and CPU-based.
 
 ## CI/CD & Pre-Commit Pipeline Gate (CRITICAL)
 
@@ -22,14 +20,14 @@ CI/CD pipelines are configured in `.github/workflows/`. **Before every commit in
 
 ```powershell
 $env:PYTHONPATH = "bindings/python"
-# Safe per-file Python tests (never full suite; never LLM/CUDA/inference-server tests on constrained machines)
+# Targeted per-file Python tests
 py -3 -m pytest tests/python/test_readme_integrity.py tests/python/test_hf_safetensors.py tests/python/test_hf_integration.py tests/python/test_model_zoo.py tests/python/test_data_loader.py tests/python/test_tokenizer.py -q -p no:cacheprovider
 # Convenience: .\scripts\precommit-gate.ps1
 # Optional native build/test when toolchain is available (targeted):
-# cmake --preset release; cmake --build --preset release; ctest --preset release -R <safe-target>
+# cmake --preset release; cmake --build --preset release; ctest --preset release -R <target>
 ```
 
-**Machine constraints still apply:** no local LLM inference, no HF model downloads, no GPU/CUDA-dependent execution, no large model weights (>500MB) on constrained machines. CI jobs must respect these constraints (skip or mock LLM/GPU paths; run CPU-safe tests only).
+CI jobs run CPU-based tests; tests that depend on accelerators or large model weights are mocked or skipped there.
 
 ## Python Execution
 
@@ -60,7 +58,7 @@ python -m pytest <file> -q -p no:cacheprovider
 | `init.py` | `zeros_`, `ones_`, `constant_`, `eye`, `uniform`, `normal`, `xavier_uniform`, `xavier_normal`, `kaiming_uniform`, `kaiming_normal`, `orthogonal`, `calculate_gain` |
 | `advanced_ops.py` | conv1d/conv2d/conv3d, max/avg pool2d, adaptive pool, linear, instance/batch/layer/rms norm |
 
-## Test Commands (per-file only; full-suite HANGS)
+## Test Commands (run per file)
 
 ```powershell
 $env:PYTHONPATH = "bindings/python"
@@ -91,7 +89,7 @@ python -m pytest tests/python/test_grad_checkpoint.py -q -p no:cacheprovider
 
 ## Build / CMake (optional; pure-Python path is default)
 
-Toolchain availability is environment-specific. Check `cmake --version`, `ninja --version`, and the C/C++ compiler before deciding that native tests cannot run. The GitHub Actions workflow `.github/workflows/ci.yml` installs CMake, Ninja, and build-essential, configures the native project, builds its configured targets, and runs the complete CTest suite. A local machine without a native toolchain may skip local C tests, but the CI native build and test result must still be green before considering native changes verified.
+Toolchain availability is environment-specific. Check `cmake --version`, `ninja --version`, and the C/C++ compiler before deciding whether native tests can run locally. The GitHub Actions workflow `.github/workflows/ci.yml` installs CMake, Ninja, and build-essential, configures the native project, builds its configured targets, and runs the complete CTest suite. Local C tests are optional, but the CI native build and test result must be green before native changes are considered verified.
 
 ```powershell
 # Install Ninja + a C compiler (choose ONE):
@@ -99,10 +97,10 @@ Toolchain availability is environment-specific. Check `cmake --version`, `ninja 
 #   winget install LLVM.LLVM        # provides clang/clang++ (C/C++ compiler)
 # or install "Visual Studio 17 2022" Build Tools (provides cl.exe + Ninja via VS)
 
-# Configure (debug) — prefer repo-root stable ninja (not venv kitware ninja, which crashes)
+# Configure (debug) — use a stable Ninja release (1.12 or newer)
 cmake -B build -G Ninja -DCMAKE_BUILD_TYPE=Debug
 
-# Configure (release) — VS fallback when Ninja is absent but VS Build Tools exist
+# Configure (release) — Visual Studio generator when Ninja is absent but VS Build Tools exist
 cmake -B build/vs -G "Visual Studio 17 2022" -DCMAKE_BUILD_TYPE=Release -DSNEPPX_BUILD_TESTS=ON -DSNEPPX_BUILD_HTTP=ON -DSNEPPX_BUILD_CUDA=OFF
 
 # Build all
@@ -118,7 +116,7 @@ cd build && ctest -C Release --output-on-failure
 ctest -C Release -R test_kyber --output-on-failure
 ```
 
-> **Windows + Ninja note.** This machine ships a Kitware *dev-build* Ninja in the venv (`1.13.0.git.kitware.jobserver-pipe`) which crashes with heap corruption. Prefer the stable repo-root `ninja.exe` (Ninja ≥ 1.12), e.g. `cmake -B build -G Ninja -DCMAKE_BUILD_TYPE=Release`. CMake resolves the x64 MASM assembler automatically (`ml64` next to `cl.exe`) — no manual `-DCMAKE_ASM_MASM_COMPILER` is required. If venv Ninja must be used, fall back to the legacy Visual Studio generator (`cmake -B build -G "Visual Studio 17 2022"`).
+> **Windows + Ninja tip.** Use a stable Ninja release (1.12 or newer); some development builds of Ninja bundled with Python virtual environments are unreliable. CMake resolves the x64 MASM assembler automatically (`ml64` next to `cl.exe`), so no manual `-DCMAKE_ASM_MASM_COMPILER` is required. If a stable Ninja is unavailable, use the Visual Studio generator (`cmake -B build -G "Visual Studio 17 2022"`).
 
 ## Coding Conventions
 
@@ -141,15 +139,15 @@ ctest -C Release -R test_kyber --output-on-failure
 
 ## C Build Reality
 
-- The CI workflow currently installs its native toolchain and runs the configured native build plus the complete CTest suite. Do not describe this job as best-effort or suppress its failures.
-- Local native build capability depends on the developer environment. Verify the available compiler, CMake, and Ninja rather than assuming they are missing based on an old machine snapshot.
+- The CI workflow installs its native toolchain and runs the configured native build plus the complete CTest suite. Do not describe this job as best-effort or suppress its failures.
+- Local native build capability depends on the developer environment. Verify the available compiler, CMake, and Ninja rather than assuming they are missing.
 - Real C HTTP inference (`/v1/generate`, `/v1/completions`) remains an explicit reference scaffold (`mode:"reference_scaffold"`, `runtime:"c_reference_no_weights"`). Making it real requires a C tokenizer, safetensors/bin weight loader, C model forward/logits, and sampling; do not claim that it loads model weights.
 
 ## Critical Workflow: Lint → Typecheck → Test → Commit (GATE)
 
 Before **every** commit in any repo/work session:
 
-1. When a local checkout is available, run `.\\scripts\\precommit-gate.ps1` or the affected safe CPU-only test subset. Run targeted native tests when the local toolchain supports them.
+1. When a local checkout is available, run `.\\scripts\\precommit-gate.ps1` or the affected test subset. Run targeted native tests when the local toolchain supports them.
 2. If work is performed through a remote GitHub API because no local checkout is available, do not claim local tests were run. Include regression coverage in the change, push the focused commit to the authorized branch, and immediately inspect the resulting GitHub Actions runs.
 3. Treat failed checks as blockers: diagnose the failure, fix it, push a corrective commit, and rerun the checks. Never hide failures with `continue-on-error`, `|| true`, or `--no-verify` without explicit justification.
 4. Preserve shared history. Never force-push or reset `main`; use the current branch head as the expected parent for direct updates.
@@ -198,8 +196,6 @@ If no release is due, say so in one line rather than omitting the note.
 - Never describe unvalidated features as stable. Alpha status and known gaps must stay visible in the docs.
 - Never reuse or try to overwrite a published version.
 
-## Python Execution
-
 ## Docs Site (Material 9.5.3 + mike)
 
 - **Dark/light toggle** lives in `theme.palette` (list of two schemes: `default`/`indigo`/`deep purple` and `slate`/`indigo`/`amber`). It MUST be under `theme:` — `extra.palette` is silently ignored (was the original bug). Persistence is automatic (localStorage `__palette`).
@@ -210,7 +206,7 @@ If no release is due, say so in one line rather than omitting the note.
 - **Announcement banner**: Material 9.5.x has NO `extra.announcement` support — override `{% block announce %}` in `overrides/main.html`, enabled via `theme.custom_dir: overrides`. (base.html renders the banner only when `self.announce()` is non-empty.)
 - **404**: MkDocs renders a theme `404.html` template to `site/404.html`; `docs/404.md` only produces `404/index.html` (which is NOT what GitHub Pages serves). Correct mechanism = override `overrides/404.html` (`{% extends "main.html" %}` + `{% block content %}`; add `<style>` in `extrahead` to hide `.md-sidebar`). **GitHub Pages serves the root `gh-pages:404.html`** for any 404 in the project; mike does NOT refresh it, so after each deploy copy the built `1.5.0/404.html` over the root `404.html` (checkout `gh-pages`, `Copy-Item`, commit, push, back to `main`). The built page uses absolute `/sneppx-alg/<version>/…` asset paths, so it works at any URL.
 - Deploy: `mike deploy 1.5.0 latest --update-aliases` then `git push origin gh-pages`. `python -m mike` fails (no `__main__`) — use the `mike` entrypoint. Verify by grepping the built `site/index.html` or `curl` the live latest URL with a cache-buster.
-- **Feedback widget / RSS / version pill / hero art / Pyodide playground** are now built (social cards still blocked — `cairosvg` cannot load `libcairo-2.dll`).
+- **Feedback widget / RSS / version pill / hero art / Pyodide playground** are built. Social cards are not enabled yet because they need the Cairo system library.
   - `docs/javascripts/extra.js`: also page feedback widget (`localStorage` key `sx-feedback:<path>`) + version pill (fetches `../versions.json`).
   - `overrides/404.html`: custom 404 (theme-template override); `overrides/main.html`: `{% block announce %}` banner. Reuses `.sx-cards`/`.sx-card`, `.sx-404-art` (compass doodle), `.sx-404-url` pill; `extra.js` fills the requested URL + wires `.sx-404-search`.
   - `docs/index.md`: scheme-aware inline-SVG pipeline hero (`#sxarrow`, `.sx-art-*` classes; colors via `var(--md-primary-fg-color)` so dark/light both work).
