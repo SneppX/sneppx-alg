@@ -1,8 +1,8 @@
 ## Code size report
 
-**Commit:** deee26bd30e4eb590cf78e82f3dea559bdc9d645  
+**Commit:** 25e6f31805e3fe7ffcd95a1c6d6613f141b80ac0  
 **Tracked text files:** 1,701  
-**Total lines:** 362,167  
+**Total lines:** 362,211  
 **Binary or unreadable files skipped:** 4
 
 ### By extension (top 25)
@@ -12,7 +12,7 @@
 | `.c` | 421 | 135,162 |
 | `.py` | 585 | 126,800 |
 | `.h` | 233 | 34,905 |
-| `.md` | 183 | 24,375 |
+| `.md` | 183 | 24,419 |
 | `.cpp` | 25 | 8,374 |
 | `.cu` | 14 | 7,492 |
 | `.js` | 18 | 4,818 |
@@ -50,7 +50,7 @@
 | `fs` | 22 | 8,138 |
 | `drivers` | 29 | 7,742 |
 | `model_hub` | 33 | 6,171 |
-| `(root)` | 59 | 5,294 |
+| `(root)` | 59 | 5,338 |
 | `ctm_tools` | 41 | 4,126 |
 | `onnx` | 16 | 3,902 |
 | `scripts` | 41 | 3,482 |
