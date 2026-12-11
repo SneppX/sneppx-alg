@@ -1,0 +1,94 @@
+name: Code size report
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  loc:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Count files and lines of code
+        shell: python
+        run: |
+          import collections, json, os, subprocess
+
+          out = subprocess.check_output(["git", "ls-files", "-z"]).decode("utf-8", "replace")
+          paths = [p for p in out.split("\0") if p]
+
+          by_ext = collections.defaultdict(lambda: [0, 0])
+          by_dir = collections.defaultdict(lambda: [0, 0])
+          skipped = 0
+
+          for p in paths:
+              if not os.path.isfile(p):
+                  continue
+              try:
+                  with open(p, "rb") as f:
+                      data = f.read()
+              except OSError:
+                  skipped += 1
+                  continue
+              if b"\0" in data[:8192]:
+                  skipped += 1
+                  continue
+              n = data.count(b"\n") + (1 if data and not data.endswith(b"\n") else 0)
+              ext = os.path.splitext(p)[1].lower() or os.path.basename(p)
+              top = p.split("/", 1)[0] if "/" in p else "(root)"
+              by_ext[ext][0] += 1
+              by_ext[ext][1] += n
+              by_dir[top][0] += 1
+              by_dir[top][1] += n
+
+          total_files = sum(v[0] for v in by_ext.values())
+          total_lines = sum(v[1] for v in by_ext.values())
+
+          def table(title, d, limit):
+              rows = sorted(d.items(), key=lambda kv: kv[1][1], reverse=True)[:limit]
+              lines = ["### " + title, "", "| Name | Files | Lines |", "|---|---:|---:|"]
+              for k, (fc, lc) in rows:
+                  lines.append(f"| `{k}` | {fc:,} | {lc:,} |")
+              return "\n".join(lines)
+
+          report = [
+              "## Code size report",
+              "",
+              f"**Tracked text files:** {total_files:,}  ",
+              f"**Total lines:** {total_lines:,}  ",
+              f"**Binary or unreadable files skipped:** {skipped:,}",
+              "",
+              table("By extension (top 25)", by_ext, 25),
+              "",
+              table("By top-level folder", by_dir, 40),
+          ]
+          text = "\n".join(report)
+          print(text)
+
+          with open(os.environ["GITHUB_STEP_SUMMARY"], "a", encoding="utf-8") as f:
+              f.write(text + "\n")
+
+          with open("loc-report.json", "w", encoding="utf-8") as f:
+              json.dump(
+                  {
+                      "commit": os.environ.get("GITHUB_SHA"),
+                      "total_files": total_files,
+                      "total_lines": total_lines,
+                      "skipped": skipped,
+                      "by_extension": {k: {"files": v[0], "lines": v[1]} for k, v in by_ext.items()},
+                      "by_folder": {k: {"files": v[0], "lines": v[1]} for k, v in by_dir.items()},
+                  },
+                  f,
+                  indent=2,
+              )
+
+      - name: Upload report
+        uses: actions/upload-artifact@v4
+        with:
+          name: loc-report
+          path: loc-report.json
