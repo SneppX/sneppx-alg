@@ -23,13 +23,16 @@ TOML = r'(?m)^(version\s*=\s*")[^"]+(")'
 CFF = r"(?m)^(version:\s*)[^\n]*()$"
 CMAKE = r"(project\([^)]*?VERSION\s+)[0-9.]+()"
 PYVER = r'(__version__\s*=\s*")[^"]+(")'
+DOXYGEN = r"(?m)^(PROJECT_NUMBER\s*=\s*)[^\n]*()$"
 
+# (path, pattern, numeric_only): numeric_only writes just major.minor.patch.
 TARGETS = [
     ("pyproject.toml", TOML, False),
     ("bindings/python/pyproject.toml", TOML, False),
     ("Cargo.toml", TOML, False),
     ("CITATION.cff", CFF, False),
     ("CMakeLists.txt", CMAKE, True),
+    ("Doxyfile", DOXYGEN, False),
     ("bindings/python/SneppX_ALG/__init__.py", PYVER, False),
     ("bindings/python/SneppX_ALG/interface_bindings/__init__.py", PYVER, False),
 ]
@@ -45,9 +48,8 @@ def read_version() -> str:
 def apply(path: Path, pattern: str, version: str, numeric_only: bool):
     """Return (changed, new_text) after replacing the first match."""
     text = path.read_text(encoding="utf-8")
-    value = ".".join(version.split(".")[:3]) if False else version
+    value = version
     if numeric_only:
-        value = VERSION_RE.match(version).group(0)
         value = ".".join(VERSION_RE.match(version).groups()[:3])
     new_text, count = re.subn(
         pattern, lambda m: m.group(1) + value + m.group(2), text, count=1
