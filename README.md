@@ -82,23 +82,6 @@ The documentation includes interactive tools that run in your browser:
   audited or certified; post-quantum implementations are not fully
   interoperable with the finalized standards.
 
-### Project size
-
-Measured automatically on every commit by the
-[Code size report](.github/workflows/loc-count.yml) workflow, which writes its
-latest result to [reports/loc-report.md](reports/loc-report.md). Figures below
-are for commit 78103d1 and cover tracked text files only.
-
-- **1,700 files and 362,043 lines in total.**
-- **About 326,000 lines of source code:** C (135,162), Python (126,797), C
-  headers (34,905), C++ (8,374), CUDA (7,492), plus JavaScript, assembly, Rust,
-  and shell scripts.
-- **About 24,000 lines of Markdown documentation** across 183 files.
-- **Tests:** 432 files and about 63,800 lines under `tests/`.
-
-Line counts show scale, not maturity. Components are labelled by status in the
-[architecture documentation](https://sneppx.github.io/sneppx-alg/latest/ARCHITECTURE/).
-
 ### Distributed training status
 
 The Python distributed package currently supports single-process execution and
