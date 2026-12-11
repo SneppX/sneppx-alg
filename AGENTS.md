@@ -154,6 +154,50 @@ Before **every** commit in any repo/work session:
 3. Treat failed checks as blockers: diagnose the failure, fix it, push a corrective commit, and rerun the checks. Never hide failures with `continue-on-error`, `|| true`, or `--no-verify` without explicit justification.
 4. Preserve shared history. Never force-push or reset `main`; use the current branch head as the expected parent for direct updates.
 
+## Release Stewardship (CRITICAL — Every Agent Must Follow)
+
+Every AI agent working in this repo is responsible for telling the maintainer when a release is due. Agents **suggest** releases; they never publish one on their own.
+
+**Versioning scheme** (full policy in `docs/versioning.md` and `RELEASING.md` once added):
+
+- Canonical form is SemVer in the `VERSION` file: `MAJOR.MINOR.PATCH`, with optional `-alpha.N`, `-beta.N`, or `-rc.N`. Example: `2.0.0-alpha.1`.
+- Python and PyPI use the PEP 440 form (`2.0.0a1`, `2.0.0b1`, `2.0.0rc1`). `scripts/sync_version.py` converts between the two. Never edit version strings by hand; run the script.
+- Alpha and beta go to TestPyPI only. Release candidates and stable versions go to PyPI.
+- A published version can never be replaced. A bad release is fixed with a new version.
+- Versions before the new scheme (up to 1.5.3) keep their existing numbering. The new scheme starts at `2.0.0-alpha.1`.
+
+**When to suggest a release.** At the end of a work session, check the changes since the last tag. Tell the maintainer a release is due when any of these is true:
+
+1. A user-visible feature or fix has merged and is covered by passing CI.
+2. A security fix has landed (suggest a patch release immediately).
+3. A breaking change to a public API has landed (suggest a new major, or the next pre-release of one).
+4. A milestone or phase of the current plan is complete (for example, all issues in a phase are closed).
+5. A pre-release stage has met its exit criteria: alpha to beta when features are complete, beta to rc when no known blockers remain, rc to stable when the rc has had no new bugs.
+6. Documentation-only or CI-only changes have piled up and the changelog has meaningful unreleased entries.
+
+**How to suggest.** Put a short "Release suggestion" note at the end of your final message to the maintainer:
+
+- Proposed next version and stage (for example, `2.0.0-alpha.2`).
+- Why now: the specific changes since the last tag, in plain words.
+- Readiness: CI status, whether `python scripts/sync_version.py --check` passes, whether `CHANGELOG.md` is updated.
+- What is still missing, if anything.
+
+If no release is due, say so in one line rather than omitting the note.
+
+**What agents must do before a release can go out:**
+
+1. Update `CHANGELOG.md` under the target version with the user-visible changes.
+2. Run `python scripts/sync_version.py <new-version>` and then `--check`.
+3. Confirm every required CI check is green on `main`.
+4. Wait for the maintainer's approval. Only the maintainer creates the tag or the GitHub Release.
+
+**Hard rules:**
+
+- Never publish to PyPI or TestPyPI, create a tag, or create a GitHub Release without explicit maintainer approval in the current conversation.
+- Never put file counts, line counts, or code-size figures in any public text (README, docs, release notes, changelog, release titles).
+- Never describe unvalidated features as stable. Alpha status and known gaps must stay visible in the docs.
+- Never reuse or try to overwrite a published version.
+
 ## Python Execution
 
 ## Docs Site (Material 9.5.3 + mike)
