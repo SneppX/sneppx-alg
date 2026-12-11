@@ -33,8 +33,8 @@ cmake --preset release
 cmake --build --preset release
 ```
 
-> Windows tip: prefer the stable repo-root `ninja.exe` (Ninja ≥ 1.12). The
-> Kitware *dev* Ninja in the venv can crash — see `AGENTS.md`.
+> Windows tip: use a stable Ninja release (≥ 1.12). Development builds of Ninja
+> bundled with some Python virtual environments can be unreliable.
 
 ### Opt-in backends (OFF by default)
 
@@ -164,11 +164,10 @@ build\release\examples\fm_demo.exe
 python tests/python/test_tensor.py
 ```
 
-> **Note:** LLM-inference and CUDA tests (`test_llama_models.py`,
-> `test_cuda.py`, `test_inference_server.py`) require a GPU and are
-> skipped on CPU-only machines. The safe suite (`test_tensor`, `test_nn`,
-> `test_optim`, `test_data`, `test_quantization`, `test_checkpoint`,
-> `test_profiler`, `test_model_zoo`) runs on any machine without a GPU.
+> **Note:** The core suite (`test_tensor`, `test_nn`, `test_optim`,
+> `test_data`, `test_quantization`, `test_checkpoint`, `test_profiler`,
+> `test_model_zoo`) is CPU-based and runs on any machine. Tests that need model
+> weights or accelerators run in CI.
 
 ---
 
@@ -203,8 +202,8 @@ Full REST API docs (24 endpoints): [`docs/API_REFERENCE.md`](docs/API_REFERENCE.
 
 ## 6. Developer CLI Tools
 
-The 7 standalone tools live under `C:\Users\PC\SneppX\` as `sneppx-{analyze,bench,test,format,deps,stats,serve}`
-or as a meta-package:
+The 7 standalone tools are `sneppx-{analyze,bench,test,format,deps,stats,serve}`,
+available individually or as a meta-package:
 
 ```powershell
 pip install sneppx-toolkit[all]
@@ -269,9 +268,9 @@ $env:PYTHONPATH = "bindings/python"
 python -m pytest tests/python/test_tensor.py -q -p no:cacheprovider
 ```
 
-#### Safe Python Regression Test Suite
+#### Core Python Regression Suite
 
-Always execute tests **per-file** using `pytest` without cache provider. Recommended safe test suite for CPU:
+Execute tests **per file** using `pytest` without the cache provider. Recommended core suite (CPU):
 
 | Test File | Focus Area |
 |---|---|
@@ -281,7 +280,7 @@ Always execute tests **per-file** using `pytest` without cache provider. Recomme
 | `test_sparse.py` | Sparse COO/CSR tensors and sparse matrix operations |
 | `test_higher_order_ad.py` | Second-order differentiation and Hessian-vector products |
 
-> **Critical:** Do NOT execute LLM inference or GPU tests (`test_llama_models.py`, `test_cuda.py`, `test_inference_server.py`) on machines lacking dedicated CUDA hardware.
+> Run tests per file. Model-serving and accelerator tests are covered by CI.
 
 ### Load a model from Hugging Face
 

@@ -14,16 +14,16 @@ SNEPPX-Alg requires **Python 3.9+** (tested on Python 3.9, 3.10, 3.11, and 3.12)
 
 **No.** All core tensor operations, autograd, optimizers, neural layers, and quantization algorithms run on pure CPU with the NumPy-backed engine. GPU acceleration (CUDA, ROCm, Vulkan) is strictly opt-in.
 
-### "How do I run tests safely on a local CPU machine?"
+### "How do I run the tests locally?"
 
-Run tests **per-file** using `pytest` without cache provider:
+Run tests **per file** using `pytest` without the cache provider:
 
 ```powershell
 $env:PYTHONPATH = "bindings/python"
 python -m pytest tests/python/test_tensor.py -q -p no:cacheprovider
 ```
 
-Never execute the entire `tests/` directory in a single command on memory-constrained machines, and skip GPU/LLM tests (`test_llama_models.py`, `test_cuda.py`).
+Run individual files rather than the entire `tests/` directory in a single command. The complete suite runs in CI.
 
 ### "What is the difference between `sx.functional` and `F`?"
 

@@ -1,9 +1,9 @@
 """Tests for inference_server.py — FastAPI serving.
 
-NOTE (AGENTS.md): this file is listed under "NEVER attempt/run" (LLM/inference
-server tests) on this machine. This edit aligns the test with the intentional
-P1 contract: text generation endpoints require a registered tokenizer (422 if
-missing). Do not run this test here; validate via CPU-safe tests only.
+These tests exercise the serving API with a lightweight dummy model. They
+reflect the intentional P1 contract: text generation endpoints require a
+registered tokenizer (422 if missing). They need FastAPI's TestClient and are
+executed in CI.
 """
 
 import json

@@ -4,7 +4,7 @@ Run from the repo root::
 
     python -m pytest onnx/tests/test_onnx.py -q
 
-These tests are numpy-only and safe to run on this machine.
+These tests are NumPy-only and have no heavyweight dependencies.
 """
 
 import os
