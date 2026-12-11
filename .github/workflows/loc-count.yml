@@ -2,11 +2,17 @@ name: Code size report
 
 on:
   push:
+    paths-ignore:
+      - "reports/**"
   pull_request:
   workflow_dispatch:
 
 permissions:
-  contents: read
+  contents: write
+
+concurrency:
+  group: loc-report-${{ github.ref }}
+  cancel-in-progress: true
 
 jobs:
   loc:
@@ -20,7 +26,7 @@ jobs:
           import collections, json, os, subprocess
 
           out = subprocess.check_output(["git", "ls-files", "-z"]).decode("utf-8", "replace")
-          paths = [p for p in out.split("\0") if p]
+          paths = [p for p in out.split("\0") if p and not p.startswith("reports/")]
 
           by_ext = collections.defaultdict(lambda: [0, 0])
           by_dir = collections.defaultdict(lambda: [0, 0])
@@ -59,6 +65,7 @@ jobs:
           report = [
               "## Code size report",
               "",
+              f"**Commit:** {os.environ.get('GITHUB_SHA', '')}  ",
               f"**Tracked text files:** {total_files:,}  ",
               f"**Total lines:** {total_lines:,}  ",
               f"**Binary or unreadable files skipped:** {skipped:,}",
@@ -71,6 +78,10 @@ jobs:
           print(text)
 
           with open(os.environ["GITHUB_STEP_SUMMARY"], "a", encoding="utf-8") as f:
+              f.write(text + "\n")
+
+          os.makedirs("reports", exist_ok=True)
+          with open("reports/loc-report.md", "w", encoding="utf-8") as f:
               f.write(text + "\n")
 
           with open("loc-report.json", "w", encoding="utf-8") as f:
@@ -92,3 +103,16 @@ jobs:
         with:
           name: loc-report
           path: loc-report.json
+
+      - name: Commit report to main
+        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add reports/loc-report.md
+          if git diff --cached --quiet; then
+            echo "No report change"
+          else
+            git commit -m "ci: update code size report [skip ci]"
+            git push origin HEAD:main
+          fi
