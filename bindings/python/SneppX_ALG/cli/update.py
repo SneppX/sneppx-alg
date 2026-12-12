@@ -58,10 +58,14 @@ def _spawn_windows(command):
     flags = getattr(subprocess, "DETACHED_PROCESS", 0) | getattr(
         subprocess, "CREATE_NEW_PROCESS_GROUP", 0
     )
-    subprocess.Popen([sys.executable, "-c", helper], creationflags=flags, close_fds=True)
+    subprocess.Popen(
+        [sys.executable, "-c", helper], creationflags=flags, close_fds=True
+    )
 
 
-def run(args, out=print, err=None, *, opener=None, runner=subprocess.run, platform=None):
+def run(
+    args, out=print, err=None, *, opener=None, runner=subprocess.run, platform=None
+):
     err = err or (lambda m: print(m, file=sys.stderr))
     platform = platform or sys.platform
     current = install.installed_version()
@@ -86,7 +90,9 @@ def run(args, out=print, err=None, *, opener=None, runner=subprocess.run, platfo
 
     if args.check:
         msg = f"A new version of SneppX-ALG is available: {current} -> {target}"
-        return _report(args, out, current, target, "update-available", msg, EXIT_UPDATE_AVAILABLE)
+        return _report(
+            args, out, current, target, "update-available", msg, EXIT_UPDATE_AVAILABLE
+        )
 
     kind = install.detect_install_kind()
     command = install.upgrade_command(kind, target)
@@ -95,7 +101,9 @@ def run(args, out=print, err=None, *, opener=None, runner=subprocess.run, platfo
         return EXIT_FAIL
     shown = " ".join(command)
     if args.dry_run:
-        return _report(args, out, current, target, "dry-run", f"Would run: {shown}", EXIT_OK)
+        return _report(
+            args, out, current, target, "dry-run", f"Would run: {shown}", EXIT_OK
+        )
     if not args.yes and sys.stdin.isatty():
         reply = input(f"Update SneppX-ALG {current} -> {target}? [y/N] ")
         if reply.strip().lower() not in ("y", "yes"):
@@ -105,7 +113,11 @@ def run(args, out=print, err=None, *, opener=None, runner=subprocess.run, platfo
     if platform == "win32" and kind == "pip":
         _spawn_windows(command)
         return _report(
-            args, out, current, target, "started",
+            args,
+            out,
+            current,
+            target,
+            "started",
             "The update is running in the background. Reopen your terminal in a few seconds.",
             EXIT_OK,
         )
@@ -116,8 +128,13 @@ def run(args, out=print, err=None, *, opener=None, runner=subprocess.run, platfo
         err("The upgrade finished but the new version could not be confirmed.")
         return EXIT_FAIL
     return _report(
-        args, out, current, target, "updated",
-        f"Updated SneppX-ALG {current} -> {target}", EXIT_OK,
+        args,
+        out,
+        current,
+        target,
+        "updated",
+        f"Updated SneppX-ALG {current} -> {target}",
+        EXIT_OK,
     )
 
 

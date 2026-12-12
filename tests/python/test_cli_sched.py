@@ -14,7 +14,9 @@ def _run(*argv):
 
 
 def _curve(name, *extra, steps="100", lr="0.1"):
-    code, lines = _run("sched", "curve", name, "--lr", lr, "--steps", steps, "--json", *extra)
+    code, lines = _run(
+        "sched", "curve", name, "--lr", lr, "--steps", steps, "--json", *extra
+    )
     assert code == 0
     return json.loads(lines[0])["lr"]
 
@@ -26,11 +28,22 @@ def test_list_matches_scheduler_factory():
     assert code == 0 and len(json.loads(lines[0])) == len(SCHEDULERS)
 
 
-@pytest.mark.parametrize("name", [
-    "step", "exponential", "cosine", "cosine_warm_restarts", "warmup_constant",
-    "linear_warmup_cosine", "polynomial", "onecycle", "reduce_on_plateau", "tri_stage",
-    "cosine_warmup",
-])
+@pytest.mark.parametrize(
+    "name",
+    [
+        "step",
+        "exponential",
+        "cosine",
+        "cosine_warm_restarts",
+        "warmup_constant",
+        "linear_warmup_cosine",
+        "polynomial",
+        "onecycle",
+        "reduce_on_plateau",
+        "tri_stage",
+        "cosine_warmup",
+    ],
+)
 def test_describe_every_scheduler(name):
     code, lines = _run("sched", "describe", name, "--json")
     assert code == 0 and json.loads(lines[0])["name"] == name
@@ -38,12 +51,16 @@ def test_describe_every_scheduler(name):
 
 def test_step_curve():
     lrs = _curve("step", "--set", "step_size=10", "--set", "gamma=0.5")
-    assert lrs[0] == pytest.approx(0.1) and lrs[10] == pytest.approx(0.05) and lrs[25] == pytest.approx(0.025)
+    assert (
+        lrs[0] == pytest.approx(0.1)
+        and lrs[10] == pytest.approx(0.05)
+        and lrs[25] == pytest.approx(0.025)
+    )
 
 
 def test_exponential_curve():
     lrs = _curve("exponential", "--set", "gamma=0.9", steps="10")
-    assert lrs[5] == pytest.approx(0.1 * 0.9 ** 5)
+    assert lrs[5] == pytest.approx(0.1 * 0.9**5)
 
 
 def test_cosine_curve_midpoint_and_end():
@@ -52,7 +69,9 @@ def test_cosine_curve_midpoint_and_end():
 
 
 def test_linear_warmup_cosine_warms_up_then_decays():
-    lrs = _curve("linear_warmup_cosine", "--set", "total_steps=100", "--set", "warmup_steps=10")
+    lrs = _curve(
+        "linear_warmup_cosine", "--set", "total_steps=100", "--set", "warmup_steps=10"
+    )
     assert lrs[0] == pytest.approx(0.01) and lrs[9] == pytest.approx(0.1)
     assert lrs[10] == pytest.approx(0.1) and lrs[-1] < lrs[10]
 
@@ -64,7 +83,9 @@ def test_onecycle_starts_low_peaks_and_ends_low():
 
 
 def test_polynomial_reaches_end_value():
-    lrs = _curve("polynomial", "--set", "total_steps=50", "--set", "power=1", steps="51")
+    lrs = _curve(
+        "polynomial", "--set", "total_steps=50", "--set", "power=1", steps="51"
+    )
     assert lrs[50] == pytest.approx(0.0, abs=1e-12) and lrs[25] == pytest.approx(0.05)
 
 
@@ -81,19 +102,51 @@ def test_warm_restarts_returns_to_peak():
 
 
 def test_plateau_reduces_after_patience():
-    code, lines = _run("sched", "curve", "reduce_on_plateau", "--lr", "0.1", "--set", "patience=2",
-                       "--set", "factor=0.5", "--metrics", "1", "1", "1", "1", "1", "1", "--json")
+    code, lines = _run(
+        "sched",
+        "curve",
+        "reduce_on_plateau",
+        "--lr",
+        "0.1",
+        "--set",
+        "patience=2",
+        "--set",
+        "factor=0.5",
+        "--metrics",
+        "1",
+        "1",
+        "1",
+        "1",
+        "1",
+        "1",
+        "--json",
+    )
     lrs = json.loads(lines[0])["lr"]
     assert lrs[0] == pytest.approx(0.1) and lrs[-1] == pytest.approx(0.05)
 
 
 def test_errors_exit_cleanly():
-    for argv in (("sched", "describe", "nope"), ("sched", "curve", "step", "--lr", "0.1"),
-                 ("sched", "curve", "reduce_on_plateau"), ("sched", "curve", "step", "--set", "oops")):
+    for argv in (
+        ("sched", "describe", "nope"),
+        ("sched", "curve", "step", "--lr", "0.1"),
+        ("sched", "curve", "reduce_on_plateau"),
+        ("sched", "curve", "step", "--set", "oops"),
+    ):
         with pytest.raises(SystemExit):
             _run(*argv)
 
 
 def test_text_curve_and_plot_output():
-    code, lines = _run("sched", "curve", "cosine", "--set", "T_max=10", "--steps", "11", "--every", "5", "--plot")
+    code, lines = _run(
+        "sched",
+        "curve",
+        "cosine",
+        "--set",
+        "T_max=10",
+        "--steps",
+        "11",
+        "--every",
+        "5",
+        "--plot",
+    )
     assert code == 0 and len(lines) == 3 and "#" in lines[0]

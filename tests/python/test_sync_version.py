@@ -26,7 +26,8 @@ def test_pep440_spelling(semver, pep440):
 
 
 @pytest.mark.parametrize(
-    "bad", ["", "1.5", "v1.5.3", "1.5.3rc1", "1.5.3-rc1", "1.5.3-gamma.1", "1.5.3-rc.0x"]
+    "bad",
+    ["", "1.5", "v1.5.3", "1.5.3rc1", "1.5.3-rc1", "1.5.3-gamma.1", "1.5.3-rc.0x"],
 )
 def test_invalid_versions_rejected(bad):
     with pytest.raises(ValueError):

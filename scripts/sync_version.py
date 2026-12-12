@@ -25,9 +25,7 @@ VERSION_FILE = ROOT / "VERSION"
 
 STAGES = ("alpha", "beta", "rc")
 PEP440_LABEL = {"alpha": "a", "beta": "b", "rc": "rc"}
-SEMVER_RE = re.compile(
-    r"^(\d+)\.(\d+)\.(\d+)(?:-(alpha|beta|rc)\.(\d+))?$"
-)
+SEMVER_RE = re.compile(r"^(\d+)\.(\d+)\.(\d+)(?:-(alpha|beta|rc)\.(\d+))?$")
 
 TOML = r'(?m)^(version\s*=\s*")[^"]+(")'
 CFF = r"(?m)^(version:\s*)[^\n]*()$"

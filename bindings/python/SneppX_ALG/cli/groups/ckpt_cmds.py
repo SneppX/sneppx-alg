@@ -39,15 +39,21 @@ def _open(path, public_key=None):
 def _array(reader, index):
     mod = _module()
     if index < 0 or index >= len(reader.records):
-        raise SystemExit(f"error: tensor index {index} is out of range (0..{len(reader.records) - 1})")
+        raise SystemExit(
+            f"error: tensor index {index} is out of range (0..{len(reader.records) - 1})"
+        )
     rec = reader.records[index]
     np_dtype = mod._DTYPE_CODE_TO_NP.get(rec.dtype)
     if np_dtype is None:
-        raise SystemExit(f"error: tensor {index} has an unsupported dtype code {rec.dtype}")
+        raise SystemExit(
+            f"error: tensor {index} has an unsupported dtype code {rec.dtype}"
+        )
     data = reader.read_tensor(index)
     expected = int(np.prod(rec.shape, dtype=np.int64)) * np.dtype(np_dtype).itemsize
     if expected != len(data):
-        raise SystemExit(f"error: tensor {index} holds {len(data)} bytes but its shape needs {expected}")
+        raise SystemExit(
+            f"error: tensor {index} holds {len(data)} bytes but its shape needs {expected}"
+        )
     return np.frombuffer(data, dtype=np_dtype).reshape(rec.shape)
 
 
@@ -55,12 +61,14 @@ def _describe(reader):
     meta = reader.read_metadata()
     tensors = []
     for i, rec in enumerate(reader.records):
-        tensors.append({
-            "index": i,
-            "shape": list(rec.shape),
-            "dtype": _dtype_name(rec.dtype),
-            "bytes": rec.data_size,
-        })
+        tensors.append(
+            {
+                "index": i,
+                "shape": list(rec.shape),
+                "dtype": _dtype_name(rec.dtype),
+                "bytes": rec.data_size,
+            }
+        )
     return {
         "path": reader.path,
         "format_version": reader.header.version,
@@ -84,9 +92,13 @@ def cmd_inspect(args, out):
     out(f"format version: {info['format_version']}, size: {info['file_bytes']} bytes")
     out(f"tensors: {len(info['tensors'])}")
     for t in info["tensors"]:
-        out(f"  [{t['index']}] {t['dtype']} shape {tuple(t['shape'])} ({t['bytes']} bytes)")
+        out(
+            f"  [{t['index']}] {t['dtype']} shape {tuple(t['shape'])} ({t['bytes']} bytes)"
+        )
     out("metadata keys: " + (", ".join(info["metadata_keys"]) or "none"))
-    out("signature record: " + ("present" if info["has_signature_record"] else "absent"))
+    out(
+        "signature record: " + ("present" if info["has_signature_record"] else "absent")
+    )
     return 0
 
 
@@ -113,7 +125,11 @@ def cmd_verify(args, out):
         message = "OK: structure is valid; a signature record exists but no --public-key was given, so it was not checked"
     else:
         message = "OK: structure is valid (the file has no signature record)"
-    out(json.dumps({"ok": True, "signature_verified": verified, "message": message}) if args.json else message)
+    out(
+        json.dumps({"ok": True, "signature_verified": verified, "message": message})
+        if args.json
+        else message
+    )
     return 0
 
 
@@ -138,10 +154,16 @@ def cmd_create(args, out):
         key, value = pair.split("=", 1)
         meta[key] = value
     writer = mod.CheckpointWriter(args.path)
-    writer.write_tensor(array.tobytes(), shape=shape, dtype=mod._NP_TO_DTYPE_CODE[array.dtype.type])
+    writer.write_tensor(
+        array.tobytes(), shape=shape, dtype=mod._NP_TO_DTYPE_CODE[array.dtype.type]
+    )
     writer.write_metadata(meta)
     writer.close()
-    out(json.dumps({"created": args.path, "shape": list(shape), "dtype": args.dtype}) if args.json else f"created {args.path}")
+    out(
+        json.dumps({"created": args.path, "shape": list(shape), "dtype": args.dtype})
+        if args.json
+        else f"created {args.path}"
+    )
     return 0
 
 
@@ -152,7 +174,11 @@ def cmd_export(args, out):
     finally:
         reader.close()
     np.save(args.output, array)
-    out(json.dumps({"saved": args.output, "shape": list(array.shape)}) if args.json else f"saved tensor {args.index} to {args.output}")
+    out(
+        json.dumps({"saved": args.output, "shape": list(array.shape)})
+        if args.json
+        else f"saved tensor {args.index} to {args.output}"
+    )
     return 0
 
 
@@ -163,25 +189,60 @@ def cmd_diff(args, out):
         count = max(len(first.records), len(second.records))
         for i in range(count):
             if i >= len(first.records) or i >= len(second.records):
-                rows.append({"index": i, "status": "only in " + ("second" if i >= len(first.records) else "first")})
+                rows.append(
+                    {
+                        "index": i,
+                        "status": "only in "
+                        + ("second" if i >= len(first.records) else "first"),
+                    }
+                )
                 continue
             a, b = _array(first, i), _array(second, i)
             if a.shape != b.shape or a.dtype != b.dtype:
-                rows.append({"index": i, "status": "layout differs", "first": f"{a.dtype} {a.shape}", "second": f"{b.dtype} {b.shape}"})
+                rows.append(
+                    {
+                        "index": i,
+                        "status": "layout differs",
+                        "first": f"{a.dtype} {a.shape}",
+                        "second": f"{b.dtype} {b.shape}",
+                    }
+                )
             else:
-                diff = float(np.max(np.abs(a.astype(np.float64) - b.astype(np.float64)))) if a.size else 0.0
-                rows.append({"index": i, "status": "identical" if diff == 0.0 else "values differ", "max_abs_diff": diff})
+                diff = (
+                    float(np.max(np.abs(a.astype(np.float64) - b.astype(np.float64))))
+                    if a.size
+                    else 0.0
+                )
+                rows.append(
+                    {
+                        "index": i,
+                        "status": "identical" if diff == 0.0 else "values differ",
+                        "max_abs_diff": diff,
+                    }
+                )
         meta_a, meta_b = first.read_metadata(), second.read_metadata()
     finally:
         first.close()
         second.close()
-    changed = sorted(k for k in set(meta_a) | set(meta_b) if not k.startswith("_") and meta_a.get(k) != meta_b.get(k))
+    changed = sorted(
+        k
+        for k in set(meta_a) | set(meta_b)
+        if not k.startswith("_") and meta_a.get(k) != meta_b.get(k)
+    )
     same = all(r["status"] == "identical" for r in rows) and not changed
     if args.json:
-        out(json.dumps({"identical": same, "tensors": rows, "metadata_changed": changed}))
+        out(
+            json.dumps(
+                {"identical": same, "tensors": rows, "metadata_changed": changed}
+            )
+        )
     else:
         for r in rows:
-            extra = f" (max abs diff {r['max_abs_diff']:.6g})" if "max_abs_diff" in r and r["max_abs_diff"] else ""
+            extra = (
+                f" (max abs diff {r['max_abs_diff']:.6g})"
+                if "max_abs_diff" in r and r["max_abs_diff"]
+                else ""
+            )
             out(f"tensor {r['index']}: {r['status']}{extra}")
         out("metadata changed: " + (", ".join(changed) or "none"))
     return 0 if same else 1
@@ -189,7 +250,10 @@ def cmd_diff(args, out):
 
 def cmd_dtypes(args, out):
     mod = _module()
-    items = [{"code": c, "dtype": np.dtype(t).name} for c, t in sorted(mod._DTYPE_CODE_TO_NP.items())]
+    items = [
+        {"code": c, "dtype": np.dtype(t).name}
+        for c, t in sorted(mod._DTYPE_CODE_TO_NP.items())
+    ]
     if args.json:
         out(json.dumps(items))
     else:
@@ -213,7 +277,12 @@ def register(subparsers):
 
     add("inspect", "show the layout of a checkpoint", cmd_inspect, "path")
     add("meta", "print the checkpoint metadata", cmd_meta, "path")
-    p = add("verify", "check a checkpoint's structure and, with a key, its signature", cmd_verify, "path")
+    p = add(
+        "verify",
+        "check a checkpoint's structure and, with a key, its signature",
+        cmd_verify,
+        "path",
+    )
     p.add_argument("--public-key", help="trusted Ed25519 public key as hex")
     p = add("create", "write a small checkpoint with one tensor", cmd_create, "path")
     p.add_argument("--shape", nargs="+", required=True, metavar="N")
@@ -224,5 +293,11 @@ def register(subparsers):
     p = add("export", "save one tensor as a .npy file", cmd_export, "path")
     p.add_argument("--index", type=int, default=0)
     p.add_argument("--output", required=True, help="output .npy path")
-    add("diff", "compare two checkpoints (exit code 1 if they differ)", cmd_diff, "first", "second")
+    add(
+        "diff",
+        "compare two checkpoints (exit code 1 if they differ)",
+        cmd_diff,
+        "first",
+        "second",
+    )
     add("dtypes", "list the supported tensor dtypes", cmd_dtypes)

@@ -27,19 +27,40 @@ def _build_parser():
         prog="sneppx-alg",
         description="SneppX-ALG command-line interface.",
     )
-    parser.add_argument("-V", "--version", dest="show_version", action="store_true", help="print the version and exit")
+    parser.add_argument(
+        "-V",
+        "--version",
+        dest="show_version",
+        action="store_true",
+        help="print the version and exit",
+    )
     sub = parser.add_subparsers(dest="command", metavar="<command>")
 
     p = sub.add_parser("version", help="show version information")
     p.add_argument("--json", action="store_true", help="machine-readable output")
-    p.add_argument("--check", action="store_true", help="also check PyPI for a newer release")
+    p.add_argument(
+        "--check", action="store_true", help="also check PyPI for a newer release"
+    )
 
     p = sub.add_parser("update", help="update SneppX-ALG to the latest release")
-    p.add_argument("--check", action="store_true", help="only report; exit 10 if an update exists")
-    p.add_argument("--pre", action="store_true", help="include alpha, beta and rc releases")
-    p.add_argument("--version", dest="target_version", metavar="VERSION", help="install this exact version")
-    p.add_argument("--dry-run", action="store_true", help="show the command without running it")
-    p.add_argument("-y", "--yes", action="store_true", help="do not ask for confirmation")
+    p.add_argument(
+        "--check", action="store_true", help="only report; exit 10 if an update exists"
+    )
+    p.add_argument(
+        "--pre", action="store_true", help="include alpha, beta and rc releases"
+    )
+    p.add_argument(
+        "--version",
+        dest="target_version",
+        metavar="VERSION",
+        help="install this exact version",
+    )
+    p.add_argument(
+        "--dry-run", action="store_true", help="show the command without running it"
+    )
+    p.add_argument(
+        "-y", "--yes", action="store_true", help="do not ask for confirmation"
+    )
     p.add_argument("--json", action="store_true", help="machine-readable output")
 
     p = sub.add_parser("doctor", help="check the installation")
@@ -52,7 +73,11 @@ def _build_parser():
         module.register(sub)
 
     for name, tool in LEGACY.items():
-        sub.add_parser(name, help=f"run {tool} (pass its arguments after the command)", add_help=False)
+        sub.add_parser(
+            name,
+            help=f"run {tool} (pass its arguments after the command)",
+            add_help=False,
+        )
     return parser
 
 
@@ -74,8 +99,14 @@ def _cmd_version(args, out):
         out(f"Python {info['python']} on {info['platform']}")
         out(f"Install method: {info['install_method']}")
     if args.check:
-        ns = argparse.Namespace(check=True, pre=False, target_version=None, dry_run=False,
-                                yes=True, json=False)
+        ns = argparse.Namespace(
+            check=True,
+            pre=False,
+            target_version=None,
+            dry_run=False,
+            yes=True,
+            json=False,
+        )
         return update.run(ns, out=out)
     return 0
 
@@ -127,8 +158,12 @@ def _cmd_info(args, out):
 
 def _run_legacy(name, rest):
     module = {
-        "train": "train_cli", "serve": "serve_cli", "experiment": "experiment_cli",
-        "eval": "eval_cli", "quantize": "quantize_cli", "rlhf": "rlhf_cli",
+        "train": "train_cli",
+        "serve": "serve_cli",
+        "experiment": "experiment_cli",
+        "eval": "eval_cli",
+        "quantize": "quantize_cli",
+        "rlhf": "rlhf_cli",
         "onnx": "onnx_cli",
     }[name]
     mod = importlib.import_module(f"SneppX_ALG.interface_bindings.{module}")

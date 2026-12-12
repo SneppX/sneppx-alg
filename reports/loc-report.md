@@ -1,8 +1,8 @@
 ## Code size report
 
-**Commit:** 22a0d04832cd0565fccc3d49588de5b45feaa1d6  
-**Tracked text files:** 1,727  
-**Total lines:** 364,632  
+**Commit:** 22a0d04832cd0565fccc3d49588de5b45feaa1d6
+**Tracked text files:** 1,727
+**Total lines:** 364,632
 **Binary or unreadable files skipped:** 4
 
 ### By extension (top 25)

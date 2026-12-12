@@ -9,11 +9,31 @@ HELP = "weight quantization (list, error, compare, apply, restore)"
 
 SCHEMES = {
     "int8_sym": ("Symmetric INT8, one scale for the whole tensor.", 8, True),
-    "int8_asym": ("Asymmetric INT8 (uint8 with a zero point), one scale for the whole tensor.", 8, True),
-    "int8_channel": ("Symmetric INT8 with one scale per row (output channel).", 8, True),
-    "int4_sym": ("Symmetric INT4, two values packed per byte. Needs an even element count.", 4, True),
-    "gptq4": ("GPTQ-style 4-bit with error compensation (simulated, not packed).", 4, False),
-    "gptq8": ("GPTQ-style 8-bit with error compensation (simulated, not packed).", 8, False),
+    "int8_asym": (
+        "Asymmetric INT8 (uint8 with a zero point), one scale for the whole tensor.",
+        8,
+        True,
+    ),
+    "int8_channel": (
+        "Symmetric INT8 with one scale per row (output channel).",
+        8,
+        True,
+    ),
+    "int4_sym": (
+        "Symmetric INT4, two values packed per byte. Needs an even element count.",
+        4,
+        True,
+    ),
+    "gptq4": (
+        "GPTQ-style 4-bit with error compensation (simulated, not packed).",
+        4,
+        False,
+    ),
+    "gptq8": (
+        "GPTQ-style 8-bit with error compensation (simulated, not packed).",
+        8,
+        False,
+    ),
 }
 STORABLE = ("int8_sym", "int8_asym", "int8_channel", "int4_sym")
 DISTRIBUTIONS = ("normal", "uniform", "positive", "outliers", "rowscaled")
@@ -33,7 +53,9 @@ def _tensor(array):
 
 def _scheme(name):
     if name not in SCHEMES:
-        raise SystemExit(f"unknown scheme {name!r}; run 'sneppx-alg quant list' to see the options")
+        raise SystemExit(
+            f"unknown scheme {name!r}; run 'sneppx-alg quant list' to see the options"
+        )
     return name
 
 
@@ -56,7 +78,9 @@ def _sample(shape, dist, seed):
         data = rng.standard_normal(shape)
         mask = rng.random(shape) < 0.01
         return np.where(mask, data * 20.0, data)
-    scale = 10.0 ** np.arange(shape[0], dtype=np.float64).reshape((-1,) + (1,) * (len(shape) - 1))
+    scale = 10.0 ** np.arange(shape[0], dtype=np.float64).reshape(
+        (-1,) + (1,) * (len(shape) - 1)
+    )
     return rng.standard_normal(shape) * np.minimum(scale, 1000.0)
 
 
@@ -81,16 +105,25 @@ def _run(scheme, array, group_size=128):
     if scheme == "int8_asym":
         q, scale, zp = mod.quantize_int8_asym(tensor)
         recon = mod.dequantize_int8_asym(q, scale, zp).data
-        payload = {"q": q.data, "scale": np.array([scale], dtype=np.float32), "zero_point": np.array([zp])}
+        payload = {
+            "q": q.data,
+            "scale": np.array([scale], dtype=np.float32),
+            "zero_point": np.array([zp]),
+        }
         return recon, n + 5, payload
     if scheme == "int8_channel":
         q, scales = mod.quantize_int8_channel(tensor, dim=0)
         recon = mod.dequantize_int8_channel(q, scales).data
-        payload = {"q": q.data, "scale": np.asarray(scales.data, dtype=np.float32).reshape(-1)}
+        payload = {
+            "q": q.data,
+            "scale": np.asarray(scales.data, dtype=np.float32).reshape(-1),
+        }
         return recon, n + 4 * array.shape[0], payload
     if scheme == "int4_sym":
         if n % 2:
-            raise SystemExit("error: int4_sym packs two values per byte, so the element count must be even")
+            raise SystemExit(
+                "error: int4_sym packs two values per byte, so the element count must be even"
+            )
         q, scale = mod.quantize_int4_sym(tensor)
         recon = mod.dequantize_int4_sym(q, scale, n).data.reshape(array.shape)
         payload = {"q": q.data, "scale": np.array([scale], dtype=np.float32)}
@@ -119,7 +152,19 @@ def _metrics(original, recon, stored_bytes):
 
 def cmd_list(args, out):
     if args.json:
-        out(json.dumps([{"name": n, "bits": v[1], "summary": v[0], "storable": n in STORABLE} for n, v in SCHEMES.items()]))
+        out(
+            json.dumps(
+                [
+                    {
+                        "name": n,
+                        "bits": v[1],
+                        "summary": v[0],
+                        "storable": n in STORABLE,
+                    }
+                    for n, v in SCHEMES.items()
+                ]
+            )
+        )
     else:
         width = max(len(n) for n in SCHEMES)
         for name, (summary, _, _) in SCHEMES.items():
@@ -129,7 +174,9 @@ def cmd_list(args, out):
 
 def _print_metrics(out, label, metrics):
     snr = "inf" if metrics["snr_db"] == float("inf") else f"{metrics['snr_db']:.2f} dB"
-    out(f"{label}: mse {metrics['mse']:.4g}, max error {metrics['max_abs_error']:.4g}, snr {snr}, {metrics['compression_ratio']:.2f}x smaller")
+    out(
+        f"{label}: mse {metrics['mse']:.4g}, max error {metrics['max_abs_error']:.4g}, snr {snr}, {metrics['compression_ratio']:.2f}x smaller"
+    )
 
 
 def cmd_error(args, out):
@@ -186,11 +233,15 @@ def _load_npy(path):
 def cmd_apply(args, out):
     scheme = _scheme(args.scheme)
     if scheme not in STORABLE:
-        raise SystemExit(f"error: {scheme} is simulated only; choose one of {', '.join(STORABLE)}")
+        raise SystemExit(
+            f"error: {scheme} is simulated only; choose one of {', '.join(STORABLE)}"
+        )
     array = _load_npy(args.input).astype(np.float32)
     recon, stored, payload = _run(scheme, array)
     metrics = _metrics(array, recon, stored)
-    np.savez(args.output, scheme=np.array(scheme), shape=np.array(array.shape), **payload)
+    np.savez(
+        args.output, scheme=np.array(scheme), shape=np.array(array.shape), **payload
+    )
     metrics.update(scheme=scheme, output=args.output)
     if args.json:
         out(json.dumps(metrics))
@@ -209,7 +260,9 @@ def cmd_restore(args, out):
     except FileNotFoundError:
         raise SystemExit(f"error: file not found: {args.input}")
     except (KeyError, ValueError, OSError) as exc:
-        raise SystemExit(f"error: {args.input} is not a quantized file written by 'quant apply': {exc}")
+        raise SystemExit(
+            f"error: {args.input} is not a quantized file written by 'quant apply': {exc}"
+        )
     if scheme not in STORABLE:
         raise SystemExit(f"error: unknown scheme {scheme!r} in file")
     qt = _tensor(np.zeros(1))
@@ -218,7 +271,9 @@ def cmd_restore(args, out):
     if scheme == "int8_sym":
         recon = mod.dequantize_int8_sym(qt, float(scale[0])).data
     elif scheme == "int8_asym":
-        recon = mod.dequantize_int8_asym(qt, float(scale[0]), int(data["zero_point"][0])).data
+        recon = mod.dequantize_int8_asym(
+            qt, float(scale[0]), int(data["zero_point"][0])
+        ).data
     elif scheme == "int8_channel":
         st = _tensor(np.zeros(1))
         st.data = scale
@@ -227,7 +282,11 @@ def cmd_restore(args, out):
         recon = mod.dequantize_int4_sym(qt, float(scale[0]), n).data
     recon = np.asarray(recon, dtype=np.float32).reshape(shape)
     np.save(args.output, recon)
-    out(json.dumps({"restored": args.output, "shape": list(shape), "scheme": scheme}) if args.json else f"restored {args.output} {shape}")
+    out(
+        json.dumps({"restored": args.output, "shape": list(shape), "scheme": scheme})
+        if args.json
+        else f"restored {args.output} {shape}"
+    )
     return 0
 
 
@@ -237,10 +296,23 @@ def register(subparsers):
     group.set_defaults(func=lambda args, out: (group.print_help(), 0)[1])
 
     def common(p):
-        p.add_argument("--shape", nargs="+", default=["64", "128"], metavar="N", help="test matrix shape")
-        p.add_argument("--dist", choices=DISTRIBUTIONS, default="normal", help="how the test values are drawn")
+        p.add_argument(
+            "--shape",
+            nargs="+",
+            default=["64", "128"],
+            metavar="N",
+            help="test matrix shape",
+        )
+        p.add_argument(
+            "--dist",
+            choices=DISTRIBUTIONS,
+            default="normal",
+            help="how the test values are drawn",
+        )
         p.add_argument("--seed", type=int, default=0)
-        p.add_argument("--group-size", type=int, default=128, help="column group size for gptq")
+        p.add_argument(
+            "--group-size", type=int, default=128, help="column group size for gptq"
+        )
         p.add_argument("--json", action="store_true", help="machine-readable output")
 
     p = sub.add_parser("list", help="list the quantization schemes")
@@ -252,19 +324,25 @@ def register(subparsers):
     common(p)
     p.set_defaults(func=cmd_error)
 
-    p = sub.add_parser("compare", help="compare schemes on the same weights, best first")
+    p = sub.add_parser(
+        "compare", help="compare schemes on the same weights, best first"
+    )
     p.add_argument("schemes", nargs="*", help="schemes to compare (default: all)")
     common(p)
     p.set_defaults(func=cmd_compare)
 
-    p = sub.add_parser("apply", help="quantize a .npy array and save the result as .npz")
+    p = sub.add_parser(
+        "apply", help="quantize a .npy array and save the result as .npz"
+    )
     p.add_argument("scheme", help="int8_sym, int8_asym, int8_channel or int4_sym")
     p.add_argument("input", help="input .npy file")
     p.add_argument("--output", required=True, help="output .npz file")
     p.add_argument("--json", action="store_true", help="machine-readable output")
     p.set_defaults(func=cmd_apply)
 
-    p = sub.add_parser("restore", help="reconstruct a float .npy from a file written by apply")
+    p = sub.add_parser(
+        "restore", help="reconstruct a float .npy from a file written by apply"
+    )
     p.add_argument("input", help="input .npz file")
     p.add_argument("--output", required=True, help="output .npy file")
     p.add_argument("--json", action="store_true", help="machine-readable output")

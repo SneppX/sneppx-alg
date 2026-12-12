@@ -7,17 +7,61 @@ NAME = "sched"
 HELP = "learning-rate schedulers (list, describe, curve)"
 
 SCHEDULERS = {
-    "step": ("StepLR", "Multiply the rate by gamma every step_size epochs.", "lr * gamma^(epoch // step_size)"),
-    "exponential": ("ExponentialLR", "Multiply the rate by gamma every epoch.", "lr * gamma^epoch"),
-    "cosine": ("CosineAnnealingLR", "Cosine decay from lr to eta_min over T_max epochs.", "eta_min + (lr - eta_min) * (1 + cos(pi * t / T_max)) / 2"),
-    "cosine_warm_restarts": ("CosineAnnealingWarmRestarts", "Cosine decay that restarts every T_0 epochs (SGDR).", "cosine over a cycle of length T_i; T_i grows by T_mult"),
-    "warmup_constant": ("ConstantLRWithWarmup", "Linear warmup, then a constant rate.", "lr * (t + 1) / warmup_steps, then lr"),
-    "linear_warmup_cosine": ("LinearWarmupCosineDecay", "Linear warmup, then cosine decay to min_lr.", "warmup, then min_lr + (lr - min_lr) * (1 + cos(pi * progress)) / 2"),
-    "polynomial": ("PolynomialLR", "Polynomial decay to lr_end.", "(lr - lr_end) * (1 - t / total_steps)^power + lr_end"),
-    "onecycle": ("OneCycleLR", "Warm up to max_lr, then anneal (1cycle policy).", "max_lr / div_factor rising to max_lr, then cos or linear anneal"),
-    "reduce_on_plateau": ("ReduceLROnPlateau", "Cut the rate when a metric stops improving. Needs --metrics.", "lr * factor after patience epochs without improvement"),
-    "tri_stage": ("TriStageLR", "Warmup, constant, then linear decay.", "warmup, hold at lr, then lr * (1 - progress)"),
-    "cosine_warmup": ("CosineAnnealingWithWarmup", "Linear warmup, then cosine decay to eta_min.", "warmup, then eta_min + (lr - eta_min) * (1 + cos(pi * progress)) / 2"),
+    "step": (
+        "StepLR",
+        "Multiply the rate by gamma every step_size epochs.",
+        "lr * gamma^(epoch // step_size)",
+    ),
+    "exponential": (
+        "ExponentialLR",
+        "Multiply the rate by gamma every epoch.",
+        "lr * gamma^epoch",
+    ),
+    "cosine": (
+        "CosineAnnealingLR",
+        "Cosine decay from lr to eta_min over T_max epochs.",
+        "eta_min + (lr - eta_min) * (1 + cos(pi * t / T_max)) / 2",
+    ),
+    "cosine_warm_restarts": (
+        "CosineAnnealingWarmRestarts",
+        "Cosine decay that restarts every T_0 epochs (SGDR).",
+        "cosine over a cycle of length T_i; T_i grows by T_mult",
+    ),
+    "warmup_constant": (
+        "ConstantLRWithWarmup",
+        "Linear warmup, then a constant rate.",
+        "lr * (t + 1) / warmup_steps, then lr",
+    ),
+    "linear_warmup_cosine": (
+        "LinearWarmupCosineDecay",
+        "Linear warmup, then cosine decay to min_lr.",
+        "warmup, then min_lr + (lr - min_lr) * (1 + cos(pi * progress)) / 2",
+    ),
+    "polynomial": (
+        "PolynomialLR",
+        "Polynomial decay to lr_end.",
+        "(lr - lr_end) * (1 - t / total_steps)^power + lr_end",
+    ),
+    "onecycle": (
+        "OneCycleLR",
+        "Warm up to max_lr, then anneal (1cycle policy).",
+        "max_lr / div_factor rising to max_lr, then cos or linear anneal",
+    ),
+    "reduce_on_plateau": (
+        "ReduceLROnPlateau",
+        "Cut the rate when a metric stops improving. Needs --metrics.",
+        "lr * factor after patience epochs without improvement",
+    ),
+    "tri_stage": (
+        "TriStageLR",
+        "Warmup, constant, then linear decay.",
+        "warmup, hold at lr, then lr * (1 - progress)",
+    ),
+    "cosine_warmup": (
+        "CosineAnnealingWithWarmup",
+        "Linear warmup, then cosine decay to eta_min.",
+        "warmup, then eta_min + (lr - eta_min) * (1 + cos(pi * progress)) / 2",
+    ),
 }
 
 
@@ -35,7 +79,9 @@ def _module():
 
 def _class(name):
     if name not in SCHEDULERS:
-        raise SystemExit(f"unknown scheduler {name!r}; run 'sneppx-alg sched list' to see the options")
+        raise SystemExit(
+            f"unknown scheduler {name!r}; run 'sneppx-alg sched list' to see the options"
+        )
     return getattr(_module(), SCHEDULERS[name][0])
 
 
@@ -66,7 +112,9 @@ def _curve(name, lr, steps, settings, metrics):
     try:
         scheduler = cls(optimizer, **settings)
     except TypeError as exc:
-        raise SystemExit(f"error: {exc}. Run 'sneppx-alg sched describe {name}' for the parameters.")
+        raise SystemExit(
+            f"error: {exc}. Run 'sneppx-alg sched describe {name}' for the parameters."
+        )
     values = [optimizer.lr]
     plateau = name == "reduce_on_plateau"
     if plateau and not metrics:
@@ -83,7 +131,14 @@ def _curve(name, lr, steps, settings, metrics):
 
 def cmd_list(args, out):
     if args.json:
-        out(json.dumps([{"name": n, "class": v[0], "summary": v[1]} for n, v in SCHEDULERS.items()]))
+        out(
+            json.dumps(
+                [
+                    {"name": n, "class": v[0], "summary": v[1]}
+                    for n, v in SCHEDULERS.items()
+                ]
+            )
+        )
     else:
         width = max(len(n) for n in SCHEDULERS)
         for name, (_, summary, _) in SCHEDULERS.items():
@@ -98,12 +153,20 @@ def cmd_describe(args, out):
     for pname, p in list(inspect.signature(cls.__init__).parameters.items())[2:]:
         if pname == "last_epoch":
             continue
-        params.append({
-            "name": pname,
-            "required": p.default is inspect.Parameter.empty,
-            "default": None if p.default is inspect.Parameter.empty else p.default,
-        })
-    info = {"name": args.name, "class": SCHEDULERS[args.name][0], "summary": summary, "formula": formula, "parameters": params}
+        params.append(
+            {
+                "name": pname,
+                "required": p.default is inspect.Parameter.empty,
+                "default": None if p.default is inspect.Parameter.empty else p.default,
+            }
+        )
+    info = {
+        "name": args.name,
+        "class": SCHEDULERS[args.name][0],
+        "summary": summary,
+        "formula": formula,
+        "parameters": params,
+    }
     if args.json:
         out(json.dumps(info))
     else:
@@ -114,16 +177,29 @@ def cmd_describe(args, out):
             note = "required" if p["required"] else f"default {p['default']}"
             out(f"  {p['name']}: {note}")
         required = " ".join(f"--set {p['name']}=..." for p in params if p["required"])
-        out(f"Example: sneppx-alg sched curve {args.name} --lr 0.001 --steps 100 {required}".rstrip())
+        out(
+            f"Example: sneppx-alg sched curve {args.name} --lr 0.001 --steps 100 {required}".rstrip()
+        )
     return 0
 
 
 def cmd_curve(args, out):
     values = _curve(args.name, args.lr, args.steps, _settings(args.set), args.metrics)
     every = max(1, args.every)
-    rows = [(i, v) for i, v in enumerate(values) if i % every == 0 or i == len(values) - 1]
+    rows = [
+        (i, v) for i, v in enumerate(values) if i % every == 0 or i == len(values) - 1
+    ]
     if args.json:
-        out(json.dumps({"name": args.name, "base_lr": args.lr, "epochs": len(values), "lr": values}))
+        out(
+            json.dumps(
+                {
+                    "name": args.name,
+                    "base_lr": args.lr,
+                    "epochs": len(values),
+                    "lr": values,
+                }
+            )
+        )
         return 0
     peak = max(values) or 1.0
     for epoch, value in rows:
@@ -151,9 +227,18 @@ def register(subparsers):
     p = sub.add_parser("curve", help="print the learning rate for each epoch")
     p.add_argument("name", help="for example linear_warmup_cosine")
     p.add_argument("--lr", type=float, default=1e-3, help="base learning rate")
-    p.add_argument("--steps", type=int, default=100, help="number of epochs to simulate")
-    p.add_argument("--set", action="append", metavar="KEY=VALUE", help="scheduler parameter, repeatable")
-    p.add_argument("--metrics", type=float, nargs="+", help="metric per epoch (reduce_on_plateau)")
+    p.add_argument(
+        "--steps", type=int, default=100, help="number of epochs to simulate"
+    )
+    p.add_argument(
+        "--set",
+        action="append",
+        metavar="KEY=VALUE",
+        help="scheduler parameter, repeatable",
+    )
+    p.add_argument(
+        "--metrics", type=float, nargs="+", help="metric per epoch (reduce_on_plateau)"
+    )
     p.add_argument("--every", type=int, default=1, help="print every Nth epoch")
     p.add_argument("--plot", action="store_true", help="draw a bar for each value")
     p.add_argument("--json", action="store_true", help="machine-readable output")

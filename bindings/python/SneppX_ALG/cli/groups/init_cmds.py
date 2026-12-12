@@ -106,7 +106,11 @@ def cmd_sample(args, out):
     tensor = Tensor(np.zeros(shape, dtype=np.float32))
     func = getattr(mod, name)
     kwargs = {}
-    if args.gain is not None and name in ("xavier_uniform_", "xavier_normal_", "orthogonal_"):
+    if args.gain is not None and name in (
+        "xavier_uniform_",
+        "xavier_normal_",
+        "orthogonal_",
+    ):
         kwargs["gain"] = args.gain
     if name == "constant_":
         kwargs["val"] = args.value if args.value is not None else 0.0
@@ -136,7 +140,9 @@ def cmd_sample(args, out):
     else:
         for key in ("initializer", "shape", "mean", "std", "min", "max"):
             value = stats[key]
-            out(f"{key}: {value:.6g}" if isinstance(value, float) else f"{key}: {value}")
+            out(
+                f"{key}: {value:.6g}" if isinstance(value, float) else f"{key}: {value}"
+            )
         if args.show:
             out(str(data.round(4)))
     return 0
@@ -154,7 +160,15 @@ def cmd_gain(args, out):
 def cmd_fan(args, out):
     fan_in, fan_out = _module()._calculate_fan_in_and_fan_out(_shape(args.shape))
     if args.json:
-        out(json.dumps({"shape": list(_shape(args.shape)), "fan_in": fan_in, "fan_out": fan_out}))
+        out(
+            json.dumps(
+                {
+                    "shape": list(_shape(args.shape)),
+                    "fan_in": fan_in,
+                    "fan_out": fan_out,
+                }
+            )
+        )
     else:
         out(f"fan_in: {fan_in}")
         out(f"fan_out: {fan_out}")
@@ -177,7 +191,9 @@ def register(subparsers):
 
     p = sub.add_parser("sample", help="initialize a tensor and show its statistics")
     p.add_argument("name", help="for example kaiming_normal")
-    p.add_argument("--shape", nargs="+", required=True, metavar="N", help="tensor shape")
+    p.add_argument(
+        "--shape", nargs="+", required=True, metavar="N", help="tensor shape"
+    )
     p.add_argument("--seed", type=int, help="seed for reproducible output")
     p.add_argument("--gain", type=float, help="gain for xavier and orthogonal")
     p.add_argument("--value", type=float, help="value for constant")
@@ -198,6 +214,8 @@ def register(subparsers):
     p.set_defaults(func=cmd_gain)
 
     p = sub.add_parser("fan", help="fan-in and fan-out of a shape")
-    p.add_argument("--shape", nargs="+", required=True, metavar="N", help="tensor shape")
+    p.add_argument(
+        "--shape", nargs="+", required=True, metavar="N", help="tensor shape"
+    )
     p.add_argument("--json", action="store_true", help="machine-readable output")
     p.set_defaults(func=cmd_fan)

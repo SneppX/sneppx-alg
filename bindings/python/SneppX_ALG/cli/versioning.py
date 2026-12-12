@@ -13,7 +13,16 @@ _PATTERN = re.compile(
     r"(?:[-_.]?dev[-_.]?(?P<dev>\d*))?\s*$",
     re.IGNORECASE,
 )
-_PRE_RANK = {"a": 0, "alpha": 0, "b": 1, "beta": 1, "c": 2, "rc": 2, "pre": 2, "preview": 2}
+_PRE_RANK = {
+    "a": 0,
+    "alpha": 0,
+    "b": 1,
+    "beta": 1,
+    "c": 2,
+    "rc": 2,
+    "pre": 2,
+    "preview": 2,
+}
 
 
 class InvalidVersion(ValueError):

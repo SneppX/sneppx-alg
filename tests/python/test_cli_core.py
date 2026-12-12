@@ -12,7 +12,9 @@ cli_main = importlib.import_module("SneppX_ALG.cli.main")
 
 
 def _ns(**kw):
-    base = dict(check=False, pre=False, target_version=None, dry_run=False, yes=True, json=False)
+    base = dict(
+        check=False, pre=False, target_version=None, dry_run=False, yes=True, json=False
+    )
     base.update(kw)
     return argparse.Namespace(**base)
 
@@ -33,12 +35,21 @@ def _opener(releases):
 FILES = [{"yanked": False}]
 
 
-@pytest.mark.parametrize("a,b,expected", [
-    ("1.5.3", "1.5.2", 1), ("1.5.3", "1.5.3", 0), ("2.0.0rc1", "2.0.0", -1),
-    ("2.0.0a1", "2.0.0b1", -1), ("2.0.0b1", "2.0.0rc1", -1), ("2.0.0", "1.9.9", 1),
-    ("1.10.0", "1.9.0", 1), ("2.0.0.dev1", "2.0.0a1", -1), ("1.0", "1.0.0", 0),
-    ("1.0.0.post1", "1.0.0", 1),
-])
+@pytest.mark.parametrize(
+    "a,b,expected",
+    [
+        ("1.5.3", "1.5.2", 1),
+        ("1.5.3", "1.5.3", 0),
+        ("2.0.0rc1", "2.0.0", -1),
+        ("2.0.0a1", "2.0.0b1", -1),
+        ("2.0.0b1", "2.0.0rc1", -1),
+        ("2.0.0", "1.9.9", 1),
+        ("1.10.0", "1.9.0", 1),
+        ("2.0.0.dev1", "2.0.0a1", -1),
+        ("1.0", "1.0.0", 0),
+        ("1.0.0.post1", "1.0.0", 1),
+    ],
+)
 def test_compare(a, b, expected):
     assert versioning.compare(a, b) == expected
 
@@ -51,7 +62,13 @@ def test_prerelease_detection():
 
 
 def test_fetch_latest_ignores_prerelease_and_yanked():
-    rel = {"1.5.2": FILES, "1.5.3": FILES, "2.0.0rc1": FILES, "1.6.0": [{"yanked": True}], "1.4.0": []}
+    rel = {
+        "1.5.2": FILES,
+        "1.5.3": FILES,
+        "2.0.0rc1": FILES,
+        "1.6.0": [{"yanked": True}],
+        "1.4.0": [],
+    }
     assert update.fetch_latest(opener=_opener(rel)) == "1.5.3"
     assert update.fetch_latest(include_pre=True, opener=_opener(rel)) == "2.0.0rc1"
 
@@ -74,7 +91,11 @@ def test_newer_installed_is_up_to_date(monkeypatch):
 def test_check_reports_update(monkeypatch):
     monkeypatch.setattr(install, "installed_version", lambda: "1.5.3")
     lines = []
-    code = update.run(_ns(check=True), out=lines.append, opener=_opener({"1.5.3": FILES, "1.6.0": FILES}))
+    code = update.run(
+        _ns(check=True),
+        out=lines.append,
+        opener=_opener({"1.5.3": FILES, "1.6.0": FILES}),
+    )
     assert code == update.EXIT_UPDATE_AVAILABLE
     assert "1.5.3 -> 1.6.0" in lines[0]
 
@@ -90,8 +111,13 @@ def test_update_runs_pip_and_verifies(monkeypatch):
         return subprocess.CompletedProcess(cmd, 0, stdout=out)
 
     lines = []
-    code = update.run(_ns(), out=lines.append, opener=_opener({"1.5.3": FILES, "1.6.0": FILES}),
-                      runner=runner, platform="linux")
+    code = update.run(
+        _ns(),
+        out=lines.append,
+        opener=_opener({"1.5.3": FILES, "1.6.0": FILES}),
+        runner=runner,
+        platform="linux",
+    )
     assert code == 0
     assert calls[0][1:] == ["-m", "pip", "install", "--upgrade", "sneppx-alg==1.6.0"]
     assert lines[-1] == "Updated SneppX-ALG 1.5.3 -> 1.6.0"
@@ -102,8 +128,14 @@ def test_failed_verification_is_not_reported_as_success(monkeypatch):
     monkeypatch.setattr(install, "detect_install_kind", lambda: "pip")
     runner = lambda cmd, **kw: subprocess.CompletedProcess(cmd, 0, stdout="1.5.3\n")
     errs = []
-    code = update.run(_ns(), out=lambda m: None, err=errs.append,
-                      opener=_opener({"1.6.0": FILES}), runner=runner, platform="linux")
+    code = update.run(
+        _ns(),
+        out=lambda m: None,
+        err=errs.append,
+        opener=_opener({"1.6.0": FILES}),
+        runner=runner,
+        platform="linux",
+    )
     assert code == 1 and errs
 
 
@@ -113,8 +145,13 @@ def test_refuses_unsafe_install_kinds(monkeypatch, kind):
     monkeypatch.setattr(install, "detect_install_kind", lambda: kind)
     errs = []
     called = []
-    code = update.run(_ns(), out=lambda m: None, err=errs.append,
-                      opener=_opener({"1.6.0": FILES}), runner=lambda *a, **k: called.append(a))
+    code = update.run(
+        _ns(),
+        out=lambda m: None,
+        err=errs.append,
+        opener=_opener({"1.6.0": FILES}),
+        runner=lambda *a, **k: called.append(a),
+    )
     assert code == 1 and errs and not called
 
 
@@ -122,8 +159,12 @@ def test_dry_run_does_not_execute(monkeypatch):
     monkeypatch.setattr(install, "installed_version", lambda: "1.5.3")
     monkeypatch.setattr(install, "detect_install_kind", lambda: "pipx")
     lines, called = [], []
-    code = update.run(_ns(dry_run=True), out=lines.append, opener=_opener({"1.6.0": FILES}),
-                      runner=lambda *a, **k: called.append(a))
+    code = update.run(
+        _ns(dry_run=True),
+        out=lines.append,
+        opener=_opener({"1.6.0": FILES}),
+        runner=lambda *a, **k: called.append(a),
+    )
     assert code == 0 and not called
     assert lines[0] == "Would run: pipx install --force sneppx-alg==1.6.0"
 
@@ -165,5 +206,11 @@ def test_info_and_doctor_json():
 
 
 def test_upgrade_command_shapes():
-    assert install.upgrade_command("uv-tool", "1.0.0") == ["uv", "tool", "install", "--force", "sneppx-alg==1.0.0"]
+    assert install.upgrade_command("uv-tool", "1.0.0") == [
+        "uv",
+        "tool",
+        "install",
+        "--force",
+        "sneppx-alg==1.0.0",
+    ]
     assert install.upgrade_command("editable", "1.0.0") is None

@@ -27,7 +27,9 @@ def test_list_marks_storable_schemes():
     assert code == 0 and {n for n, r in rows.items() if r["storable"]} == set(STORABLE)
 
 
-@pytest.mark.parametrize("scheme", ["int8_sym", "int8_asym", "int8_channel", "int4_sym", "gptq4", "gptq8"])
+@pytest.mark.parametrize(
+    "scheme", ["int8_sym", "int8_asym", "int8_channel", "int4_sym", "gptq4", "gptq8"]
+)
 def test_error_runs_for_every_scheme(scheme):
     result = _error(scheme, "--shape", "16", "32")
     assert result["snr_db"] > 5 and result["compression_ratio"] > 1.5
@@ -35,7 +37,9 @@ def test_error_runs_for_every_scheme(scheme):
 
 def test_more_bits_means_less_error():
     shape = ("--shape", "32", "64")
-    assert _error("int8_sym", *shape)["snr_db"] > _error("int4_sym", *shape)["snr_db"] + 15
+    assert (
+        _error("int8_sym", *shape)["snr_db"] > _error("int4_sym", *shape)["snr_db"] + 15
+    )
     assert _error("gptq8", *shape)["snr_db"] > _error("gptq4", *shape)["snr_db"]
 
 
@@ -72,7 +76,9 @@ def test_apply_then_restore_round_trip(tmp_path, scheme):
     source = np.random.default_rng(5).standard_normal((8, 16)).astype(np.float32)
     src, packed, back = tmp_path / "w.npy", tmp_path / "w.npz", tmp_path / "back.npy"
     np.save(src, source)
-    code, lines = _run("quant", "apply", scheme, str(src), "--output", str(packed), "--json")
+    code, lines = _run(
+        "quant", "apply", scheme, str(src), "--output", str(packed), "--json"
+    )
     applied = json.loads(lines[0])
     assert code == 0 and applied["compression_ratio"] > 1.5
     assert _run("quant", "restore", str(packed), "--output", str(back))[0] == 0
@@ -94,7 +100,14 @@ def test_errors_exit_cleanly(tmp_path):
         ("quant", "error", "int8_channel", "--shape", "8"),
         ("quant", "apply", "gptq4", str(odd), "--output", str(tmp_path / "x.npz")),
         ("quant", "apply", "int4_sym", str(odd), "--output", str(tmp_path / "x.npz")),
-        ("quant", "apply", "int8_sym", str(tmp_path / "missing.npy"), "--output", str(tmp_path / "x.npz")),
+        (
+            "quant",
+            "apply",
+            "int8_sym",
+            str(tmp_path / "missing.npy"),
+            "--output",
+            str(tmp_path / "x.npz"),
+        ),
         ("quant", "restore", str(text), "--output", str(tmp_path / "x.npy")),
     ):
         with pytest.raises(SystemExit):
