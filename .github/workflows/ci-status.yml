@@ -16,7 +16,7 @@ on:
 
 permissions:
   actions: read
-  contents: read
+  contents: write
   issues: write
 
 concurrency:
@@ -25,63 +25,70 @@ concurrency:
 
 jobs:
   report:
-    name: Record CI status for main
+    name: Audit the CI workflows of the latest commit
     if: github.event.workflow_run.head_branch == 'main' && github.event.workflow_run.event == 'push'
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 15
     steps:
-      - name: Publish the status of every workflow for the head of main
+      - name: Check out main
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: main
+
+      - name: Set up Python
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+        with:
+          python-version: "3.11"
+
+      - name: Build the CI status report and logs
         env:
           GH_TOKEN: ${{ github.token }}
           REPO: ${{ github.repository }}
           RUN_SHA: ${{ github.event.workflow_run.head_sha }}
+        run: python scripts/ci_status_report.py
+
+      - name: Update the status comment
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
         run: |
           set -euo pipefail
-          head_sha="$(gh api "repos/$REPO/commits/main" --jq .sha)"
-          if [ "$head_sha" != "$RUN_SHA" ]; then
-            echo "A newer commit exists on main; its own runs will update the status."
+          if [ ! -f ci-status-comment.md ]; then
+            echo "No new report was written."
             exit 0
           fi
-
-          gh run list --repo "$REPO" --commit "$RUN_SHA" --limit 100 \
-            --json databaseId,workflowName,status,conclusion,url > all-runs.json
-          jq '[.[] | select(.workflowName != "CI status report")]' all-runs.json > runs.json
-
-          overall="$(jq -r 'if length == 0 then "pending" elif any(.[]; .status != "completed") then "pending" elif any(.[]; (.conclusion != "success" and .conclusion != "skipped" and .conclusion != "neutral")) then "failing" else "green" end' runs.json)"
-
-          {
-            echo "<!-- ci-status:main -->"
-            echo "Overall: $overall"
-            echo
-            echo "Commit: \`$RUN_SHA\`"
-            echo "Updated: $(date -u +%Y-%m-%dT%H:%M:%SZ)"
-            echo
-            echo "| Workflow | State | Run |"
-            echo "| --- | --- | --- |"
-            jq -r '.[] | "| \(.workflowName) | \(if .status == "completed" then .conclusion else .status end) | \(.url) |"' runs.json
-          } > body.md
-
-          for id in $(jq -r '.[] | select(.conclusion == "failure") | .databaseId' runs.json | tr '\n' ' '); do
-            name="$(jq -r --argjson id "$id" '.[] | select(.databaseId == $id) | .workflowName' runs.json)"
-            {
-              echo
-              echo "### Failure: $name"
-              echo
-              echo '```text'
-              gh run view "$id" --repo "$REPO" --log-failed 2>&1 | tail -n 60 | tail -c 4000 || true
-              echo '```'
-            } >> body.md
-          done
-
           number="$(gh issue list --repo "$REPO" --state all --search 'in:title "CI status (automated)"' --json number,title --jq '[.[] | select(.title == "CI status (automated)")] | first | .number // empty')"
           if [ -z "$number" ]; then
-            url="$(gh issue create --repo "$REPO" --title "CI status (automated)" --body "Maintained by the CI status report workflow. The comment marked ci-status:main lists every workflow for the head of main.")"
+            url="$(gh issue create --repo "$REPO" --title "CI status (automated)" --body "Maintained by the CI status report workflow. The comment marked ci-status:main lists every workflow for the latest commit. The full report is reports/ci-status.md.")"
             number="${url##*/}"
           fi
-
           comment_id="$(gh api "repos/$REPO/issues/$number/comments" --paginate --jq '[.[] | select(.body | contains("<!-- ci-status:main -->"))] | first | .id // empty')"
           if [ -n "$comment_id" ]; then
-            gh api -X PATCH "repos/$REPO/issues/comments/$comment_id" -F body=@body.md > /dev/null
+            gh api -X PATCH "repos/$REPO/issues/comments/$comment_id" -F body=@ci-status-comment.md > /dev/null
           else
-            gh api -X POST "repos/$REPO/issues/$number/comments" -F body=@body.md > /dev/null
+            gh api -X POST "repos/$REPO/issues/$number/comments" -F body=@ci-status-comment.md > /dev/null
           fi
+
+      - name: Commit the report to main
+        run: |
+          set -euo pipefail
+          if [ ! -f ci-status-comment.md ]; then
+            echo "No new report was written."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A reports/ci-status.md reports/ci-logs
+          if git diff --cached --quiet; then
+            echo "No report change"
+            exit 0
+          fi
+          git commit -m "ci: update CI status report [skip ci]"
+          for attempt in 1 2 3; do
+            if git pull --rebase origin main && git push origin HEAD:main; then
+              exit 0
+            fi
+            echo "Push attempt $attempt failed; retrying."
+            sleep 5
+          done
+          exit 1
