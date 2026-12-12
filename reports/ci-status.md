@@ -4,9 +4,9 @@
 - Message: ci: audit every workflow of the latest commit into reports/ci-status.md with logs
 - Overall: failing
 - Failing: 4
-- Passing: 6
-- Still running: 1
-- Updated: 2026-12-12 07:27:08 UTC
+- Passing: 7
+- Still running: 0
+- Updated: 2026-12-12 07:27:52 UTC
 
 ## Failing workflows
 
@@ -27,7 +27,4 @@
 | Code size report | success | 1 | [run](https://github.com/SneppX/sneppx-alg/actions/runs/48946716233) | [log](ci-logs/code-size-report.txt) |
 | Dependency SBOM and license inventory | success | 22 | [run](https://github.com/SneppX/sneppx-alg/actions/runs/48946716221) | [log](ci-logs/dependency-sbom-and-license-inventory.txt) |
 | Lint & Docs Checks | success | 1 | [run](https://github.com/SneppX/sneppx-alg/actions/runs/48946716306) | [log](ci-logs/lint-docs-checks.txt) |
-
-## Still running
-
-Secret scan
+| Secret scan | success | 1 | [run](https://github.com/SneppX/sneppx-alg/actions/runs/48946716289) | [log](ci-logs/secret-scan.txt) |
