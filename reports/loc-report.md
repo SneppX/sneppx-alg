@@ -1,8 +1,8 @@
 ## Code size report
 
-**Commit:** 1e38b2537c4727d826e975211c3b45c2e8b4e9c5  
+**Commit:** ce35d55b4b7404fda1e7adf48af7871e3f5b69b9  
 **Tracked text files:** 1,726  
-**Total lines:** 364,548  
+**Total lines:** 364,550  
 **Binary or unreadable files skipped:** 4
 
 ### By extension (top 25)
@@ -27,7 +27,7 @@
 | `.cuh` | 7 | 1,023 |
 | `.ps1` | 9 | 564 |
 | `.yaml` | 7 | 435 |
-| `.toml` | 8 | 382 |
+| `.toml` | 8 | 384 |
 | `.cmake` | 7 | 308 |
 | `LICENSE-APACHE` | 5 | 285 |
 | `.tex` | 1 | 263 |
@@ -50,7 +50,7 @@
 | `fs` | 22 | 8,138 |
 | `drivers` | 29 | 7,742 |
 | `model_hub` | 33 | 6,171 |
-| `(root)` | 60 | 4,665 |
+| `(root)` | 60 | 4,667 |
 | `ctm_tools` | 41 | 4,126 |
 | `onnx` | 16 | 3,902 |
 | `scripts` | 42 | 3,832 |
