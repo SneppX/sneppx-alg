@@ -1,0 +1,54 @@
+Check that SneppX-bot can act    Set up job    ﻿2026-12-12T10:07:26.7162803Z Current runner version: '2.338.2'
+Check that SneppX-bot can act    Set up job    2026-12-12T10:07:26.7179582Z ##[group]Runner Image Provisioner
+Check that SneppX-bot can act    Set up job    2026-12-12T10:07:26.7180257Z Hosted Compute Agent
+Check that SneppX-bot can act    Set up job    2026-12-12T10:07:26.7180753Z Version: 20261111.635
+Check that SneppX-bot can act    Set up job    2026-12-12T10:07:26.7181236Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+Check that SneppX-bot can act    Set up job    2026-12-12T10:07:26.7181757Z Build Date: 2026-11-11T01:49:01Z
+Check that SneppX-bot can act    Set up job    2026-12-12T10:07:26.7182271Z Worker ID: {dacde790-e47d-4076-b3fa-e7ea62095948}
+Check that SneppX-bot can act    Set up job    2026-12-12T10:07:26.7182803Z Region: us-west-2
+Check that SneppX-bot can act    Set up job    2026-12-12T10:07:26.7183209Z Cloud: AWS
+Check that SneppX-bot can act    Set up job    2026-12-12T10:07:26.7183751Z ##[endgroup]
+Check that SneppX-bot can act    Set up job    2026-12-12T10:07:26.7184849Z ##[group]Operating System
+Check that SneppX-bot can act    Set up job    2026-12-12T10:07:26.7185324Z Ubuntu
+Check that SneppX-bot can act    Set up job    2026-12-12T10:07:26.7185903Z 26.04.1
+Check that SneppX-bot can act    Set up job    2026-12-12T10:07:26.7186294Z LTS
+Check that SneppX-bot can act    Set up job    2026-12-12T10:07:26.7186690Z ##[endgroup]
+Check that SneppX-bot can act    Set up job    2026-12-12T10:07:26.7187127Z ##[group]Runner Image
+Check that SneppX-bot can act    Set up job    2026-12-12T10:07:26.7187577Z Image: ubuntu-26.04
+Check that SneppX-bot can act    Set up job    2026-12-12T10:07:26.7188006Z Version: 20261129.15.1
+Check that SneppX-bot can act    Set up job    2026-12-12T10:07:26.7188935Z Included Software: https://github.com/actions/runner-images/blob/ubuntu26/20261129.15/images/ubuntu/Ubuntu2604-Readme.md
+Check that SneppX-bot can act    Set up job    2026-12-12T10:07:26.7190158Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu26%2F20261129.15
+Check that SneppX-bot can act    Set up job    2026-12-12T10:07:26.7190841Z ##[endgroup]
+Check that SneppX-bot can act    Set up job    2026-12-12T10:07:26.7191628Z ##[group]GITHUB_TOKEN Permissions
+Check that SneppX-bot can act    Set up job    2026-12-12T10:07:26.7193270Z Contents: read
+Check that SneppX-bot can act    Set up job    2026-12-12T10:07:26.7193678Z Metadata: read
+Check that SneppX-bot can act    Set up job    2026-12-12T10:07:26.7194073Z ##[endgroup]
+Check that SneppX-bot can act    Set up job    2026-12-12T10:07:26.7195824Z Secret source: Actions
+Check that SneppX-bot can act    Set up job    2026-12-12T10:07:26.7196567Z Cache mode: write
+Check that SneppX-bot can act    Set up job    2026-12-12T10:07:26.7197155Z Prepare workflow directory
+Check that SneppX-bot can act    Set up job    2026-12-12T10:07:26.7419501Z Prepare all required actions
+Check that SneppX-bot can act    Set up job    2026-12-12T10:07:26.7469273Z Getting action download info
+Check that SneppX-bot can act    Set up job    2026-12-12T10:07:27.1643090Z Download action repository 'actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc' (SHA:f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc)
+Check that SneppX-bot can act    Set up job    2026-12-12T10:07:28.6090974Z Complete job name: Check that SneppX-bot can act
+Check that SneppX-bot can act    Create a SneppX-bot token    ﻿2026-12-12T10:07:28.6782852Z ##[warning]Input 'app-id' has been deprecated with message: Use 'client-id' instead.
+Check that SneppX-bot can act    Create a SneppX-bot token    2026-12-12T10:07:28.6941604Z ##[group]Run actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc
+Check that SneppX-bot can act    Create a SneppX-bot token    2026-12-12T10:07:28.6943164Z with:
+Check that SneppX-bot can act    Create a SneppX-bot token    2026-12-12T10:07:28.6944180Z   owner: SneppX
+Check that SneppX-bot can act    Create a SneppX-bot token    2026-12-12T10:07:28.6945006Z   skip-token-revoke: false
+Check that SneppX-bot can act    Create a SneppX-bot token    2026-12-12T10:07:28.6946131Z   github-api-url: https://api.github.com
+Check that SneppX-bot can act    Create a SneppX-bot token    2026-12-12T10:07:28.6947311Z ##[endgroup]
+Check that SneppX-bot can act    Create a SneppX-bot token    2026-12-12T10:07:31.5597730Z Error: The 'client-id' (or deprecated 'app-id') input must be set to a non-empty string. If using a secret or variable, ensure it is available in this workflow context.
+Check that SneppX-bot can act    Create a SneppX-bot token    2026-12-12T10:07:31.5599688Z     at run (/home/runner/work/_actions/actions/create-github-app-token/f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc/dist/main.cjs:24306:11)
+Check that SneppX-bot can act    Create a SneppX-bot token    2026-12-12T10:07:31.5600932Z     at Object.<anonymous> (/home/runner/work/_actions/actions/create-github-app-token/f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc/dist/main.cjs:24330:20)
+Check that SneppX-bot can act    Create a SneppX-bot token    2026-12-12T10:07:31.5601844Z     at Module._compile (node:internal/modules/cjs/loader:1929:14)
+Check that SneppX-bot can act    Create a SneppX-bot token    2026-12-12T10:07:31.5602656Z     at Object..js (node:internal/modules/cjs/loader:2060:10)
+Check that SneppX-bot can act    Create a SneppX-bot token    2026-12-12T10:07:31.5603224Z     at Module.load (node:internal/modules/cjs/loader:1651:32)
+Check that SneppX-bot can act    Create a SneppX-bot token    2026-12-12T10:07:31.5603829Z     at Module._load (node:internal/modules/cjs/loader:1443:12)
+Check that SneppX-bot can act    Create a SneppX-bot token    2026-12-12T10:07:31.5604396Z     at wrapModuleLoad (node:internal/modules/cjs/loader:261:19)
+Check that SneppX-bot can act    Create a SneppX-bot token    2026-12-12T10:07:31.5605045Z     at Module.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:154:5)
+Check that SneppX-bot can act    Create a SneppX-bot token    2026-12-12T10:07:31.5605915Z     at node:internal/main/run_main_module:33:47
+Check that SneppX-bot can act    Create a SneppX-bot token    2026-12-12T10:07:31.5625930Z ##[error]The 'client-id' (or deprecated 'app-id') input must be set to a non-empty string. If using a secret or variable, ensure it is available in this workflow context.
+Check that SneppX-bot can act    Post Create a SneppX-bot token    ﻿2026-12-12T10:07:31.5927434Z ##[warning]Input 'app-id' has been deprecated with message: Use 'client-id' instead.
+Check that SneppX-bot can act    Post Create a SneppX-bot token    2026-12-12T10:07:31.5974262Z Post job cleanup.
+Check that SneppX-bot can act    Post Create a SneppX-bot token    2026-12-12T10:07:31.6507343Z Token is not set
+Check that SneppX-bot can act    Complete job    ﻿2026-12-12T10:07:31.6594494Z Cleaning up orphan processes
