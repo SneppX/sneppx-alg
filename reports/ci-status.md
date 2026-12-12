@@ -2,15 +2,17 @@
 
 - Commit: `22a0d04832cd0565fccc3d49588de5b45feaa1d6`
 - Message: ci: add the auto-format bot that applies the repository formatters to main (repairs formatting checks)
-- Overall: pending
-- Failing: 0
+- Overall: failing
+- Failing: 1
 - Passing: 3
-- Still running: 8
-- Updated: 2026-12-12 08:57:21 UTC
+- Still running: 7
+- Updated: 2026-12-12 08:58:05 UTC
 
 ## Failing workflows
 
-None.
+| Workflow | Result | Failed jobs | Failed steps | Run | Log |
+| --- | --- | --- | --- | --- | --- |
+| Python package artifact validation | failure | python-bindings wheel and sdist | python-bindings wheel and sdist: Compare published PyPI 1.5.2 autograd source with the current bindings build | [run](https://github.com/SneppX/sneppx-alg/actions/runs/48954967987) | [log](ci-logs/python-package-artifact-validation.txt) |
 
 ## Passing workflows
 
@@ -22,4 +24,4 @@ None.
 
 ## Still running
 
-CI, CUDA software fallback compile, Code Formatting Check, Dependency SBOM and license inventory, Publish documentation to GitHub Pages, Python package artifact validation, Repository-wide formatting verification, Secret scan
+CI, CUDA software fallback compile, Code Formatting Check, Dependency SBOM and license inventory, Publish documentation to GitHub Pages, Repository-wide formatting verification, Secret scan
