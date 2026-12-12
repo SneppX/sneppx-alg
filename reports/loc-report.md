@@ -1,8 +1,8 @@
 ## Code size report
 
-**Commit:** 0b84892f3f7c498b76173fb80bf3258773cb9ace  
+**Commit:** f193c119993e66a833e371eae6daf721b48cbf29  
 **Tracked text files:** 1,709  
-**Total lines:** 363,015  
+**Total lines:** 363,017  
 **Binary or unreadable files skipped:** 4
 
 ### By extension (top 25)
@@ -27,7 +27,7 @@
 | `.cuh` | 7 | 1,023 |
 | `.ps1` | 9 | 564 |
 | `.yaml` | 7 | 435 |
-| `.toml` | 8 | 380 |
+| `.toml` | 8 | 382 |
 | `.cmake` | 7 | 308 |
 | `LICENSE-APACHE` | 5 | 285 |
 | `.tex` | 1 | 263 |
@@ -39,7 +39,7 @@
 
 | Name | Files | Lines |
 |---|---:|---:|
-| `bindings` | 246 | 77,217 |
+| `bindings` | 246 | 77,219 |
 | `tests` | 434 | 64,089 |
 | `security` | 133 | 55,922 |
 | `kernel` | 87 | 37,065 |
