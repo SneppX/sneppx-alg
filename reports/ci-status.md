@@ -4,9 +4,9 @@
 - Message: ci: add the auto-format bot that applies the repository formatters to main (repairs formatting checks)
 - Overall: failing
 - Failing: 4
-- Passing: 4
-- Still running: 3
-- Updated: 2026-12-12 08:59:13 UTC
+- Passing: 7
+- Still running: 0
+- Updated: 2026-12-12 08:59:56 UTC
 
 ## Failing workflows
 
@@ -21,11 +21,10 @@
 
 | Workflow | Result | Jobs | Run | Log |
 | --- | --- | --- | --- | --- |
+| CI | success | 2 | [run](https://github.com/SneppX/sneppx-alg/actions/runs/48954968006) | [log](ci-logs/ci.txt) |
 | CUDA software fallback compile | success | 1 | [run](https://github.com/SneppX/sneppx-alg/actions/runs/48954967974) | [log](ci-logs/cuda-software-fallback-compile.txt) |
 | Cleanup merged automation branches | success | 1 | [run](https://github.com/SneppX/sneppx-alg/actions/runs/48954968051) | [log](ci-logs/cleanup-merged-automation-branches.txt) |
 | Code size report | success | 1 | [run](https://github.com/SneppX/sneppx-alg/actions/runs/48954968003) | [log](ci-logs/code-size-report.txt) |
+| Dependency SBOM and license inventory | success | 22 | [run](https://github.com/SneppX/sneppx-alg/actions/runs/48954968012) | [log](ci-logs/dependency-sbom-and-license-inventory.txt) |
 | Lint & Docs Checks | success | 1 | [run](https://github.com/SneppX/sneppx-alg/actions/runs/48954968040) | [log](ci-logs/lint-docs-checks.txt) |
-
-## Still running
-
-CI, Dependency SBOM and license inventory, Secret scan
+| Secret scan | success | 1 | [run](https://github.com/SneppX/sneppx-alg/actions/runs/48954968004) | [log](ci-logs/secret-scan.txt) |
