@@ -4,9 +4,9 @@
 - Message: fix(packaging): register sneppx-alg and sneppx in the root pyproject (repairs Python package artifact validation)
 - Overall: failing
 - Failing: 4
-- Passing: 6
-- Still running: 2
-- Updated: 2026-12-12 07:36:46 UTC
+- Passing: 8
+- Still running: 0
+- Updated: 2026-12-12 07:37:32 UTC
 
 ## Failing workflows
 
@@ -21,13 +21,11 @@
 
 | Workflow | Result | Jobs | Run | Log |
 | --- | --- | --- | --- | --- |
+| CI | success | 2 | [run](https://github.com/SneppX/sneppx-alg/actions/runs/48947604240) | [log](ci-logs/ci.txt) |
 | CUDA software fallback compile | success | 1 | [run](https://github.com/SneppX/sneppx-alg/actions/runs/48947604285) | [log](ci-logs/cuda-software-fallback-compile.txt) |
 | Cleanup merged automation branches | success | 1 | [run](https://github.com/SneppX/sneppx-alg/actions/runs/48947604245) | [log](ci-logs/cleanup-merged-automation-branches.txt) |
 | Code size report | success | 1 | [run](https://github.com/SneppX/sneppx-alg/actions/runs/48947604343) | [log](ci-logs/code-size-report.txt) |
 | Dependency Graph | success | 1 | [run](https://github.com/SneppX/sneppx-alg/actions/runs/48947607799) | [log](ci-logs/dependency-graph.txt) |
+| Dependency SBOM and license inventory | success | 22 | [run](https://github.com/SneppX/sneppx-alg/actions/runs/48947604373) | [log](ci-logs/dependency-sbom-and-license-inventory.txt) |
 | Lint & Docs Checks | success | 1 | [run](https://github.com/SneppX/sneppx-alg/actions/runs/48947604307) | [log](ci-logs/lint-docs-checks.txt) |
 | Secret scan | success | 1 | [run](https://github.com/SneppX/sneppx-alg/actions/runs/48947604300) | [log](ci-logs/secret-scan.txt) |
-
-## Still running
-
-CI, Dependency SBOM and license inventory
