@@ -1,8 +1,8 @@
 ## Code size report
 
-**Commit:** 214b01d8829dc9542b78e9a61f260fd682670e01  
+**Commit:** 8a093cfd63997aa38679fe9163104c830ad7089c  
 **Tracked text files:** 1,702  
-**Total lines:** 362,370  
+**Total lines:** 362,422  
 **Binary or unreadable files skipped:** 4
 
 ### By extension (top 25)
@@ -17,7 +17,7 @@
 | `.cu` | 14 | 7,492 |
 | `.js` | 18 | 4,818 |
 | `.asm` | 20 | 4,302 |
-| `.yml` | 24 | 2,438 |
+| `.yml` | 24 | 2,490 |
 | `.css` | 7 | 1,687 |
 | `.rs` | 6 | 1,474 |
 | `.txt` | 23 | 1,460 |
@@ -56,7 +56,7 @@
 | `scripts` | 41 | 3,572 |
 | `lib` | 23 | 3,415 |
 | `mm` | 14 | 2,457 |
-| `.github` | 21 | 1,867 |
+| `.github` | 21 | 1,919 |
 | `examples` | 21 | 1,859 |
 | `specs` | 2 | 1,245 |
 | `integrations` | 8 | 676 |
