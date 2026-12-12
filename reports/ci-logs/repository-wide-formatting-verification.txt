@@ -1,1 +1,801 @@
-(no log available)
+Verify all configured formatters and linters    Set up job    ﻿2026-12-12T10:07:26.3646185Z Current runner version: '2.338.2'
+Verify all configured formatters and linters    Set up job    2026-12-12T10:07:26.3666352Z ##[group]Runner Image Provisioner
+Verify all configured formatters and linters    Set up job    2026-12-12T10:07:26.3667174Z Hosted Compute Agent
+Verify all configured formatters and linters    Set up job    2026-12-12T10:07:26.3667666Z Version: 20261111.635
+Verify all configured formatters and linters    Set up job    2026-12-12T10:07:26.3668237Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+Verify all configured formatters and linters    Set up job    2026-12-12T10:07:26.3668857Z Build Date: 2026-11-11T01:49:01Z
+Verify all configured formatters and linters    Set up job    2026-12-12T10:07:26.3669441Z Worker ID: {d2f71caf-2105-46fc-9d44-7e7a0e9168d3}
+Verify all configured formatters and linters    Set up job    2026-12-12T10:07:26.3670076Z Region: centralus
+Verify all configured formatters and linters    Set up job    2026-12-12T10:07:26.3670583Z Cloud: Azure
+Verify all configured formatters and linters    Set up job    2026-12-12T10:07:26.3671122Z ##[endgroup]
+Verify all configured formatters and linters    Set up job    2026-12-12T10:07:26.3672555Z ##[group]Operating System
+Verify all configured formatters and linters    Set up job    2026-12-12T10:07:26.3673099Z Ubuntu
+Verify all configured formatters and linters    Set up job    2026-12-12T10:07:26.3673594Z 26.04.1
+Verify all configured formatters and linters    Set up job    2026-12-12T10:07:26.3674030Z LTS
+Verify all configured formatters and linters    Set up job    2026-12-12T10:07:26.3674476Z ##[endgroup]
+Verify all configured formatters and linters    Set up job    2026-12-12T10:07:26.3674955Z ##[group]Runner Image
+Verify all configured formatters and linters    Set up job    2026-12-12T10:07:26.3675482Z Image: ubuntu-26.04
+Verify all configured formatters and linters    Set up job    2026-12-12T10:07:26.3675976Z Version: 20261129.15.1
+Verify all configured formatters and linters    Set up job    2026-12-12T10:07:26.3676949Z Included Software: https://github.com/actions/runner-images/blob/ubuntu26/20261129.15/images/ubuntu/Ubuntu2604-Readme.md
+Verify all configured formatters and linters    Set up job    2026-12-12T10:07:26.3678737Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu26%2F20261129.15
+Verify all configured formatters and linters    Set up job    2026-12-12T10:07:26.3679600Z ##[endgroup]
+Verify all configured formatters and linters    Set up job    2026-12-12T10:07:26.3680562Z ##[group]GITHUB_TOKEN Permissions
+Verify all configured formatters and linters    Set up job    2026-12-12T10:07:26.3682667Z Contents: read
+Verify all configured formatters and linters    Set up job    2026-12-12T10:07:26.3683216Z Metadata: read
+Verify all configured formatters and linters    Set up job    2026-12-12T10:07:26.3683704Z ##[endgroup]
+Verify all configured formatters and linters    Set up job    2026-12-12T10:07:26.3685459Z Secret source: Actions
+Verify all configured formatters and linters    Set up job    2026-12-12T10:07:26.3686232Z Cache mode: write
+Verify all configured formatters and linters    Set up job    2026-12-12T10:07:26.3686839Z Prepare workflow directory
+Verify all configured formatters and linters    Set up job    2026-12-12T10:07:26.3995514Z Prepare all required actions
+Verify all configured formatters and linters    Set up job    2026-12-12T10:07:26.4054171Z Getting action download info
+Verify all configured formatters and linters    Set up job    2026-12-12T10:07:26.7586284Z Download action repository 'actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1' (SHA:3d3c42e5aac5ba805825da76410c181273ba90b1)
+Verify all configured formatters and linters    Set up job    2026-12-12T10:07:26.8276952Z Download action repository 'actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0' (SHA:6d4fd22b20465ccc0f7354476588e8df7c9ca0e0)
+Verify all configured formatters and linters    Set up job    2026-12-12T10:07:26.9051169Z Download action repository 'actions/setup-go@b7ad1dad31e06c5925ef5d2fc7ad053ef454303e' (SHA:b7ad1dad31e06c5925ef5d2fc7ad053ef454303e)
+Verify all configured formatters and linters    Set up job    2026-12-12T10:07:27.3165857Z Download action repository 'dtolnay/rust-toolchain@df2a88e9fe4098bad09cb42c3dec7187f15861fc' (SHA:df2a88e9fe4098bad09cb42c3dec7187f15861fc)
+Verify all configured formatters and linters    Set up job    2026-12-12T10:07:27.6460514Z Complete job name: Verify all configured formatters and linters
+Verify all configured formatters and linters    Check out source revision    ﻿2026-12-12T10:07:27.7290952Z ##[group]Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+Verify all configured formatters and linters    Check out source revision    2026-12-12T10:07:27.7292984Z with:
+Verify all configured formatters and linters    Check out source revision    2026-12-12T10:07:27.7293820Z   fetch-depth: 0
+Verify all configured formatters and linters    Check out source revision    2026-12-12T10:07:27.7294698Z   repository: SneppX/sneppx-alg
+Verify all configured formatters and linters    Check out source revision    2026-12-12T10:07:27.7302857Z   token: ***
+Verify all configured formatters and linters    Check out source revision    2026-12-12T10:07:27.7303753Z   ssh-strict: true
+Verify all configured formatters and linters    Check out source revision    2026-12-12T10:07:27.7305098Z   ssh-user: git
+Verify all configured formatters and linters    Check out source revision    2026-12-12T10:07:27.7305965Z   persist-credentials: true
+Verify all configured formatters and linters    Check out source revision    2026-12-12T10:07:27.7306877Z   clean: true
+Verify all configured formatters and linters    Check out source revision    2026-12-12T10:07:27.7307766Z   sparse-checkout-cone-mode: true
+Verify all configured formatters and linters    Check out source revision    2026-12-12T10:07:27.7308796Z   fetch-tags: false
+Verify all configured formatters and linters    Check out source revision    2026-12-12T10:07:27.7309672Z   show-progress: true
+Verify all configured formatters and linters    Check out source revision    2026-12-12T10:07:27.7310593Z   lfs: false
+Verify all configured formatters and linters    Check out source revision    2026-12-12T10:07:27.7311396Z   submodules: false
+Verify all configured formatters and linters    Check out source revision    2026-12-12T10:07:27.7312717Z   set-safe-directory: true
+Verify all configured formatters and linters    Check out source revision    2026-12-12T10:07:27.7313722Z   allow-unsafe-pr-checkout: false
+Verify all configured formatters and linters    Check out source revision    2026-12-12T10:07:27.7315020Z ##[endgroup]
+Verify all configured formatters and linters    Check out source revision    2026-12-12T10:07:27.9705203Z Syncing repository: SneppX/sneppx-alg
+Verify all configured formatters and linters    Check out source revision    2026-12-12T10:07:27.9708161Z ##[group]Getting Git version info
+Verify all configured formatters and linters    Check out source revision    2026-12-12T10:07:27.9709866Z Working directory is '/home/runner/work/sneppx-alg/sneppx-alg'
+Verify all configured formatters and linters    Check out source revision    2026-12-12T10:07:27.9712801Z [command]/usr/bin/git version
+Verify all configured formatters and linters    Check out source revision    2026-12-12T10:07:27.9714155Z git version 2.56.1
+Verify all configured formatters and linters    Check out source revision    2026-12-12T10:07:27.9717950Z ##[endgroup]
+Verify all configured formatters and linters    Check out source revision    2026-12-12T10:07:27.9729089Z Temporarily overriding HOME='/home/runner/work/_temp/360cfa23-934c-4070-9a35-59198b0c29c5' before making global git config changes
+Verify all configured formatters and linters    Check out source revision    2026-12-12T10:07:27.9733246Z Adding repository directory to the temporary git global config as a safe directory
+Verify all configured formatters and linters    Check out source revision    2026-12-12T10:07:27.9736481Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/sneppx-alg/sneppx-alg
+Verify all configured formatters and linters    Check out source revision    2026-12-12T10:07:27.9793702Z Deleting the contents of '/home/runner/work/sneppx-alg/sneppx-alg'
+Verify all configured formatters and linters    Check out source revision    2026-12-12T10:07:27.9797290Z ##[group]Determining repository object format
+Verify all configured formatters and linters    Check out source revision    2026-12-12T10:07:27.9799959Z ##[endgroup]
+Verify all configured formatters and linters    Check out source revision    2026-12-12T10:07:27.9802311Z ##[group]Initializing the repository
+Verify all configured formatters and linters    Check out source revision    2026-12-12T10:07:27.9804372Z [command]/usr/bin/git init /home/runner/work/sneppx-alg/sneppx-alg
+Verify all configured formatters and linters    Check out source revision    2026-12-12T10:07:27.9895475Z hint: Using 'master' as the name for the initial branch. This default branch name
+Verify all configured formatters and linters    Check out source revision    2026-12-12T10:07:27.9898607Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+Verify all configured formatters and linters    Check out source revision    2026-12-12T10:07:27.9901931Z hint: to use in all of your new repositories, which will suppress this warning,
+Verify all configured formatters and linters    Check out source revision    2026-12-12T10:07:27.9904524Z hint: call:
+Verify all configured formatters and linters    Check out source revision    2026-12-12T10:07:27.9905676Z hint:
+Verify all configured formatters and linters    Check out source revision    2026-12-12T10:07:27.9907215Z hint:     git config --global init.defaultBranch <name>
+Verify all configured formatters and linters    Check out source revision    2026-12-12T10:07:27.9908940Z hint:
+Verify all configured formatters and linters    Check out source revision    2026-12-12T10:07:27.9910609Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+Verify all configured formatters and linters    Check out source revision    2026-12-12T10:07:27.9913296Z hint: 'development'. The just-created branch can be renamed via this command:
+Verify all configured formatters and linters    Check out source revision    2026-12-12T10:07:27.9916454Z hint:
+Verify all configured formatters and linters    Check out source revision    2026-12-12T10:07:27.9918040Z hint:     git branch -m <name>
+Verify all configured formatters and linters    Check out source revision    2026-12-12T10:07:27.9919538Z hint:
+Verify all configured formatters and linters    Check out source revision    2026-12-12T10:07:27.9921573Z hint: Disable this message with "git config set advice.defaultBranchName false"
+Verify all configured formatters and linters    Check out source revision    2026-12-12T10:07:27.9924947Z Initialized empty Git repository in /home/runner/work/sneppx-alg/sneppx-alg/.git/
+Verify all configured formatters and linters    Check out source revision    2026-12-12T10:07:27.9929988Z [command]/usr/bin/git remote add origin https://github.com/SneppX/sneppx-alg
+Verify all configured formatters and linters    Check out source revision    2026-12-12T10:07:27.9974690Z ##[endgroup]
+Verify all configured formatters and linters    Check out source revision    2026-12-12T10:07:27.9976687Z ##[group]Disabling automatic garbage collection
+Verify all configured formatters and linters    Check out source revision    2026-12-12T10:07:27.9978216Z [command]/usr/bin/git config --local gc.auto 0
+Verify all configured formatters and linters    Check out source revision    2026-12-12T10:07:28.0011590Z ##[endgroup]
+Verify all configured formatters and linters    Check out source revision    2026-12-12T10:07:28.0014338Z ##[group]Setting up auth
+Verify all configured formatters and linters    Check out source revision    2026-12-12T10:07:28.0016068Z Removing SSH command configuration
+Verify all configured formatters and linters    Check out source revision    2026-12-12T10:07:28.0021206Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+Verify all configured formatters and linters    Check out source revision    2026-12-12T10:07:28.0053400Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+Verify all configured formatters and linters    Check out source revision    2026-12-12T10:07:28.0435567Z Removing HTTP extra header
+Verify all configured formatters and linters    Check out source revision    2026-12-12T10:07:28.0439281Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+Verify all configured formatters and linters    Check out source revision    2026-12-12T10:07:28.0469350Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+Verify all configured formatters and linters    Check out source revision    2026-12-12T10:07:28.0661379Z Removing includeIf entries pointing to credentials config files
+Verify all configured formatters and linters    Check out source revision    2026-12-12T10:07:28.0664640Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+Verify all configured formatters and linters    Check out source revision    2026-12-12T10:07:28.0688865Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+Verify all configured formatters and linters    Check out source revision    2026-12-12T10:07:28.0875641Z [command]/usr/bin/git config --file /home/runner/work/_temp/git-credentials-b8f9fdee-7781-4c74-aa2e-b7393e5e1f7f.config http.https://github.com/.extraheader AUTHORIZATION: basic ***
+Verify all configured formatters and linters    Check out source revision    2026-12-12T10:07:28.0903398Z [command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/sneppx-alg/sneppx-alg/.git.path /home/runner/work/_temp/git-credentials-b8f9fdee-7781-4c74-aa2e-b7393e5e1f7f.config
+Verify all configured formatters and linters    Check out source revision    2026-12-12T10:07:28.0927393Z [command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/sneppx-alg/sneppx-alg/.git/worktrees/*.path /home/runner/work/_temp/git-credentials-b8f9fdee-7781-4c74-aa2e-b7393e5e1f7f.config
+Verify all configured formatters and linters    Check out source revision    2026-12-12T10:07:28.0954444Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git.path /github/runner_temp/git-credentials-b8f9fdee-7781-4c74-aa2e-b7393e5e1f7f.config
+Verify all configured formatters and linters    Check out source revision    2026-12-12T10:07:28.0978869Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git/worktrees/*.path /github/runner_temp/git-credentials-b8f9fdee-7781-4c74-aa2e-b7393e5e1f7f.config
+Verify all configured formatters and linters    Check out source revision    2026-12-12T10:07:28.1000723Z ##[endgroup]
+Verify all configured formatters and linters    Check out source revision    2026-12-12T10:07:28.1002363Z ##[group]Fetching the repository
+Verify all configured formatters and linters    Check out source revision    2026-12-12T10:07:28.1005887Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules origin +refs/heads/*:refs/remotes/origin/* +refs/tags/*:refs/tags/*
+Verify all configured formatters and linters    Check out source revision    2026-12-12T10:07:40.1844057Z From https://github.com/SneppX/sneppx-alg
+Verify all configured formatters and linters    Check out source revision    2026-12-12T10:07:40.1845013Z  * [new branch]        automation/format-45061834339 -> origin/automation/format-45061834339
+Verify all configured formatters and linters    Check out source revision    2026-12-12T10:07:40.1846271Z  * [new branch]        automation/format-45061966007 -> origin/automation/format-45061966007
+Verify all configured formatters and linters    Check out source revision    2026-12-12T10:07:40.1847100Z  * [new branch]        automation/format-45063166117 -> origin/automation/format-45063166117
+Verify all configured formatters and linters    Check out source revision    2026-12-12T10:07:40.1848036Z  * [new branch]        automation/format-45063786802 -> origin/automation/format-45063786802
+Verify all configured formatters and linters    Check out source revision    2026-12-12T10:07:40.1848823Z  * [new branch]        automation/format-45064091705 -> origin/automation/format-45064091705
+Verify all configured formatters and linters    Check out source revision    2026-12-12T10:07:40.1849530Z  * [new branch]        automation/format-45066722740 -> origin/automation/format-45066722740
+Verify all configured formatters and linters    Check out source revision    2026-12-12T10:07:40.1850408Z  * [new branch]        automation/format-45066960836 -> origin/automation/format-45066960836
+Verify all configured formatters and linters    Check out source revision    2026-12-12T10:07:40.1851226Z  * [new branch]        automation/format-45115402439 -> origin/automation/format-45115402439
+Verify all configured formatters and linters    Check out source revision    2026-12-12T10:07:40.1852464Z  * [new branch]        automation/format-45133259151 -> origin/automation/format-45133259151
+Verify all configured formatters and linters    Check out source revision    2026-12-12T10:07:40.1853445Z  * [new branch]        automation/format-45133681615 -> origin/automation/format-45133681615
+Verify all configured formatters and linters    Check out source revision    2026-12-12T10:07:40.1854427Z  * [new branch]        automation/format-45134337954 -> origin/automation/format-45134337954
+Verify all configured formatters and linters    Check out source revision    2026-12-12T10:07:40.1855367Z  * [new branch]        automation/format-45134862633 -> origin/automation/format-45134862633
+Verify all configured formatters and linters    Check out source revision    2026-12-12T10:07:40.1856225Z  * [new branch]        automation/format-45135497139 -> origin/automation/format-45135497139
+Verify all configured formatters and linters    Check out source revision    2026-12-12T10:07:40.1856907Z  * [new branch]        automation/format-45135964319 -> origin/automation/format-45135964319
+Verify all configured formatters and linters    Check out source revision    2026-12-12T10:07:40.1857723Z  * [new branch]        automation/format-45136201267 -> origin/automation/format-45136201267
+Verify all configured formatters and linters    Check out source revision    2026-12-12T10:07:40.1858312Z  * [new branch]        automation/format-45136796255 -> origin/automation/format-45136796255
+Verify all configured formatters and linters    Check out source revision    2026-12-12T10:07:40.1858888Z  * [new branch]        automation/format-45138010105 -> origin/automation/format-45138010105
+Verify all configured formatters and linters    Check out source revision    2026-12-12T10:07:40.1859567Z  * [new branch]        automation/format-45138207480 -> origin/automation/format-45138207480
+Verify all configured formatters and linters    Check out source revision    2026-12-12T10:07:40.1860461Z  * [new branch]        automation/format-45139199699 -> origin/automation/format-45139199699
+Verify all configured formatters and linters    Check out source revision    2026-12-12T10:07:40.1861073Z  * [new branch]        automation/format-45139925558 -> origin/automation/format-45139925558
+Verify all configured formatters and linters    Check out source revision    2026-12-12T10:07:40.1861658Z  * [new branch]        automation/format-45277614798 -> origin/automation/format-45277614798
+Verify all configured formatters and linters    Check out source revision    2026-12-12T10:07:40.1862490Z  * [new branch]        automation/format-45284119099 -> origin/automation/format-45284119099
+Verify all configured formatters and linters    Check out source revision    2026-12-12T10:07:40.1863195Z  * [new branch]        automation/format-45284521622 -> origin/automation/format-45284521622
+Verify all configured formatters and linters    Check out source revision    2026-12-12T10:07:40.1863846Z  * [new branch]        automation/format-45290260502 -> origin/automation/format-45290260502
+Verify all configured formatters and linters    Check out source revision    2026-12-12T10:07:40.1864452Z  * [new branch]        automation/format-45290311694 -> origin/automation/format-45290311694
+Verify all configured formatters and linters    Check out source revision    2026-12-12T10:07:40.1865051Z  * [new branch]        automation/format-45291502152 -> origin/automation/format-45291502152
+Verify all configured formatters and linters    Check out source revision    2026-12-12T10:07:40.1865695Z  * [new branch]        automation/format-45292079414 -> origin/automation/format-45292079414
+Verify all configured formatters and linters    Check out source revision    2026-12-12T10:07:40.1866353Z  * [new branch]        automation/format-45340968345 -> origin/automation/format-45340968345
+Verify all configured formatters and linters    Check out source revision    2026-12-12T10:07:40.1867035Z  * [new branch]        automation/format-45341182944 -> origin/automation/format-45341182944
+Verify all configured formatters and linters    Check out source revision    2026-12-12T10:07:40.1867962Z  * [new branch]        automation/format-45413144504 -> origin/automation/format-45413144504
+Verify all configured formatters and linters    Check out source revision    2026-12-12T10:07:40.1868604Z  * [new branch]        automation/format-45417068816 -> origin/automation/format-45417068816
+Verify all configured formatters and linters    Check out source revision    2026-12-12T10:07:40.1869589Z  * [new branch]        automation/format-45442812801 -> origin/automation/format-45442812801
+Verify all configured formatters and linters    Check out source revision    2026-12-12T10:07:40.1870209Z  * [new branch]        automation/format-45855147909 -> origin/automation/format-45855147909
+Verify all configured formatters and linters    Check out source revision    2026-12-12T10:07:40.1870870Z  * [new branch]        ci-gated/episodic-consolidate-linkage -> origin/ci-gated/episodic-consolidate-linkage
+Verify all configured formatters and linters    Check out source revision    2026-12-12T10:07:40.1871644Z  * [new branch]        ci-gated/self-audit-export-hardening -> origin/ci-gated/self-audit-export-hardening
+Verify all configured formatters and linters    Check out source revision    2026-12-12T10:07:40.1872457Z  * [new branch]        ci-gated/self-audit-integrity -> origin/ci-gated/self-audit-integrity
+Verify all configured formatters and linters    Check out source revision    2026-12-12T10:07:40.1873142Z  * [new branch]        ci-gated/self-audit-integrity-mainline -> origin/ci-gated/self-audit-integrity-mainline
+Verify all configured formatters and linters    Check out source revision    2026-12-12T10:07:40.1873813Z  * [new branch]        ci/phase1-sneppx-only -> origin/ci/phase1-sneppx-only
+Verify all configured formatters and linters    Check out source revision    2026-12-12T10:07:40.1874543Z  * [new branch]        dependabot/docker/nvidia/cuda-13.5.0-runtime-ubuntu22.04 -> origin/dependabot/docker/nvidia/cuda-13.5.0-runtime-ubuntu22.04
+Verify all configured formatters and linters    Check out source revision    2026-12-12T10:07:40.1875328Z  * [new branch]        dependabot/docker/python-3.13-slim -> origin/dependabot/docker/python-3.13-slim
+Verify all configured formatters and linters    Check out source revision    2026-12-12T10:07:40.1875983Z  * [new branch]        dependabot/docker/ubuntu-25.10 -> origin/dependabot/docker/ubuntu-25.10
+Verify all configured formatters and linters    Check out source revision    2026-12-12T10:07:40.1876732Z  * [new branch]        dependabot/github_actions/actions/setup-go-7.1.0 -> origin/dependabot/github_actions/actions/setup-go-7.1.0
+Verify all configured formatters and linters    Check out source revision    2026-12-12T10:07:40.1877597Z  * [new branch]        dependabot/github_actions/actions/upload-artifact-7.0.2 -> origin/dependabot/github_actions/actions/upload-artifact-7.0.2
+Verify all configured formatters and linters    Check out source revision    2026-12-12T10:07:40.1878516Z  * [new branch]        dependabot/pip/bindings/python/cryptography-gte-50.0.2 -> origin/dependabot/pip/bindings/python/cryptography-gte-50.0.2
+Verify all configured formatters and linters    Check out source revision    2026-12-12T10:07:40.1879436Z  * [new branch]        dependabot/pip/bindings/python/huggingface-hub-gte-2.4.0 -> origin/dependabot/pip/bindings/python/huggingface-hub-gte-2.4.0
+Verify all configured formatters and linters    Check out source revision    2026-12-12T10:07:40.1880352Z  * [new branch]        dependabot/pip/bindings/python/numpy-gte-2.2.6 -> origin/dependabot/pip/bindings/python/numpy-gte-2.2.6
+Verify all configured formatters and linters    Check out source revision    2026-12-12T10:07:40.1881204Z  * [new branch]        dependabot/pip/bindings/python/scipy-gte-1.15.3 -> origin/dependabot/pip/bindings/python/scipy-gte-1.15.3
+Verify all configured formatters and linters    Check out source revision    2026-12-12T10:07:40.1881849Z  * [new branch]        dev                   -> origin/dev
+Verify all configured formatters and linters    Check out source revision    2026-12-12T10:07:40.1882625Z  * [new branch]        diagnostics/ruff-format-20261129 -> origin/diagnostics/ruff-format-20261129
+Verify all configured formatters and linters    Check out source revision    2026-12-12T10:07:40.1883274Z  * [new branch]        distributed-comm-improvement -> origin/distributed-comm-improvement
+Verify all configured formatters and linters    Check out source revision    2026-12-12T10:07:40.1883871Z  * [new branch]        docs/quickstart       -> origin/docs/quickstart
+Verify all configured formatters and linters    Check out source revision    2026-12-12T10:07:40.1884462Z  * [new branch]        feature/native-tensor-ops-phase2 -> origin/feature/native-tensor-ops-phase2
+Verify all configured formatters and linters    Check out source revision    2026-12-12T10:07:40.1885137Z  * [new branch]        feature/native-tensor-reductions -> origin/feature/native-tensor-reductions
+Verify all configured formatters and linters    Check out source revision    2026-12-12T10:07:40.1885812Z  * [new branch]        fix/model-config-c-roundtrip -> origin/fix/model-config-c-roundtrip
+Verify all configured formatters and linters    Check out source revision    2026-12-12T10:07:40.1886533Z  * [new branch]        fix/security-ci-and-native-test-reliability -> origin/fix/security-ci-and-native-test-reliability
+Verify all configured formatters and linters    Check out source revision    2026-12-12T10:07:40.1887218Z  * [new branch]        gh-pages              -> origin/gh-pages
+Verify all configured formatters and linters    Check out source revision    2026-12-12T10:07:40.1887683Z  * [new branch]        main                  -> origin/main
+Verify all configured formatters and linters    Check out source revision    2026-12-12T10:07:40.1888261Z  * [new branch]        maintenance/repo-wide-formatting -> origin/maintenance/repo-wide-formatting
+Verify all configured formatters and linters    Check out source revision    2026-12-12T10:07:40.1888934Z  * [new branch]        maintenance/untrack-kilo-local-data -> origin/maintenance/untrack-kilo-local-data
+Verify all configured formatters and linters    Check out source revision    2026-12-12T10:07:40.1889698Z  * [new branch]        native/all-dtype-public-tensor-bridge -> origin/native/all-dtype-public-tensor-bridge
+Verify all configured formatters and linters    Check out source revision    2026-12-12T10:07:40.1890571Z  * [new branch]        native/public-tensor-conversion -> origin/native/public-tensor-conversion
+Verify all configured formatters and linters    Check out source revision    2026-12-12T10:07:40.1891598Z  * [new branch]        perf/static-source-cache-dark-browser -> origin/perf/static-source-cache-dark-browser
+Verify all configured formatters and linters    Check out source revision    2026-12-12T10:07:40.1892904Z  * [new branch]        preflight/tensor-framework-parity -> origin/preflight/tensor-framework-parity
+Verify all configured formatters and linters    Check out source revision    2026-12-12T10:07:40.1894001Z  * [new branch]        security/disable-legacy-signed-diff -> origin/security/disable-legacy-signed-diff
+Verify all configured formatters and linters    Check out source revision    2026-12-12T10:07:40.1895206Z  * [new branch]        security/disable-legacy-signed-diff-clean -> origin/security/disable-legacy-signed-diff-clean
+Verify all configured formatters and linters    Check out source revision    2026-12-12T10:07:40.1896070Z  * [new branch]        security/disable-legacy-tuf-scaffolding -> origin/security/disable-legacy-tuf-scaffolding
+Verify all configured formatters and linters    Check out source revision    2026-12-12T10:07:40.1897023Z  * [new branch]        security/disable-offline-bundle-state-claims -> origin/security/disable-offline-bundle-state-claims
+Verify all configured formatters and linters    Check out source revision    2026-12-12T10:07:40.1898315Z  * [new branch]        security/disable-simulated-ab-operations -> origin/security/disable-simulated-ab-operations
+Verify all configured formatters and linters    Check out source revision    2026-12-12T10:07:40.1899034Z  * [new branch]        security/disable-simulated-tpm -> origin/security/disable-simulated-tpm
+Verify all configured formatters and linters    Check out source revision    2026-12-12T10:07:40.1899711Z  * [new branch]        security/disable-weak-manifest-builder -> origin/security/disable-weak-manifest-builder
+Verify all configured formatters and linters    Check out source revision    2026-12-12T10:07:40.1900572Z  * [new branch]        security/disable-weak-manifest-builder-clean -> origin/security/disable-weak-manifest-builder-clean
+Verify all configured formatters and linters    Check out source revision    2026-12-12T10:07:40.1901310Z  * [new branch]        security/ed25519-canonical-inputs -> origin/security/ed25519-canonical-inputs
+Verify all configured formatters and linters    Check out source revision    2026-12-12T10:07:40.1902146Z  * [new branch]        security/ed25519-subgroup-validation -> origin/security/ed25519-subgroup-validation
+Verify all configured formatters and linters    Check out source revision    2026-12-12T10:07:40.1903010Z  * [new branch]        security/fix-s7-dependency-removal-and-patch-size -> origin/security/fix-s7-dependency-removal-and-patch-size
+Verify all configured formatters and linters    Check out source revision    2026-12-12T10:07:40.1904155Z  * [new branch]        security/fix-s7-dependency-removal-and-patch-size-v2 -> origin/security/fix-s7-dependency-removal-and-patch-size-v2
+Verify all configured formatters and linters    Check out source revision    2026-12-12T10:07:40.1905076Z  * [new branch]        security/fix-winhttp-header-trimming -> origin/security/fix-winhttp-header-trimming
+Verify all configured formatters and linters    Check out source revision    2026-12-12T10:07:40.1905845Z  * [new branch]        security/fix-winhttp-header-trimming-clean -> origin/security/fix-winhttp-header-trimming-clean
+Verify all configured formatters and linters    Check out source revision    2026-12-12T10:07:40.1906602Z  * [new branch]        security/harden-s7-rollout-resolver -> origin/security/harden-s7-rollout-resolver
+Verify all configured formatters and linters    Check out source revision    2026-12-12T10:07:40.1907325Z  * [new branch]        security/model-hub-credential-transport -> origin/security/model-hub-credential-transport
+Verify all configured formatters and linters    Check out source revision    2026-12-12T10:07:40.1908252Z  * [new branch]        security/model-hub-credential-transport-clean -> origin/security/model-hub-credential-transport-clean
+Verify all configured formatters and linters    Check out source revision    2026-12-12T10:07:40.1909066Z  * [new branch]        security/reject-signed-update-replay -> origin/security/reject-signed-update-replay
+Verify all configured formatters and linters    Check out source revision    2026-12-12T10:07:40.1909942Z  * [new branch]        security/s7-fail-closed-crypto-stubs -> origin/security/s7-fail-closed-crypto-stubs
+Verify all configured formatters and linters    Check out source revision    2026-12-12T10:07:40.1910928Z  * [new branch]        security/serving-client-credential-transport -> origin/security/serving-client-credential-transport
+Verify all configured formatters and linters    Check out source revision    2026-12-12T10:07:40.1911764Z  * [new branch]        security/signed-update-api-hardening -> origin/security/signed-update-api-hardening
+Verify all configured formatters and linters    Check out source revision    2026-12-12T10:07:40.1912725Z  * [new branch]        security/signed-update-api-hardening-clean -> origin/security/signed-update-api-hardening-clean
+Verify all configured formatters and linters    Check out source revision    2026-12-12T10:07:40.1913582Z  * [new branch]        validation/alg-ci-remediation-20261129 -> origin/validation/alg-ci-remediation-20261129
+Verify all configured formatters and linters    Check out source revision    2026-12-12T10:07:40.1914384Z  * [new branch]        validation/alg-fp8-correctness-20261129 -> origin/validation/alg-fp8-correctness-20261129
+Verify all configured formatters and linters    Check out source revision    2026-12-12T10:07:40.1915198Z  * [new branch]        validation/dependabot-green-updates -> origin/validation/dependabot-green-updates
+Verify all configured formatters and linters    Check out source revision    2026-12-12T10:07:40.1916014Z  * [new branch]        validation/distribution-and-trust-audit-2026-11 -> origin/validation/distribution-and-trust-audit-2026-11
+Verify all configured formatters and linters    Check out source revision    2026-12-12T10:07:40.1916840Z  * [new branch]        validation/docs-correctness-20261204 -> origin/validation/docs-correctness-20261204
+Verify all configured formatters and linters    Check out source revision    2026-12-12T10:07:40.1917647Z  * [new branch]        validation/docs-deployment-fixes-20261204 -> origin/validation/docs-deployment-fixes-20261204
+Verify all configured formatters and linters    Check out source revision    2026-12-12T10:07:40.1918888Z  * [new branch]        validation/http-static-root-hardening -> origin/validation/http-static-root-hardening
+Verify all configured formatters and linters    Check out source revision    2026-12-12T10:07:40.1920097Z  * [new branch]        validation/license-inventory-isolation -> origin/validation/license-inventory-isolation
+Verify all configured formatters and linters    Check out source revision    2026-12-12T10:07:40.1921405Z  * [new branch]        validation/native-tensor-safety-20261204 -> origin/validation/native-tensor-safety-20261204
+Verify all configured formatters and linters    Check out source revision    2026-12-12T10:07:40.1922650Z  * [new branch]        validation/phase1-legal-followup -> origin/validation/phase1-legal-followup
+Verify all configured formatters and linters    Check out source revision    2026-12-12T10:07:40.1923784Z  * [new branch]        validation/phase1-legal-mainline -> origin/validation/phase1-legal-mainline
+Verify all configured formatters and linters    Check out source revision    2026-12-12T10:07:40.1924719Z  * [new branch]        validation/phase1-platform-audit -> origin/validation/phase1-platform-audit
+Verify all configured formatters and linters    Check out source revision    2026-12-12T10:07:40.1925419Z  * [new branch]        validation/ruff-format-fix-20261205 -> origin/validation/ruff-format-fix-20261205
+Verify all configured formatters and linters    Check out source revision    2026-12-12T10:07:40.1926601Z  * [new branch]        validation/security-hardening-ci-20261204 -> origin/validation/security-hardening-ci-20261204
+Verify all configured formatters and linters    Check out source revision    2026-12-12T10:07:40.1927486Z  * [new branch]        validation/security-hardening-ci-final-20261204 -> origin/validation/security-hardening-ci-final-20261204
+Verify all configured formatters and linters    Check out source revision    2026-12-12T10:07:40.1928286Z  * [new branch]        validation/seo-trust-hardening -> origin/validation/seo-trust-hardening
+Verify all configured formatters and linters    Check out source revision    2026-12-12T10:07:40.1928969Z  * [new branch]        validation/single-license-file-20261204 -> origin/validation/single-license-file-20261204
+Verify all configured formatters and linters    Check out source revision    2026-12-12T10:07:40.1929750Z  * [new branch]        validation/single-license-file-mainline-20261204 -> origin/validation/single-license-file-mainline-20261204
+Verify all configured formatters and linters    Check out source revision    2026-12-12T10:07:40.1930898Z  * [new branch]        validation/single-license-file-mainline-push-20261204 -> origin/validation/single-license-file-mainline-push-20261204
+Verify all configured formatters and linters    Check out source revision    2026-12-12T10:07:40.1931774Z  * [new branch]        validation/site-accessibility-20261204 -> origin/validation/site-accessibility-20261204
+Verify all configured formatters and linters    Check out source revision    2026-12-12T10:07:40.1932710Z  * [new branch]        validation/tensor-baseline-ci-20261204 -> origin/validation/tensor-baseline-ci-20261204
+Verify all configured formatters and linters    Check out source revision    2026-12-12T10:07:40.1933290Z  * [new tag]           algo0.5               -> algo0.5
+Verify all configured formatters and linters    Check out source revision    2026-12-12T10:07:40.1933739Z  * [new tag]           algo0.5.4             -> algo0.5.4
+Verify all configured formatters and linters    Check out source revision    2026-12-12T10:07:40.1934198Z  * [new tag]           algo0.7               -> algo0.7
+Verify all configured formatters and linters    Check out source revision    2026-12-12T10:07:40.1934706Z  * [new tag]           algo0.7.5             -> algo0.7.5
+Verify all configured formatters and linters    Check out source revision    2026-12-12T10:07:40.1935140Z  * [new tag]           algo0.7.8             -> algo0.7.8
+Verify all configured formatters and linters    Check out source revision    2026-12-12T10:07:40.1935550Z  * [new tag]           algo0.8.0             -> algo0.8.0
+Verify all configured formatters and linters    Check out source revision    2026-12-12T10:07:40.1935947Z  * [new tag]           algo0.8.1             -> algo0.8.1
+Verify all configured formatters and linters    Check out source revision    2026-12-12T10:07:40.1936488Z  * [new tag]           algo0.8.2             -> algo0.8.2
+Verify all configured formatters and linters    Check out source revision    2026-12-12T10:07:40.1936908Z  * [new tag]           algo0.8.5             -> algo0.8.5
+Verify all configured formatters and linters    Check out source revision    2026-12-12T10:07:40.1937455Z  * [new tag]           algo0.8.6             -> algo0.8.6
+Verify all configured formatters and linters    Check out source revision    2026-12-12T10:07:40.1937996Z  * [new tag]           algo0.8.6b            -> algo0.8.6b
+Verify all configured formatters and linters    Check out source revision    2026-12-12T10:07:40.1938479Z  * [new tag]           algo0.9.0             -> algo0.9.0
+Verify all configured formatters and linters    Check out source revision    2026-12-12T10:07:40.1939075Z  * [new tag]           algo0.9.2.094         -> algo0.9.2.094
+Verify all configured formatters and linters    Check out source revision    2026-12-12T10:07:40.1939609Z  * [new tag]           algo0.9.4.467         -> algo0.9.4.467
+Verify all configured formatters and linters    Check out source revision    2026-12-12T10:07:40.1940147Z  * [new tag]           v0.1.0                -> v0.1.0
+Verify all configured formatters and linters    Check out source revision    2026-12-12T10:07:40.1940691Z  * [new tag]           v0.9.0                -> v0.9.0
+Verify all configured formatters and linters    Check out source revision    2026-12-12T10:07:40.1941101Z  * [new tag]           v0.9.0-fix1           -> v0.9.0-fix1
+Verify all configured formatters and linters    Check out source revision    2026-12-12T10:07:40.1941585Z  * [new tag]           v0.9.0-fix2           -> v0.9.0-fix2
+Verify all configured formatters and linters    Check out source revision    2026-12-12T10:07:40.1942154Z  * [new tag]           v0.9.0-fix3           -> v0.9.0-fix3
+Verify all configured formatters and linters    Check out source revision    2026-12-12T10:07:40.1942609Z  * [new tag]           v0.9.0-fix4           -> v0.9.0-fix4
+Verify all configured formatters and linters    Check out source revision    2026-12-12T10:07:40.1943035Z  * [new tag]           v0.9.5.748            -> v0.9.5.748
+Verify all configured formatters and linters    Check out source revision    2026-12-12T10:07:40.1943459Z  * [new tag]           v0.9.7.890            -> v0.9.7.890
+Verify all configured formatters and linters    Check out source revision    2026-12-12T10:07:40.1944059Z  * [new tag]           v0.9.7.890a           -> v0.9.7.890a
+Verify all configured formatters and linters    Check out source revision    2026-12-12T10:07:40.1944511Z  * [new tag]           v0.9.7.890b           -> v0.9.7.890b
+Verify all configured formatters and linters    Check out source revision    2026-12-12T10:07:40.1944925Z  * [new tag]           v0.9.7.890e           -> v0.9.7.890e
+Verify all configured formatters and linters    Check out source revision    2026-12-12T10:07:40.1945350Z  * [new tag]           v1.0.0                -> v1.0.0
+Verify all configured formatters and linters    Check out source revision    2026-12-12T10:07:40.1945788Z  * [new tag]           v1.1.0                -> v1.1.0
+Verify all configured formatters and linters    Check out source revision    2026-12-12T10:07:40.1946201Z  * [new tag]           v1.1.1                -> v1.1.1
+Verify all configured formatters and linters    Check out source revision    2026-12-12T10:07:40.1946601Z  * [new tag]           v1.2.0                -> v1.2.0
+Verify all configured formatters and linters    Check out source revision    2026-12-12T10:07:40.1946991Z  * [new tag]           v1.2.1                -> v1.2.1
+Verify all configured formatters and linters    Check out source revision    2026-12-12T10:07:40.1947454Z  * [new tag]           v1.5.0                -> v1.5.0
+Verify all configured formatters and linters    Check out source revision    2026-12-12T10:07:40.1947883Z  * [new tag]           v1.5.1                -> v1.5.1
+Verify all configured formatters and linters    Check out source revision    2026-12-12T10:07:40.1948296Z  * [new tag]           v1.5.3                -> v1.5.3
+Verify all configured formatters and linters    Check out source revision    2026-12-12T10:07:40.1949620Z [command]/usr/bin/git branch --list --remote origin/main
+Verify all configured formatters and linters    Check out source revision    2026-12-12T10:07:40.1950099Z   origin/main
+Verify all configured formatters and linters    Check out source revision    2026-12-12T10:07:40.1950899Z [command]/usr/bin/git rev-parse refs/remotes/origin/main
+Verify all configured formatters and linters    Check out source revision    2026-12-12T10:07:40.1951345Z ae2de3cd6a6d7e1c05dfd6b616d2fc3ff9b8130f
+Verify all configured formatters and linters    Check out source revision    2026-12-12T10:07:40.1952627Z ##[endgroup]
+Verify all configured formatters and linters    Check out source revision    2026-12-12T10:07:40.1953247Z ##[group]Determining the checkout info
+Verify all configured formatters and linters    Check out source revision    2026-12-12T10:07:40.1953849Z ##[endgroup]
+Verify all configured formatters and linters    Check out source revision    2026-12-12T10:07:40.1954246Z [command]/usr/bin/git sparse-checkout disable
+Verify all configured formatters and linters    Check out source revision    2026-12-12T10:07:40.1970767Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+Verify all configured formatters and linters    Check out source revision    2026-12-12T10:07:40.1996457Z ##[group]Checking out the ref
+Verify all configured formatters and linters    Check out source revision    2026-12-12T10:07:40.1998971Z [command]/usr/bin/git checkout --progress --force -B main refs/remotes/origin/main
+Verify all configured formatters and linters    Check out source revision    2026-12-12T10:07:40.3035001Z Switched to a new branch 'main'
+Verify all configured formatters and linters    Check out source revision    2026-12-12T10:07:40.3037743Z branch 'main' set up to track 'origin/main'.
+Verify all configured formatters and linters    Check out source revision    2026-12-12T10:07:40.3084069Z ##[endgroup]
+Verify all configured formatters and linters    Check out source revision    2026-12-12T10:07:40.3086058Z [command]/usr/bin/git log -1 --format=%H
+Verify all configured formatters and linters    Check out source revision    2026-12-12T10:07:40.3106423Z ae2de3cd6a6d7e1c05dfd6b616d2fc3ff9b8130f
+Verify all configured formatters and linters    Set up Python    ﻿2026-12-12T10:07:40.3354293Z ##[group]Run actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+Verify all configured formatters and linters    Set up Python    2026-12-12T10:07:40.3354895Z with:
+Verify all configured formatters and linters    Set up Python    2026-12-12T10:07:40.3355280Z   python-version: 3.11
+Verify all configured formatters and linters    Set up Python    2026-12-12T10:07:40.3355708Z   check-latest: false
+Verify all configured formatters and linters    Set up Python    2026-12-12T10:07:40.3358681Z   token: ***
+Verify all configured formatters and linters    Set up Python    2026-12-12T10:07:40.3359148Z   mirror: https://raw.githubusercontent.com/actions/python-versions/main
+Verify all configured formatters and linters    Set up Python    2026-12-12T10:07:40.3359697Z   update-environment: true
+Verify all configured formatters and linters    Set up Python    2026-12-12T10:07:40.3360080Z   allow-prereleases: false
+Verify all configured formatters and linters    Set up Python    2026-12-12T10:07:40.3360486Z   freethreaded: false
+Verify all configured formatters and linters    Set up Python    2026-12-12T10:07:40.3360848Z ##[endgroup]
+Verify all configured formatters and linters    Set up Python    2026-12-12T10:07:40.4345455Z ##[group]Installed versions
+Verify all configured formatters and linters    Set up Python    2026-12-12T10:07:40.4432636Z Successfully set up CPython (3.11.18)
+Verify all configured formatters and linters    Set up Python    2026-12-12T10:07:40.4433525Z ##[endgroup]
+Verify all configured formatters and linters    Set up Go formatter    ﻿2026-12-12T10:07:40.4627444Z ##[group]Run actions/setup-go@b7ad1dad31e06c5925ef5d2fc7ad053ef454303e
+Verify all configured formatters and linters    Set up Go formatter    2026-12-12T10:07:40.4628191Z with:
+Verify all configured formatters and linters    Set up Go formatter    2026-12-12T10:07:40.4628664Z   go-version: 1.25
+Verify all configured formatters and linters    Set up Go formatter    2026-12-12T10:07:40.4629158Z   check-latest: false
+Verify all configured formatters and linters    Set up Go formatter    2026-12-12T10:07:40.4633157Z   token: ***
+Verify all configured formatters and linters    Set up Go formatter    2026-12-12T10:07:40.4633713Z   cache: true
+Verify all configured formatters and linters    Set up Go formatter    2026-12-12T10:07:40.4634136Z env:
+Verify all configured formatters and linters    Set up Go formatter    2026-12-12T10:07:40.4634745Z   pythonLocation: /opt/hostedtoolcache/Python/3.11.18/x64
+Verify all configured formatters and linters    Set up Go formatter    2026-12-12T10:07:40.4635676Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib/pkgconfig
+Verify all configured formatters and linters    Set up Go formatter    2026-12-12T10:07:40.4636492Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+Verify all configured formatters and linters    Set up Go formatter    2026-12-12T10:07:40.4637305Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+Verify all configured formatters and linters    Set up Go formatter    2026-12-12T10:07:40.4638069Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+Verify all configured formatters and linters    Set up Go formatter    2026-12-12T10:07:40.4638810Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib
+Verify all configured formatters and linters    Set up Go formatter    2026-12-12T10:07:40.4639451Z ##[endgroup]
+Verify all configured formatters and linters    Set up Go formatter    2026-12-12T10:07:40.5637418Z Setup go version spec 1.25
+Verify all configured formatters and linters    Set up Go formatter    2026-12-12T10:07:40.5773699Z Found in cache @ /opt/hostedtoolcache/go/1.25.14/x64
+Verify all configured formatters and linters    Set up Go formatter    2026-12-12T10:07:40.5774605Z Added go to the path
+Verify all configured formatters and linters    Set up Go formatter    2026-12-12T10:07:40.5776063Z Successfully set up Go version 1.25
+Verify all configured formatters and linters    Set up Go formatter    2026-12-12T10:07:41.3089605Z [command]/opt/hostedtoolcache/go/1.25.14/x64/bin/go env GOMODCACHE
+Verify all configured formatters and linters    Set up Go formatter    2026-12-12T10:07:41.3124333Z [command]/opt/hostedtoolcache/go/1.25.14/x64/bin/go env GOCACHE
+Verify all configured formatters and linters    Set up Go formatter    2026-12-12T10:07:41.3220028Z /home/runner/go/pkg/mod
+Verify all configured formatters and linters    Set up Go formatter    2026-12-12T10:07:41.3220564Z /home/runner/.cache/go-build
+Verify all configured formatters and linters    Set up Go formatter    2026-12-12T10:07:41.3238097Z ##[warning]Restore cache failed: Dependencies file is not found in /home/runner/work/sneppx-alg/sneppx-alg. Supported file pattern: go.mod
+Verify all configured formatters and linters    Set up Go formatter    2026-12-12T10:07:41.3256470Z go version go1.25.14 linux/amd64
+Verify all configured formatters and linters    Set up Go formatter    2026-12-12T10:07:41.3256923Z
+Verify all configured formatters and linters    Set up Go formatter    2026-12-12T10:07:41.3257632Z ##[group]go env
+Verify all configured formatters and linters    Set up Go formatter    2026-12-12T10:07:41.4554417Z AR='ar'
+Verify all configured formatters and linters    Set up Go formatter    2026-12-12T10:07:41.4555031Z CC='gcc'
+Verify all configured formatters and linters    Set up Go formatter    2026-12-12T10:07:41.4555778Z CGO_CFLAGS='-O2 -g'
+Verify all configured formatters and linters    Set up Go formatter    2026-12-12T10:07:41.4556197Z CGO_CPPFLAGS=''
+Verify all configured formatters and linters    Set up Go formatter    2026-12-12T10:07:41.4556571Z CGO_CXXFLAGS='-O2 -g'
+Verify all configured formatters and linters    Set up Go formatter    2026-12-12T10:07:41.4556949Z CGO_ENABLED='1'
+Verify all configured formatters and linters    Set up Go formatter    2026-12-12T10:07:41.4557380Z CGO_FFLAGS='-O2 -g'
+Verify all configured formatters and linters    Set up Go formatter    2026-12-12T10:07:41.4557740Z CGO_LDFLAGS='-O2 -g'
+Verify all configured formatters and linters    Set up Go formatter    2026-12-12T10:07:41.4558008Z CXX='g++'
+Verify all configured formatters and linters    Set up Go formatter    2026-12-12T10:07:41.4558276Z GCCGO='gccgo'
+Verify all configured formatters and linters    Set up Go formatter    2026-12-12T10:07:41.4558609Z GO111MODULE=''
+Verify all configured formatters and linters    Set up Go formatter    2026-12-12T10:07:41.4558891Z GOAMD64='v1'
+Verify all configured formatters and linters    Set up Go formatter    2026-12-12T10:07:41.4559124Z GOARCH='amd64'
+Verify all configured formatters and linters    Set up Go formatter    2026-12-12T10:07:41.4559391Z GOAUTH='netrc'
+Verify all configured formatters and linters    Set up Go formatter    2026-12-12T10:07:41.4559633Z GOBIN=''
+Verify all configured formatters and linters    Set up Go formatter    2026-12-12T10:07:41.4559980Z GOCACHE='/home/runner/.cache/go-build'
+Verify all configured formatters and linters    Set up Go formatter    2026-12-12T10:07:41.4560577Z GOCACHEPROG=''
+Verify all configured formatters and linters    Set up Go formatter    2026-12-12T10:07:41.4560886Z GODEBUG=''
+Verify all configured formatters and linters    Set up Go formatter    2026-12-12T10:07:41.4561287Z GOENV='/home/runner/.config/go/env'
+Verify all configured formatters and linters    Set up Go formatter    2026-12-12T10:07:41.4561704Z GOEXE=''
+Verify all configured formatters and linters    Set up Go formatter    2026-12-12T10:07:41.4562184Z GOEXPERIMENT=''
+Verify all configured formatters and linters    Set up Go formatter    2026-12-12T10:07:41.4562610Z GOFIPS140='off'
+Verify all configured formatters and linters    Set up Go formatter    2026-12-12T10:07:41.4562873Z GOFLAGS=''
+Verify all configured formatters and linters    Set up Go formatter    2026-12-12T10:07:41.4563518Z GOGCCFLAGS='-fPIC -m64 -pthread -Wl,--no-gc-sections -fmessage-length=0 -ffile-prefix-map=/tmp/go-build2153475522=/tmp/go-build -gno-record-gcc-switches'
+Verify all configured formatters and linters    Set up Go formatter    2026-12-12T10:07:41.4564137Z GOHOSTARCH='amd64'
+Verify all configured formatters and linters    Set up Go formatter    2026-12-12T10:07:41.4564446Z GOHOSTOS='linux'
+Verify all configured formatters and linters    Set up Go formatter    2026-12-12T10:07:41.4564803Z GOINSECURE=''
+Verify all configured formatters and linters    Set up Go formatter    2026-12-12T10:07:41.4565126Z GOMOD='/dev/null'
+Verify all configured formatters and linters    Set up Go formatter    2026-12-12T10:07:41.4565514Z GOMODCACHE='/home/runner/go/pkg/mod'
+Verify all configured formatters and linters    Set up Go formatter    2026-12-12T10:07:41.4565920Z GONOPROXY=''
+Verify all configured formatters and linters    Set up Go formatter    2026-12-12T10:07:41.4566233Z GONOSUMDB=''
+Verify all configured formatters and linters    Set up Go formatter    2026-12-12T10:07:41.4566619Z GOOS='linux'
+Verify all configured formatters and linters    Set up Go formatter    2026-12-12T10:07:41.4566968Z GOPATH='/home/runner/go'
+Verify all configured formatters and linters    Set up Go formatter    2026-12-12T10:07:41.4567353Z GOPRIVATE=''
+Verify all configured formatters and linters    Set up Go formatter    2026-12-12T10:07:41.4567813Z GOPROXY='https://proxy.golang.org,direct'
+Verify all configured formatters and linters    Set up Go formatter    2026-12-12T10:07:41.4568271Z GOROOT='/opt/hostedtoolcache/go/1.25.14/x64'
+Verify all configured formatters and linters    Set up Go formatter    2026-12-12T10:07:41.4568816Z GOSUMDB='sum.golang.org'
+Verify all configured formatters and linters    Set up Go formatter    2026-12-12T10:07:41.4569203Z GOTELEMETRY='local'
+Verify all configured formatters and linters    Set up Go formatter    2026-12-12T10:07:41.4569612Z GOTELEMETRYDIR='/home/runner/.config/go/telemetry'
+Verify all configured formatters and linters    Set up Go formatter    2026-12-12T10:07:41.4570063Z GOTMPDIR=''
+Verify all configured formatters and linters    Set up Go formatter    2026-12-12T10:07:41.4570393Z GOTOOLCHAIN='local'
+Verify all configured formatters and linters    Set up Go formatter    2026-12-12T10:07:41.4570920Z GOTOOLDIR='/opt/hostedtoolcache/go/1.25.14/x64/pkg/tool/linux_amd64'
+Verify all configured formatters and linters    Set up Go formatter    2026-12-12T10:07:41.4571444Z GOVCS=''
+Verify all configured formatters and linters    Set up Go formatter    2026-12-12T10:07:41.4571815Z GOVERSION='go1.25.14'
+Verify all configured formatters and linters    Set up Go formatter    2026-12-12T10:07:41.4572673Z GOWORK=''
+Verify all configured formatters and linters    Set up Go formatter    2026-12-12T10:07:41.4573040Z PKG_CONFIG='pkg-config'
+Verify all configured formatters and linters    Set up Go formatter    2026-12-12T10:07:41.4573232Z
+Verify all configured formatters and linters    Set up Go formatter    2026-12-12T10:07:41.4573780Z ##[endgroup]
+Verify all configured formatters and linters    Set up Rust formatter    ﻿2026-12-12T10:07:41.4808005Z ##[group]Run dtolnay/rust-toolchain@df2a88e9fe4098bad09cb42c3dec7187f15861fc
+Verify all configured formatters and linters    Set up Rust formatter    2026-12-12T10:07:41.4808421Z with:
+Verify all configured formatters and linters    Set up Rust formatter    2026-12-12T10:07:41.4808695Z   toolchain: stable
+Verify all configured formatters and linters    Set up Rust formatter    2026-12-12T10:07:41.4808951Z   components: rustfmt
+Verify all configured formatters and linters    Set up Rust formatter    2026-12-12T10:07:41.4809200Z env:
+Verify all configured formatters and linters    Set up Rust formatter    2026-12-12T10:07:41.4809519Z   pythonLocation: /opt/hostedtoolcache/Python/3.11.18/x64
+Verify all configured formatters and linters    Set up Rust formatter    2026-12-12T10:07:41.4809934Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib/pkgconfig
+Verify all configured formatters and linters    Set up Rust formatter    2026-12-12T10:07:41.4810361Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+Verify all configured formatters and linters    Set up Rust formatter    2026-12-12T10:07:41.4810744Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+Verify all configured formatters and linters    Set up Rust formatter    2026-12-12T10:07:41.4811152Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+Verify all configured formatters and linters    Set up Rust formatter    2026-12-12T10:07:41.4811579Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib
+Verify all configured formatters and linters    Set up Rust formatter    2026-12-12T10:07:41.4811920Z   GOTOOLCHAIN: local
+Verify all configured formatters and linters    Set up Rust formatter    2026-12-12T10:07:41.4812405Z ##[endgroup]
+Verify all configured formatters and linters    Set up Rust formatter    2026-12-12T10:07:41.4875256Z ##[start-action display=Parse toolchain version;id=__dtolnay_rust-toolchain.parse]
+Verify all configured formatters and linters    Set up Rust formatter    2026-12-12T10:07:41.4928226Z ##[group]Run if [[ -z $toolchain ]]; then
+Verify all configured formatters and linters    Set up Rust formatter    2026-12-12T10:07:41.4928866Z ^[[36;1mif [[ -z $toolchain ]]; then^[[0m
+Verify all configured formatters and linters    Set up Rust formatter    2026-12-12T10:07:41.4929386Z ^[[36;1m  # GitHub does not enforce `required: true` inputs itself. https://github.com/actions/runner/issues/1070^[[0m
+Verify all configured formatters and linters    Set up Rust formatter    2026-12-12T10:07:41.4929986Z ^[[36;1m  echo "'toolchain' is a required input" >&2^[[0m
+Verify all configured formatters and linters    Set up Rust formatter    2026-12-12T10:07:41.4930319Z ^[[36;1m  exit 1^[[0m
+Verify all configured formatters and linters    Set up Rust formatter    2026-12-12T10:07:41.4930681Z ^[[36;1melif [[ $toolchain =~ ^stable' '[0-9]+' '(year|month|week|day)s?' 'ago$ ]]; then^[[0m
+Verify all configured formatters and linters    Set up Rust formatter    2026-12-12T10:07:41.4931116Z ^[[36;1m  if [[ Linux == macOS ]]; then^[[0m
+Verify all configured formatters and linters    Set up Rust formatter    2026-12-12T10:07:41.4931631Z ^[[36;1m    echo "toolchain=1.$((($(date -v-$(sed 's/stable \([0-9]*\) \(.\).*/\1\2/' <<< $toolchain) +%s)/60/60/24-16569)/7/6))" >> $GITHUB_OUTPUT^[[0m
+Verify all configured formatters and linters    Set up Rust formatter    2026-12-12T10:07:41.4932404Z ^[[36;1m  else^[[0m
+Verify all configured formatters and linters    Set up Rust formatter    2026-12-12T10:07:41.4932828Z ^[[36;1m    echo "toolchain=1.$((($(date --date "${toolchain#stable }" +%s)/60/60/24-16569)/7/6))" >> $GITHUB_OUTPUT^[[0m
+Verify all configured formatters and linters    Set up Rust formatter    2026-12-12T10:07:41.4933308Z ^[[36;1m  fi^[[0m
+Verify all configured formatters and linters    Set up Rust formatter    2026-12-12T10:07:41.4933661Z ^[[36;1melif [[ $toolchain =~ ^stable' 'minus' '[0-9]+' 'releases?$ ]]; then^[[0m
+Verify all configured formatters and linters    Set up Rust formatter    2026-12-12T10:07:41.4934168Z ^[[36;1m  echo "toolchain=1.$((($(date +%s)/60/60/24-16569)/7/6-${toolchain//[^0-9]/}))" >> $GITHUB_OUTPUT^[[0m
+Verify all configured formatters and linters    Set up Rust formatter    2026-12-12T10:07:41.4934644Z ^[[36;1melif [[ $toolchain =~ ^1\.[0-9]+$ ]]; then^[[0m
+Verify all configured formatters and linters    Set up Rust formatter    2026-12-12T10:07:41.4935134Z ^[[36;1m  echo "toolchain=1.$((i=${toolchain#1.}, c=($(date +%s)/60/60/24-16569)/7/6, i+9*i*(10*i<=c)+90*i*(100*i<=c)))" >> $GITHUB_OUTPUT^[[0m
+Verify all configured formatters and linters    Set up Rust formatter    2026-12-12T10:07:41.4935596Z ^[[36;1melse^[[0m
+Verify all configured formatters and linters    Set up Rust formatter    2026-12-12T10:07:41.4935888Z ^[[36;1m  delimiter=EOF^[[0m
+Verify all configured formatters and linters    Set up Rust formatter    2026-12-12T10:07:41.4936230Z ^[[36;1m  while [[ $toolchain == *$delimiter* ]]; do delimiter+=_; done^[[0m
+Verify all configured formatters and linters    Set up Rust formatter    2026-12-12T10:07:41.4936734Z ^[[36;1m  printf 'toolchain<<%s\n%s\n%s\n' "$delimiter" "$toolchain" "$delimiter" >> $GITHUB_OUTPUT^[[0m
+Verify all configured formatters and linters    Set up Rust formatter    2026-12-12T10:07:41.4937142Z ^[[36;1mfi^[[0m
+Verify all configured formatters and linters    Set up Rust formatter    2026-12-12T10:07:41.4966072Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+Verify all configured formatters and linters    Set up Rust formatter    2026-12-12T10:07:41.4966479Z env:
+Verify all configured formatters and linters    Set up Rust formatter    2026-12-12T10:07:41.4966900Z   pythonLocation: /opt/hostedtoolcache/Python/3.11.18/x64
+Verify all configured formatters and linters    Set up Rust formatter    2026-12-12T10:07:41.4967349Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib/pkgconfig
+Verify all configured formatters and linters    Set up Rust formatter    2026-12-12T10:07:41.4967782Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+Verify all configured formatters and linters    Set up Rust formatter    2026-12-12T10:07:41.4968220Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+Verify all configured formatters and linters    Set up Rust formatter    2026-12-12T10:07:41.4968611Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+Verify all configured formatters and linters    Set up Rust formatter    2026-12-12T10:07:41.4969024Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib
+Verify all configured formatters and linters    Set up Rust formatter    2026-12-12T10:07:41.4969374Z   GOTOOLCHAIN: local
+Verify all configured formatters and linters    Set up Rust formatter    2026-12-12T10:07:41.4969675Z   toolchain: stable
+Verify all configured formatters and linters    Set up Rust formatter    2026-12-12T10:07:41.4969956Z ##[endgroup]
+Verify all configured formatters and linters    Set up Rust formatter    2026-12-12T10:07:41.5059634Z ##[end-action id=__dtolnay_rust-toolchain.parse;outcome=success;conclusion=success;duration_ms=18]
+Verify all configured formatters and linters    Set up Rust formatter    2026-12-12T10:07:41.5063837Z ##[start-action display=Set $CARGO_HOME;id=__dtolnay_rust-toolchain.__run]
+Verify all configured formatters and linters    Set up Rust formatter    2026-12-12T10:07:41.5081929Z ##[group]Run echo CARGO_HOME=${CARGO_HOME:-"$HOME/.cargo"} >> $GITHUB_ENV
+Verify all configured formatters and linters    Set up Rust formatter    2026-12-12T10:07:41.5082693Z ^[[36;1mecho CARGO_HOME=${CARGO_HOME:-"$HOME/.cargo"} >> $GITHUB_ENV^[[0m
+Verify all configured formatters and linters    Set up Rust formatter    2026-12-12T10:07:41.5100931Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+Verify all configured formatters and linters    Set up Rust formatter    2026-12-12T10:07:41.5101314Z env:
+Verify all configured formatters and linters    Set up Rust formatter    2026-12-12T10:07:41.5101651Z   pythonLocation: /opt/hostedtoolcache/Python/3.11.18/x64
+Verify all configured formatters and linters    Set up Rust formatter    2026-12-12T10:07:41.5102232Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib/pkgconfig
+Verify all configured formatters and linters    Set up Rust formatter    2026-12-12T10:07:41.5102693Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+Verify all configured formatters and linters    Set up Rust formatter    2026-12-12T10:07:41.5103125Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+Verify all configured formatters and linters    Set up Rust formatter    2026-12-12T10:07:41.5103573Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+Verify all configured formatters and linters    Set up Rust formatter    2026-12-12T10:07:41.5104017Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib
+Verify all configured formatters and linters    Set up Rust formatter    2026-12-12T10:07:41.5104400Z   GOTOOLCHAIN: local
+Verify all configured formatters and linters    Set up Rust formatter    2026-12-12T10:07:41.5104682Z ##[endgroup]
+Verify all configured formatters and linters    Set up Rust formatter    2026-12-12T10:07:41.5146147Z ##[end-action id=__dtolnay_rust-toolchain.__run;outcome=success;conclusion=success;duration_ms=8]
+Verify all configured formatters and linters    Set up Rust formatter    2026-12-12T10:07:41.5148478Z ##[start-action display=Install rustup if needed;id=__dtolnay_rust-toolchain.__run_2]
+Verify all configured formatters and linters    Set up Rust formatter    2026-12-12T10:07:41.5170328Z ##[group]Run if ! command -v rustup &>/dev/null; then
+Verify all configured formatters and linters    Set up Rust formatter    2026-12-12T10:07:41.5170742Z ^[[36;1mif ! command -v rustup &>/dev/null; then^[[0m
+Verify all configured formatters and linters    Set up Rust formatter    2026-12-12T10:07:41.5171447Z ^[[36;1m  curl --proto '=https' --tlsv1.2 --retry 10 --retry-connrefused --location --silent --show-error --fail https://sh.rustup.rs | sh -s -- --default-toolchain none -y^[[0m
+Verify all configured formatters and linters    Set up Rust formatter    2026-12-12T10:07:41.5172324Z ^[[36;1m  echo "$CARGO_HOME/bin" >> $GITHUB_PATH^[[0m
+Verify all configured formatters and linters    Set up Rust formatter    2026-12-12T10:07:41.5172680Z ^[[36;1mfi^[[0m
+Verify all configured formatters and linters    Set up Rust formatter    2026-12-12T10:07:41.5189352Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+Verify all configured formatters and linters    Set up Rust formatter    2026-12-12T10:07:41.5189743Z env:
+Verify all configured formatters and linters    Set up Rust formatter    2026-12-12T10:07:41.5190054Z   pythonLocation: /opt/hostedtoolcache/Python/3.11.18/x64
+Verify all configured formatters and linters    Set up Rust formatter    2026-12-12T10:07:41.5190520Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib/pkgconfig
+Verify all configured formatters and linters    Set up Rust formatter    2026-12-12T10:07:41.5190963Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+Verify all configured formatters and linters    Set up Rust formatter    2026-12-12T10:07:41.5191364Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+Verify all configured formatters and linters    Set up Rust formatter    2026-12-12T10:07:41.5191793Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+Verify all configured formatters and linters    Set up Rust formatter    2026-12-12T10:07:41.5192319Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib
+Verify all configured formatters and linters    Set up Rust formatter    2026-12-12T10:07:41.5192711Z   GOTOOLCHAIN: local
+Verify all configured formatters and linters    Set up Rust formatter    2026-12-12T10:07:41.5193000Z   CARGO_HOME: /home/runner/.cargo
+Verify all configured formatters and linters    Set up Rust formatter    2026-12-12T10:07:41.5193304Z ##[endgroup]
+Verify all configured formatters and linters    Set up Rust formatter    2026-12-12T10:07:41.5232899Z ##[end-action id=__dtolnay_rust-toolchain.__run_2;outcome=success;conclusion=success;duration_ms=8]
+Verify all configured formatters and linters    Set up Rust formatter    2026-12-12T10:07:41.5235236Z ##[start-action display=Install rustup if needed on windows;id=__dtolnay_rust-toolchain.__run_3]
+Verify all configured formatters and linters    Set up Rust formatter    2026-12-12T10:07:41.5240756Z ##[end-action id=__dtolnay_rust-toolchain.__run_3;outcome=skipped;conclusion=skipped;duration_ms=0]
+Verify all configured formatters and linters    Set up Rust formatter    2026-12-12T10:07:41.5251887Z ##[start-action display=rustup toolchain install stable;id=__dtolnay_rust-toolchain.__run_4]
+Verify all configured formatters and linters    Set up Rust formatter    2026-12-12T10:07:41.5269396Z ##[group]Run set -f  # split targets and components on commas and whitespace, without glob expansion
+Verify all configured formatters and linters    Set up Rust formatter    2026-12-12T10:07:41.5270151Z ^[[36;1mset -f  # split targets and components on commas and whitespace, without glob expansion^[[0m
+Verify all configured formatters and linters    Set up Rust formatter    2026-12-12T10:07:41.5270674Z ^[[36;1mflags=()^[[0m
+Verify all configured formatters and linters    Set up Rust formatter    2026-12-12T10:07:41.5271002Z ^[[36;1mfor t in ${targets//,/ }; do flags+=(--target "$t"); done^[[0m
+Verify all configured formatters and linters    Set up Rust formatter    2026-12-12T10:07:41.5271433Z ^[[36;1mfor c in ${components//,/ }; do flags+=(--component "$c"); done^[[0m
+Verify all configured formatters and linters    Set up Rust formatter    2026-12-12T10:07:41.5271933Z ^[[36;1mif [[ $toolchain == nightly && -n $components ]]; then flags+=(--allow-downgrade); fi^[[0m
+Verify all configured formatters and linters    Set up Rust formatter    2026-12-12T10:07:41.5272727Z ^[[36;1mlog=$(mktemp)^[[0m
+Verify all configured formatters and linters    Set up Rust formatter    2026-12-12T10:07:41.5273046Z ^[[36;1mtrap 'rm -f "$log"' EXIT^[[0m
+Verify all configured formatters and linters    Set up Rust formatter    2026-12-12T10:07:41.5273386Z ^[[36;1mfor attempt in 1 2 3 4 5; do^[[0m
+Verify all configured formatters and linters    Set up Rust formatter    2026-12-12T10:07:41.5273918Z ^[[36;1m  if rustup toolchain install "$toolchain" "${flags[@]}" --profile minimal --no-self-update --force-non-host 2>&1 | tee "$log"; then^[[0m
+Verify all configured formatters and linters    Set up Rust formatter    2026-12-12T10:07:41.5274518Z ^[[36;1m    break^[[0m
+Verify all configured formatters and linters    Set up Rust formatter    2026-12-12T10:07:41.5274788Z ^[[36;1m  else^[[0m
+Verify all configured formatters and linters    Set up Rust formatter    2026-12-12T10:07:41.5275389Z ^[[36;1m    status=$?^[[0m
+Verify all configured formatters and linters    Set up Rust formatter    2026-12-12T10:07:41.5275671Z ^[[36;1m  fi^[[0m
+Verify all configured formatters and linters    Set up Rust formatter    2026-12-12T10:07:41.5276111Z ^[[36;1m  if [[ $attempt == 5 ]] || ! grep -Fq 'checksum failed for ' "$log" \^[[0m
+Verify all configured formatters and linters    Set up Rust formatter    2026-12-12T10:07:41.5276669Z ^[[36;1m      || ! grep -Fq 'this is likely due to an ongoing update of the official release server' "$log"; then^[[0m
+Verify all configured formatters and linters    Set up Rust formatter    2026-12-12T10:07:41.5277139Z ^[[36;1m    exit "$status"^[[0m
+Verify all configured formatters and linters    Set up Rust formatter    2026-12-12T10:07:41.5277496Z ^[[36;1m  fi^[[0m
+Verify all configured formatters and linters    Set up Rust formatter    2026-12-12T10:07:41.5277877Z ^[[36;1m  echo "Retrying rustup toolchain install in 30 seconds (retry $attempt of 4)" >&2^[[0m
+Verify all configured formatters and linters    Set up Rust formatter    2026-12-12T10:07:41.5278286Z ^[[36;1m  sleep 30^[[0m
+Verify all configured formatters and linters    Set up Rust formatter    2026-12-12T10:07:41.5278580Z ^[[36;1mdone^[[0m
+Verify all configured formatters and linters    Set up Rust formatter    2026-12-12T10:07:41.5296246Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+Verify all configured formatters and linters    Set up Rust formatter    2026-12-12T10:07:41.5296640Z env:
+Verify all configured formatters and linters    Set up Rust formatter    2026-12-12T10:07:41.5296957Z   pythonLocation: /opt/hostedtoolcache/Python/3.11.18/x64
+Verify all configured formatters and linters    Set up Rust formatter    2026-12-12T10:07:41.5297487Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib/pkgconfig
+Verify all configured formatters and linters    Set up Rust formatter    2026-12-12T10:07:41.5297974Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+Verify all configured formatters and linters    Set up Rust formatter    2026-12-12T10:07:41.5298414Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+Verify all configured formatters and linters    Set up Rust formatter    2026-12-12T10:07:41.5298971Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+Verify all configured formatters and linters    Set up Rust formatter    2026-12-12T10:07:41.5299384Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib
+Verify all configured formatters and linters    Set up Rust formatter    2026-12-12T10:07:41.5299785Z   GOTOOLCHAIN: local
+Verify all configured formatters and linters    Set up Rust formatter    2026-12-12T10:07:41.5300106Z   CARGO_HOME: /home/runner/.cargo
+Verify all configured formatters and linters    Set up Rust formatter    2026-12-12T10:07:41.5300418Z   toolchain: stable
+Verify all configured formatters and linters    Set up Rust formatter    2026-12-12T10:07:41.5300736Z   targets:
+Verify all configured formatters and linters    Set up Rust formatter    2026-12-12T10:07:41.5300984Z   components: rustfmt
+Verify all configured formatters and linters    Set up Rust formatter    2026-12-12T10:07:41.5301300Z   RUSTUP_PERMIT_COPY_RENAME: 1
+Verify all configured formatters and linters    Set up Rust formatter    2026-12-12T10:07:41.5301622Z ##[endgroup]
+Verify all configured formatters and linters    Set up Rust formatter    2026-12-12T10:07:41.6967369Z info: syncing channel updates for stable-x86_64-unknown-linux-gnu
+Verify all configured formatters and linters    Set up Rust formatter    2026-12-12T10:07:41.9273475Z info: latest update on 2026-11-27 for version 1.100.1 (20ddd0171 2026-11-25)
+Verify all configured formatters and linters    Set up Rust formatter    2026-12-12T10:07:41.9426831Z info: component rustfmt is up to date
+Verify all configured formatters and linters    Set up Rust formatter    2026-12-12T10:07:41.9437724Z
+Verify all configured formatters and linters    Set up Rust formatter    2026-12-12T10:07:41.9504543Z   stable-x86_64-unknown-linux-gnu unchanged - rustc 1.100.1 (20ddd0171 2026-11-25)
+Verify all configured formatters and linters    Set up Rust formatter    2026-12-12T10:07:41.9505169Z
+Verify all configured formatters and linters    Set up Rust formatter    2026-12-12T10:07:41.9553053Z ##[end-action id=__dtolnay_rust-toolchain.__run_4;outcome=success;conclusion=success;duration_ms=429]
+Verify all configured formatters and linters    Set up Rust formatter    2026-12-12T10:07:41.9561301Z ##[start-action display=rustup default stable;id=__dtolnay_rust-toolchain.__run_5]
+Verify all configured formatters and linters    Set up Rust formatter    2026-12-12T10:07:41.9586709Z ##[group]Run rustup default "$toolchain" --force-non-host
+Verify all configured formatters and linters    Set up Rust formatter    2026-12-12T10:07:41.9587353Z ^[[36;1mrustup default "$toolchain" --force-non-host^[[0m
+Verify all configured formatters and linters    Set up Rust formatter    2026-12-12T10:07:41.9618735Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+Verify all configured formatters and linters    Set up Rust formatter    2026-12-12T10:07:41.9619277Z env:
+Verify all configured formatters and linters    Set up Rust formatter    2026-12-12T10:07:41.9619713Z   pythonLocation: /opt/hostedtoolcache/Python/3.11.18/x64
+Verify all configured formatters and linters    Set up Rust formatter    2026-12-12T10:07:41.9620416Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib/pkgconfig
+Verify all configured formatters and linters    Set up Rust formatter    2026-12-12T10:07:41.9621062Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+Verify all configured formatters and linters    Set up Rust formatter    2026-12-12T10:07:41.9621661Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+Verify all configured formatters and linters    Set up Rust formatter    2026-12-12T10:07:41.9622595Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+Verify all configured formatters and linters    Set up Rust formatter    2026-12-12T10:07:41.9623203Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib
+Verify all configured formatters and linters    Set up Rust formatter    2026-12-12T10:07:41.9623833Z   GOTOOLCHAIN: local
+Verify all configured formatters and linters    Set up Rust formatter    2026-12-12T10:07:41.9624236Z   CARGO_HOME: /home/runner/.cargo
+Verify all configured formatters and linters    Set up Rust formatter    2026-12-12T10:07:41.9624609Z   toolchain: stable
+Verify all configured formatters and linters    Set up Rust formatter    2026-12-12T10:07:41.9624973Z ##[endgroup]
+Verify all configured formatters and linters    Set up Rust formatter    2026-12-12T10:07:41.9708503Z info: using existing install for stable-x86_64-unknown-linux-gnu
+Verify all configured formatters and linters    Set up Rust formatter    2026-12-12T10:07:41.9722296Z info: default toolchain set to stable-x86_64-unknown-linux-gnu
+Verify all configured formatters and linters    Set up Rust formatter    2026-12-12T10:07:41.9722746Z
+Verify all configured formatters and linters    Set up Rust formatter    2026-12-12T10:07:41.9786388Z   stable-x86_64-unknown-linux-gnu unchanged - rustc 1.100.1 (20ddd0171 2026-11-25)
+Verify all configured formatters and linters    Set up Rust formatter    2026-12-12T10:07:41.9787134Z
+Verify all configured formatters and linters    Set up Rust formatter    2026-12-12T10:07:41.9797992Z ##[end-action id=__dtolnay_rust-toolchain.__run_5;outcome=success;conclusion=success;duration_ms=23]
+Verify all configured formatters and linters    Set up Rust formatter    2026-12-12T10:07:41.9801382Z ##[start-action display=Create cachekey;id=__dtolnay_rust-toolchain.rustc-version]
+Verify all configured formatters and linters    Set up Rust formatter    2026-12-12T10:07:41.9818579Z ##[group]Run DATE=$(rustc +"$toolchain" --version --verbose | sed -ne 's/^commit-date: \(20[0-9][0-9]\)-\([01][0-9]\)-\([0-3][0-9]\)$/\1\2\3/p')
+Verify all configured formatters and linters    Set up Rust formatter    2026-12-12T10:07:41.9819467Z ^[[36;1mDATE=$(rustc +"$toolchain" --version --verbose | sed -ne 's/^commit-date: \(20[0-9][0-9]\)-\([01][0-9]\)-\([0-3][0-9]\)$/\1\2\3/p')^[[0m
+Verify all configured formatters and linters    Set up Rust formatter    2026-12-12T10:07:41.9820101Z ^[[36;1mHASH=$(rustc +"$toolchain" --version --verbose | sed -ne 's/^commit-hash: //p')^[[0m
+Verify all configured formatters and linters    Set up Rust formatter    2026-12-12T10:07:41.9820579Z ^[[36;1mecho "cachekey=$(echo $DATE$HASH | head -c12)" >> $GITHUB_OUTPUT^[[0m
+Verify all configured formatters and linters    Set up Rust formatter    2026-12-12T10:07:41.9839554Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+Verify all configured formatters and linters    Set up Rust formatter    2026-12-12T10:07:41.9839977Z env:
+Verify all configured formatters and linters    Set up Rust formatter    2026-12-12T10:07:41.9840317Z   pythonLocation: /opt/hostedtoolcache/Python/3.11.18/x64
+Verify all configured formatters and linters    Set up Rust formatter    2026-12-12T10:07:41.9840761Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib/pkgconfig
+Verify all configured formatters and linters    Set up Rust formatter    2026-12-12T10:07:41.9841182Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+Verify all configured formatters and linters    Set up Rust formatter    2026-12-12T10:07:41.9841567Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+Verify all configured formatters and linters    Set up Rust formatter    2026-12-12T10:07:41.9842116Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+Verify all configured formatters and linters    Set up Rust formatter    2026-12-12T10:07:41.9842652Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib
+Verify all configured formatters and linters    Set up Rust formatter    2026-12-12T10:07:41.9843125Z   GOTOOLCHAIN: local
+Verify all configured formatters and linters    Set up Rust formatter    2026-12-12T10:07:41.9843402Z   CARGO_HOME: /home/runner/.cargo
+Verify all configured formatters and linters    Set up Rust formatter    2026-12-12T10:07:41.9843684Z   toolchain: stable
+Verify all configured formatters and linters    Set up Rust formatter    2026-12-12T10:07:41.9843947Z ##[endgroup]
+Verify all configured formatters and linters    Set up Rust formatter    2026-12-12T10:07:42.0119804Z ##[end-action id=__dtolnay_rust-toolchain.rustc-version;outcome=success;conclusion=success;duration_ms=31]
+Verify all configured formatters and linters    Set up Rust formatter    2026-12-12T10:07:42.0123370Z ##[start-action display=Disable incremental compilation;id=__dtolnay_rust-toolchain.__run_6]
+Verify all configured formatters and linters    Set up Rust formatter    2026-12-12T10:07:42.0149362Z ##[group]Run if [ -z "${CARGO_INCREMENTAL+set}" ]; then
+Verify all configured formatters and linters    Set up Rust formatter    2026-12-12T10:07:42.0150025Z ^[[36;1mif [ -z "${CARGO_INCREMENTAL+set}" ]; then^[[0m
+Verify all configured formatters and linters    Set up Rust formatter    2026-12-12T10:07:42.0150582Z ^[[36;1m  echo CARGO_INCREMENTAL=0 >> $GITHUB_ENV^[[0m
+Verify all configured formatters and linters    Set up Rust formatter    2026-12-12T10:07:42.0151109Z ^[[36;1mfi^[[0m
+Verify all configured formatters and linters    Set up Rust formatter    2026-12-12T10:07:42.0176799Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+Verify all configured formatters and linters    Set up Rust formatter    2026-12-12T10:07:42.0177506Z env:
+Verify all configured formatters and linters    Set up Rust formatter    2026-12-12T10:07:42.0177965Z   pythonLocation: /opt/hostedtoolcache/Python/3.11.18/x64
+Verify all configured formatters and linters    Set up Rust formatter    2026-12-12T10:07:42.0178711Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib/pkgconfig
+Verify all configured formatters and linters    Set up Rust formatter    2026-12-12T10:07:42.0179335Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+Verify all configured formatters and linters    Set up Rust formatter    2026-12-12T10:07:42.0179947Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+Verify all configured formatters and linters    Set up Rust formatter    2026-12-12T10:07:42.0180651Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+Verify all configured formatters and linters    Set up Rust formatter    2026-12-12T10:07:42.0181232Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib
+Verify all configured formatters and linters    Set up Rust formatter    2026-12-12T10:07:42.0181775Z   GOTOOLCHAIN: local
+Verify all configured formatters and linters    Set up Rust formatter    2026-12-12T10:07:42.0182342Z   CARGO_HOME: /home/runner/.cargo
+Verify all configured formatters and linters    Set up Rust formatter    2026-12-12T10:07:42.0182750Z ##[endgroup]
+Verify all configured formatters and linters    Set up Rust formatter    2026-12-12T10:07:42.0238142Z ##[end-action id=__dtolnay_rust-toolchain.__run_6;outcome=success;conclusion=success;duration_ms=11]
+Verify all configured formatters and linters    Set up Rust formatter    2026-12-12T10:07:42.0241474Z ##[start-action display=Enable colors in Cargo output;id=__dtolnay_rust-toolchain.__run_7]
+Verify all configured formatters and linters    Set up Rust formatter    2026-12-12T10:07:42.0261759Z ##[group]Run if [ -z "${CARGO_TERM_COLOR+set}" ]; then
+Verify all configured formatters and linters    Set up Rust formatter    2026-12-12T10:07:42.0262434Z ^[[36;1mif [ -z "${CARGO_TERM_COLOR+set}" ]; then^[[0m
+Verify all configured formatters and linters    Set up Rust formatter    2026-12-12T10:07:42.0262813Z ^[[36;1m  echo CARGO_TERM_COLOR=always >> $GITHUB_ENV^[[0m
+Verify all configured formatters and linters    Set up Rust formatter    2026-12-12T10:07:42.0263211Z ^[[36;1mfi^[[0m
+Verify all configured formatters and linters    Set up Rust formatter    2026-12-12T10:07:42.0279663Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+Verify all configured formatters and linters    Set up Rust formatter    2026-12-12T10:07:42.0280082Z env:
+Verify all configured formatters and linters    Set up Rust formatter    2026-12-12T10:07:42.0280445Z   pythonLocation: /opt/hostedtoolcache/Python/3.11.18/x64
+Verify all configured formatters and linters    Set up Rust formatter    2026-12-12T10:07:42.0280902Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib/pkgconfig
+Verify all configured formatters and linters    Set up Rust formatter    2026-12-12T10:07:42.0281343Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+Verify all configured formatters and linters    Set up Rust formatter    2026-12-12T10:07:42.0281761Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+Verify all configured formatters and linters    Set up Rust formatter    2026-12-12T10:07:42.0282258Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+Verify all configured formatters and linters    Set up Rust formatter    2026-12-12T10:07:42.0282675Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib
+Verify all configured formatters and linters    Set up Rust formatter    2026-12-12T10:07:42.0283103Z   GOTOOLCHAIN: local
+Verify all configured formatters and linters    Set up Rust formatter    2026-12-12T10:07:42.0283400Z   CARGO_HOME: /home/runner/.cargo
+Verify all configured formatters and linters    Set up Rust formatter    2026-12-12T10:07:42.0283719Z   CARGO_INCREMENTAL: 0
+Verify all configured formatters and linters    Set up Rust formatter    2026-12-12T10:07:42.0283995Z ##[endgroup]
+Verify all configured formatters and linters    Set up Rust formatter    2026-12-12T10:07:42.0323630Z ##[end-action id=__dtolnay_rust-toolchain.__run_7;outcome=success;conclusion=success;duration_ms=8]
+Verify all configured formatters and linters    Set up Rust formatter    2026-12-12T10:07:42.0326794Z ##[start-action display=Enable Cargo sparse registry;id=__dtolnay_rust-toolchain.__run_8]
+Verify all configured formatters and linters    Set up Rust formatter    2026-12-12T10:07:42.0343830Z ##[group]Run # implemented in 1.66, stabilized in 1.68, made default in 1.70
+Verify all configured formatters and linters    Set up Rust formatter    2026-12-12T10:07:42.0344398Z ^[[36;1m# implemented in 1.66, stabilized in 1.68, made default in 1.70^[[0m
+Verify all configured formatters and linters    Set up Rust formatter    2026-12-12T10:07:42.0345051Z ^[[36;1mif [ -z "${CARGO_REGISTRIES_CRATES_IO_PROTOCOL+set}" -o -f "/home/runner/work/_temp"/.implicit_cargo_registries_crates_io_protocol ]; then^[[0m
+Verify all configured formatters and linters    Set up Rust formatter    2026-12-12T10:07:42.0345729Z ^[[36;1m  if rustc +"$toolchain" --version --verbose | grep -q '^release: 1\.6[89]\.'; then^[[0m
+Verify all configured formatters and linters    Set up Rust formatter    2026-12-12T10:07:42.0346330Z ^[[36;1m    touch "/home/runner/work/_temp"/.implicit_cargo_registries_crates_io_protocol || true^[[0m
+Verify all configured formatters and linters    Set up Rust formatter    2026-12-12T10:07:42.0346860Z ^[[36;1m    echo CARGO_REGISTRIES_CRATES_IO_PROTOCOL=sparse >> $GITHUB_ENV^[[0m
+Verify all configured formatters and linters    Set up Rust formatter    2026-12-12T10:07:42.0347347Z ^[[36;1m  elif rustc +"$toolchain" --version --verbose | grep -q '^release: 1\.6[67]\.'; then^[[0m
+Verify all configured formatters and linters    Set up Rust formatter    2026-12-12T10:07:42.0347984Z ^[[36;1m    touch "/home/runner/work/_temp"/.implicit_cargo_registries_crates_io_protocol || true^[[0m
+Verify all configured formatters and linters    Set up Rust formatter    2026-12-12T10:07:42.0348476Z ^[[36;1m    echo CARGO_REGISTRIES_CRATES_IO_PROTOCOL=git >> $GITHUB_ENV^[[0m
+Verify all configured formatters and linters    Set up Rust formatter    2026-12-12T10:07:42.0348852Z ^[[36;1m  fi^[[0m
+Verify all configured formatters and linters    Set up Rust formatter    2026-12-12T10:07:42.0349124Z ^[[36;1mfi^[[0m
+Verify all configured formatters and linters    Set up Rust formatter    2026-12-12T10:07:42.0366032Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+Verify all configured formatters and linters    Set up Rust formatter    2026-12-12T10:07:42.0366416Z env:
+Verify all configured formatters and linters    Set up Rust formatter    2026-12-12T10:07:42.0366800Z   pythonLocation: /opt/hostedtoolcache/Python/3.11.18/x64
+Verify all configured formatters and linters    Set up Rust formatter    2026-12-12T10:07:42.0367243Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib/pkgconfig
+Verify all configured formatters and linters    Set up Rust formatter    2026-12-12T10:07:42.0367689Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+Verify all configured formatters and linters    Set up Rust formatter    2026-12-12T10:07:42.0368106Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+Verify all configured formatters and linters    Set up Rust formatter    2026-12-12T10:07:42.0368545Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+Verify all configured formatters and linters    Set up Rust formatter    2026-12-12T10:07:42.0368973Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib
+Verify all configured formatters and linters    Set up Rust formatter    2026-12-12T10:07:42.0369339Z   GOTOOLCHAIN: local
+Verify all configured formatters and linters    Set up Rust formatter    2026-12-12T10:07:42.0369630Z   CARGO_HOME: /home/runner/.cargo
+Verify all configured formatters and linters    Set up Rust formatter    2026-12-12T10:07:42.0369944Z   CARGO_INCREMENTAL: 0
+Verify all configured formatters and linters    Set up Rust formatter    2026-12-12T10:07:42.0370249Z   CARGO_TERM_COLOR: always
+Verify all configured formatters and linters    Set up Rust formatter    2026-12-12T10:07:42.0370540Z   toolchain: stable
+Verify all configured formatters and linters    Set up Rust formatter    2026-12-12T10:07:42.0370806Z ##[endgroup]
+Verify all configured formatters and linters    Set up Rust formatter    2026-12-12T10:07:42.0586052Z ##[end-action id=__dtolnay_rust-toolchain.__run_8;outcome=success;conclusion=success;duration_ms=25]
+Verify all configured formatters and linters    Set up Rust formatter    2026-12-12T10:07:42.0589175Z ##[start-action display=Work around spurious network errors in curl 8.0;id=__dtolnay_rust-toolchain.__run_9]
+Verify all configured formatters and linters    Set up Rust formatter    2026-12-12T10:07:42.0605239Z ##[group]Run # https://rust-lang.zulipchat.com/#narrow/stream/246057-t-cargo/topic/timeout.20investigation
+Verify all configured formatters and linters    Set up Rust formatter    2026-12-12T10:07:42.0605939Z ^[[36;1m# https://rust-lang.zulipchat.com/#narrow/stream/246057-t-cargo/topic/timeout.20investigation^[[0m
+Verify all configured formatters and linters    Set up Rust formatter    2026-12-12T10:07:42.0606529Z ^[[36;1mif rustc +"$toolchain" --version --verbose | grep -q '^release: 1\.7[01]\.'; then^[[0m
+Verify all configured formatters and linters    Set up Rust formatter    2026-12-12T10:07:42.0607077Z ^[[36;1m  echo CARGO_HTTP_MULTIPLEXING=false >> $GITHUB_ENV^[[0m
+Verify all configured formatters and linters    Set up Rust formatter    2026-12-12T10:07:42.0607432Z ^[[36;1mfi^[[0m
+Verify all configured formatters and linters    Set up Rust formatter    2026-12-12T10:07:42.0624394Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+Verify all configured formatters and linters    Set up Rust formatter    2026-12-12T10:07:42.0624764Z env:
+Verify all configured formatters and linters    Set up Rust formatter    2026-12-12T10:07:42.0625174Z   pythonLocation: /opt/hostedtoolcache/Python/3.11.18/x64
+Verify all configured formatters and linters    Set up Rust formatter    2026-12-12T10:07:42.0625629Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib/pkgconfig
+Verify all configured formatters and linters    Set up Rust formatter    2026-12-12T10:07:42.0626138Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+Verify all configured formatters and linters    Set up Rust formatter    2026-12-12T10:07:42.0626554Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+Verify all configured formatters and linters    Set up Rust formatter    2026-12-12T10:07:42.0626967Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+Verify all configured formatters and linters    Set up Rust formatter    2026-12-12T10:07:42.0627405Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib
+Verify all configured formatters and linters    Set up Rust formatter    2026-12-12T10:07:42.0627770Z   GOTOOLCHAIN: local
+Verify all configured formatters and linters    Set up Rust formatter    2026-12-12T10:07:42.0628061Z   CARGO_HOME: /home/runner/.cargo
+Verify all configured formatters and linters    Set up Rust formatter    2026-12-12T10:07:42.0628379Z   CARGO_INCREMENTAL: 0
+Verify all configured formatters and linters    Set up Rust formatter    2026-12-12T10:07:42.0628690Z   CARGO_TERM_COLOR: always
+Verify all configured formatters and linters    Set up Rust formatter    2026-12-12T10:07:42.0629154Z   toolchain: stable
+Verify all configured formatters and linters    Set up Rust formatter    2026-12-12T10:07:42.0629430Z ##[endgroup]
+Verify all configured formatters and linters    Set up Rust formatter    2026-12-12T10:07:42.0751161Z ##[end-action id=__dtolnay_rust-toolchain.__run_9;outcome=success;conclusion=success;duration_ms=16]
+Verify all configured formatters and linters    Set up Rust formatter    2026-12-12T10:07:42.0755171Z ##[start-action display=rustc +stable --version --verbose;id=__dtolnay_rust-toolchain.__run_10]
+Verify all configured formatters and linters    Set up Rust formatter    2026-12-12T10:07:42.0770741Z ##[group]Run rustc +"$toolchain" --version --verbose
+Verify all configured formatters and linters    Set up Rust formatter    2026-12-12T10:07:42.0771127Z ^[[36;1mrustc +"$toolchain" --version --verbose^[[0m
+Verify all configured formatters and linters    Set up Rust formatter    2026-12-12T10:07:42.0787716Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+Verify all configured formatters and linters    Set up Rust formatter    2026-12-12T10:07:42.0788106Z env:
+Verify all configured formatters and linters    Set up Rust formatter    2026-12-12T10:07:42.0788429Z   pythonLocation: /opt/hostedtoolcache/Python/3.11.18/x64
+Verify all configured formatters and linters    Set up Rust formatter    2026-12-12T10:07:42.0788854Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib/pkgconfig
+Verify all configured formatters and linters    Set up Rust formatter    2026-12-12T10:07:42.0789334Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+Verify all configured formatters and linters    Set up Rust formatter    2026-12-12T10:07:42.0789709Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+Verify all configured formatters and linters    Set up Rust formatter    2026-12-12T10:07:42.0790086Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+Verify all configured formatters and linters    Set up Rust formatter    2026-12-12T10:07:42.0790595Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib
+Verify all configured formatters and linters    Set up Rust formatter    2026-12-12T10:07:42.0790945Z   GOTOOLCHAIN: local
+Verify all configured formatters and linters    Set up Rust formatter    2026-12-12T10:07:42.0791249Z   CARGO_HOME: /home/runner/.cargo
+Verify all configured formatters and linters    Set up Rust formatter    2026-12-12T10:07:42.0791526Z   CARGO_INCREMENTAL: 0
+Verify all configured formatters and linters    Set up Rust formatter    2026-12-12T10:07:42.0791779Z   CARGO_TERM_COLOR: always
+Verify all configured formatters and linters    Set up Rust formatter    2026-12-12T10:07:42.0792473Z   toolchain: stable
+Verify all configured formatters and linters    Set up Rust formatter    2026-12-12T10:07:42.0792758Z ##[endgroup]
+Verify all configured formatters and linters    Set up Rust formatter    2026-12-12T10:07:42.0907306Z rustc 1.100.1 (20ddd0171 2026-11-25)
+Verify all configured formatters and linters    Set up Rust formatter    2026-12-12T10:07:42.0908002Z binary: rustc
+Verify all configured formatters and linters    Set up Rust formatter    2026-12-12T10:07:42.0908746Z commit-hash: 20ddd01716a87c0fcf06ae4752d85a4abc15bcdf
+Verify all configured formatters and linters    Set up Rust formatter    2026-12-12T10:07:42.0909324Z commit-date: 2026-11-25
+Verify all configured formatters and linters    Set up Rust formatter    2026-12-12T10:07:42.0909694Z host: x86_64-unknown-linux-gnu
+Verify all configured formatters and linters    Set up Rust formatter    2026-12-12T10:07:42.0910082Z release: 1.100.1
+Verify all configured formatters and linters    Set up Rust formatter    2026-12-12T10:07:42.0910505Z LLVM version: 23.1.5
+Verify all configured formatters and linters    Set up Rust formatter    2026-12-12T10:07:42.0921758Z ##[end-action id=__dtolnay_rust-toolchain.__run_10;outcome=success;conclusion=success;duration_ms=16]
+Verify all configured formatters and linters    Install pre-commit    ﻿2026-12-12T10:07:42.0971241Z ##[group]Run python -m pip install --disable-pip-version-check pre-commit==4.2.0
+Verify all configured formatters and linters    Install pre-commit    2026-12-12T10:07:42.0971827Z ^[[36;1mpython -m pip install --disable-pip-version-check pre-commit==4.2.0^[[0m
+Verify all configured formatters and linters    Install pre-commit    2026-12-12T10:07:42.0989121Z shell: /usr/bin/bash -e {0}
+Verify all configured formatters and linters    Install pre-commit    2026-12-12T10:07:42.0989436Z env:
+Verify all configured formatters and linters    Install pre-commit    2026-12-12T10:07:42.0989753Z   pythonLocation: /opt/hostedtoolcache/Python/3.11.18/x64
+Verify all configured formatters and linters    Install pre-commit    2026-12-12T10:07:42.0990215Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib/pkgconfig
+Verify all configured formatters and linters    Install pre-commit    2026-12-12T10:07:42.0990665Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+Verify all configured formatters and linters    Install pre-commit    2026-12-12T10:07:42.0991041Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+Verify all configured formatters and linters    Install pre-commit    2026-12-12T10:07:42.0991472Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+Verify all configured formatters and linters    Install pre-commit    2026-12-12T10:07:42.0991862Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib
+Verify all configured formatters and linters    Install pre-commit    2026-12-12T10:07:42.0992445Z   GOTOOLCHAIN: local
+Verify all configured formatters and linters    Install pre-commit    2026-12-12T10:07:42.0992747Z   CARGO_HOME: /home/runner/.cargo
+Verify all configured formatters and linters    Install pre-commit    2026-12-12T10:07:42.0993032Z   CARGO_INCREMENTAL: 0
+Verify all configured formatters and linters    Install pre-commit    2026-12-12T10:07:42.0993324Z   CARGO_TERM_COLOR: always
+Verify all configured formatters and linters    Install pre-commit    2026-12-12T10:07:42.0993666Z ##[endgroup]
+Verify all configured formatters and linters    Install pre-commit    2026-12-12T10:07:42.6209935Z Collecting pre-commit==4.2.0
+Verify all configured formatters and linters    Install pre-commit    2026-12-12T10:07:42.6658074Z   Downloading pre_commit-4.2.0-py2.py3-none-any.whl.metadata (1.3 kB)
+Verify all configured formatters and linters    Install pre-commit    2026-12-12T10:07:42.6876827Z Collecting cfgv>=2.0.0 (from pre-commit==4.2.0)
+Verify all configured formatters and linters    Install pre-commit    2026-12-12T10:07:42.6977263Z   Downloading cfgv-3.5.0-py2.py3-none-any.whl.metadata (8.9 kB)
+Verify all configured formatters and linters    Install pre-commit    2026-12-12T10:07:42.7372463Z Collecting identify>=1.0.0 (from pre-commit==4.2.0)
+Verify all configured formatters and linters    Install pre-commit    2026-12-12T10:07:42.7472832Z   Downloading identify-2.6.20-py2.py3-none-any.whl.metadata (4.4 kB)
+Verify all configured formatters and linters    Install pre-commit    2026-12-12T10:07:42.7720135Z Collecting nodeenv>=0.11.1 (from pre-commit==4.2.0)
+Verify all configured formatters and linters    Install pre-commit    2026-12-12T10:07:42.7820370Z   Downloading nodeenv-1.12.0-py3-none-any.whl.metadata (49 kB)
+Verify all configured formatters and linters    Install pre-commit    2026-12-12T10:07:42.8464643Z Collecting pyyaml>=5.1 (from pre-commit==4.2.0)
+Verify all configured formatters and linters    Install pre-commit    2026-12-12T10:07:42.8563313Z   Downloading pyyaml-6.0.4-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (2.3 kB)
+Verify all configured formatters and linters    Install pre-commit    2026-12-12T10:07:42.8983048Z Collecting virtualenv>=20.10.0 (from pre-commit==4.2.0)
+Verify all configured formatters and linters    Install pre-commit    2026-12-12T10:07:42.9080614Z   Downloading virtualenv-21.17.4-py3-none-any.whl.metadata (3.9 kB)
+Verify all configured formatters and linters    Install pre-commit    2026-12-12T10:07:42.9308441Z Collecting distlib<1,>=0.4.3 (from virtualenv>=20.10.0->pre-commit==4.2.0)
+Verify all configured formatters and linters    Install pre-commit    2026-12-12T10:07:42.9408011Z   Downloading distlib-0.4.5-py2.py3-none-any.whl.metadata (5.3 kB)
+Verify all configured formatters and linters    Install pre-commit    2026-12-12T10:07:42.9704555Z Collecting filelock<5,>=3.24.2 (from virtualenv>=20.10.0->pre-commit==4.2.0)
+Verify all configured formatters and linters    Install pre-commit    2026-12-12T10:07:42.9802806Z   Downloading filelock-4.5.1-py3-none-any.whl.metadata (2.3 kB)
+Verify all configured formatters and linters    Install pre-commit    2026-12-12T10:07:43.0034747Z Collecting packaging>=26.3 (from virtualenv>=20.10.0->pre-commit==4.2.0)
+Verify all configured formatters and linters    Install pre-commit    2026-12-12T10:07:43.0137610Z   Downloading packaging-26.4-py3-none-any.whl.metadata (3.5 kB)
+Verify all configured formatters and linters    Install pre-commit    2026-12-12T10:07:43.0415411Z Collecting platformdirs<5,>=4.4 (from virtualenv>=20.10.0->pre-commit==4.2.0)
+Verify all configured formatters and linters    Install pre-commit    2026-12-12T10:07:43.0513781Z   Downloading platformdirs-4.14.10-py3-none-any.whl.metadata (5.7 kB)
+Verify all configured formatters and linters    Install pre-commit    2026-12-12T10:07:43.0749212Z Collecting python-discovery>=1.6.1 (from virtualenv>=20.10.0->pre-commit==4.2.0)
+Verify all configured formatters and linters    Install pre-commit    2026-12-12T10:07:43.0848034Z   Downloading python_discovery-1.9.11-py3-none-any.whl.metadata (4.2 kB)
+Verify all configured formatters and linters    Install pre-commit    2026-12-12T10:07:43.1002628Z Downloading pre_commit-4.2.0-py2.py3-none-any.whl (220 kB)
+Verify all configured formatters and linters    Install pre-commit    2026-12-12T10:07:43.1237448Z Downloading cfgv-3.5.0-py2.py3-none-any.whl (7.4 kB)
+Verify all configured formatters and linters    Install pre-commit    2026-12-12T10:07:43.1352355Z Downloading identify-2.6.20-py2.py3-none-any.whl (99 kB)
+Verify all configured formatters and linters    Install pre-commit    2026-12-12T10:07:43.1477324Z Downloading nodeenv-1.12.0-py3-none-any.whl (39 kB)
+Verify all configured formatters and linters    Install pre-commit    2026-12-12T10:07:43.1594552Z Downloading pyyaml-6.0.4-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (828 kB)
+Verify all configured formatters and linters    Install pre-commit    2026-12-12T10:07:43.1771238Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 828.0/828.0 kB 44.0 MB/s  0:00:00
+Verify all configured formatters and linters    Install pre-commit    2026-12-12T10:07:43.1872245Z Downloading virtualenv-21.17.4-py3-none-any.whl (3.0 MB)
+Verify all configured formatters and linters    Install pre-commit    2026-12-12T10:07:43.2049049Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 3.0/3.0 MB 175.9 MB/s  0:00:00
+Verify all configured formatters and linters    Install pre-commit    2026-12-12T10:07:43.2148123Z Downloading distlib-0.4.5-py2.py3-none-any.whl (474 kB)
+Verify all configured formatters and linters    Install pre-commit    2026-12-12T10:07:43.2273026Z Downloading filelock-4.5.1-py3-none-any.whl (249 kB)
+Verify all configured formatters and linters    Install pre-commit    2026-12-12T10:07:43.2391105Z Downloading platformdirs-4.14.10-py3-none-any.whl (94 kB)
+Verify all configured formatters and linters    Install pre-commit    2026-12-12T10:07:43.2506653Z Downloading packaging-26.4-py3-none-any.whl (140 kB)
+Verify all configured formatters and linters    Install pre-commit    2026-12-12T10:07:43.2629104Z Downloading python_discovery-1.9.11-py3-none-any.whl (100 kB)
+Verify all configured formatters and linters    Install pre-commit    2026-12-12T10:07:43.3433515Z Installing collected packages: distlib, pyyaml, platformdirs, packaging, nodeenv, identify, filelock, cfgv, python-discovery, virtualenv, pre-commit
+Verify all configured formatters and linters    Install pre-commit    2026-12-12T10:07:43.8010798Z
+Verify all configured formatters and linters    Install pre-commit    2026-12-12T10:07:43.8034455Z Successfully installed cfgv-3.5.0 distlib-0.4.5 filelock-4.5.1 identify-2.6.20 nodeenv-1.12.0 packaging-26.4 platformdirs-4.14.10 pre-commit-4.2.0 python-discovery-1.9.11 pyyaml-6.0.4 virtualenv-21.17.4
+Verify all configured formatters and linters    Verify tracked source files without modifying the worktree    ﻿2026-12-12T10:07:43.8628558Z ##[group]Run SKIP=sneppx-docs pre-commit run --all-files
+Verify all configured formatters and linters    Verify tracked source files without modifying the worktree    2026-12-12T10:07:43.8629065Z ^[[36;1mSKIP=sneppx-docs pre-commit run --all-files^[[0m
+Verify all configured formatters and linters    Verify tracked source files without modifying the worktree    2026-12-12T10:07:43.8648885Z shell: /usr/bin/bash -e {0}
+Verify all configured formatters and linters    Verify tracked source files without modifying the worktree    2026-12-12T10:07:43.8649289Z env:
+Verify all configured formatters and linters    Verify tracked source files without modifying the worktree    2026-12-12T10:07:43.8649627Z   pythonLocation: /opt/hostedtoolcache/Python/3.11.18/x64
+Verify all configured formatters and linters    Verify tracked source files without modifying the worktree    2026-12-12T10:07:43.8650121Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib/pkgconfig
+Verify all configured formatters and linters    Verify tracked source files without modifying the worktree    2026-12-12T10:07:43.8650604Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+Verify all configured formatters and linters    Verify tracked source files without modifying the worktree    2026-12-12T10:07:43.8651014Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+Verify all configured formatters and linters    Verify tracked source files without modifying the worktree    2026-12-12T10:07:43.8651472Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+Verify all configured formatters and linters    Verify tracked source files without modifying the worktree    2026-12-12T10:07:43.8651873Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib
+Verify all configured formatters and linters    Verify tracked source files without modifying the worktree    2026-12-12T10:07:43.8652821Z   GOTOOLCHAIN: local
+Verify all configured formatters and linters    Verify tracked source files without modifying the worktree    2026-12-12T10:07:43.8653176Z   CARGO_HOME: /home/runner/.cargo
+Verify all configured formatters and linters    Verify tracked source files without modifying the worktree    2026-12-12T10:07:43.8653483Z   CARGO_INCREMENTAL: 0
+Verify all configured formatters and linters    Verify tracked source files without modifying the worktree    2026-12-12T10:07:43.8653784Z   CARGO_TERM_COLOR: always
+Verify all configured formatters and linters    Verify tracked source files without modifying the worktree    2026-12-12T10:07:43.8654184Z ##[endgroup]
+Verify all configured formatters and linters    Verify tracked source files without modifying the worktree    2026-12-12T10:07:43.9922850Z [INFO] Initializing environment for https://github.com/pre-commit/pre-commit-hooks.
+Verify all configured formatters and linters    Verify tracked source files without modifying the worktree    2026-12-12T10:07:44.2796593Z [WARNING] repo `https://github.com/pre-commit/pre-commit-hooks` uses deprecated stage names (commit, push) which will be removed in a future version.  Hint: often `pre-commit autoupdate --repo https://github.com/pre-commit/pre-commit-hooks` will fix this.  if it does not -- consider reporting an issue to that repo.
+Verify all configured formatters and linters    Verify tracked source files without modifying the worktree    2026-12-12T10:07:44.2825485Z [INFO] Initializing environment for https://github.com/BlankSpruce/gersemi.
+Verify all configured formatters and linters    Verify tracked source files without modifying the worktree    2026-12-12T10:07:44.6560849Z [INFO] Initializing environment for https://github.com/pocc/pre-commit-hooks.
+Verify all configured formatters and linters    Verify tracked source files without modifying the worktree    2026-12-12T10:07:44.9978879Z [INFO] Initializing environment for https://github.com/astral-sh/ruff-pre-commit.
+Verify all configured formatters and linters    Verify tracked source files without modifying the worktree    2026-12-12T10:07:45.2680531Z [INFO] Initializing environment for https://github.com/rbubley/mirrors-prettier.
+Verify all configured formatters and linters    Verify tracked source files without modifying the worktree    2026-12-12T10:07:45.5085821Z [INFO] Initializing environment for https://github.com/rbubley/mirrors-prettier:prettier@3.9.7.
+Verify all configured formatters and linters    Verify tracked source files without modifying the worktree    2026-12-12T10:07:45.7578578Z [INFO] Initializing environment for https://github.com/ComPWA/taplo-pre-commit.
+Verify all configured formatters and linters    Verify tracked source files without modifying the worktree    2026-12-12T10:07:46.0286111Z [INFO] Initializing environment for https://github.com/scop/pre-commit-shfmt.
+Verify all configured formatters and linters    Verify tracked source files without modifying the worktree    2026-12-12T10:07:46.2745308Z [INFO] Initializing environment for https://github.com/igorshubovych/markdownlint-cli.
+Verify all configured formatters and linters    Verify tracked source files without modifying the worktree    2026-12-12T10:07:46.5947971Z [INFO] Initializing environment for https://github.com/adrienverge/yamllint.
+Verify all configured formatters and linters    Verify tracked source files without modifying the worktree    2026-12-12T10:07:46.9488870Z [INFO] Initializing environment for https://github.com/shellcheck-py/shellcheck-py.
+Verify all configured formatters and linters    Verify tracked source files without modifying the worktree    2026-12-12T10:07:47.1894388Z [INFO] Initializing environment for https://github.com/rhysd/actionlint.
+Verify all configured formatters and linters    Verify tracked source files without modifying the worktree    2026-12-12T10:07:47.6654976Z [INFO] Initializing environment for https://github.com/gitleaks/gitleaks.
+Verify all configured formatters and linters    Verify tracked source files without modifying the worktree    2026-12-12T10:07:48.0547648Z [INFO] Installing environment for https://github.com/pre-commit/pre-commit-hooks.
+Verify all configured formatters and linters    Verify tracked source files without modifying the worktree    2026-12-12T10:07:48.0548584Z [INFO] Once installed this environment will be reused.
+Verify all configured formatters and linters    Verify tracked source files without modifying the worktree    2026-12-12T10:07:48.0549087Z [INFO] This may take a few minutes...
+Verify all configured formatters and linters    Verify tracked source files without modifying the worktree    2026-12-12T10:07:50.8916653Z [INFO] Installing environment for https://github.com/BlankSpruce/gersemi.
+Verify all configured formatters and linters    Verify tracked source files without modifying the worktree    2026-12-12T10:07:50.8917481Z [INFO] Once installed this environment will be reused.
+Verify all configured formatters and linters    Verify tracked source files without modifying the worktree    2026-12-12T10:07:50.8918196Z [INFO] This may take a few minutes...
+Verify all configured formatters and linters    Verify tracked source files without modifying the worktree    2026-12-12T10:07:53.1377430Z [INFO] Installing environment for https://github.com/pocc/pre-commit-hooks.
+Verify all configured formatters and linters    Verify tracked source files without modifying the worktree    2026-12-12T10:07:53.1378391Z [INFO] Once installed this environment will be reused.
+Verify all configured formatters and linters    Verify tracked source files without modifying the worktree    2026-12-12T10:07:53.1378862Z [INFO] This may take a few minutes...
+Verify all configured formatters and linters    Verify tracked source files without modifying the worktree    2026-12-12T10:07:55.0014067Z [INFO] Installing environment for https://github.com/astral-sh/ruff-pre-commit.
+Verify all configured formatters and linters    Verify tracked source files without modifying the worktree    2026-12-12T10:07:55.0014901Z [INFO] Once installed this environment will be reused.
+Verify all configured formatters and linters    Verify tracked source files without modifying the worktree    2026-12-12T10:07:55.0015568Z [INFO] This may take a few minutes...
+Verify all configured formatters and linters    Verify tracked source files without modifying the worktree    2026-12-12T10:07:57.6083978Z [INFO] Installing environment for https://github.com/rbubley/mirrors-prettier.
+Verify all configured formatters and linters    Verify tracked source files without modifying the worktree    2026-12-12T10:07:57.6084749Z [INFO] Once installed this environment will be reused.
+Verify all configured formatters and linters    Verify tracked source files without modifying the worktree    2026-12-12T10:07:57.6085133Z [INFO] This may take a few minutes...
+Verify all configured formatters and linters    Verify tracked source files without modifying the worktree    2026-12-12T10:07:59.9436704Z [INFO] Installing environment for https://github.com/ComPWA/taplo-pre-commit.
+Verify all configured formatters and linters    Verify tracked source files without modifying the worktree    2026-12-12T10:07:59.9437279Z [INFO] Once installed this environment will be reused.
+Verify all configured formatters and linters    Verify tracked source files without modifying the worktree    2026-12-12T10:07:59.9437647Z [INFO] This may take a few minutes...
+Verify all configured formatters and linters    Verify tracked source files without modifying the worktree    2026-12-12T10:08:02.1075661Z [INFO] Installing environment for https://github.com/scop/pre-commit-shfmt.
+Verify all configured formatters and linters    Verify tracked source files without modifying the worktree    2026-12-12T10:08:02.1076604Z [INFO] Once installed this environment will be reused.
+Verify all configured formatters and linters    Verify tracked source files without modifying the worktree    2026-12-12T10:08:02.1077064Z [INFO] This may take a few minutes...
+Verify all configured formatters and linters    Verify tracked source files without modifying the worktree    2026-12-12T10:08:04.9921342Z [INFO] Installing environment for https://github.com/igorshubovych/markdownlint-cli.
+Verify all configured formatters and linters    Verify tracked source files without modifying the worktree    2026-12-12T10:08:04.9922497Z [INFO] Once installed this environment will be reused.
+Verify all configured formatters and linters    Verify tracked source files without modifying the worktree    2026-12-12T10:08:04.9923182Z [INFO] This may take a few minutes...
+Verify all configured formatters and linters    Verify tracked source files without modifying the worktree    2026-12-12T10:08:43.2108259Z [INFO] Installing environment for https://github.com/adrienverge/yamllint.
+Verify all configured formatters and linters    Verify tracked source files without modifying the worktree    2026-12-12T10:08:43.2109939Z [INFO] Once installed this environment will be reused.
+Verify all configured formatters and linters    Verify tracked source files without modifying the worktree    2026-12-12T10:08:43.2110875Z [INFO] This may take a few minutes...
+Verify all configured formatters and linters    Verify tracked source files without modifying the worktree    2026-12-12T10:08:45.4408582Z [INFO] Installing environment for https://github.com/shellcheck-py/shellcheck-py.
+Verify all configured formatters and linters    Verify tracked source files without modifying the worktree    2026-12-12T10:08:45.4409444Z [INFO] Once installed this environment will be reused.
+Verify all configured formatters and linters    Verify tracked source files without modifying the worktree    2026-12-12T10:08:45.4409868Z [INFO] This may take a few minutes...
+Verify all configured formatters and linters    Verify tracked source files without modifying the worktree    2026-12-12T10:08:48.6540872Z [INFO] Installing environment for https://github.com/rhysd/actionlint.
+Verify all configured formatters and linters    Verify tracked source files without modifying the worktree    2026-12-12T10:08:48.6541473Z [INFO] Once installed this environment will be reused.
+Verify all configured formatters and linters    Verify tracked source files without modifying the worktree    2026-12-12T10:08:48.6541896Z [INFO] This may take a few minutes...
+Verify all configured formatters and linters    Verify tracked source files without modifying the worktree    2026-12-12T10:09:07.2743565Z [INFO] Installing environment for https://github.com/gitleaks/gitleaks.
+Verify all configured formatters and linters    Verify tracked source files without modifying the worktree    2026-12-12T10:09:07.2744180Z [INFO] Once installed this environment will be reused.
+Verify all configured formatters and linters    Verify tracked source files without modifying the worktree    2026-12-12T10:09:07.2744615Z [INFO] This may take a few minutes...
+Verify all configured formatters and linters    Verify tracked source files without modifying the worktree    2026-12-12T10:09:19.4249637Z trim trailing whitespace.................................................Failed
+Verify all configured formatters and linters    Verify tracked source files without modifying the worktree    2026-12-12T10:09:19.4250268Z - hook id: trailing-whitespace
+Verify all configured formatters and linters    Verify tracked source files without modifying the worktree    2026-12-12T10:09:19.4250824Z - exit code: 1
+Verify all configured formatters and linters    Verify tracked source files without modifying the worktree    2026-12-12T10:09:19.4251326Z - files were modified by this hook
+Verify all configured formatters and linters    Verify tracked source files without modifying the worktree    2026-12-12T10:09:19.4251611Z
+Verify all configured formatters and linters    Verify tracked source files without modifying the worktree    2026-12-12T10:09:19.4251906Z Fixing reports/loc-report.md
+Verify all configured formatters and linters    Verify tracked source files without modifying the worktree    2026-12-12T10:09:19.4252551Z
+Verify all configured formatters and linters    Verify tracked source files without modifying the worktree    2026-12-12T10:09:19.5397430Z fix end of files.........................................................Passed
+Verify all configured formatters and linters    Verify tracked source files without modifying the worktree    2026-12-12T10:09:19.7478392Z check yaml...............................................................Passed
+Verify all configured formatters and linters    Verify tracked source files without modifying the worktree    2026-12-12T10:09:19.8459050Z check toml...............................................................Passed
+Verify all configured formatters and linters    Verify tracked source files without modifying the worktree    2026-12-12T10:09:19.9537173Z check json...............................................................Passed
+Verify all configured formatters and linters    Verify tracked source files without modifying the worktree    2026-12-12T10:09:20.0755433Z check for added large files..............................................Passed
+Verify all configured formatters and linters    Verify tracked source files without modifying the worktree    2026-12-12T10:09:20.1877528Z check for merge conflicts................................................Passed
+Verify all configured formatters and linters    Verify tracked source files without modifying the worktree    2026-12-12T10:09:20.3071227Z detect private key.......................................................Passed
+Verify all configured formatters and linters    Verify tracked source files without modifying the worktree    2026-12-12T10:09:20.4217501Z check for case conflicts.................................................Passed
+Verify all configured formatters and linters    Verify tracked source files without modifying the worktree    2026-12-12T10:09:20.5920246Z mixed line ending........................................................Passed
+Verify all configured formatters and linters    Verify tracked source files without modifying the worktree    2026-12-12T10:09:21.0712495Z gersemi..................................................................Passed
+Verify all configured formatters and linters    Verify tracked source files without modifying the worktree    2026-12-12T10:09:24.9629465Z clang-format.............................................................Passed
+Verify all configured formatters and linters    Verify tracked source files without modifying the worktree    2026-12-12T10:09:25.1590790Z ruff-format..............................................................Passed
+Verify all configured formatters and linters    Verify tracked source files without modifying the worktree    2026-12-12T10:09:26.4037786Z prettier.................................................................Passed
+Verify all configured formatters and linters    Verify tracked source files without modifying the worktree    2026-12-12T10:09:26.4772563Z taplo-format.............................................................Passed
+Verify all configured formatters and linters    Verify tracked source files without modifying the worktree    2026-12-12T10:09:26.5521882Z shfmt....................................................................Passed
+Verify all configured formatters and linters    Verify tracked source files without modifying the worktree    2026-12-12T10:09:28.3905538Z markdownlint.............................................................Passed
+Verify all configured formatters and linters    Verify tracked source files without modifying the worktree    2026-12-12T10:09:28.6491161Z yamllint.................................................................Passed
+Verify all configured formatters and linters    Verify tracked source files without modifying the worktree    2026-12-12T10:09:29.0604839Z shellcheck...............................................................Passed
+Verify all configured formatters and linters    Verify tracked source files without modifying the worktree    2026-12-12T10:09:29.1388024Z Lint GitHub Actions workflow files.......................................Passed
+Verify all configured formatters and linters    Verify tracked source files without modifying the worktree    2026-12-12T10:09:29.9919462Z scan tracked files for credential literals...............................Passed
+Verify all configured formatters and linters    Verify tracked source files without modifying the worktree    2026-12-12T10:09:30.4138823Z rustfmt workspace........................................................Passed
+Verify all configured formatters and linters    Verify tracked source files without modifying the worktree    2026-12-12T10:09:30.4942485Z rustfmt security crate...................................................Passed
+Verify all configured formatters and linters    Verify tracked source files without modifying the worktree    2026-12-12T10:09:30.7402215Z gofmt....................................................................Passed
+Verify all configured formatters and linters    Verify tracked source files without modifying the worktree    2026-12-12T10:09:30.8453861Z Detect hardcoded secrets.................................................Passed
+Verify all configured formatters and linters    Verify tracked source files without modifying the worktree    2026-12-12T10:09:30.8459183Z sneppx-format --docs (Layer 1/4 doc coverage)...........................Skipped
+Verify all configured formatters and linters    Verify tracked source files without modifying the worktree    2026-12-12T10:09:30.8636692Z ##[error]Process completed with exit code 1.
+Verify all configured formatters and linters    Post Check out source revision    ﻿2026-12-12T10:09:30.8724404Z Post job cleanup.
+Verify all configured formatters and linters    Post Check out source revision    2026-12-12T10:09:30.9508410Z [command]/usr/bin/git version
+Verify all configured formatters and linters    Post Check out source revision    2026-12-12T10:09:30.9550131Z git version 2.56.1
+Verify all configured formatters and linters    Post Check out source revision    2026-12-12T10:09:30.9586076Z Temporarily overriding HOME='/home/runner/work/_temp/ed6478b9-a0ec-4b81-9bef-1eb4eb118603' before making global git config changes
+Verify all configured formatters and linters    Post Check out source revision    2026-12-12T10:09:30.9587089Z Adding repository directory to the temporary git global config as a safe directory
+Verify all configured formatters and linters    Post Check out source revision    2026-12-12T10:09:30.9591413Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/sneppx-alg/sneppx-alg
+Verify all configured formatters and linters    Post Check out source revision    2026-12-12T10:09:30.9618835Z Removing SSH command configuration
+Verify all configured formatters and linters    Post Check out source revision    2026-12-12T10:09:30.9624808Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+Verify all configured formatters and linters    Post Check out source revision    2026-12-12T10:09:30.9654963Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+Verify all configured formatters and linters    Post Check out source revision    2026-12-12T10:09:30.9889877Z Removing HTTP extra header
+Verify all configured formatters and linters    Post Check out source revision    2026-12-12T10:09:30.9894668Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+Verify all configured formatters and linters    Post Check out source revision    2026-12-12T10:09:30.9924166Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+Verify all configured formatters and linters    Post Check out source revision    2026-12-12T10:09:31.0150161Z Removing includeIf entries pointing to credentials config files
+Verify all configured formatters and linters    Post Check out source revision    2026-12-12T10:09:31.0157754Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+Verify all configured formatters and linters    Post Check out source revision    2026-12-12T10:09:31.0177464Z includeif.gitdir:/home/runner/work/sneppx-alg/sneppx-alg/.git.path
+Verify all configured formatters and linters    Post Check out source revision    2026-12-12T10:09:31.0178120Z includeif.gitdir:/home/runner/work/sneppx-alg/sneppx-alg/.git/worktrees/*.path
+Verify all configured formatters and linters    Post Check out source revision    2026-12-12T10:09:31.0178742Z includeif.gitdir:/github/workspace/.git.path
+Verify all configured formatters and linters    Post Check out source revision    2026-12-12T10:09:31.0179443Z includeif.gitdir:/github/workspace/.git/worktrees/*.path
+Verify all configured formatters and linters    Post Check out source revision    2026-12-12T10:09:31.0193095Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/sneppx-alg/sneppx-alg/.git.path
+Verify all configured formatters and linters    Post Check out source revision    2026-12-12T10:09:31.0216401Z /home/runner/work/_temp/git-credentials-b8f9fdee-7781-4c74-aa2e-b7393e5e1f7f.config
+Verify all configured formatters and linters    Post Check out source revision    2026-12-12T10:09:31.0224549Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/sneppx-alg/sneppx-alg/.git.path \/home\/runner\/work\/_temp\/git\-credentials\-b8f9fdee\-7781\-4c74\-aa2e\-b7393e5e1f7f\.config
+Verify all configured formatters and linters    Post Check out source revision    2026-12-12T10:09:31.0286092Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/sneppx-alg/sneppx-alg/.git/worktrees/*.path
+Verify all configured formatters and linters    Post Check out source revision    2026-12-12T10:09:31.0310734Z /home/runner/work/_temp/git-credentials-b8f9fdee-7781-4c74-aa2e-b7393e5e1f7f.config
+Verify all configured formatters and linters    Post Check out source revision    2026-12-12T10:09:31.0321584Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/sneppx-alg/sneppx-alg/.git/worktrees/*.path \/home\/runner\/work\/_temp\/git\-credentials\-b8f9fdee\-7781\-4c74\-aa2e\-b7393e5e1f7f\.config
+Verify all configured formatters and linters    Post Check out source revision    2026-12-12T10:09:31.0349006Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git.path
+Verify all configured formatters and linters    Post Check out source revision    2026-12-12T10:09:31.0366885Z /github/runner_temp/git-credentials-b8f9fdee-7781-4c74-aa2e-b7393e5e1f7f.config
+Verify all configured formatters and linters    Post Check out source revision    2026-12-12T10:09:31.0373281Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git.path \/github\/runner_temp\/git\-credentials\-b8f9fdee\-7781\-4c74\-aa2e\-b7393e5e1f7f\.config
+Verify all configured formatters and linters    Post Check out source revision    2026-12-12T10:09:31.0397879Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git/worktrees/*.path
+Verify all configured formatters and linters    Post Check out source revision    2026-12-12T10:09:31.0414980Z /github/runner_temp/git-credentials-b8f9fdee-7781-4c74-aa2e-b7393e5e1f7f.config
+Verify all configured formatters and linters    Post Check out source revision    2026-12-12T10:09:31.0419516Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git/worktrees/*.path \/github\/runner_temp\/git\-credentials\-b8f9fdee\-7781\-4c74\-aa2e\-b7393e5e1f7f\.config
+Verify all configured formatters and linters    Post Check out source revision    2026-12-12T10:09:31.0446101Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+Verify all configured formatters and linters    Post Check out source revision    2026-12-12T10:09:31.0632254Z Removing credentials config '/home/runner/work/_temp/git-credentials-b8f9fdee-7781-4c74-aa2e-b7393e5e1f7f.config'
+Verify all configured formatters and linters    Complete job    ﻿2026-12-12T10:09:31.0759770Z Cleaning up orphan processes
