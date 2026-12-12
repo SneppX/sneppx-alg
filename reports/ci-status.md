@@ -4,9 +4,9 @@
 - Message: ci: audit every workflow of the latest commit into reports/ci-status.md with logs
 - Overall: failing
 - Failing: 1
-- Passing: 2
-- Still running: 8
-- Updated: 2026-12-12 07:24:47 UTC
+- Passing: 3
+- Still running: 7
+- Updated: 2026-12-12 07:25:26 UTC
 
 ## Failing workflows
 
@@ -18,9 +18,10 @@
 
 | Workflow | Result | Jobs | Run | Log |
 | --- | --- | --- | --- | --- |
+| Cleanup merged automation branches | success | 1 | [run](https://github.com/SneppX/sneppx-alg/actions/runs/48946716315) | [log](ci-logs/cleanup-merged-automation-branches.txt) |
 | Code size report | success | 1 | [run](https://github.com/SneppX/sneppx-alg/actions/runs/48946716233) | [log](ci-logs/code-size-report.txt) |
 | Lint & Docs Checks | success | 1 | [run](https://github.com/SneppX/sneppx-alg/actions/runs/48946716306) | [log](ci-logs/lint-docs-checks.txt) |
 
 ## Still running
 
-CI, CUDA software fallback compile, Cleanup merged automation branches, Code Formatting Check, Dependency SBOM and license inventory, Publish documentation to GitHub Pages, Repository-wide formatting verification, Secret scan
+CI, CUDA software fallback compile, Code Formatting Check, Dependency SBOM and license inventory, Publish documentation to GitHub Pages, Repository-wide formatting verification, Secret scan
