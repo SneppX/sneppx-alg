@@ -1,0 +1,768 @@
+model-hub wheel and sdist    Set up job    ﻿2026-12-12T07:24:02.9040859Z Current runner version: '2.338.2'
+model-hub wheel and sdist    Set up job    2026-12-12T07:24:02.9061724Z ##[group]Runner Image Provisioner
+model-hub wheel and sdist    Set up job    2026-12-12T07:24:02.9062551Z Hosted Compute Agent
+model-hub wheel and sdist    Set up job    2026-12-12T07:24:02.9063037Z Version: 20261111.635
+model-hub wheel and sdist    Set up job    2026-12-12T07:24:02.9063530Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+model-hub wheel and sdist    Set up job    2026-12-12T07:24:02.9064542Z Build Date: 2026-11-11T01:49:01Z
+model-hub wheel and sdist    Set up job    2026-12-12T07:24:02.9065111Z Worker ID: {dc1692ac-3e33-4b67-b205-9159d661631a}
+model-hub wheel and sdist    Set up job    2026-12-12T07:24:02.9065713Z Region: westus3
+model-hub wheel and sdist    Set up job    2026-12-12T07:24:02.9066222Z Cloud: Azure
+model-hub wheel and sdist    Set up job    2026-12-12T07:24:02.9066661Z ##[endgroup]
+model-hub wheel and sdist    Set up job    2026-12-12T07:24:02.9068010Z ##[group]Operating System
+model-hub wheel and sdist    Set up job    2026-12-12T07:24:02.9068573Z Ubuntu
+model-hub wheel and sdist    Set up job    2026-12-12T07:24:02.9069050Z 26.04.1
+model-hub wheel and sdist    Set up job    2026-12-12T07:24:02.9069488Z LTS
+model-hub wheel and sdist    Set up job    2026-12-12T07:24:02.9070050Z ##[endgroup]
+model-hub wheel and sdist    Set up job    2026-12-12T07:24:02.9070580Z ##[group]Runner Image
+model-hub wheel and sdist    Set up job    2026-12-12T07:24:02.9071076Z Image: ubuntu-26.04
+model-hub wheel and sdist    Set up job    2026-12-12T07:24:02.9071533Z Version: 20261129.15.1
+model-hub wheel and sdist    Set up job    2026-12-12T07:24:02.9072443Z Included Software: https://github.com/actions/runner-images/blob/ubuntu26/20261129.15/images/ubuntu/Ubuntu2604-Readme.md
+model-hub wheel and sdist    Set up job    2026-12-12T07:24:02.9073907Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu26%2F20261129.15
+model-hub wheel and sdist    Set up job    2026-12-12T07:24:02.9074684Z ##[endgroup]
+model-hub wheel and sdist    Set up job    2026-12-12T07:24:02.9075653Z ##[group]GITHUB_TOKEN Permissions
+model-hub wheel and sdist    Set up job    2026-12-12T07:24:02.9077371Z Contents: read
+model-hub wheel and sdist    Set up job    2026-12-12T07:24:02.9077892Z Metadata: read
+model-hub wheel and sdist    Set up job    2026-12-12T07:24:02.9078424Z ##[endgroup]
+model-hub wheel and sdist    Set up job    2026-12-12T07:24:02.9080214Z Secret source: Actions
+model-hub wheel and sdist    Set up job    2026-12-12T07:24:02.9081147Z Cache mode: write
+model-hub wheel and sdist    Set up job    2026-12-12T07:24:02.9081723Z Prepare workflow directory
+model-hub wheel and sdist    Set up job    2026-12-12T07:24:02.9338952Z Prepare all required actions
+model-hub wheel and sdist    Set up job    2026-12-12T07:24:02.9399149Z Getting action download info
+model-hub wheel and sdist    Set up job    2026-12-12T07:24:03.3130244Z Download action repository 'actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1' (SHA:3d3c42e5aac5ba805825da76410c181273ba90b1)
+model-hub wheel and sdist    Set up job    2026-12-12T07:24:03.3876196Z Download action repository 'actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0' (SHA:6d4fd22b20465ccc0f7354476588e8df7c9ca0e0)
+model-hub wheel and sdist    Set up job    2026-12-12T07:24:03.5962739Z Complete job name: model-hub wheel and sdist
+model-hub wheel and sdist    Check out source    ﻿2026-12-12T07:24:03.6693257Z ##[group]Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+model-hub wheel and sdist    Check out source    2026-12-12T07:24:03.6694201Z with:
+model-hub wheel and sdist    Check out source    2026-12-12T07:24:03.6694625Z   persist-credentials: false
+model-hub wheel and sdist    Check out source    2026-12-12T07:24:03.6695092Z   repository: SneppX/sneppx-alg
+model-hub wheel and sdist    Check out source    2026-12-12T07:24:03.6698255Z   token: ***
+model-hub wheel and sdist    Check out source    2026-12-12T07:24:03.6698640Z   ssh-strict: true
+model-hub wheel and sdist    Check out source    2026-12-12T07:24:03.6699027Z   ssh-user: git
+model-hub wheel and sdist    Check out source    2026-12-12T07:24:03.6699403Z   clean: true
+model-hub wheel and sdist    Check out source    2026-12-12T07:24:03.6699845Z   sparse-checkout-cone-mode: true
+model-hub wheel and sdist    Check out source    2026-12-12T07:24:03.6700442Z   fetch-depth: 1
+model-hub wheel and sdist    Check out source    2026-12-12T07:24:03.6700843Z   fetch-tags: false
+model-hub wheel and sdist    Check out source    2026-12-12T07:24:03.6701236Z   show-progress: true
+model-hub wheel and sdist    Check out source    2026-12-12T07:24:03.6701655Z   lfs: false
+model-hub wheel and sdist    Check out source    2026-12-12T07:24:03.6702027Z   submodules: false
+model-hub wheel and sdist    Check out source    2026-12-12T07:24:03.6702431Z   set-safe-directory: true
+model-hub wheel and sdist    Check out source    2026-12-12T07:24:03.6702874Z   allow-unsafe-pr-checkout: false
+model-hub wheel and sdist    Check out source    2026-12-12T07:24:03.6703559Z ##[endgroup]
+model-hub wheel and sdist    Check out source    2026-12-12T07:24:03.8971367Z Syncing repository: SneppX/sneppx-alg
+model-hub wheel and sdist    Check out source    2026-12-12T07:24:03.8973602Z ##[group]Getting Git version info
+model-hub wheel and sdist    Check out source    2026-12-12T07:24:03.8974643Z Working directory is '/home/runner/work/sneppx-alg/sneppx-alg'
+model-hub wheel and sdist    Check out source    2026-12-12T07:24:03.8976164Z [command]/usr/bin/git version
+model-hub wheel and sdist    Check out source    2026-12-12T07:24:03.9016025Z git version 2.56.1
+model-hub wheel and sdist    Check out source    2026-12-12T07:24:03.9033343Z ##[endgroup]
+model-hub wheel and sdist    Check out source    2026-12-12T07:24:03.9042973Z Temporarily overriding HOME='/home/runner/work/_temp/11b29832-8e04-41d2-93c2-e225b78baf9c' before making global git config changes
+model-hub wheel and sdist    Check out source    2026-12-12T07:24:03.9044515Z Adding repository directory to the temporary git global config as a safe directory
+model-hub wheel and sdist    Check out source    2026-12-12T07:24:03.9046529Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/sneppx-alg/sneppx-alg
+model-hub wheel and sdist    Check out source    2026-12-12T07:24:03.9096867Z Deleting the contents of '/home/runner/work/sneppx-alg/sneppx-alg'
+model-hub wheel and sdist    Check out source    2026-12-12T07:24:03.9099071Z ##[group]Determining repository object format
+model-hub wheel and sdist    Check out source    2026-12-12T07:24:03.9100640Z ##[endgroup]
+model-hub wheel and sdist    Check out source    2026-12-12T07:24:03.9101508Z ##[group]Initializing the repository
+model-hub wheel and sdist    Check out source    2026-12-12T07:24:03.9104410Z [command]/usr/bin/git init /home/runner/work/sneppx-alg/sneppx-alg
+model-hub wheel and sdist    Check out source    2026-12-12T07:24:03.9177585Z hint: Using 'master' as the name for the initial branch. This default branch name
+model-hub wheel and sdist    Check out source    2026-12-12T07:24:03.9178938Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+model-hub wheel and sdist    Check out source    2026-12-12T07:24:03.9179693Z hint: to use in all of your new repositories, which will suppress this warning,
+model-hub wheel and sdist    Check out source    2026-12-12T07:24:03.9180456Z hint: call:
+model-hub wheel and sdist    Check out source    2026-12-12T07:24:03.9180786Z hint:
+model-hub wheel and sdist    Check out source    2026-12-12T07:24:03.9181214Z hint:     git config --global init.defaultBranch <name>
+model-hub wheel and sdist    Check out source    2026-12-12T07:24:03.9181720Z hint:
+model-hub wheel and sdist    Check out source    2026-12-12T07:24:03.9182185Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+model-hub wheel and sdist    Check out source    2026-12-12T07:24:03.9182923Z hint: 'development'. The just-created branch can be renamed via this command:
+model-hub wheel and sdist    Check out source    2026-12-12T07:24:03.9183493Z hint:
+model-hub wheel and sdist    Check out source    2026-12-12T07:24:03.9183831Z hint:     git branch -m <name>
+model-hub wheel and sdist    Check out source    2026-12-12T07:24:03.9184230Z hint:
+model-hub wheel and sdist    Check out source    2026-12-12T07:24:03.9184728Z hint: Disable this message with "git config set advice.defaultBranchName false"
+model-hub wheel and sdist    Check out source    2026-12-12T07:24:03.9193060Z Initialized empty Git repository in /home/runner/work/sneppx-alg/sneppx-alg/.git/
+model-hub wheel and sdist    Check out source    2026-12-12T07:24:03.9202365Z [command]/usr/bin/git remote add origin https://github.com/SneppX/sneppx-alg
+model-hub wheel and sdist    Check out source    2026-12-12T07:24:03.9261668Z ##[endgroup]
+model-hub wheel and sdist    Check out source    2026-12-12T07:24:03.9262769Z ##[group]Disabling automatic garbage collection
+model-hub wheel and sdist    Check out source    2026-12-12T07:24:03.9263579Z [command]/usr/bin/git config --local gc.auto 0
+model-hub wheel and sdist    Check out source    2026-12-12T07:24:03.9281527Z ##[endgroup]
+model-hub wheel and sdist    Check out source    2026-12-12T07:24:03.9282656Z ##[group]Setting up auth
+model-hub wheel and sdist    Check out source    2026-12-12T07:24:03.9283109Z Removing SSH command configuration
+model-hub wheel and sdist    Check out source    2026-12-12T07:24:03.9288887Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+model-hub wheel and sdist    Check out source    2026-12-12T07:24:03.9318644Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+model-hub wheel and sdist    Check out source    2026-12-12T07:24:03.9772457Z Removing HTTP extra header
+model-hub wheel and sdist    Check out source    2026-12-12T07:24:03.9784519Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+model-hub wheel and sdist    Check out source    2026-12-12T07:24:03.9822391Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+model-hub wheel and sdist    Check out source    2026-12-12T07:24:04.0061251Z Removing includeIf entries pointing to credentials config files
+model-hub wheel and sdist    Check out source    2026-12-12T07:24:04.0065286Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+model-hub wheel and sdist    Check out source    2026-12-12T07:24:04.0093313Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+model-hub wheel and sdist    Check out source    2026-12-12T07:24:04.0326661Z [command]/usr/bin/git config --file /home/runner/work/_temp/git-credentials-eed44f09-db24-4b67-978a-2767347c7104.config http.https://github.com/.extraheader AUTHORIZATION: basic ***
+model-hub wheel and sdist    Check out source    2026-12-12T07:24:04.0358243Z [command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/sneppx-alg/sneppx-alg/.git.path /home/runner/work/_temp/git-credentials-eed44f09-db24-4b67-978a-2767347c7104.config
+model-hub wheel and sdist    Check out source    2026-12-12T07:24:04.0386398Z [command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/sneppx-alg/sneppx-alg/.git/worktrees/*.path /home/runner/work/_temp/git-credentials-eed44f09-db24-4b67-978a-2767347c7104.config
+model-hub wheel and sdist    Check out source    2026-12-12T07:24:04.0416228Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git.path /github/runner_temp/git-credentials-eed44f09-db24-4b67-978a-2767347c7104.config
+model-hub wheel and sdist    Check out source    2026-12-12T07:24:04.0443861Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git/worktrees/*.path /github/runner_temp/git-credentials-eed44f09-db24-4b67-978a-2767347c7104.config
+model-hub wheel and sdist    Check out source    2026-12-12T07:24:04.0468692Z ##[endgroup]
+model-hub wheel and sdist    Check out source    2026-12-12T07:24:04.0469300Z ##[group]Fetching the repository
+model-hub wheel and sdist    Check out source    2026-12-12T07:24:04.0473809Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +1e38b2537c4727d826e975211c3b45c2e8b4e9c5:refs/remotes/origin/main
+model-hub wheel and sdist    Check out source    2026-12-12T07:24:04.8383875Z From https://github.com/SneppX/sneppx-alg
+model-hub wheel and sdist    Check out source    2026-12-12T07:24:04.8385504Z  * [new ref]         1e38b2537c4727d826e975211c3b45c2e8b4e9c5 -> origin/main
+model-hub wheel and sdist    Check out source    2026-12-12T07:24:04.8388961Z [command]/usr/bin/git branch --list --remote origin/main
+model-hub wheel and sdist    Check out source    2026-12-12T07:24:04.8412413Z   origin/main
+model-hub wheel and sdist    Check out source    2026-12-12T07:24:04.8418430Z [command]/usr/bin/git rev-parse refs/remotes/origin/main
+model-hub wheel and sdist    Check out source    2026-12-12T07:24:04.8438761Z 1e38b2537c4727d826e975211c3b45c2e8b4e9c5
+model-hub wheel and sdist    Check out source    2026-12-12T07:24:04.8443262Z ##[endgroup]
+model-hub wheel and sdist    Check out source    2026-12-12T07:24:04.8444511Z ##[group]Determining the checkout info
+model-hub wheel and sdist    Check out source    2026-12-12T07:24:04.8445973Z ##[endgroup]
+model-hub wheel and sdist    Check out source    2026-12-12T07:24:04.8446947Z [command]/usr/bin/git sparse-checkout disable
+model-hub wheel and sdist    Check out source    2026-12-12T07:24:04.8494202Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+model-hub wheel and sdist    Check out source    2026-12-12T07:24:04.8521812Z ##[group]Checking out the ref
+model-hub wheel and sdist    Check out source    2026-12-12T07:24:04.8523672Z [command]/usr/bin/git checkout --progress --force -B main refs/remotes/origin/main
+model-hub wheel and sdist    Check out source    2026-12-12T07:24:04.9505300Z Switched to a new branch 'main'
+model-hub wheel and sdist    Check out source    2026-12-12T07:24:04.9508259Z branch 'main' set up to track 'origin/main'.
+model-hub wheel and sdist    Check out source    2026-12-12T07:24:04.9516623Z ##[endgroup]
+model-hub wheel and sdist    Check out source    2026-12-12T07:24:04.9557686Z [command]/usr/bin/git log -1 --format=%H
+model-hub wheel and sdist    Check out source    2026-12-12T07:24:04.9581116Z 1e38b2537c4727d826e975211c3b45c2e8b4e9c5
+model-hub wheel and sdist    Check out source    2026-12-12T07:24:04.9589514Z ##[group]Removing auth
+model-hub wheel and sdist    Check out source    2026-12-12T07:24:04.9591006Z Removing SSH command configuration
+model-hub wheel and sdist    Check out source    2026-12-12T07:24:04.9592843Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+model-hub wheel and sdist    Check out source    2026-12-12T07:24:04.9620355Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+model-hub wheel and sdist    Check out source    2026-12-12T07:24:04.9857008Z Removing HTTP extra header
+model-hub wheel and sdist    Check out source    2026-12-12T07:24:04.9859685Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+model-hub wheel and sdist    Check out source    2026-12-12T07:24:04.9890153Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+model-hub wheel and sdist    Check out source    2026-12-12T07:24:05.0121152Z Removing includeIf entries pointing to credentials config files
+model-hub wheel and sdist    Check out source    2026-12-12T07:24:05.0124041Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+model-hub wheel and sdist    Check out source    2026-12-12T07:24:05.0150430Z includeif.gitdir:/home/runner/work/sneppx-alg/sneppx-alg/.git.path
+model-hub wheel and sdist    Check out source    2026-12-12T07:24:05.0153711Z includeif.gitdir:/home/runner/work/sneppx-alg/sneppx-alg/.git/worktrees/*.path
+model-hub wheel and sdist    Check out source    2026-12-12T07:24:05.0156691Z includeif.gitdir:/github/workspace/.git.path
+model-hub wheel and sdist    Check out source    2026-12-12T07:24:05.0159060Z includeif.gitdir:/github/workspace/.git/worktrees/*.path
+model-hub wheel and sdist    Check out source    2026-12-12T07:24:05.0164630Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/sneppx-alg/sneppx-alg/.git.path
+model-hub wheel and sdist    Check out source    2026-12-12T07:24:05.0181754Z /home/runner/work/_temp/git-credentials-eed44f09-db24-4b67-978a-2767347c7104.config
+model-hub wheel and sdist    Check out source    2026-12-12T07:24:05.0191352Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/sneppx-alg/sneppx-alg/.git.path \/home\/runner\/work\/_temp\/git\-credentials\-eed44f09\-db24\-4b67\-978a\-2767347c7104\.config
+model-hub wheel and sdist    Check out source    2026-12-12T07:24:05.0222694Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/sneppx-alg/sneppx-alg/.git/worktrees/*.path
+model-hub wheel and sdist    Check out source    2026-12-12T07:24:05.0244196Z /home/runner/work/_temp/git-credentials-eed44f09-db24-4b67-978a-2767347c7104.config
+model-hub wheel and sdist    Check out source    2026-12-12T07:24:05.0252614Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/sneppx-alg/sneppx-alg/.git/worktrees/*.path \/home\/runner\/work\/_temp\/git\-credentials\-eed44f09\-db24\-4b67\-978a\-2767347c7104\.config
+model-hub wheel and sdist    Check out source    2026-12-12T07:24:05.0282820Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git.path
+model-hub wheel and sdist    Check out source    2026-12-12T07:24:05.0304401Z /github/runner_temp/git-credentials-eed44f09-db24-4b67-978a-2767347c7104.config
+model-hub wheel and sdist    Check out source    2026-12-12T07:24:05.0311705Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git.path \/github\/runner_temp\/git\-credentials\-eed44f09\-db24\-4b67\-978a\-2767347c7104\.config
+model-hub wheel and sdist    Check out source    2026-12-12T07:24:05.0339457Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git/worktrees/*.path
+model-hub wheel and sdist    Check out source    2026-12-12T07:24:05.0359550Z /github/runner_temp/git-credentials-eed44f09-db24-4b67-978a-2767347c7104.config
+model-hub wheel and sdist    Check out source    2026-12-12T07:24:05.0366478Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git/worktrees/*.path \/github\/runner_temp\/git\-credentials\-eed44f09\-db24\-4b67\-978a\-2767347c7104\.config
+model-hub wheel and sdist    Check out source    2026-12-12T07:24:05.0396002Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+model-hub wheel and sdist    Check out source    2026-12-12T07:24:05.0623813Z Removing credentials config '/home/runner/work/_temp/git-credentials-eed44f09-db24-4b67-978a-2767347c7104.config'
+model-hub wheel and sdist    Check out source    2026-12-12T07:24:05.0631595Z ##[endgroup]
+model-hub wheel and sdist    Set up Python    ﻿2026-12-12T07:24:05.1013621Z ##[group]Run actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+model-hub wheel and sdist    Set up Python    2026-12-12T07:24:05.1015004Z with:
+model-hub wheel and sdist    Set up Python    2026-12-12T07:24:05.1015706Z   python-version: 3.11
+model-hub wheel and sdist    Set up Python    2026-12-12T07:24:05.1016554Z   check-latest: false
+model-hub wheel and sdist    Set up Python    2026-12-12T07:24:05.1023807Z   token: ***
+model-hub wheel and sdist    Set up Python    2026-12-12T07:24:05.1024902Z   mirror: https://raw.githubusercontent.com/actions/python-versions/main
+model-hub wheel and sdist    Set up Python    2026-12-12T07:24:05.1026260Z   update-environment: true
+model-hub wheel and sdist    Set up Python    2026-12-12T07:24:05.1027135Z   allow-prereleases: false
+model-hub wheel and sdist    Set up Python    2026-12-12T07:24:05.1027984Z   freethreaded: false
+model-hub wheel and sdist    Set up Python    2026-12-12T07:24:05.1028760Z ##[endgroup]
+model-hub wheel and sdist    Set up Python    2026-12-12T07:24:05.1984110Z ##[group]Installed versions
+model-hub wheel and sdist    Set up Python    2026-12-12T07:24:05.2051724Z Successfully set up CPython (3.11.18)
+model-hub wheel and sdist    Set up Python    2026-12-12T07:24:05.2053559Z ##[endgroup]
+model-hub wheel and sdist    Install build and test tools    ﻿2026-12-12T07:24:05.2230343Z ##[group]Run python -m pip install --upgrade pip
+model-hub wheel and sdist    Install build and test tools    2026-12-12T07:24:05.2231649Z ^[[36;1mpython -m pip install --upgrade pip^[[0m
+model-hub wheel and sdist    Install build and test tools    2026-12-12T07:24:05.2233020Z ^[[36;1mpython -m pip install build numpy pyyaml cryptography pytest^[[0m
+model-hub wheel and sdist    Install build and test tools    2026-12-12T07:24:05.2279817Z shell: /usr/bin/bash -e {0}
+model-hub wheel and sdist    Install build and test tools    2026-12-12T07:24:05.2280985Z env:
+model-hub wheel and sdist    Install build and test tools    2026-12-12T07:24:05.2282292Z   pythonLocation: /opt/hostedtoolcache/Python/3.11.18/x64
+model-hub wheel and sdist    Install build and test tools    2026-12-12T07:24:05.2284849Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib/pkgconfig
+model-hub wheel and sdist    Install build and test tools    2026-12-12T07:24:05.2287302Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+model-hub wheel and sdist    Install build and test tools    2026-12-12T07:24:05.2289746Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+model-hub wheel and sdist    Install build and test tools    2026-12-12T07:24:05.2291978Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+model-hub wheel and sdist    Install build and test tools    2026-12-12T07:24:05.2294054Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib
+model-hub wheel and sdist    Install build and test tools    2026-12-12T07:24:05.2295798Z ##[endgroup]
+model-hub wheel and sdist    Install build and test tools    2026-12-12T07:24:05.7650424Z Requirement already satisfied: pip in /opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages (26.3)
+model-hub wheel and sdist    Install build and test tools    2026-12-12T07:24:05.8410116Z Collecting pip
+model-hub wheel and sdist    Install build and test tools    2026-12-12T07:24:05.8929868Z   Downloading pip-26.3.1-py3-none-any.whl.metadata (4.6 kB)
+model-hub wheel and sdist    Install build and test tools    2026-12-12T07:24:05.9062940Z Downloading pip-26.3.1-py3-none-any.whl (2.0 MB)
+model-hub wheel and sdist    Install build and test tools    2026-12-12T07:24:05.9648245Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 2.0/2.0 MB 50.3 MB/s  0:00:00
+model-hub wheel and sdist    Install build and test tools    2026-12-12T07:24:06.0155040Z Installing collected packages: pip
+model-hub wheel and sdist    Install build and test tools    2026-12-12T07:24:06.0156344Z   Attempting uninstall: pip
+model-hub wheel and sdist    Install build and test tools    2026-12-12T07:24:06.0165079Z     Found existing installation: pip 26.3
+model-hub wheel and sdist    Install build and test tools    2026-12-12T07:24:06.0663663Z     Uninstalling pip-26.3:
+model-hub wheel and sdist    Install build and test tools    2026-12-12T07:24:06.0711023Z       Successfully uninstalled pip-26.3
+model-hub wheel and sdist    Install build and test tools    2026-12-12T07:24:06.8783639Z Successfully installed pip-26.3.1
+model-hub wheel and sdist    Install build and test tools    2026-12-12T07:24:07.1776088Z Collecting build
+model-hub wheel and sdist    Install build and test tools    2026-12-12T07:24:07.1953386Z   Downloading build-1.6.1-py3-none-any.whl.metadata (5.6 kB)
+model-hub wheel and sdist    Install build and test tools    2026-12-12T07:24:07.3434248Z Collecting numpy
+model-hub wheel and sdist    Install build and test tools    2026-12-12T07:24:07.3472030Z   Downloading numpy-2.4.6-cp311-cp311-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl.metadata (6.6 kB)
+model-hub wheel and sdist    Install build and test tools    2026-12-12T07:24:07.3753022Z Collecting pyyaml
+model-hub wheel and sdist    Install build and test tools    2026-12-12T07:24:07.3787815Z   Downloading pyyaml-6.0.4-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (2.3 kB)
+model-hub wheel and sdist    Install build and test tools    2026-12-12T07:24:07.4991833Z Collecting cryptography
+model-hub wheel and sdist    Install build and test tools    2026-12-12T07:24:07.5030472Z   Downloading cryptography-51.0.1-cp311-abi3-manylinux_2_34_x86_64.whl.metadata (4.5 kB)
+model-hub wheel and sdist    Install build and test tools    2026-12-12T07:24:07.5237419Z Collecting pytest
+model-hub wheel and sdist    Install build and test tools    2026-12-12T07:24:07.5272220Z   Downloading pytest-9.2.0-py3-none-any.whl.metadata (7.9 kB)
+model-hub wheel and sdist    Install build and test tools    2026-12-12T07:24:07.5383064Z Collecting packaging>=24.0 (from build)
+model-hub wheel and sdist    Install build and test tools    2026-12-12T07:24:07.5418389Z   Downloading packaging-26.4-py3-none-any.whl.metadata (3.5 kB)
+model-hub wheel and sdist    Install build and test tools    2026-12-12T07:24:07.5496439Z Collecting pyproject_hooks (from build)
+model-hub wheel and sdist    Install build and test tools    2026-12-12T07:24:07.5541582Z   Downloading pyproject_hooks-1.3.3-py3-none-any.whl.metadata (1.3 kB)
+model-hub wheel and sdist    Install build and test tools    2026-12-12T07:24:07.6294214Z Collecting cffi>=2.0.0 (from cryptography)
+model-hub wheel and sdist    Install build and test tools    2026-12-12T07:24:07.6330862Z   Downloading cffi-2.1.1-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (2.5 kB)
+model-hub wheel and sdist    Install build and test tools    2026-12-12T07:24:07.6414560Z Collecting iniconfig>=2 (from pytest)
+model-hub wheel and sdist    Install build and test tools    2026-12-12T07:24:07.6448255Z   Downloading iniconfig-2.3.1-py3-none-any.whl.metadata (2.8 kB)
+model-hub wheel and sdist    Install build and test tools    2026-12-12T07:24:07.6537969Z Collecting pluggy<2,>=1.6 (from pytest)
+model-hub wheel and sdist    Install build and test tools    2026-12-12T07:24:07.6578562Z   Downloading pluggy-1.7.0-py3-none-any.whl.metadata (5.0 kB)
+model-hub wheel and sdist    Install build and test tools    2026-12-12T07:24:07.6701515Z Collecting pygments>=2.15 (from pytest)
+model-hub wheel and sdist    Install build and test tools    2026-12-12T07:24:07.6734687Z   Downloading pygments-2.21.0-py3-none-any.whl.metadata (2.5 kB)
+model-hub wheel and sdist    Install build and test tools    2026-12-12T07:24:07.6826602Z Collecting pycparser (from cffi>=2.0.0->cryptography)
+model-hub wheel and sdist    Install build and test tools    2026-12-12T07:24:07.6862533Z   Downloading pycparser-3.12-py3-none-any.whl.metadata (9.7 kB)
+model-hub wheel and sdist    Install build and test tools    2026-12-12T07:24:07.6929857Z Downloading build-1.6.1-py3-none-any.whl (31 kB)
+model-hub wheel and sdist    Install build and test tools    2026-12-12T07:24:07.6977637Z Downloading numpy-2.4.6-cp311-cp311-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (16.9 MB)
+model-hub wheel and sdist    Install build and test tools    2026-12-12T07:24:07.8557807Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 16.9/16.9 MB 108.3 MB/s  0:00:00
+model-hub wheel and sdist    Install build and test tools    2026-12-12T07:24:07.8597313Z Downloading pyyaml-6.0.4-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (828 kB)
+model-hub wheel and sdist    Install build and test tools    2026-12-12T07:24:07.8659398Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 828.0/828.0 kB 121.5 MB/s  0:00:00
+model-hub wheel and sdist    Install build and test tools    2026-12-12T07:24:07.8695878Z Downloading cryptography-51.0.1-cp311-abi3-manylinux_2_34_x86_64.whl (4.9 MB)
+model-hub wheel and sdist    Install build and test tools    2026-12-12T07:24:07.9012988Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 4.9/4.9 MB 156.8 MB/s  0:00:00
+model-hub wheel and sdist    Install build and test tools    2026-12-12T07:24:07.9047946Z Downloading pytest-9.2.0-py3-none-any.whl (411 kB)
+model-hub wheel and sdist    Install build and test tools    2026-12-12T07:24:07.9142498Z Downloading pluggy-1.7.0-py3-none-any.whl (27 kB)
+model-hub wheel and sdist    Install build and test tools    2026-12-12T07:24:07.9188207Z Downloading cffi-2.1.1-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (217 kB)
+model-hub wheel and sdist    Install build and test tools    2026-12-12T07:24:07.9236365Z Downloading iniconfig-2.3.1-py3-none-any.whl (7.6 kB)
+model-hub wheel and sdist    Install build and test tools    2026-12-12T07:24:07.9282337Z Downloading packaging-26.4-py3-none-any.whl (140 kB)
+model-hub wheel and sdist    Install build and test tools    2026-12-12T07:24:07.9335619Z Downloading pygments-2.21.0-py3-none-any.whl (1.3 MB)
+model-hub wheel and sdist    Install build and test tools    2026-12-12T07:24:07.9439728Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.3/1.3 MB 112.0 MB/s  0:00:00
+model-hub wheel and sdist    Install build and test tools    2026-12-12T07:24:07.9473189Z Downloading pycparser-3.12-py3-none-any.whl (62 kB)
+model-hub wheel and sdist    Install build and test tools    2026-12-12T07:24:07.9520854Z Downloading pyproject_hooks-1.3.3-py3-none-any.whl (10 kB)
+model-hub wheel and sdist    Install build and test tools    2026-12-12T07:24:08.0176426Z Installing collected packages: pyyaml, pyproject_hooks, pygments, pycparser, pluggy, packaging, numpy, iniconfig, pytest, cffi, build, cryptography
+model-hub wheel and sdist    Install build and test tools    2026-12-12T07:24:10.6052244Z
+model-hub wheel and sdist    Install build and test tools    2026-12-12T07:24:10.6062117Z Successfully installed build-1.6.1 cffi-2.1.1 cryptography-51.0.1 iniconfig-2.3.1 numpy-2.4.6 packaging-26.4 pluggy-1.7.0 pycparser-3.12 pygments-2.21.0 pyproject_hooks-1.3.3 pytest-9.2.0 pyyaml-6.0.4
+model-hub wheel and sdist    Validate package build-root metadata    ﻿2026-12-12T07:24:10.6824606Z ##[group]Run python scripts/validate_python_packaging.py
+model-hub wheel and sdist    Validate package build-root metadata    2026-12-12T07:24:10.6824982Z ^[[36;1mpython scripts/validate_python_packaging.py^[[0m
+model-hub wheel and sdist    Validate package build-root metadata    2026-12-12T07:24:10.6854495Z shell: /usr/bin/bash -e {0}
+model-hub wheel and sdist    Validate package build-root metadata    2026-12-12T07:24:10.6854717Z env:
+model-hub wheel and sdist    Validate package build-root metadata    2026-12-12T07:24:10.6854956Z   pythonLocation: /opt/hostedtoolcache/Python/3.11.18/x64
+model-hub wheel and sdist    Validate package build-root metadata    2026-12-12T07:24:10.6855316Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib/pkgconfig
+model-hub wheel and sdist    Validate package build-root metadata    2026-12-12T07:24:10.6855656Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+model-hub wheel and sdist    Validate package build-root metadata    2026-12-12T07:24:10.6855979Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+model-hub wheel and sdist    Validate package build-root metadata    2026-12-12T07:24:10.6856280Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+model-hub wheel and sdist    Validate package build-root metadata    2026-12-12T07:24:10.6856583Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib
+model-hub wheel and sdist    Validate package build-root metadata    2026-12-12T07:24:10.6857004Z ##[endgroup]
+model-hub wheel and sdist    Validate package build-root metadata    2026-12-12T07:24:10.7145715Z Python packaging metadata validation failed:
+model-hub wheel and sdist    Validate package build-root metadata    2026-12-12T07:24:10.7150820Z - project.scripts differs: root scripts must be a superset of bindings scripts; root={'sneppx-train': 'SneppX_ALG.interface_bindings.train_cli:main', 'sneppx-serve': 'SneppX_ALG.interface_bindings.serve_cli:main', 'sneppx-experiment': 'SneppX_ALG.interface_bindings.experiment_cli:main', 'sneppx-eval': 'SneppX_ALG.interface_bindings.eval_cli:main', 'sneppx-quantize': 'SneppX_ALG.interface_bindings.quantize_cli:main', 'sneppx-rlhf': 'SneppX_ALG.interface_bindings.rlhf_cli:main', 'sneppx-onnx': 'SneppX_ALG.interface_bindings.onnx_cli:main', 'sneppx-ctm': 'ctm_tools.py.ctm:main', 'sneppx-ctm-functions': 'ctm_tools.py.ctm_count_functions:main', 'sneppx-ctm-headers': 'ctm_tools.py.ctm_count_headers:main', 'sneppx-ctm-diff': 'ctm_tools.py.ctm_diff_loc:main', 'sneppx-ctm-large': 'ctm_tools.py.ctm_list_large_files:main', 'sneppx-ctm-recent': 'ctm_tools.py.ctm_recent_files:main', 'sneppx-ctm-todo': 'ctm_tools.py.ctm_todo_scan:main', 'sneppx-ctm-links': 'ctm_tools.py.ctm_doc_links:main', 'sneppx-ctm-duplicates': 'ctm_tools.py.ctm_duplicate_files:main', 'sneppx-ctm-churn': 'ctm_tools.py.ctm_churn:main', 'sneppx-ctm-license': 'ctm_tools.py.ctm_license_inventory:main', 'sneppx-ctm-schema': 'ctm_tools.py.ctm_schema_check:main', 'sneppx-ctm-encoding': 'ctm_tools.py.ctm_encoding_report:main', 'sneppx-ctm-ignore': 'ctm_tools.py.ctm_ignore_audit:main', 'sneppx-ctm-trend': 'ctm_tools.py.ctm_trend:main'}, bindings={'sneppx-alg': 'SneppX_ALG.cli.main:main', 'sneppx': 'SneppX_ALG.cli.main:main', 'sneppx-train': 'SneppX_ALG.interface_bindings.train_cli:main', 'sneppx-serve': 'SneppX_ALG.interface_bindings.serve_cli:main', 'sneppx-experiment': 'SneppX_ALG.interface_bindings.experiment_cli:main', 'sneppx-eval': 'SneppX_ALG.interface_bindings.eval_cli:main', 'sneppx-quantize': 'SneppX_ALG.interface_bindings.quantize_cli:main', 'sneppx-rlhf': 'SneppX_ALG.interface_bindings.rlhf_cli:main', 'sneppx-onnx': 'SneppX_ALG.interface_bindings.onnx_cli:main'}
+model-hub wheel and sdist    Validate package build-root metadata    2026-12-12T07:24:10.7195792Z ##[error]Process completed with exit code 1.
+model-hub wheel and sdist    Post Check out source    ﻿2026-12-12T07:24:10.7335791Z Post job cleanup.
+model-hub wheel and sdist    Post Check out source    2026-12-12T07:24:10.8042207Z [command]/usr/bin/git version
+model-hub wheel and sdist    Post Check out source    2026-12-12T07:24:10.8111733Z git version 2.56.1
+model-hub wheel and sdist    Post Check out source    2026-12-12T07:24:10.8141382Z Temporarily overriding HOME='/home/runner/work/_temp/df918131-8cd9-488d-8f17-22593b6e2183' before making global git config changes
+model-hub wheel and sdist    Post Check out source    2026-12-12T07:24:10.8142440Z Adding repository directory to the temporary git global config as a safe directory
+model-hub wheel and sdist    Post Check out source    2026-12-12T07:24:10.8143914Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/sneppx-alg/sneppx-alg
+model-hub wheel and sdist    Post Check out source    2026-12-12T07:24:10.8175514Z Removing SSH command configuration
+model-hub wheel and sdist    Post Check out source    2026-12-12T07:24:10.8181114Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+model-hub wheel and sdist    Post Check out source    2026-12-12T07:24:10.8223880Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+model-hub wheel and sdist    Post Check out source    2026-12-12T07:24:10.8522735Z Removing HTTP extra header
+model-hub wheel and sdist    Post Check out source    2026-12-12T07:24:10.8529556Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+model-hub wheel and sdist    Post Check out source    2026-12-12T07:24:10.8562195Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+model-hub wheel and sdist    Post Check out source    2026-12-12T07:24:10.8814215Z Removing includeIf entries pointing to credentials config files
+model-hub wheel and sdist    Post Check out source    2026-12-12T07:24:10.8820575Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+model-hub wheel and sdist    Post Check out source    2026-12-12T07:24:10.8852150Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+model-hub wheel and sdist    Complete job    ﻿2026-12-12T07:24:10.9207264Z Cleaning up orphan processes
+repository-root wheel and sdist    Set up job    ﻿2026-12-12T07:24:03.1538637Z Current runner version: '2.338.2'
+repository-root wheel and sdist    Set up job    2026-12-12T07:24:03.1561923Z ##[group]Runner Image Provisioner
+repository-root wheel and sdist    Set up job    2026-12-12T07:24:03.1562909Z Hosted Compute Agent
+repository-root wheel and sdist    Set up job    2026-12-12T07:24:03.1563435Z Version: 20261111.635
+repository-root wheel and sdist    Set up job    2026-12-12T07:24:03.1564022Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+repository-root wheel and sdist    Set up job    2026-12-12T07:24:03.1565071Z Build Date: 2026-11-11T01:49:01Z
+repository-root wheel and sdist    Set up job    2026-12-12T07:24:03.1565649Z Worker ID: {618e795d-1eb6-47e8-bb49-3be089035672}
+repository-root wheel and sdist    Set up job    2026-12-12T07:24:03.1566258Z Region: westus2
+repository-root wheel and sdist    Set up job    2026-12-12T07:24:03.1566763Z Cloud: Azure
+repository-root wheel and sdist    Set up job    2026-12-12T07:24:03.1567268Z ##[endgroup]
+repository-root wheel and sdist    Set up job    2026-12-12T07:24:03.1568524Z ##[group]Operating System
+repository-root wheel and sdist    Set up job    2026-12-12T07:24:03.1569056Z Ubuntu
+repository-root wheel and sdist    Set up job    2026-12-12T07:24:03.1569489Z 26.04.1
+repository-root wheel and sdist    Set up job    2026-12-12T07:24:03.1569982Z LTS
+repository-root wheel and sdist    Set up job    2026-12-12T07:24:03.1570455Z ##[endgroup]
+repository-root wheel and sdist    Set up job    2026-12-12T07:24:03.1570942Z ##[group]Runner Image
+repository-root wheel and sdist    Set up job    2026-12-12T07:24:03.1571506Z Image: ubuntu-26.04
+repository-root wheel and sdist    Set up job    2026-12-12T07:24:03.1571970Z Version: 20261129.15.1
+repository-root wheel and sdist    Set up job    2026-12-12T07:24:03.1573243Z Included Software: https://github.com/actions/runner-images/blob/ubuntu26/20261129.15/images/ubuntu/Ubuntu2604-Readme.md
+repository-root wheel and sdist    Set up job    2026-12-12T07:24:03.1574827Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu26%2F20261129.15
+repository-root wheel and sdist    Set up job    2026-12-12T07:24:03.1575637Z ##[endgroup]
+repository-root wheel and sdist    Set up job    2026-12-12T07:24:03.1576591Z ##[group]GITHUB_TOKEN Permissions
+repository-root wheel and sdist    Set up job    2026-12-12T07:24:03.1578306Z Contents: read
+repository-root wheel and sdist    Set up job    2026-12-12T07:24:03.1578799Z Metadata: read
+repository-root wheel and sdist    Set up job    2026-12-12T07:24:03.1579360Z ##[endgroup]
+repository-root wheel and sdist    Set up job    2026-12-12T07:24:03.1581479Z Secret source: Actions
+repository-root wheel and sdist    Set up job    2026-12-12T07:24:03.1582412Z Cache mode: write
+repository-root wheel and sdist    Set up job    2026-12-12T07:24:03.1583208Z Prepare workflow directory
+repository-root wheel and sdist    Set up job    2026-12-12T07:24:03.1868093Z Prepare all required actions
+repository-root wheel and sdist    Set up job    2026-12-12T07:24:03.1947864Z Getting action download info
+repository-root wheel and sdist    Set up job    2026-12-12T07:24:03.6035521Z Download action repository 'actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1' (SHA:3d3c42e5aac5ba805825da76410c181273ba90b1)
+repository-root wheel and sdist    Set up job    2026-12-12T07:24:03.6787158Z Download action repository 'actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0' (SHA:6d4fd22b20465ccc0f7354476588e8df7c9ca0e0)
+repository-root wheel and sdist    Set up job    2026-12-12T07:24:03.8929006Z Complete job name: repository-root wheel and sdist
+repository-root wheel and sdist    Check out source    ﻿2026-12-12T07:24:03.9660365Z ##[group]Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+repository-root wheel and sdist    Check out source    2026-12-12T07:24:03.9661263Z with:
+repository-root wheel and sdist    Check out source    2026-12-12T07:24:03.9661659Z   persist-credentials: false
+repository-root wheel and sdist    Check out source    2026-12-12T07:24:03.9662322Z   repository: SneppX/sneppx-alg
+repository-root wheel and sdist    Check out source    2026-12-12T07:24:03.9667320Z   token: ***
+repository-root wheel and sdist    Check out source    2026-12-12T07:24:03.9667708Z   ssh-strict: true
+repository-root wheel and sdist    Check out source    2026-12-12T07:24:03.9668097Z   ssh-user: git
+repository-root wheel and sdist    Check out source    2026-12-12T07:24:03.9668465Z   clean: true
+repository-root wheel and sdist    Check out source    2026-12-12T07:24:03.9668858Z   sparse-checkout-cone-mode: true
+repository-root wheel and sdist    Check out source    2026-12-12T07:24:03.9669312Z   fetch-depth: 1
+repository-root wheel and sdist    Check out source    2026-12-12T07:24:03.9669698Z   fetch-tags: false
+repository-root wheel and sdist    Check out source    2026-12-12T07:24:03.9670093Z   show-progress: true
+repository-root wheel and sdist    Check out source    2026-12-12T07:24:03.9670500Z   lfs: false
+repository-root wheel and sdist    Check out source    2026-12-12T07:24:03.9670865Z   submodules: false
+repository-root wheel and sdist    Check out source    2026-12-12T07:24:03.9671257Z   set-safe-directory: true
+repository-root wheel and sdist    Check out source    2026-12-12T07:24:03.9671693Z   allow-unsafe-pr-checkout: false
+repository-root wheel and sdist    Check out source    2026-12-12T07:24:03.9672318Z ##[endgroup]
+repository-root wheel and sdist    Check out source    2026-12-12T07:24:04.4388226Z Syncing repository: SneppX/sneppx-alg
+repository-root wheel and sdist    Check out source    2026-12-12T07:24:04.4391815Z ##[group]Getting Git version info
+repository-root wheel and sdist    Check out source    2026-12-12T07:24:04.4394071Z Working directory is '/home/runner/work/sneppx-alg/sneppx-alg'
+repository-root wheel and sdist    Check out source    2026-12-12T07:24:04.4396890Z [command]/usr/bin/git version
+repository-root wheel and sdist    Check out source    2026-12-12T07:24:04.4423866Z git version 2.56.1
+repository-root wheel and sdist    Check out source    2026-12-12T07:24:04.4444275Z ##[endgroup]
+repository-root wheel and sdist    Check out source    2026-12-12T07:24:04.4453191Z Temporarily overriding HOME='/home/runner/work/_temp/d5305f0a-8437-428d-aed3-5815a375f4fa' before making global git config changes
+repository-root wheel and sdist    Check out source    2026-12-12T07:24:04.4457356Z Adding repository directory to the temporary git global config as a safe directory
+repository-root wheel and sdist    Check out source    2026-12-12T07:24:04.4460757Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/sneppx-alg/sneppx-alg
+repository-root wheel and sdist    Check out source    2026-12-12T07:24:04.4535469Z Deleting the contents of '/home/runner/work/sneppx-alg/sneppx-alg'
+repository-root wheel and sdist    Check out source    2026-12-12T07:24:04.4538792Z ##[group]Determining repository object format
+repository-root wheel and sdist    Check out source    2026-12-12T07:24:04.4541201Z ##[endgroup]
+repository-root wheel and sdist    Check out source    2026-12-12T07:24:04.4543361Z ##[group]Initializing the repository
+repository-root wheel and sdist    Check out source    2026-12-12T07:24:04.4545382Z [command]/usr/bin/git init /home/runner/work/sneppx-alg/sneppx-alg
+repository-root wheel and sdist    Check out source    2026-12-12T07:24:04.4783582Z hint: Using 'master' as the name for the initial branch. This default branch name
+repository-root wheel and sdist    Check out source    2026-12-12T07:24:04.4787719Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+repository-root wheel and sdist    Check out source    2026-12-12T07:24:04.4791364Z hint: to use in all of your new repositories, which will suppress this warning,
+repository-root wheel and sdist    Check out source    2026-12-12T07:24:04.4799319Z hint: call:
+repository-root wheel and sdist    Check out source    2026-12-12T07:24:04.4800995Z hint:
+repository-root wheel and sdist    Check out source    2026-12-12T07:24:04.4803505Z hint:     git config --global init.defaultBranch <name>
+repository-root wheel and sdist    Check out source    2026-12-12T07:24:04.4805147Z hint:
+repository-root wheel and sdist    Check out source    2026-12-12T07:24:04.4807154Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+repository-root wheel and sdist    Check out source    2026-12-12T07:24:04.4809871Z hint: 'development'. The just-created branch can be renamed via this command:
+repository-root wheel and sdist    Check out source    2026-12-12T07:24:04.4813686Z hint:
+repository-root wheel and sdist    Check out source    2026-12-12T07:24:04.4815719Z hint:     git branch -m <name>
+repository-root wheel and sdist    Check out source    2026-12-12T07:24:04.4817507Z hint:
+repository-root wheel and sdist    Check out source    2026-12-12T07:24:04.4819656Z hint: Disable this message with "git config set advice.defaultBranchName false"
+repository-root wheel and sdist    Check out source    2026-12-12T07:24:04.4825711Z Initialized empty Git repository in /home/runner/work/sneppx-alg/sneppx-alg/.git/
+repository-root wheel and sdist    Check out source    2026-12-12T07:24:04.4838426Z [command]/usr/bin/git remote add origin https://github.com/SneppX/sneppx-alg
+repository-root wheel and sdist    Check out source    2026-12-12T07:24:04.5007007Z ##[endgroup]
+repository-root wheel and sdist    Check out source    2026-12-12T07:24:04.5009013Z ##[group]Disabling automatic garbage collection
+repository-root wheel and sdist    Check out source    2026-12-12T07:24:04.5010762Z [command]/usr/bin/git config --local gc.auto 0
+repository-root wheel and sdist    Check out source    2026-12-12T07:24:04.5043702Z ##[endgroup]
+repository-root wheel and sdist    Check out source    2026-12-12T07:24:04.5045524Z ##[group]Setting up auth
+repository-root wheel and sdist    Check out source    2026-12-12T07:24:04.5046822Z Removing SSH command configuration
+repository-root wheel and sdist    Check out source    2026-12-12T07:24:04.5051646Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+repository-root wheel and sdist    Check out source    2026-12-12T07:24:04.5095313Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+repository-root wheel and sdist    Check out source    2026-12-12T07:24:04.5606850Z Removing HTTP extra header
+repository-root wheel and sdist    Check out source    2026-12-12T07:24:04.5614367Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+repository-root wheel and sdist    Check out source    2026-12-12T07:24:04.5647919Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+repository-root wheel and sdist    Check out source    2026-12-12T07:24:04.5888825Z Removing includeIf entries pointing to credentials config files
+repository-root wheel and sdist    Check out source    2026-12-12T07:24:04.5892875Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+repository-root wheel and sdist    Check out source    2026-12-12T07:24:04.5930886Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+repository-root wheel and sdist    Check out source    2026-12-12T07:24:04.6176466Z [command]/usr/bin/git config --file /home/runner/work/_temp/git-credentials-723a9310-02ce-472e-803b-6fd31f64f786.config http.https://github.com/.extraheader AUTHORIZATION: basic ***
+repository-root wheel and sdist    Check out source    2026-12-12T07:24:04.6213791Z [command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/sneppx-alg/sneppx-alg/.git.path /home/runner/work/_temp/git-credentials-723a9310-02ce-472e-803b-6fd31f64f786.config
+repository-root wheel and sdist    Check out source    2026-12-12T07:24:04.6243520Z [command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/sneppx-alg/sneppx-alg/.git/worktrees/*.path /home/runner/work/_temp/git-credentials-723a9310-02ce-472e-803b-6fd31f64f786.config
+repository-root wheel and sdist    Check out source    2026-12-12T07:24:04.6283969Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git.path /github/runner_temp/git-credentials-723a9310-02ce-472e-803b-6fd31f64f786.config
+repository-root wheel and sdist    Check out source    2026-12-12T07:24:04.6313702Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git/worktrees/*.path /github/runner_temp/git-credentials-723a9310-02ce-472e-803b-6fd31f64f786.config
+repository-root wheel and sdist    Check out source    2026-12-12T07:24:04.6339878Z ##[endgroup]
+repository-root wheel and sdist    Check out source    2026-12-12T07:24:04.6341203Z ##[group]Fetching the repository
+repository-root wheel and sdist    Check out source    2026-12-12T07:24:04.6346026Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +1e38b2537c4727d826e975211c3b45c2e8b4e9c5:refs/remotes/origin/main
+repository-root wheel and sdist    Check out source    2026-12-12T07:24:05.3019162Z From https://github.com/SneppX/sneppx-alg
+repository-root wheel and sdist    Check out source    2026-12-12T07:24:05.3022169Z  * [new ref]         1e38b2537c4727d826e975211c3b45c2e8b4e9c5 -> origin/main
+repository-root wheel and sdist    Check out source    2026-12-12T07:24:05.3027365Z [command]/usr/bin/git branch --list --remote origin/main
+repository-root wheel and sdist    Check out source    2026-12-12T07:24:05.3050863Z   origin/main
+repository-root wheel and sdist    Check out source    2026-12-12T07:24:05.3057281Z [command]/usr/bin/git rev-parse refs/remotes/origin/main
+repository-root wheel and sdist    Check out source    2026-12-12T07:24:05.3078077Z 1e38b2537c4727d826e975211c3b45c2e8b4e9c5
+repository-root wheel and sdist    Check out source    2026-12-12T07:24:05.3082451Z ##[endgroup]
+repository-root wheel and sdist    Check out source    2026-12-12T07:24:05.3083943Z ##[group]Determining the checkout info
+repository-root wheel and sdist    Check out source    2026-12-12T07:24:05.3085686Z ##[endgroup]
+repository-root wheel and sdist    Check out source    2026-12-12T07:24:05.3086955Z [command]/usr/bin/git sparse-checkout disable
+repository-root wheel and sdist    Check out source    2026-12-12T07:24:05.3156610Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+repository-root wheel and sdist    Check out source    2026-12-12T07:24:05.3188866Z ##[group]Checking out the ref
+repository-root wheel and sdist    Check out source    2026-12-12T07:24:05.3190883Z [command]/usr/bin/git checkout --progress --force -B main refs/remotes/origin/main
+repository-root wheel and sdist    Check out source    2026-12-12T07:24:05.4177073Z Switched to a new branch 'main'
+repository-root wheel and sdist    Check out source    2026-12-12T07:24:05.4181642Z branch 'main' set up to track 'origin/main'.
+repository-root wheel and sdist    Check out source    2026-12-12T07:24:05.4190017Z ##[endgroup]
+repository-root wheel and sdist    Check out source    2026-12-12T07:24:05.4235360Z [command]/usr/bin/git log -1 --format=%H
+repository-root wheel and sdist    Check out source    2026-12-12T07:24:05.4258435Z 1e38b2537c4727d826e975211c3b45c2e8b4e9c5
+repository-root wheel and sdist    Check out source    2026-12-12T07:24:05.4266717Z ##[group]Removing auth
+repository-root wheel and sdist    Check out source    2026-12-12T07:24:05.4267898Z Removing SSH command configuration
+repository-root wheel and sdist    Check out source    2026-12-12T07:24:05.4269736Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+repository-root wheel and sdist    Check out source    2026-12-12T07:24:05.4297063Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+repository-root wheel and sdist    Check out source    2026-12-12T07:24:05.4535524Z Removing HTTP extra header
+repository-root wheel and sdist    Check out source    2026-12-12T07:24:05.4537233Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+repository-root wheel and sdist    Check out source    2026-12-12T07:24:05.4564488Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+repository-root wheel and sdist    Check out source    2026-12-12T07:24:05.4793803Z Removing includeIf entries pointing to credentials config files
+repository-root wheel and sdist    Check out source    2026-12-12T07:24:05.4796458Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+repository-root wheel and sdist    Check out source    2026-12-12T07:24:05.4818531Z includeif.gitdir:/home/runner/work/sneppx-alg/sneppx-alg/.git.path
+repository-root wheel and sdist    Check out source    2026-12-12T07:24:05.4820992Z includeif.gitdir:/home/runner/work/sneppx-alg/sneppx-alg/.git/worktrees/*.path
+repository-root wheel and sdist    Check out source    2026-12-12T07:24:05.4822832Z includeif.gitdir:/github/workspace/.git.path
+repository-root wheel and sdist    Check out source    2026-12-12T07:24:05.4824528Z includeif.gitdir:/github/workspace/.git/worktrees/*.path
+repository-root wheel and sdist    Check out source    2026-12-12T07:24:05.4828840Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/sneppx-alg/sneppx-alg/.git.path
+repository-root wheel and sdist    Check out source    2026-12-12T07:24:05.4849129Z /home/runner/work/_temp/git-credentials-723a9310-02ce-472e-803b-6fd31f64f786.config
+repository-root wheel and sdist    Check out source    2026-12-12T07:24:05.4858178Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/sneppx-alg/sneppx-alg/.git.path \/home\/runner\/work\/_temp\/git\-credentials\-723a9310\-02ce\-472e\-803b\-6fd31f64f786\.config
+repository-root wheel and sdist    Check out source    2026-12-12T07:24:05.4896080Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/sneppx-alg/sneppx-alg/.git/worktrees/*.path
+repository-root wheel and sdist    Check out source    2026-12-12T07:24:05.4916245Z /home/runner/work/_temp/git-credentials-723a9310-02ce-472e-803b-6fd31f64f786.config
+repository-root wheel and sdist    Check out source    2026-12-12T07:24:05.4926041Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/sneppx-alg/sneppx-alg/.git/worktrees/*.path \/home\/runner\/work\/_temp\/git\-credentials\-723a9310\-02ce\-472e\-803b\-6fd31f64f786\.config
+repository-root wheel and sdist    Check out source    2026-12-12T07:24:05.4955408Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git.path
+repository-root wheel and sdist    Check out source    2026-12-12T07:24:05.4975900Z /github/runner_temp/git-credentials-723a9310-02ce-472e-803b-6fd31f64f786.config
+repository-root wheel and sdist    Check out source    2026-12-12T07:24:05.4983006Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git.path \/github\/runner_temp\/git\-credentials\-723a9310\-02ce\-472e\-803b\-6fd31f64f786\.config
+repository-root wheel and sdist    Check out source    2026-12-12T07:24:05.5011887Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git/worktrees/*.path
+repository-root wheel and sdist    Check out source    2026-12-12T07:24:05.5031453Z /github/runner_temp/git-credentials-723a9310-02ce-472e-803b-6fd31f64f786.config
+repository-root wheel and sdist    Check out source    2026-12-12T07:24:05.5039448Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git/worktrees/*.path \/github\/runner_temp\/git\-credentials\-723a9310\-02ce\-472e\-803b\-6fd31f64f786\.config
+repository-root wheel and sdist    Check out source    2026-12-12T07:24:05.5068856Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+repository-root wheel and sdist    Check out source    2026-12-12T07:24:05.5303778Z Removing credentials config '/home/runner/work/_temp/git-credentials-723a9310-02ce-472e-803b-6fd31f64f786.config'
+repository-root wheel and sdist    Check out source    2026-12-12T07:24:05.5311761Z ##[endgroup]
+repository-root wheel and sdist    Set up Python    ﻿2026-12-12T07:24:05.5680517Z ##[group]Run actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+repository-root wheel and sdist    Set up Python    2026-12-12T07:24:05.5681766Z with:
+repository-root wheel and sdist    Set up Python    2026-12-12T07:24:05.5682427Z   python-version: 3.11
+repository-root wheel and sdist    Set up Python    2026-12-12T07:24:05.5683315Z   check-latest: false
+repository-root wheel and sdist    Set up Python    2026-12-12T07:24:05.5690963Z   token: ***
+repository-root wheel and sdist    Set up Python    2026-12-12T07:24:05.5691962Z   mirror: https://raw.githubusercontent.com/actions/python-versions/main
+repository-root wheel and sdist    Set up Python    2026-12-12T07:24:05.5693280Z   update-environment: true
+repository-root wheel and sdist    Set up Python    2026-12-12T07:24:05.5694079Z   allow-prereleases: false
+repository-root wheel and sdist    Set up Python    2026-12-12T07:24:05.5694863Z   freethreaded: false
+repository-root wheel and sdist    Set up Python    2026-12-12T07:24:05.5695583Z ##[endgroup]
+repository-root wheel and sdist    Set up Python    2026-12-12T07:24:05.6641770Z ##[group]Installed versions
+repository-root wheel and sdist    Set up Python    2026-12-12T07:24:05.6725489Z Successfully set up CPython (3.11.18)
+repository-root wheel and sdist    Set up Python    2026-12-12T07:24:05.6727167Z ##[endgroup]
+repository-root wheel and sdist    Install build and test tools    ﻿2026-12-12T07:24:05.6862951Z ##[group]Run python -m pip install --upgrade pip
+repository-root wheel and sdist    Install build and test tools    2026-12-12T07:24:05.6864221Z ^[[36;1mpython -m pip install --upgrade pip^[[0m
+repository-root wheel and sdist    Install build and test tools    2026-12-12T07:24:05.6865514Z ^[[36;1mpython -m pip install build numpy pyyaml cryptography pytest^[[0m
+repository-root wheel and sdist    Install build and test tools    2026-12-12T07:24:05.6910844Z shell: /usr/bin/bash -e {0}
+repository-root wheel and sdist    Install build and test tools    2026-12-12T07:24:05.6911721Z env:
+repository-root wheel and sdist    Install build and test tools    2026-12-12T07:24:05.6912903Z   pythonLocation: /opt/hostedtoolcache/Python/3.11.18/x64
+repository-root wheel and sdist    Install build and test tools    2026-12-12T07:24:05.6914427Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib/pkgconfig
+repository-root wheel and sdist    Install build and test tools    2026-12-12T07:24:05.6915869Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+repository-root wheel and sdist    Install build and test tools    2026-12-12T07:24:05.6917168Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+repository-root wheel and sdist    Install build and test tools    2026-12-12T07:24:05.6918470Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+repository-root wheel and sdist    Install build and test tools    2026-12-12T07:24:05.6919789Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib
+repository-root wheel and sdist    Install build and test tools    2026-12-12T07:24:05.6920930Z ##[endgroup]
+repository-root wheel and sdist    Install build and test tools    2026-12-12T07:24:06.3462034Z Requirement already satisfied: pip in /opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages (26.3)
+repository-root wheel and sdist    Install build and test tools    2026-12-12T07:24:06.4324468Z Collecting pip
+repository-root wheel and sdist    Install build and test tools    2026-12-12T07:24:06.4864191Z   Downloading pip-26.3.1-py3-none-any.whl.metadata (4.6 kB)
+repository-root wheel and sdist    Install build and test tools    2026-12-12T07:24:06.4973139Z Downloading pip-26.3.1-py3-none-any.whl (2.0 MB)
+repository-root wheel and sdist    Install build and test tools    2026-12-12T07:24:06.5397778Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 2.0/2.0 MB 69.3 MB/s  0:00:00
+repository-root wheel and sdist    Install build and test tools    2026-12-12T07:24:06.5983918Z Installing collected packages: pip
+repository-root wheel and sdist    Install build and test tools    2026-12-12T07:24:06.5984568Z   Attempting uninstall: pip
+repository-root wheel and sdist    Install build and test tools    2026-12-12T07:24:06.6000002Z     Found existing installation: pip 26.3
+repository-root wheel and sdist    Install build and test tools    2026-12-12T07:24:06.6621181Z     Uninstalling pip-26.3:
+repository-root wheel and sdist    Install build and test tools    2026-12-12T07:24:06.6669920Z       Successfully uninstalled pip-26.3
+repository-root wheel and sdist    Install build and test tools    2026-12-12T07:24:07.4674797Z Successfully installed pip-26.3.1
+repository-root wheel and sdist    Install build and test tools    2026-12-12T07:24:07.7784590Z Collecting build
+repository-root wheel and sdist    Install build and test tools    2026-12-12T07:24:07.8074110Z   Downloading build-1.6.1-py3-none-any.whl.metadata (5.6 kB)
+repository-root wheel and sdist    Install build and test tools    2026-12-12T07:24:07.9629522Z Collecting numpy
+repository-root wheel and sdist    Install build and test tools    2026-12-12T07:24:07.9703398Z   Downloading numpy-2.4.6-cp311-cp311-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl.metadata (6.6 kB)
+repository-root wheel and sdist    Install build and test tools    2026-12-12T07:24:08.0002450Z Collecting pyyaml
+repository-root wheel and sdist    Install build and test tools    2026-12-12T07:24:08.0070669Z   Downloading pyyaml-6.0.4-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (2.3 kB)
+repository-root wheel and sdist    Install build and test tools    2026-12-12T07:24:08.1309113Z Collecting cryptography
+repository-root wheel and sdist    Install build and test tools    2026-12-12T07:24:08.1382637Z   Downloading cryptography-51.0.1-cp311-abi3-manylinux_2_34_x86_64.whl.metadata (4.5 kB)
+repository-root wheel and sdist    Install build and test tools    2026-12-12T07:24:08.1729408Z Collecting pytest
+repository-root wheel and sdist    Install build and test tools    2026-12-12T07:24:08.1800681Z   Downloading pytest-9.2.0-py3-none-any.whl.metadata (7.9 kB)
+repository-root wheel and sdist    Install build and test tools    2026-12-12T07:24:08.1984306Z Collecting packaging>=24.0 (from build)
+repository-root wheel and sdist    Install build and test tools    2026-12-12T07:24:08.2053673Z   Downloading packaging-26.4-py3-none-any.whl.metadata (3.5 kB)
+repository-root wheel and sdist    Install build and test tools    2026-12-12T07:24:08.2177513Z Collecting pyproject_hooks (from build)
+repository-root wheel and sdist    Install build and test tools    2026-12-12T07:24:08.2247346Z   Downloading pyproject_hooks-1.3.3-py3-none-any.whl.metadata (1.3 kB)
+repository-root wheel and sdist    Install build and test tools    2026-12-12T07:24:08.3045460Z Collecting cffi>=2.0.0 (from cryptography)
+repository-root wheel and sdist    Install build and test tools    2026-12-12T07:24:08.3114952Z   Downloading cffi-2.1.1-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (2.5 kB)
+repository-root wheel and sdist    Install build and test tools    2026-12-12T07:24:08.3239010Z Collecting iniconfig>=2 (from pytest)
+repository-root wheel and sdist    Install build and test tools    2026-12-12T07:24:08.3307034Z   Downloading iniconfig-2.3.1-py3-none-any.whl.metadata (2.8 kB)
+repository-root wheel and sdist    Install build and test tools    2026-12-12T07:24:08.3439369Z Collecting pluggy<2,>=1.6 (from pytest)
+repository-root wheel and sdist    Install build and test tools    2026-12-12T07:24:08.3505289Z   Downloading pluggy-1.7.0-py3-none-any.whl.metadata (5.0 kB)
+repository-root wheel and sdist    Install build and test tools    2026-12-12T07:24:08.3668406Z Collecting pygments>=2.15 (from pytest)
+repository-root wheel and sdist    Install build and test tools    2026-12-12T07:24:08.3736038Z   Downloading pygments-2.21.0-py3-none-any.whl.metadata (2.5 kB)
+repository-root wheel and sdist    Install build and test tools    2026-12-12T07:24:08.3874240Z Collecting pycparser (from cffi>=2.0.0->cryptography)
+repository-root wheel and sdist    Install build and test tools    2026-12-12T07:24:08.3941599Z   Downloading pycparser-3.12-py3-none-any.whl.metadata (9.7 kB)
+repository-root wheel and sdist    Install build and test tools    2026-12-12T07:24:08.4048453Z Downloading build-1.6.1-py3-none-any.whl (31 kB)
+repository-root wheel and sdist    Install build and test tools    2026-12-12T07:24:08.4149425Z Downloading numpy-2.4.6-cp311-cp311-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (16.9 MB)
+repository-root wheel and sdist    Install build and test tools    2026-12-12T07:24:08.5731837Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 16.9/16.9 MB 114.0 MB/s  0:00:00
+repository-root wheel and sdist    Install build and test tools    2026-12-12T07:24:08.5803698Z Downloading pyyaml-6.0.4-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (828 kB)
+repository-root wheel and sdist    Install build and test tools    2026-12-12T07:24:08.5878437Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 828.0/828.0 kB 97.4 MB/s  0:00:00
+repository-root wheel and sdist    Install build and test tools    2026-12-12T07:24:08.5945495Z Downloading cryptography-51.0.1-cp311-abi3-manylinux_2_34_x86_64.whl (4.9 MB)
+repository-root wheel and sdist    Install build and test tools    2026-12-12T07:24:08.6201724Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 4.9/4.9 MB 196.0 MB/s  0:00:00
+repository-root wheel and sdist    Install build and test tools    2026-12-12T07:24:08.6269814Z Downloading pytest-9.2.0-py3-none-any.whl (411 kB)
+repository-root wheel and sdist    Install build and test tools    2026-12-12T07:24:08.6367317Z Downloading pluggy-1.7.0-py3-none-any.whl (27 kB)
+repository-root wheel and sdist    Install build and test tools    2026-12-12T07:24:08.6448696Z Downloading cffi-2.1.1-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (217 kB)
+repository-root wheel and sdist    Install build and test tools    2026-12-12T07:24:08.6546610Z Downloading iniconfig-2.3.1-py3-none-any.whl (7.6 kB)
+repository-root wheel and sdist    Install build and test tools    2026-12-12T07:24:08.6629511Z Downloading packaging-26.4-py3-none-any.whl (140 kB)
+repository-root wheel and sdist    Install build and test tools    2026-12-12T07:24:08.6714804Z Downloading pygments-2.21.0-py3-none-any.whl (1.3 MB)
+repository-root wheel and sdist    Install build and test tools    2026-12-12T07:24:08.6894081Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.3/1.3 MB 61.2 MB/s  0:00:00
+repository-root wheel and sdist    Install build and test tools    2026-12-12T07:24:08.6964310Z Downloading pycparser-3.12-py3-none-any.whl (62 kB)
+repository-root wheel and sdist    Install build and test tools    2026-12-12T07:24:08.7127246Z Downloading pyproject_hooks-1.3.3-py3-none-any.whl (10 kB)
+repository-root wheel and sdist    Install build and test tools    2026-12-12T07:24:08.7779736Z Installing collected packages: pyyaml, pyproject_hooks, pygments, pycparser, pluggy, packaging, numpy, iniconfig, pytest, cffi, build, cryptography
+repository-root wheel and sdist    Install build and test tools    2026-12-12T07:24:11.6836907Z
+repository-root wheel and sdist    Install build and test tools    2026-12-12T07:24:11.6846774Z Successfully installed build-1.6.1 cffi-2.1.1 cryptography-51.0.1 iniconfig-2.3.1 numpy-2.4.6 packaging-26.4 pluggy-1.7.0 pycparser-3.12 pygments-2.21.0 pyproject_hooks-1.3.3 pytest-9.2.0 pyyaml-6.0.4
+repository-root wheel and sdist    Validate package build-root metadata    ﻿2026-12-12T07:24:11.7518086Z ##[group]Run python scripts/validate_python_packaging.py
+repository-root wheel and sdist    Validate package build-root metadata    2026-12-12T07:24:11.7518479Z ^[[36;1mpython scripts/validate_python_packaging.py^[[0m
+repository-root wheel and sdist    Validate package build-root metadata    2026-12-12T07:24:11.7549140Z shell: /usr/bin/bash -e {0}
+repository-root wheel and sdist    Validate package build-root metadata    2026-12-12T07:24:11.7549383Z env:
+repository-root wheel and sdist    Validate package build-root metadata    2026-12-12T07:24:11.7549620Z   pythonLocation: /opt/hostedtoolcache/Python/3.11.18/x64
+repository-root wheel and sdist    Validate package build-root metadata    2026-12-12T07:24:11.7549984Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib/pkgconfig
+repository-root wheel and sdist    Validate package build-root metadata    2026-12-12T07:24:11.7550324Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+repository-root wheel and sdist    Validate package build-root metadata    2026-12-12T07:24:11.7550648Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+repository-root wheel and sdist    Validate package build-root metadata    2026-12-12T07:24:11.7550945Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+repository-root wheel and sdist    Validate package build-root metadata    2026-12-12T07:24:11.7551248Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib
+repository-root wheel and sdist    Validate package build-root metadata    2026-12-12T07:24:11.7551669Z ##[endgroup]
+repository-root wheel and sdist    Validate package build-root metadata    2026-12-12T07:24:11.8297054Z Python packaging metadata validation failed:
+repository-root wheel and sdist    Validate package build-root metadata    2026-12-12T07:24:11.8302164Z - project.scripts differs: root scripts must be a superset of bindings scripts; root={'sneppx-train': 'SneppX_ALG.interface_bindings.train_cli:main', 'sneppx-serve': 'SneppX_ALG.interface_bindings.serve_cli:main', 'sneppx-experiment': 'SneppX_ALG.interface_bindings.experiment_cli:main', 'sneppx-eval': 'SneppX_ALG.interface_bindings.eval_cli:main', 'sneppx-quantize': 'SneppX_ALG.interface_bindings.quantize_cli:main', 'sneppx-rlhf': 'SneppX_ALG.interface_bindings.rlhf_cli:main', 'sneppx-onnx': 'SneppX_ALG.interface_bindings.onnx_cli:main', 'sneppx-ctm': 'ctm_tools.py.ctm:main', 'sneppx-ctm-functions': 'ctm_tools.py.ctm_count_functions:main', 'sneppx-ctm-headers': 'ctm_tools.py.ctm_count_headers:main', 'sneppx-ctm-diff': 'ctm_tools.py.ctm_diff_loc:main', 'sneppx-ctm-large': 'ctm_tools.py.ctm_list_large_files:main', 'sneppx-ctm-recent': 'ctm_tools.py.ctm_recent_files:main', 'sneppx-ctm-todo': 'ctm_tools.py.ctm_todo_scan:main', 'sneppx-ctm-links': 'ctm_tools.py.ctm_doc_links:main', 'sneppx-ctm-duplicates': 'ctm_tools.py.ctm_duplicate_files:main', 'sneppx-ctm-churn': 'ctm_tools.py.ctm_churn:main', 'sneppx-ctm-license': 'ctm_tools.py.ctm_license_inventory:main', 'sneppx-ctm-schema': 'ctm_tools.py.ctm_schema_check:main', 'sneppx-ctm-encoding': 'ctm_tools.py.ctm_encoding_report:main', 'sneppx-ctm-ignore': 'ctm_tools.py.ctm_ignore_audit:main', 'sneppx-ctm-trend': 'ctm_tools.py.ctm_trend:main'}, bindings={'sneppx-alg': 'SneppX_ALG.cli.main:main', 'sneppx': 'SneppX_ALG.cli.main:main', 'sneppx-train': 'SneppX_ALG.interface_bindings.train_cli:main', 'sneppx-serve': 'SneppX_ALG.interface_bindings.serve_cli:main', 'sneppx-experiment': 'SneppX_ALG.interface_bindings.experiment_cli:main', 'sneppx-eval': 'SneppX_ALG.interface_bindings.eval_cli:main', 'sneppx-quantize': 'SneppX_ALG.interface_bindings.quantize_cli:main', 'sneppx-rlhf': 'SneppX_ALG.interface_bindings.rlhf_cli:main', 'sneppx-onnx': 'SneppX_ALG.interface_bindings.onnx_cli:main'}
+repository-root wheel and sdist    Validate package build-root metadata    2026-12-12T07:24:11.8345753Z ##[error]Process completed with exit code 1.
+repository-root wheel and sdist    Post Check out source    ﻿2026-12-12T07:24:11.8547119Z Post job cleanup.
+repository-root wheel and sdist    Post Check out source    2026-12-12T07:24:11.9259672Z [command]/usr/bin/git version
+repository-root wheel and sdist    Post Check out source    2026-12-12T07:24:11.9334650Z git version 2.56.1
+repository-root wheel and sdist    Post Check out source    2026-12-12T07:24:11.9366255Z Temporarily overriding HOME='/home/runner/work/_temp/d64650c7-1780-4ad3-93b7-30dad9f4221c' before making global git config changes
+repository-root wheel and sdist    Post Check out source    2026-12-12T07:24:11.9367022Z Adding repository directory to the temporary git global config as a safe directory
+repository-root wheel and sdist    Post Check out source    2026-12-12T07:24:11.9370646Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/sneppx-alg/sneppx-alg
+repository-root wheel and sdist    Post Check out source    2026-12-12T07:24:11.9404824Z Removing SSH command configuration
+repository-root wheel and sdist    Post Check out source    2026-12-12T07:24:11.9410712Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+repository-root wheel and sdist    Post Check out source    2026-12-12T07:24:11.9444665Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+repository-root wheel and sdist    Post Check out source    2026-12-12T07:24:11.9804270Z Removing HTTP extra header
+repository-root wheel and sdist    Post Check out source    2026-12-12T07:24:11.9820838Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+repository-root wheel and sdist    Post Check out source    2026-12-12T07:24:11.9869642Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+repository-root wheel and sdist    Post Check out source    2026-12-12T07:24:12.0133505Z Removing includeIf entries pointing to credentials config files
+repository-root wheel and sdist    Post Check out source    2026-12-12T07:24:12.0134479Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+repository-root wheel and sdist    Post Check out source    2026-12-12T07:24:12.0166800Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+repository-root wheel and sdist    Complete job    ﻿2026-12-12T07:24:12.0558203Z Cleaning up orphan processes
+python-bindings wheel and sdist    Set up job    ﻿2026-12-12T07:24:02.9197884Z Current runner version: '2.338.2'
+python-bindings wheel and sdist    Set up job    2026-12-12T07:24:02.9222057Z ##[group]Runner Image Provisioner
+python-bindings wheel and sdist    Set up job    2026-12-12T07:24:02.9223041Z Hosted Compute Agent
+python-bindings wheel and sdist    Set up job    2026-12-12T07:24:02.9223639Z Version: 20261111.635
+python-bindings wheel and sdist    Set up job    2026-12-12T07:24:02.9225736Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+python-bindings wheel and sdist    Set up job    2026-12-12T07:24:02.9226613Z Build Date: 2026-11-11T01:49:01Z
+python-bindings wheel and sdist    Set up job    2026-12-12T07:24:02.9227333Z Worker ID: {1de7f202-32d8-436c-9ba0-750da582d4f2}
+python-bindings wheel and sdist    Set up job    2026-12-12T07:24:02.9228115Z Region: northcentralus
+python-bindings wheel and sdist    Set up job    2026-12-12T07:24:02.9228694Z Cloud: Azure
+python-bindings wheel and sdist    Set up job    2026-12-12T07:24:02.9229246Z ##[endgroup]
+python-bindings wheel and sdist    Set up job    2026-12-12T07:24:02.9230844Z ##[group]Operating System
+python-bindings wheel and sdist    Set up job    2026-12-12T07:24:02.9231489Z Ubuntu
+python-bindings wheel and sdist    Set up job    2026-12-12T07:24:02.9232114Z 26.04.1
+python-bindings wheel and sdist    Set up job    2026-12-12T07:24:02.9232641Z LTS
+python-bindings wheel and sdist    Set up job    2026-12-12T07:24:02.9233208Z ##[endgroup]
+python-bindings wheel and sdist    Set up job    2026-12-12T07:24:02.9233812Z ##[group]Runner Image
+python-bindings wheel and sdist    Set up job    2026-12-12T07:24:02.9234652Z Image: ubuntu-26.04
+python-bindings wheel and sdist    Set up job    2026-12-12T07:24:02.9235347Z Version: 20261129.15.1
+python-bindings wheel and sdist    Set up job    2026-12-12T07:24:02.9236422Z Included Software: https://github.com/actions/runner-images/blob/ubuntu26/20261129.15/images/ubuntu/Ubuntu2604-Readme.md
+python-bindings wheel and sdist    Set up job    2026-12-12T07:24:02.9238227Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu26%2F20261129.15
+python-bindings wheel and sdist    Set up job    2026-12-12T07:24:02.9239231Z ##[endgroup]
+python-bindings wheel and sdist    Set up job    2026-12-12T07:24:02.9240346Z ##[group]GITHUB_TOKEN Permissions
+python-bindings wheel and sdist    Set up job    2026-12-12T07:24:02.9242522Z Contents: read
+python-bindings wheel and sdist    Set up job    2026-12-12T07:24:02.9243192Z Metadata: read
+python-bindings wheel and sdist    Set up job    2026-12-12T07:24:02.9243764Z ##[endgroup]
+python-bindings wheel and sdist    Set up job    2026-12-12T07:24:02.9246023Z Secret source: Actions
+python-bindings wheel and sdist    Set up job    2026-12-12T07:24:02.9247100Z Cache mode: write
+python-bindings wheel and sdist    Set up job    2026-12-12T07:24:02.9248098Z Prepare workflow directory
+python-bindings wheel and sdist    Set up job    2026-12-12T07:24:02.9596352Z Prepare all required actions
+python-bindings wheel and sdist    Set up job    2026-12-12T07:24:02.9665007Z Getting action download info
+python-bindings wheel and sdist    Set up job    2026-12-12T07:24:03.2493594Z Download action repository 'actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1' (SHA:3d3c42e5aac5ba805825da76410c181273ba90b1)
+python-bindings wheel and sdist    Set up job    2026-12-12T07:24:03.3947090Z Download action repository 'actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0' (SHA:6d4fd22b20465ccc0f7354476588e8df7c9ca0e0)
+python-bindings wheel and sdist    Set up job    2026-12-12T07:24:03.6397039Z Complete job name: python-bindings wheel and sdist
+python-bindings wheel and sdist    Check out source    ﻿2026-12-12T07:24:03.7406771Z ##[group]Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+python-bindings wheel and sdist    Check out source    2026-12-12T07:24:03.7407874Z with:
+python-bindings wheel and sdist    Check out source    2026-12-12T07:24:03.7408341Z   persist-credentials: false
+python-bindings wheel and sdist    Check out source    2026-12-12T07:24:03.7408881Z   repository: SneppX/sneppx-alg
+python-bindings wheel and sdist    Check out source    2026-12-12T07:24:03.7412565Z   token: ***
+python-bindings wheel and sdist    Check out source    2026-12-12T07:24:03.7413005Z   ssh-strict: true
+python-bindings wheel and sdist    Check out source    2026-12-12T07:24:03.7413491Z   ssh-user: git
+python-bindings wheel and sdist    Check out source    2026-12-12T07:24:03.7413904Z   clean: true
+python-bindings wheel and sdist    Check out source    2026-12-12T07:24:03.7414544Z   sparse-checkout-cone-mode: true
+python-bindings wheel and sdist    Check out source    2026-12-12T07:24:03.7415081Z   fetch-depth: 1
+python-bindings wheel and sdist    Check out source    2026-12-12T07:24:03.7415505Z   fetch-tags: false
+python-bindings wheel and sdist    Check out source    2026-12-12T07:24:03.7415937Z   show-progress: true
+python-bindings wheel and sdist    Check out source    2026-12-12T07:24:03.7416372Z   lfs: false
+python-bindings wheel and sdist    Check out source    2026-12-12T07:24:03.7416780Z   submodules: false
+python-bindings wheel and sdist    Check out source    2026-12-12T07:24:03.7417218Z   set-safe-directory: true
+python-bindings wheel and sdist    Check out source    2026-12-12T07:24:03.7417723Z   allow-unsafe-pr-checkout: false
+python-bindings wheel and sdist    Check out source    2026-12-12T07:24:03.7418506Z ##[endgroup]
+python-bindings wheel and sdist    Check out source    2026-12-12T07:24:04.2465046Z Syncing repository: SneppX/sneppx-alg
+python-bindings wheel and sdist    Check out source    2026-12-12T07:24:04.2467065Z ##[group]Getting Git version info
+python-bindings wheel and sdist    Check out source    2026-12-12T07:24:04.2467897Z Working directory is '/home/runner/work/sneppx-alg/sneppx-alg'
+python-bindings wheel and sdist    Check out source    2026-12-12T07:24:04.2469097Z [command]/usr/bin/git version
+python-bindings wheel and sdist    Check out source    2026-12-12T07:24:04.2801867Z git version 2.56.1
+python-bindings wheel and sdist    Check out source    2026-12-12T07:24:04.2826980Z ##[endgroup]
+python-bindings wheel and sdist    Check out source    2026-12-12T07:24:04.2840956Z Temporarily overriding HOME='/home/runner/work/_temp/13426df9-9f7f-4a7c-88cf-5698178dabf9' before making global git config changes
+python-bindings wheel and sdist    Check out source    2026-12-12T07:24:04.2845308Z Adding repository directory to the temporary git global config as a safe directory
+python-bindings wheel and sdist    Check out source    2026-12-12T07:24:04.2848235Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/sneppx-alg/sneppx-alg
+python-bindings wheel and sdist    Check out source    2026-12-12T07:24:04.2913109Z Deleting the contents of '/home/runner/work/sneppx-alg/sneppx-alg'
+python-bindings wheel and sdist    Check out source    2026-12-12T07:24:04.2922153Z ##[group]Determining repository object format
+python-bindings wheel and sdist    Check out source    2026-12-12T07:24:04.2925957Z ##[endgroup]
+python-bindings wheel and sdist    Check out source    2026-12-12T07:24:04.2927772Z ##[group]Initializing the repository
+python-bindings wheel and sdist    Check out source    2026-12-12T07:24:04.2929444Z [command]/usr/bin/git init /home/runner/work/sneppx-alg/sneppx-alg
+python-bindings wheel and sdist    Check out source    2026-12-12T07:24:04.3025524Z hint: Using 'master' as the name for the initial branch. This default branch name
+python-bindings wheel and sdist    Check out source    2026-12-12T07:24:04.3027630Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+python-bindings wheel and sdist    Check out source    2026-12-12T07:24:04.3029118Z hint: to use in all of your new repositories, which will suppress this warning,
+python-bindings wheel and sdist    Check out source    2026-12-12T07:24:04.3029983Z hint: call:
+python-bindings wheel and sdist    Check out source    2026-12-12T07:24:04.3030429Z hint:
+python-bindings wheel and sdist    Check out source    2026-12-12T07:24:04.3031325Z hint:     git config --global init.defaultBranch <name>
+python-bindings wheel and sdist    Check out source    2026-12-12T07:24:04.3032051Z hint:
+python-bindings wheel and sdist    Check out source    2026-12-12T07:24:04.3032744Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+python-bindings wheel and sdist    Check out source    2026-12-12T07:24:04.3034924Z hint: 'development'. The just-created branch can be renamed via this command:
+python-bindings wheel and sdist    Check out source    2026-12-12T07:24:04.3036437Z hint:
+python-bindings wheel and sdist    Check out source    2026-12-12T07:24:04.3037291Z hint:     git branch -m <name>
+python-bindings wheel and sdist    Check out source    2026-12-12T07:24:04.3038048Z hint:
+python-bindings wheel and sdist    Check out source    2026-12-12T07:24:04.3039324Z hint: Disable this message with "git config set advice.defaultBranchName false"
+python-bindings wheel and sdist    Check out source    2026-12-12T07:24:04.3041222Z Initialized empty Git repository in /home/runner/work/sneppx-alg/sneppx-alg/.git/
+python-bindings wheel and sdist    Check out source    2026-12-12T07:24:04.3048927Z [command]/usr/bin/git remote add origin https://github.com/SneppX/sneppx-alg
+python-bindings wheel and sdist    Check out source    2026-12-12T07:24:04.3263001Z ##[endgroup]
+python-bindings wheel and sdist    Check out source    2026-12-12T07:24:04.3265093Z ##[group]Disabling automatic garbage collection
+python-bindings wheel and sdist    Check out source    2026-12-12T07:24:04.3275558Z [command]/usr/bin/git config --local gc.auto 0
+python-bindings wheel and sdist    Check out source    2026-12-12T07:24:04.3321805Z ##[endgroup]
+python-bindings wheel and sdist    Check out source    2026-12-12T07:24:04.3324047Z ##[group]Setting up auth
+python-bindings wheel and sdist    Check out source    2026-12-12T07:24:04.3325974Z Removing SSH command configuration
+python-bindings wheel and sdist    Check out source    2026-12-12T07:24:04.3328994Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+python-bindings wheel and sdist    Check out source    2026-12-12T07:24:04.3377502Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+python-bindings wheel and sdist    Check out source    2026-12-12T07:24:04.4020256Z Removing HTTP extra header
+python-bindings wheel and sdist    Check out source    2026-12-12T07:24:04.4026970Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+python-bindings wheel and sdist    Check out source    2026-12-12T07:24:04.4061077Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+python-bindings wheel and sdist    Check out source    2026-12-12T07:24:04.4349374Z Removing includeIf entries pointing to credentials config files
+python-bindings wheel and sdist    Check out source    2026-12-12T07:24:04.4355032Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+python-bindings wheel and sdist    Check out source    2026-12-12T07:24:04.4392736Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+python-bindings wheel and sdist    Check out source    2026-12-12T07:24:04.4659563Z [command]/usr/bin/git config --file /home/runner/work/_temp/git-credentials-02f228fc-1160-4f06-8e67-5543f7a07227.config http.https://github.com/.extraheader AUTHORIZATION: basic ***
+python-bindings wheel and sdist    Check out source    2026-12-12T07:24:04.4696571Z [command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/sneppx-alg/sneppx-alg/.git.path /home/runner/work/_temp/git-credentials-02f228fc-1160-4f06-8e67-5543f7a07227.config
+python-bindings wheel and sdist    Check out source    2026-12-12T07:24:04.4728149Z [command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/sneppx-alg/sneppx-alg/.git/worktrees/*.path /home/runner/work/_temp/git-credentials-02f228fc-1160-4f06-8e67-5543f7a07227.config
+python-bindings wheel and sdist    Check out source    2026-12-12T07:24:04.4762840Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git.path /github/runner_temp/git-credentials-02f228fc-1160-4f06-8e67-5543f7a07227.config
+python-bindings wheel and sdist    Check out source    2026-12-12T07:24:04.4795287Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git/worktrees/*.path /github/runner_temp/git-credentials-02f228fc-1160-4f06-8e67-5543f7a07227.config
+python-bindings wheel and sdist    Check out source    2026-12-12T07:24:04.4825244Z ##[endgroup]
+python-bindings wheel and sdist    Check out source    2026-12-12T07:24:04.4826111Z ##[group]Fetching the repository
+python-bindings wheel and sdist    Check out source    2026-12-12T07:24:04.4831241Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +1e38b2537c4727d826e975211c3b45c2e8b4e9c5:refs/remotes/origin/main
+python-bindings wheel and sdist    Check out source    2026-12-12T07:24:04.9372208Z From https://github.com/SneppX/sneppx-alg
+python-bindings wheel and sdist    Check out source    2026-12-12T07:24:04.9375561Z  * [new ref]         1e38b2537c4727d826e975211c3b45c2e8b4e9c5 -> origin/main
+python-bindings wheel and sdist    Check out source    2026-12-12T07:24:04.9383638Z [command]/usr/bin/git branch --list --remote origin/main
+python-bindings wheel and sdist    Check out source    2026-12-12T07:24:04.9413695Z   origin/main
+python-bindings wheel and sdist    Check out source    2026-12-12T07:24:04.9421838Z [command]/usr/bin/git rev-parse refs/remotes/origin/main
+python-bindings wheel and sdist    Check out source    2026-12-12T07:24:04.9446266Z 1e38b2537c4727d826e975211c3b45c2e8b4e9c5
+python-bindings wheel and sdist    Check out source    2026-12-12T07:24:04.9451001Z ##[endgroup]
+python-bindings wheel and sdist    Check out source    2026-12-12T07:24:04.9452196Z ##[group]Determining the checkout info
+python-bindings wheel and sdist    Check out source    2026-12-12T07:24:04.9453624Z ##[endgroup]
+python-bindings wheel and sdist    Check out source    2026-12-12T07:24:04.9455389Z [command]/usr/bin/git sparse-checkout disable
+python-bindings wheel and sdist    Check out source    2026-12-12T07:24:04.9750413Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+python-bindings wheel and sdist    Check out source    2026-12-12T07:24:04.9783179Z ##[group]Checking out the ref
+python-bindings wheel and sdist    Check out source    2026-12-12T07:24:04.9787397Z [command]/usr/bin/git checkout --progress --force -B main refs/remotes/origin/main
+python-bindings wheel and sdist    Check out source    2026-12-12T07:24:05.1161288Z Switched to a new branch 'main'
+python-bindings wheel and sdist    Check out source    2026-12-12T07:24:05.1168081Z branch 'main' set up to track 'origin/main'.
+python-bindings wheel and sdist    Check out source    2026-12-12T07:24:05.1177374Z ##[endgroup]
+python-bindings wheel and sdist    Check out source    2026-12-12T07:24:05.1224713Z [command]/usr/bin/git log -1 --format=%H
+python-bindings wheel and sdist    Check out source    2026-12-12T07:24:05.1251135Z 1e38b2537c4727d826e975211c3b45c2e8b4e9c5
+python-bindings wheel and sdist    Check out source    2026-12-12T07:24:05.1262347Z ##[group]Removing auth
+python-bindings wheel and sdist    Check out source    2026-12-12T07:24:05.1264312Z Removing SSH command configuration
+python-bindings wheel and sdist    Check out source    2026-12-12T07:24:05.1267367Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+python-bindings wheel and sdist    Check out source    2026-12-12T07:24:05.1302257Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+python-bindings wheel and sdist    Check out source    2026-12-12T07:24:05.1639200Z Removing HTTP extra header
+python-bindings wheel and sdist    Check out source    2026-12-12T07:24:05.1643161Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+python-bindings wheel and sdist    Check out source    2026-12-12T07:24:05.1679776Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+python-bindings wheel and sdist    Check out source    2026-12-12T07:24:05.1978108Z Removing includeIf entries pointing to credentials config files
+python-bindings wheel and sdist    Check out source    2026-12-12T07:24:05.1981802Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+python-bindings wheel and sdist    Check out source    2026-12-12T07:24:05.2000513Z includeif.gitdir:/home/runner/work/sneppx-alg/sneppx-alg/.git.path
+python-bindings wheel and sdist    Check out source    2026-12-12T07:24:05.2004994Z includeif.gitdir:/home/runner/work/sneppx-alg/sneppx-alg/.git/worktrees/*.path
+python-bindings wheel and sdist    Check out source    2026-12-12T07:24:05.2008853Z includeif.gitdir:/github/workspace/.git.path
+python-bindings wheel and sdist    Check out source    2026-12-12T07:24:05.2012084Z includeif.gitdir:/github/workspace/.git/worktrees/*.path
+python-bindings wheel and sdist    Check out source    2026-12-12T07:24:05.2019708Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/sneppx-alg/sneppx-alg/.git.path
+python-bindings wheel and sdist    Check out source    2026-12-12T07:24:05.2037895Z /home/runner/work/_temp/git-credentials-02f228fc-1160-4f06-8e67-5543f7a07227.config
+python-bindings wheel and sdist    Check out source    2026-12-12T07:24:05.2049056Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/sneppx-alg/sneppx-alg/.git.path \/home\/runner\/work\/_temp\/git\-credentials\-02f228fc\-1160\-4f06\-8e67\-5543f7a07227\.config
+python-bindings wheel and sdist    Check out source    2026-12-12T07:24:05.2263776Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/sneppx-alg/sneppx-alg/.git/worktrees/*.path
+python-bindings wheel and sdist    Check out source    2026-12-12T07:24:05.2289577Z /home/runner/work/_temp/git-credentials-02f228fc-1160-4f06-8e67-5543f7a07227.config
+python-bindings wheel and sdist    Check out source    2026-12-12T07:24:05.2300262Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/sneppx-alg/sneppx-alg/.git/worktrees/*.path \/home\/runner\/work\/_temp\/git\-credentials\-02f228fc\-1160\-4f06\-8e67\-5543f7a07227\.config
+python-bindings wheel and sdist    Check out source    2026-12-12T07:24:05.2335391Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git.path
+python-bindings wheel and sdist    Check out source    2026-12-12T07:24:05.2359336Z /github/runner_temp/git-credentials-02f228fc-1160-4f06-8e67-5543f7a07227.config
+python-bindings wheel and sdist    Check out source    2026-12-12T07:24:05.2369395Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git.path \/github\/runner_temp\/git\-credentials\-02f228fc\-1160\-4f06\-8e67\-5543f7a07227\.config
+python-bindings wheel and sdist    Check out source    2026-12-12T07:24:05.2404020Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git/worktrees/*.path
+python-bindings wheel and sdist    Check out source    2026-12-12T07:24:05.2428357Z /github/runner_temp/git-credentials-02f228fc-1160-4f06-8e67-5543f7a07227.config
+python-bindings wheel and sdist    Check out source    2026-12-12T07:24:05.2438504Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git/worktrees/*.path \/github\/runner_temp\/git\-credentials\-02f228fc\-1160\-4f06\-8e67\-5543f7a07227\.config
+python-bindings wheel and sdist    Check out source    2026-12-12T07:24:05.2472428Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+python-bindings wheel and sdist    Check out source    2026-12-12T07:24:05.2736328Z Removing credentials config '/home/runner/work/_temp/git-credentials-02f228fc-1160-4f06-8e67-5543f7a07227.config'
+python-bindings wheel and sdist    Check out source    2026-12-12T07:24:05.2744111Z ##[endgroup]
+python-bindings wheel and sdist    Set up Python    ﻿2026-12-12T07:24:05.3203826Z ##[group]Run actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+python-bindings wheel and sdist    Set up Python    2026-12-12T07:24:05.3205711Z with:
+python-bindings wheel and sdist    Set up Python    2026-12-12T07:24:05.3206573Z   python-version: 3.11
+python-bindings wheel and sdist    Set up Python    2026-12-12T07:24:05.3207577Z   check-latest: false
+python-bindings wheel and sdist    Set up Python    2026-12-12T07:24:05.3216898Z   token: ***
+python-bindings wheel and sdist    Set up Python    2026-12-12T07:24:05.3218257Z   mirror: https://raw.githubusercontent.com/actions/python-versions/main
+python-bindings wheel and sdist    Set up Python    2026-12-12T07:24:05.3219937Z   update-environment: true
+python-bindings wheel and sdist    Set up Python    2026-12-12T07:24:05.3221012Z   allow-prereleases: false
+python-bindings wheel and sdist    Set up Python    2026-12-12T07:24:05.3222051Z   freethreaded: false
+python-bindings wheel and sdist    Set up Python    2026-12-12T07:24:05.3222997Z ##[endgroup]
+python-bindings wheel and sdist    Set up Python    2026-12-12T07:24:05.4391665Z ##[group]Installed versions
+python-bindings wheel and sdist    Set up Python    2026-12-12T07:24:05.4675998Z Successfully set up CPython (3.11.18)
+python-bindings wheel and sdist    Set up Python    2026-12-12T07:24:05.4679000Z ##[endgroup]
+python-bindings wheel and sdist    Install build and test tools    ﻿2026-12-12T07:24:05.4890359Z ##[group]Run python -m pip install --upgrade pip
+python-bindings wheel and sdist    Install build and test tools    2026-12-12T07:24:05.4892845Z ^[[36;1mpython -m pip install --upgrade pip^[[0m
+python-bindings wheel and sdist    Install build and test tools    2026-12-12T07:24:05.4895737Z ^[[36;1mpython -m pip install build numpy pyyaml cryptography pytest^[[0m
+python-bindings wheel and sdist    Install build and test tools    2026-12-12T07:24:05.5019877Z shell: /usr/bin/bash -e {0}
+python-bindings wheel and sdist    Install build and test tools    2026-12-12T07:24:05.5020967Z env:
+python-bindings wheel and sdist    Install build and test tools    2026-12-12T07:24:05.5022268Z   pythonLocation: /opt/hostedtoolcache/Python/3.11.18/x64
+python-bindings wheel and sdist    Install build and test tools    2026-12-12T07:24:05.5024143Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib/pkgconfig
+python-bindings wheel and sdist    Install build and test tools    2026-12-12T07:24:05.5026219Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+python-bindings wheel and sdist    Install build and test tools    2026-12-12T07:24:05.5027868Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+python-bindings wheel and sdist    Install build and test tools    2026-12-12T07:24:05.5030475Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+python-bindings wheel and sdist    Install build and test tools    2026-12-12T07:24:05.5033215Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib
+python-bindings wheel and sdist    Install build and test tools    2026-12-12T07:24:05.5035141Z ##[endgroup]
+python-bindings wheel and sdist    Install build and test tools    2026-12-12T07:24:09.0633921Z Requirement already satisfied: pip in /opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages (26.3)
+python-bindings wheel and sdist    Install build and test tools    2026-12-12T07:24:09.1272964Z Collecting pip
+python-bindings wheel and sdist    Install build and test tools    2026-12-12T07:24:09.1495522Z   Downloading pip-26.3.1-py3-none-any.whl.metadata (4.6 kB)
+python-bindings wheel and sdist    Install build and test tools    2026-12-12T07:24:09.1564067Z Downloading pip-26.3.1-py3-none-any.whl (2.0 MB)
+python-bindings wheel and sdist    Install build and test tools    2026-12-12T07:24:09.1883496Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 2.0/2.0 MB 118.1 MB/s  0:00:00
+python-bindings wheel and sdist    Install build and test tools    2026-12-12T07:24:09.4118310Z Installing collected packages: pip
+python-bindings wheel and sdist    Install build and test tools    2026-12-12T07:24:09.4119425Z   Attempting uninstall: pip
+python-bindings wheel and sdist    Install build and test tools    2026-12-12T07:24:09.4145184Z     Found existing installation: pip 26.3
+python-bindings wheel and sdist    Install build and test tools    2026-12-12T07:24:09.4738894Z     Uninstalling pip-26.3:
+python-bindings wheel and sdist    Install build and test tools    2026-12-12T07:24:09.4796722Z       Successfully uninstalled pip-26.3
+python-bindings wheel and sdist    Install build and test tools    2026-12-12T07:24:10.3525913Z Successfully installed pip-26.3.1
+python-bindings wheel and sdist    Install build and test tools    2026-12-12T07:24:11.1969543Z Collecting build
+python-bindings wheel and sdist    Install build and test tools    2026-12-12T07:24:11.2179220Z   Downloading build-1.6.1-py3-none-any.whl.metadata (5.6 kB)
+python-bindings wheel and sdist    Install build and test tools    2026-12-12T07:24:11.4158890Z Collecting numpy
+python-bindings wheel and sdist    Install build and test tools    2026-12-12T07:24:11.4195345Z   Downloading numpy-2.4.6-cp311-cp311-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl.metadata (6.6 kB)
+python-bindings wheel and sdist    Install build and test tools    2026-12-12T07:24:11.4540931Z Collecting pyyaml
+python-bindings wheel and sdist    Install build and test tools    2026-12-12T07:24:11.4575188Z   Downloading pyyaml-6.0.4-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (2.3 kB)
+python-bindings wheel and sdist    Install build and test tools    2026-12-12T07:24:11.6185534Z Collecting cryptography
+python-bindings wheel and sdist    Install build and test tools    2026-12-12T07:24:11.6218475Z   Downloading cryptography-51.0.1-cp311-abi3-manylinux_2_34_x86_64.whl.metadata (4.5 kB)
+python-bindings wheel and sdist    Install build and test tools    2026-12-12T07:24:11.6502023Z Collecting pytest
+python-bindings wheel and sdist    Install build and test tools    2026-12-12T07:24:11.6534314Z   Downloading pytest-9.2.0-py3-none-any.whl.metadata (7.9 kB)
+python-bindings wheel and sdist    Install build and test tools    2026-12-12T07:24:11.6682789Z Collecting packaging>=24.0 (from build)
+python-bindings wheel and sdist    Install build and test tools    2026-12-12T07:24:11.6713518Z   Downloading packaging-26.4-py3-none-any.whl.metadata (3.5 kB)
+python-bindings wheel and sdist    Install build and test tools    2026-12-12T07:24:11.6802347Z Collecting pyproject_hooks (from build)
+python-bindings wheel and sdist    Install build and test tools    2026-12-12T07:24:11.6833495Z   Downloading pyproject_hooks-1.3.3-py3-none-any.whl.metadata (1.3 kB)
+python-bindings wheel and sdist    Install build and test tools    2026-12-12T07:24:11.7761663Z Collecting cffi>=2.0.0 (from cryptography)
+python-bindings wheel and sdist    Install build and test tools    2026-12-12T07:24:11.7794784Z   Downloading cffi-2.1.1-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (2.5 kB)
+python-bindings wheel and sdist    Install build and test tools    2026-12-12T07:24:11.7897218Z Collecting iniconfig>=2 (from pytest)
+python-bindings wheel and sdist    Install build and test tools    2026-12-12T07:24:11.7928922Z   Downloading iniconfig-2.3.1-py3-none-any.whl.metadata (2.8 kB)
+python-bindings wheel and sdist    Install build and test tools    2026-12-12T07:24:11.8034162Z Collecting pluggy<2,>=1.6 (from pytest)
+python-bindings wheel and sdist    Install build and test tools    2026-12-12T07:24:11.8065065Z   Downloading pluggy-1.7.0-py3-none-any.whl.metadata (5.0 kB)
+python-bindings wheel and sdist    Install build and test tools    2026-12-12T07:24:11.8216341Z Collecting pygments>=2.15 (from pytest)
+python-bindings wheel and sdist    Install build and test tools    2026-12-12T07:24:11.8256936Z   Downloading pygments-2.21.0-py3-none-any.whl.metadata (2.5 kB)
+python-bindings wheel and sdist    Install build and test tools    2026-12-12T07:24:11.8371233Z Collecting pycparser (from cffi>=2.0.0->cryptography)
+python-bindings wheel and sdist    Install build and test tools    2026-12-12T07:24:11.8402878Z   Downloading pycparser-3.12-py3-none-any.whl.metadata (9.7 kB)
+python-bindings wheel and sdist    Install build and test tools    2026-12-12T07:24:11.8478042Z Downloading build-1.6.1-py3-none-any.whl (31 kB)
+python-bindings wheel and sdist    Install build and test tools    2026-12-12T07:24:11.8527594Z Downloading numpy-2.4.6-cp311-cp311-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (16.9 MB)
+python-bindings wheel and sdist    Install build and test tools    2026-12-12T07:24:11.9015475Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 16.9/16.9 MB 378.0 MB/s  0:00:00
+python-bindings wheel and sdist    Install build and test tools    2026-12-12T07:24:11.9065903Z Downloading pyyaml-6.0.4-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (828 kB)
+python-bindings wheel and sdist    Install build and test tools    2026-12-12T07:24:11.9103169Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 828.0/828.0 kB 185.1 MB/s  0:00:00
+python-bindings wheel and sdist    Install build and test tools    2026-12-12T07:24:11.9139392Z Downloading cryptography-51.0.1-cp311-abi3-manylinux_2_34_x86_64.whl (4.9 MB)
+python-bindings wheel and sdist    Install build and test tools    2026-12-12T07:24:11.9280742Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 4.9/4.9 MB 390.0 MB/s  0:00:00
+python-bindings wheel and sdist    Install build and test tools    2026-12-12T07:24:11.9312950Z Downloading pytest-9.2.0-py3-none-any.whl (411 kB)
+python-bindings wheel and sdist    Install build and test tools    2026-12-12T07:24:11.9372230Z Downloading pluggy-1.7.0-py3-none-any.whl (27 kB)
+python-bindings wheel and sdist    Install build and test tools    2026-12-12T07:24:11.9421292Z Downloading cffi-2.1.1-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (217 kB)
+python-bindings wheel and sdist    Install build and test tools    2026-12-12T07:24:11.9477537Z Downloading iniconfig-2.3.1-py3-none-any.whl (7.6 kB)
+python-bindings wheel and sdist    Install build and test tools    2026-12-12T07:24:11.9525112Z Downloading packaging-26.4-py3-none-any.whl (140 kB)
+python-bindings wheel and sdist    Install build and test tools    2026-12-12T07:24:11.9576901Z Downloading pygments-2.21.0-py3-none-any.whl (1.3 MB)
+python-bindings wheel and sdist    Install build and test tools    2026-12-12T07:24:11.9635919Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.3/1.3 MB 255.3 MB/s  0:00:00
+python-bindings wheel and sdist    Install build and test tools    2026-12-12T07:24:11.9667258Z Downloading pycparser-3.12-py3-none-any.whl (62 kB)
+python-bindings wheel and sdist    Install build and test tools    2026-12-12T07:24:11.9717712Z Downloading pyproject_hooks-1.3.3-py3-none-any.whl (10 kB)
+python-bindings wheel and sdist    Install build and test tools    2026-12-12T07:24:12.0525382Z Installing collected packages: pyyaml, pyproject_hooks, pygments, pycparser, pluggy, packaging, numpy, iniconfig, pytest, cffi, build, cryptography
+python-bindings wheel and sdist    Install build and test tools    2026-12-12T07:24:15.1219497Z
+python-bindings wheel and sdist    Install build and test tools    2026-12-12T07:24:15.1231438Z Successfully installed build-1.6.1 cffi-2.1.1 cryptography-51.0.1 iniconfig-2.3.1 numpy-2.4.6 packaging-26.4 pluggy-1.7.0 pycparser-3.12 pygments-2.21.0 pyproject_hooks-1.3.3 pytest-9.2.0 pyyaml-6.0.4
+python-bindings wheel and sdist    Validate package build-root metadata    ﻿2026-12-12T07:24:15.1835386Z ##[group]Run python scripts/validate_python_packaging.py
+python-bindings wheel and sdist    Validate package build-root metadata    2026-12-12T07:24:15.1835830Z ^[[36;1mpython scripts/validate_python_packaging.py^[[0m
+python-bindings wheel and sdist    Validate package build-root metadata    2026-12-12T07:24:15.1869954Z shell: /usr/bin/bash -e {0}
+python-bindings wheel and sdist    Validate package build-root metadata    2026-12-12T07:24:15.1870180Z env:
+python-bindings wheel and sdist    Validate package build-root metadata    2026-12-12T07:24:15.1870431Z   pythonLocation: /opt/hostedtoolcache/Python/3.11.18/x64
+python-bindings wheel and sdist    Validate package build-root metadata    2026-12-12T07:24:15.1870824Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib/pkgconfig
+python-bindings wheel and sdist    Validate package build-root metadata    2026-12-12T07:24:15.1871237Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+python-bindings wheel and sdist    Validate package build-root metadata    2026-12-12T07:24:15.1871592Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+python-bindings wheel and sdist    Validate package build-root metadata    2026-12-12T07:24:15.1871940Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+python-bindings wheel and sdist    Validate package build-root metadata    2026-12-12T07:24:15.1872292Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib
+python-bindings wheel and sdist    Validate package build-root metadata    2026-12-12T07:24:15.1872745Z ##[endgroup]
+python-bindings wheel and sdist    Validate package build-root metadata    2026-12-12T07:24:15.2196165Z Python packaging metadata validation failed:
+python-bindings wheel and sdist    Validate package build-root metadata    2026-12-12T07:24:15.2207645Z - project.scripts differs: root scripts must be a superset of bindings scripts; root={'sneppx-train': 'SneppX_ALG.interface_bindings.train_cli:main', 'sneppx-serve': 'SneppX_ALG.interface_bindings.serve_cli:main', 'sneppx-experiment': 'SneppX_ALG.interface_bindings.experiment_cli:main', 'sneppx-eval': 'SneppX_ALG.interface_bindings.eval_cli:main', 'sneppx-quantize': 'SneppX_ALG.interface_bindings.quantize_cli:main', 'sneppx-rlhf': 'SneppX_ALG.interface_bindings.rlhf_cli:main', 'sneppx-onnx': 'SneppX_ALG.interface_bindings.onnx_cli:main', 'sneppx-ctm': 'ctm_tools.py.ctm:main', 'sneppx-ctm-functions': 'ctm_tools.py.ctm_count_functions:main', 'sneppx-ctm-headers': 'ctm_tools.py.ctm_count_headers:main', 'sneppx-ctm-diff': 'ctm_tools.py.ctm_diff_loc:main', 'sneppx-ctm-large': 'ctm_tools.py.ctm_list_large_files:main', 'sneppx-ctm-recent': 'ctm_tools.py.ctm_recent_files:main', 'sneppx-ctm-todo': 'ctm_tools.py.ctm_todo_scan:main', 'sneppx-ctm-links': 'ctm_tools.py.ctm_doc_links:main', 'sneppx-ctm-duplicates': 'ctm_tools.py.ctm_duplicate_files:main', 'sneppx-ctm-churn': 'ctm_tools.py.ctm_churn:main', 'sneppx-ctm-license': 'ctm_tools.py.ctm_license_inventory:main', 'sneppx-ctm-schema': 'ctm_tools.py.ctm_schema_check:main', 'sneppx-ctm-encoding': 'ctm_tools.py.ctm_encoding_report:main', 'sneppx-ctm-ignore': 'ctm_tools.py.ctm_ignore_audit:main', 'sneppx-ctm-trend': 'ctm_tools.py.ctm_trend:main'}, bindings={'sneppx-alg': 'SneppX_ALG.cli.main:main', 'sneppx': 'SneppX_ALG.cli.main:main', 'sneppx-train': 'SneppX_ALG.interface_bindings.train_cli:main', 'sneppx-serve': 'SneppX_ALG.interface_bindings.serve_cli:main', 'sneppx-experiment': 'SneppX_ALG.interface_bindings.experiment_cli:main', 'sneppx-eval': 'SneppX_ALG.interface_bindings.eval_cli:main', 'sneppx-quantize': 'SneppX_ALG.interface_bindings.quantize_cli:main', 'sneppx-rlhf': 'SneppX_ALG.interface_bindings.rlhf_cli:main', 'sneppx-onnx': 'SneppX_ALG.interface_bindings.onnx_cli:main'}
+python-bindings wheel and sdist    Validate package build-root metadata    2026-12-12T07:24:15.2251258Z ##[error]Process completed with exit code 1.
+python-bindings wheel and sdist    Post Check out source    ﻿2026-12-12T07:24:15.2425978Z Post job cleanup.
+python-bindings wheel and sdist    Post Check out source    2026-12-12T07:24:15.3270669Z [command]/usr/bin/git version
+python-bindings wheel and sdist    Post Check out source    2026-12-12T07:24:15.3317473Z git version 2.56.1
+python-bindings wheel and sdist    Post Check out source    2026-12-12T07:24:15.3389668Z Temporarily overriding HOME='/home/runner/work/_temp/8706d23f-8076-48ce-9048-01a30ad90cfd' before making global git config changes
+python-bindings wheel and sdist    Post Check out source    2026-12-12T07:24:15.3391053Z Adding repository directory to the temporary git global config as a safe directory
+python-bindings wheel and sdist    Post Check out source    2026-12-12T07:24:15.3395325Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/sneppx-alg/sneppx-alg
+python-bindings wheel and sdist    Post Check out source    2026-12-12T07:24:15.3432030Z Removing SSH command configuration
+python-bindings wheel and sdist    Post Check out source    2026-12-12T07:24:15.3439832Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+python-bindings wheel and sdist    Post Check out source    2026-12-12T07:24:15.3480019Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+python-bindings wheel and sdist    Post Check out source    2026-12-12T07:24:15.3844693Z Removing HTTP extra header
+python-bindings wheel and sdist    Post Check out source    2026-12-12T07:24:15.3850477Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+python-bindings wheel and sdist    Post Check out source    2026-12-12T07:24:15.3892431Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+python-bindings wheel and sdist    Post Check out source    2026-12-12T07:24:15.4222527Z Removing includeIf entries pointing to credentials config files
+python-bindings wheel and sdist    Post Check out source    2026-12-12T07:24:15.4229501Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+python-bindings wheel and sdist    Post Check out source    2026-12-12T07:24:15.4262881Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+python-bindings wheel and sdist    Complete job    ﻿2026-12-12T07:24:15.4658352Z Cleaning up orphan processes
