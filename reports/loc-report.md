@@ -1,8 +1,8 @@
 ## Code size report
 
-**Commit:** 65228fceb347f77066e52eecfcecc92b74c81c36  
-**Tracked text files:** 1,724  
-**Total lines:** 364,126  
+**Commit:** 1e38b2537c4727d826e975211c3b45c2e8b4e9c5  
+**Tracked text files:** 1,726  
+**Total lines:** 364,548  
 **Binary or unreadable files skipped:** 4
 
 ### By extension (top 25)
@@ -10,14 +10,14 @@
 | Name | Files | Lines |
 |---|---:|---:|
 | `.c` | 421 | 135,162 |
-| `.py` | 604 | 129,131 |
+| `.py` | 606 | 129,546 |
 | `.h` | 233 | 34,905 |
 | `.md` | 186 | 23,862 |
 | `.cpp` | 25 | 8,374 |
 | `.cu` | 14 | 7,492 |
 | `.js` | 18 | 4,818 |
 | `.asm` | 20 | 4,302 |
-| `.yml` | 25 | 2,577 |
+| `.yml` | 25 | 2,584 |
 | `.css` | 7 | 1,687 |
 | `.rs` | 6 | 1,474 |
 | `.txt` | 23 | 1,460 |
@@ -40,7 +40,7 @@
 | Name | Files | Lines |
 |---|---:|---:|
 | `bindings` | 252 | 78,315 |
-| `tests` | 439 | 64,567 |
+| `tests` | 440 | 64,722 |
 | `security` | 133 | 55,922 |
 | `kernel` | 87 | 37,065 |
 | `docs` | 178 | 26,214 |
@@ -53,10 +53,10 @@
 | `(root)` | 60 | 4,665 |
 | `ctm_tools` | 41 | 4,126 |
 | `onnx` | 16 | 3,902 |
-| `scripts` | 41 | 3,572 |
+| `scripts` | 42 | 3,832 |
 | `lib` | 23 | 3,415 |
 | `mm` | 14 | 2,457 |
-| `.github` | 22 | 2,006 |
+| `.github` | 22 | 2,013 |
 | `examples` | 21 | 1,859 |
 | `specs` | 2 | 1,245 |
 | `integrations` | 8 | 676 |
