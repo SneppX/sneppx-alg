@@ -31,8 +31,9 @@ For a source checkout, install the canonical Python distribution:
 python -m pip install ./bindings/python
 ```
 
-The latest published PyPI release is 1.5.2. Version 1.5.3 is an unpublished
-release candidate and remains subject to the project's release checks.
+The latest release on PyPI is 1.5.3. See the
+[release notes](https://github.com/SneppX/sneppx-alg/releases/tag/v1.5.3) for
+what changed.
 
 ## Quick example
 
