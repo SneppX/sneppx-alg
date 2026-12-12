@@ -1,1 +1,263 @@
-(no log available)
+Compile FP8 CUDA fallback for sm_80 and sm_90    Set up job    ﻿2026-12-12T09:18:27.4643515Z Current runner version: '2.338.2'
+Compile FP8 CUDA fallback for sm_80 and sm_90    Set up job    2026-12-12T09:18:27.4678808Z ##[group]Runner Image Provisioner
+Compile FP8 CUDA fallback for sm_80 and sm_90    Set up job    2026-12-12T09:18:27.4680403Z Hosted Compute Agent
+Compile FP8 CUDA fallback for sm_80 and sm_90    Set up job    2026-12-12T09:18:27.4681457Z Version: 20261111.635
+Compile FP8 CUDA fallback for sm_80 and sm_90    Set up job    2026-12-12T09:18:27.4682679Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+Compile FP8 CUDA fallback for sm_80 and sm_90    Set up job    2026-12-12T09:18:27.4684220Z Build Date: 2026-11-11T01:49:01Z
+Compile FP8 CUDA fallback for sm_80 and sm_90    Set up job    2026-12-12T09:18:27.4685444Z Worker ID: {ecbeb7cd-ab16-4bba-9919-a51c1af2ad43}
+Compile FP8 CUDA fallback for sm_80 and sm_90    Set up job    2026-12-12T09:18:27.4686780Z Region: northcentralus
+Compile FP8 CUDA fallback for sm_80 and sm_90    Set up job    2026-12-12T09:18:27.4687713Z Cloud: Azure
+Compile FP8 CUDA fallback for sm_80 and sm_90    Set up job    2026-12-12T09:18:27.4688636Z ##[endgroup]
+Compile FP8 CUDA fallback for sm_80 and sm_90    Set up job    2026-12-12T09:18:27.4691821Z ##[group]Operating System
+Compile FP8 CUDA fallback for sm_80 and sm_90    Set up job    2026-12-12T09:18:27.4692890Z Ubuntu
+Compile FP8 CUDA fallback for sm_80 and sm_90    Set up job    2026-12-12T09:18:27.4693795Z 26.04.1
+Compile FP8 CUDA fallback for sm_80 and sm_90    Set up job    2026-12-12T09:18:27.4694963Z LTS
+Compile FP8 CUDA fallback for sm_80 and sm_90    Set up job    2026-12-12T09:18:27.4695985Z ##[endgroup]
+Compile FP8 CUDA fallback for sm_80 and sm_90    Set up job    2026-12-12T09:18:27.4697064Z ##[group]Runner Image
+Compile FP8 CUDA fallback for sm_80 and sm_90    Set up job    2026-12-12T09:18:27.4698261Z Image: ubuntu-26.04
+Compile FP8 CUDA fallback for sm_80 and sm_90    Set up job    2026-12-12T09:18:27.4699460Z Version: 20261129.15.1
+Compile FP8 CUDA fallback for sm_80 and sm_90    Set up job    2026-12-12T09:18:27.4701408Z Included Software: https://github.com/actions/runner-images/blob/ubuntu26/20261129.15/images/ubuntu/Ubuntu2604-Readme.md
+Compile FP8 CUDA fallback for sm_80 and sm_90    Set up job    2026-12-12T09:18:27.4704853Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu26%2F20261129.15
+Compile FP8 CUDA fallback for sm_80 and sm_90    Set up job    2026-12-12T09:18:27.4706766Z ##[endgroup]
+Compile FP8 CUDA fallback for sm_80 and sm_90    Set up job    2026-12-12T09:18:27.4708712Z ##[group]GITHUB_TOKEN Permissions
+Compile FP8 CUDA fallback for sm_80 and sm_90    Set up job    2026-12-12T09:18:27.4712212Z Contents: read
+Compile FP8 CUDA fallback for sm_80 and sm_90    Set up job    2026-12-12T09:18:27.4713398Z Metadata: read
+Compile FP8 CUDA fallback for sm_80 and sm_90    Set up job    2026-12-12T09:18:27.4714640Z ##[endgroup]
+Compile FP8 CUDA fallback for sm_80 and sm_90    Set up job    2026-12-12T09:18:27.4718054Z Secret source: Actions
+Compile FP8 CUDA fallback for sm_80 and sm_90    Set up job    2026-12-12T09:18:27.4719607Z Cache mode: write
+Compile FP8 CUDA fallback for sm_80 and sm_90    Set up job    2026-12-12T09:18:27.4721222Z Prepare workflow directory
+Compile FP8 CUDA fallback for sm_80 and sm_90    Set up job    2026-12-12T09:18:27.5107723Z Prepare all required actions
+Compile FP8 CUDA fallback for sm_80 and sm_90    Set up job    2026-12-12T09:18:27.5210537Z Getting action download info
+Compile FP8 CUDA fallback for sm_80 and sm_90    Set up job    2026-12-12T09:18:27.8288014Z Download action repository 'actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1' (SHA:3d3c42e5aac5ba805825da76410c181273ba90b1)
+Compile FP8 CUDA fallback for sm_80 and sm_90    Set up job    2026-12-12T09:18:28.0125663Z Complete job name: Compile FP8 CUDA fallback for sm_80 and sm_90
+Compile FP8 CUDA fallback for sm_80 and sm_90    Check out source    ﻿2026-12-12T09:18:28.1081822Z ##[group]Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+Compile FP8 CUDA fallback for sm_80 and sm_90    Check out source    2026-12-12T09:18:28.1082944Z with:
+Compile FP8 CUDA fallback for sm_80 and sm_90    Check out source    2026-12-12T09:18:28.1083408Z   persist-credentials: false
+Compile FP8 CUDA fallback for sm_80 and sm_90    Check out source    2026-12-12T09:18:28.1084255Z   repository: SneppX/sneppx-alg
+Compile FP8 CUDA fallback for sm_80 and sm_90    Check out source    2026-12-12T09:18:28.1088442Z   token: ***
+Compile FP8 CUDA fallback for sm_80 and sm_90    Check out source    2026-12-12T09:18:28.1088900Z   ssh-strict: true
+Compile FP8 CUDA fallback for sm_80 and sm_90    Check out source    2026-12-12T09:18:28.1089347Z   ssh-user: git
+Compile FP8 CUDA fallback for sm_80 and sm_90    Check out source    2026-12-12T09:18:28.1089769Z   clean: true
+Compile FP8 CUDA fallback for sm_80 and sm_90    Check out source    2026-12-12T09:18:28.1090343Z   sparse-checkout-cone-mode: true
+Compile FP8 CUDA fallback for sm_80 and sm_90    Check out source    2026-12-12T09:18:28.1090953Z   fetch-depth: 1
+Compile FP8 CUDA fallback for sm_80 and sm_90    Check out source    2026-12-12T09:18:28.1091402Z   fetch-tags: false
+Compile FP8 CUDA fallback for sm_80 and sm_90    Check out source    2026-12-12T09:18:28.1091852Z   show-progress: true
+Compile FP8 CUDA fallback for sm_80 and sm_90    Check out source    2026-12-12T09:18:28.1092314Z   lfs: false
+Compile FP8 CUDA fallback for sm_80 and sm_90    Check out source    2026-12-12T09:18:28.1092742Z   submodules: false
+Compile FP8 CUDA fallback for sm_80 and sm_90    Check out source    2026-12-12T09:18:28.1093193Z   set-safe-directory: true
+Compile FP8 CUDA fallback for sm_80 and sm_90    Check out source    2026-12-12T09:18:28.1094004Z   allow-unsafe-pr-checkout: false
+Compile FP8 CUDA fallback for sm_80 and sm_90    Check out source    2026-12-12T09:18:28.1095046Z ##[endgroup]
+Compile FP8 CUDA fallback for sm_80 and sm_90    Check out source    2026-12-12T09:18:28.4022135Z Syncing repository: SneppX/sneppx-alg
+Compile FP8 CUDA fallback for sm_80 and sm_90    Check out source    2026-12-12T09:18:28.4025042Z ##[group]Getting Git version info
+Compile FP8 CUDA fallback for sm_80 and sm_90    Check out source    2026-12-12T09:18:28.4026001Z Working directory is '/home/runner/work/sneppx-alg/sneppx-alg'
+Compile FP8 CUDA fallback for sm_80 and sm_90    Check out source    2026-12-12T09:18:28.4027875Z [command]/usr/bin/git version
+Compile FP8 CUDA fallback for sm_80 and sm_90    Check out source    2026-12-12T09:18:28.4040607Z git version 2.56.1
+Compile FP8 CUDA fallback for sm_80 and sm_90    Check out source    2026-12-12T09:18:28.4066885Z ##[endgroup]
+Compile FP8 CUDA fallback for sm_80 and sm_90    Check out source    2026-12-12T09:18:28.4079078Z Temporarily overriding HOME='/home/runner/work/_temp/8200b227-02ee-48c7-a4b1-9e0155907162' before making global git config changes
+Compile FP8 CUDA fallback for sm_80 and sm_90    Check out source    2026-12-12T09:18:28.4081246Z Adding repository directory to the temporary git global config as a safe directory
+Compile FP8 CUDA fallback for sm_80 and sm_90    Check out source    2026-12-12T09:18:28.4084845Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/sneppx-alg/sneppx-alg
+Compile FP8 CUDA fallback for sm_80 and sm_90    Check out source    2026-12-12T09:18:28.4157069Z Deleting the contents of '/home/runner/work/sneppx-alg/sneppx-alg'
+Compile FP8 CUDA fallback for sm_80 and sm_90    Check out source    2026-12-12T09:18:28.4159999Z ##[group]Determining repository object format
+Compile FP8 CUDA fallback for sm_80 and sm_90    Check out source    2026-12-12T09:18:28.4161730Z ##[endgroup]
+Compile FP8 CUDA fallback for sm_80 and sm_90    Check out source    2026-12-12T09:18:28.4162597Z ##[group]Initializing the repository
+Compile FP8 CUDA fallback for sm_80 and sm_90    Check out source    2026-12-12T09:18:28.4167307Z [command]/usr/bin/git init /home/runner/work/sneppx-alg/sneppx-alg
+Compile FP8 CUDA fallback for sm_80 and sm_90    Check out source    2026-12-12T09:18:28.4270819Z hint: Using 'master' as the name for the initial branch. This default branch name
+Compile FP8 CUDA fallback for sm_80 and sm_90    Check out source    2026-12-12T09:18:28.4272507Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+Compile FP8 CUDA fallback for sm_80 and sm_90    Check out source    2026-12-12T09:18:28.4273571Z hint: to use in all of your new repositories, which will suppress this warning,
+Compile FP8 CUDA fallback for sm_80 and sm_90    Check out source    2026-12-12T09:18:28.4275054Z hint: call:
+Compile FP8 CUDA fallback for sm_80 and sm_90    Check out source    2026-12-12T09:18:28.4275755Z hint:
+Compile FP8 CUDA fallback for sm_80 and sm_90    Check out source    2026-12-12T09:18:28.4276382Z hint:     git config --global init.defaultBranch <name>
+Compile FP8 CUDA fallback for sm_80 and sm_90    Check out source    2026-12-12T09:18:28.4277079Z hint:
+Compile FP8 CUDA fallback for sm_80 and sm_90    Check out source    2026-12-12T09:18:28.4277741Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+Compile FP8 CUDA fallback for sm_80 and sm_90    Check out source    2026-12-12T09:18:28.4278745Z hint: 'development'. The just-created branch can be renamed via this command:
+Compile FP8 CUDA fallback for sm_80 and sm_90    Check out source    2026-12-12T09:18:28.4279533Z hint:
+Compile FP8 CUDA fallback for sm_80 and sm_90    Check out source    2026-12-12T09:18:28.4280207Z hint:     git branch -m <name>
+Compile FP8 CUDA fallback for sm_80 and sm_90    Check out source    2026-12-12T09:18:28.4281267Z hint:
+Compile FP8 CUDA fallback for sm_80 and sm_90    Check out source    2026-12-12T09:18:28.4282546Z hint: Disable this message with "git config set advice.defaultBranchName false"
+Compile FP8 CUDA fallback for sm_80 and sm_90    Check out source    2026-12-12T09:18:28.4285104Z Initialized empty Git repository in /home/runner/work/sneppx-alg/sneppx-alg/.git/
+Compile FP8 CUDA fallback for sm_80 and sm_90    Check out source    2026-12-12T09:18:28.4314276Z [command]/usr/bin/git remote add origin https://github.com/SneppX/sneppx-alg
+Compile FP8 CUDA fallback for sm_80 and sm_90    Check out source    2026-12-12T09:18:28.4367184Z ##[endgroup]
+Compile FP8 CUDA fallback for sm_80 and sm_90    Check out source    2026-12-12T09:18:28.4369253Z ##[group]Disabling automatic garbage collection
+Compile FP8 CUDA fallback for sm_80 and sm_90    Check out source    2026-12-12T09:18:28.4371029Z [command]/usr/bin/git config --local gc.auto 0
+Compile FP8 CUDA fallback for sm_80 and sm_90    Check out source    2026-12-12T09:18:28.4415642Z ##[endgroup]
+Compile FP8 CUDA fallback for sm_80 and sm_90    Check out source    2026-12-12T09:18:28.4424601Z ##[group]Setting up auth
+Compile FP8 CUDA fallback for sm_80 and sm_90    Check out source    2026-12-12T09:18:28.4426226Z Removing SSH command configuration
+Compile FP8 CUDA fallback for sm_80 and sm_90    Check out source    2026-12-12T09:18:28.4428092Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+Compile FP8 CUDA fallback for sm_80 and sm_90    Check out source    2026-12-12T09:18:28.4468642Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+Compile FP8 CUDA fallback for sm_80 and sm_90    Check out source    2026-12-12T09:18:28.5072815Z Removing HTTP extra header
+Compile FP8 CUDA fallback for sm_80 and sm_90    Check out source    2026-12-12T09:18:28.5079095Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+Compile FP8 CUDA fallback for sm_80 and sm_90    Check out source    2026-12-12T09:18:28.5149980Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+Compile FP8 CUDA fallback for sm_80 and sm_90    Check out source    2026-12-12T09:18:28.5472320Z Removing includeIf entries pointing to credentials config files
+Compile FP8 CUDA fallback for sm_80 and sm_90    Check out source    2026-12-12T09:18:28.5478685Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+Compile FP8 CUDA fallback for sm_80 and sm_90    Check out source    2026-12-12T09:18:28.5517853Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+Compile FP8 CUDA fallback for sm_80 and sm_90    Check out source    2026-12-12T09:18:28.5797153Z [command]/usr/bin/git config --file /home/runner/work/_temp/git-credentials-fb439603-876d-4b11-b35d-e5a6e6893c40.config http.https://github.com/.extraheader AUTHORIZATION: basic ***
+Compile FP8 CUDA fallback for sm_80 and sm_90    Check out source    2026-12-12T09:18:28.5840130Z [command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/sneppx-alg/sneppx-alg/.git.path /home/runner/work/_temp/git-credentials-fb439603-876d-4b11-b35d-e5a6e6893c40.config
+Compile FP8 CUDA fallback for sm_80 and sm_90    Check out source    2026-12-12T09:18:28.5872796Z [command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/sneppx-alg/sneppx-alg/.git/worktrees/*.path /home/runner/work/_temp/git-credentials-fb439603-876d-4b11-b35d-e5a6e6893c40.config
+Compile FP8 CUDA fallback for sm_80 and sm_90    Check out source    2026-12-12T09:18:28.5908925Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git.path /github/runner_temp/git-credentials-fb439603-876d-4b11-b35d-e5a6e6893c40.config
+Compile FP8 CUDA fallback for sm_80 and sm_90    Check out source    2026-12-12T09:18:28.5944988Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git/worktrees/*.path /github/runner_temp/git-credentials-fb439603-876d-4b11-b35d-e5a6e6893c40.config
+Compile FP8 CUDA fallback for sm_80 and sm_90    Check out source    2026-12-12T09:18:28.5978810Z ##[endgroup]
+Compile FP8 CUDA fallback for sm_80 and sm_90    Check out source    2026-12-12T09:18:28.5980458Z ##[group]Fetching the repository
+Compile FP8 CUDA fallback for sm_80 and sm_90    Check out source    2026-12-12T09:18:28.5987491Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +afb16ef97968b5262decd3f31549d1548589545e:refs/remotes/origin/main
+Compile FP8 CUDA fallback for sm_80 and sm_90    Check out source    2026-12-12T09:18:29.0509561Z From https://github.com/SneppX/sneppx-alg
+Compile FP8 CUDA fallback for sm_80 and sm_90    Check out source    2026-12-12T09:18:29.0512522Z  * [new ref]         afb16ef97968b5262decd3f31549d1548589545e -> origin/main
+Compile FP8 CUDA fallback for sm_80 and sm_90    Check out source    2026-12-12T09:18:29.0521116Z [command]/usr/bin/git branch --list --remote origin/main
+Compile FP8 CUDA fallback for sm_80 and sm_90    Check out source    2026-12-12T09:18:29.0551362Z   origin/main
+Compile FP8 CUDA fallback for sm_80 and sm_90    Check out source    2026-12-12T09:18:29.0560585Z [command]/usr/bin/git rev-parse refs/remotes/origin/main
+Compile FP8 CUDA fallback for sm_80 and sm_90    Check out source    2026-12-12T09:18:29.0586028Z afb16ef97968b5262decd3f31549d1548589545e
+Compile FP8 CUDA fallback for sm_80 and sm_90    Check out source    2026-12-12T09:18:29.0591129Z ##[endgroup]
+Compile FP8 CUDA fallback for sm_80 and sm_90    Check out source    2026-12-12T09:18:29.0592344Z ##[group]Determining the checkout info
+Compile FP8 CUDA fallback for sm_80 and sm_90    Check out source    2026-12-12T09:18:29.0594528Z ##[endgroup]
+Compile FP8 CUDA fallback for sm_80 and sm_90    Check out source    2026-12-12T09:18:29.0595564Z [command]/usr/bin/git sparse-checkout disable
+Compile FP8 CUDA fallback for sm_80 and sm_90    Check out source    2026-12-12T09:18:29.0656675Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+Compile FP8 CUDA fallback for sm_80 and sm_90    Check out source    2026-12-12T09:18:29.0692399Z ##[group]Checking out the ref
+Compile FP8 CUDA fallback for sm_80 and sm_90    Check out source    2026-12-12T09:18:29.0696304Z [command]/usr/bin/git checkout --progress --force -B main refs/remotes/origin/main
+Compile FP8 CUDA fallback for sm_80 and sm_90    Check out source    2026-12-12T09:18:29.1995123Z Switched to a new branch 'main'
+Compile FP8 CUDA fallback for sm_80 and sm_90    Check out source    2026-12-12T09:18:29.1999980Z branch 'main' set up to track 'origin/main'.
+Compile FP8 CUDA fallback for sm_80 and sm_90    Check out source    2026-12-12T09:18:29.2011555Z ##[endgroup]
+Compile FP8 CUDA fallback for sm_80 and sm_90    Check out source    2026-12-12T09:18:29.2064223Z [command]/usr/bin/git log -1 --format=%H
+Compile FP8 CUDA fallback for sm_80 and sm_90    Check out source    2026-12-12T09:18:29.2092861Z afb16ef97968b5262decd3f31549d1548589545e
+Compile FP8 CUDA fallback for sm_80 and sm_90    Check out source    2026-12-12T09:18:29.2103794Z ##[group]Removing auth
+Compile FP8 CUDA fallback for sm_80 and sm_90    Check out source    2026-12-12T09:18:29.2105496Z Removing SSH command configuration
+Compile FP8 CUDA fallback for sm_80 and sm_90    Check out source    2026-12-12T09:18:29.2107799Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+Compile FP8 CUDA fallback for sm_80 and sm_90    Check out source    2026-12-12T09:18:29.2146498Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+Compile FP8 CUDA fallback for sm_80 and sm_90    Check out source    2026-12-12T09:18:29.2427729Z Removing HTTP extra header
+Compile FP8 CUDA fallback for sm_80 and sm_90    Check out source    2026-12-12T09:18:29.2431454Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+Compile FP8 CUDA fallback for sm_80 and sm_90    Check out source    2026-12-12T09:18:29.2467088Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+Compile FP8 CUDA fallback for sm_80 and sm_90    Check out source    2026-12-12T09:18:29.2742176Z Removing includeIf entries pointing to credentials config files
+Compile FP8 CUDA fallback for sm_80 and sm_90    Check out source    2026-12-12T09:18:29.2746871Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+Compile FP8 CUDA fallback for sm_80 and sm_90    Check out source    2026-12-12T09:18:29.2776884Z includeif.gitdir:/home/runner/work/sneppx-alg/sneppx-alg/.git.path
+Compile FP8 CUDA fallback for sm_80 and sm_90    Check out source    2026-12-12T09:18:29.2780893Z includeif.gitdir:/home/runner/work/sneppx-alg/sneppx-alg/.git/worktrees/*.path
+Compile FP8 CUDA fallback for sm_80 and sm_90    Check out source    2026-12-12T09:18:29.2783813Z includeif.gitdir:/github/workspace/.git.path
+Compile FP8 CUDA fallback for sm_80 and sm_90    Check out source    2026-12-12T09:18:29.2786558Z includeif.gitdir:/github/workspace/.git/worktrees/*.path
+Compile FP8 CUDA fallback for sm_80 and sm_90    Check out source    2026-12-12T09:18:29.2793221Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/sneppx-alg/sneppx-alg/.git.path
+Compile FP8 CUDA fallback for sm_80 and sm_90    Check out source    2026-12-12T09:18:29.2811485Z /home/runner/work/_temp/git-credentials-fb439603-876d-4b11-b35d-e5a6e6893c40.config
+Compile FP8 CUDA fallback for sm_80 and sm_90    Check out source    2026-12-12T09:18:29.2825507Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/sneppx-alg/sneppx-alg/.git.path \/home\/runner\/work\/_temp\/git\-credentials\-fb439603\-876d\-4b11\-b35d\-e5a6e6893c40\.config
+Compile FP8 CUDA fallback for sm_80 and sm_90    Check out source    2026-12-12T09:18:29.2860672Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/sneppx-alg/sneppx-alg/.git/worktrees/*.path
+Compile FP8 CUDA fallback for sm_80 and sm_90    Check out source    2026-12-12T09:18:29.2890812Z /home/runner/work/_temp/git-credentials-fb439603-876d-4b11-b35d-e5a6e6893c40.config
+Compile FP8 CUDA fallback for sm_80 and sm_90    Check out source    2026-12-12T09:18:29.2901913Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/sneppx-alg/sneppx-alg/.git/worktrees/*.path \/home\/runner\/work\/_temp\/git\-credentials\-fb439603\-876d\-4b11\-b35d\-e5a6e6893c40\.config
+Compile FP8 CUDA fallback for sm_80 and sm_90    Check out source    2026-12-12T09:18:29.2938549Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git.path
+Compile FP8 CUDA fallback for sm_80 and sm_90    Check out source    2026-12-12T09:18:29.2964622Z /github/runner_temp/git-credentials-fb439603-876d-4b11-b35d-e5a6e6893c40.config
+Compile FP8 CUDA fallback for sm_80 and sm_90    Check out source    2026-12-12T09:18:29.2975306Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git.path \/github\/runner_temp\/git\-credentials\-fb439603\-876d\-4b11\-b35d\-e5a6e6893c40\.config
+Compile FP8 CUDA fallback for sm_80 and sm_90    Check out source    2026-12-12T09:18:29.3010317Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git/worktrees/*.path
+Compile FP8 CUDA fallback for sm_80 and sm_90    Check out source    2026-12-12T09:18:29.3035138Z /github/runner_temp/git-credentials-fb439603-876d-4b11-b35d-e5a6e6893c40.config
+Compile FP8 CUDA fallback for sm_80 and sm_90    Check out source    2026-12-12T09:18:29.3044319Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git/worktrees/*.path \/github\/runner_temp\/git\-credentials\-fb439603\-876d\-4b11\-b35d\-e5a6e6893c40\.config
+Compile FP8 CUDA fallback for sm_80 and sm_90    Check out source    2026-12-12T09:18:29.3081054Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+Compile FP8 CUDA fallback for sm_80 and sm_90    Check out source    2026-12-12T09:18:29.3355441Z Removing credentials config '/home/runner/work/_temp/git-credentials-fb439603-876d-4b11-b35d-e5a6e6893c40.config'
+Compile FP8 CUDA fallback for sm_80 and sm_90    Check out source    2026-12-12T09:18:29.3363754Z ##[endgroup]
+Compile FP8 CUDA fallback for sm_80 and sm_90    Compile CUDA kernels for sm_80 and sm_90    ﻿2026-12-12T09:18:29.3619134Z ##[group]Run set -euo pipefail
+Compile FP8 CUDA fallback for sm_80 and sm_90    Compile CUDA kernels for sm_80 and sm_90    2026-12-12T09:18:29.3620676Z ^[[36;1mset -euo pipefail^[[0m
+Compile FP8 CUDA fallback for sm_80 and sm_90    Compile CUDA kernels for sm_80 and sm_90    2026-12-12T09:18:29.3622967Z ^[[36;1mdocker run --rm -v "$GITHUB_WORKSPACE:/workspace" -w /workspace nvidia/cuda:12.6.3-devel-ubuntu22.04 bash -lc '^[[0m
+Compile FP8 CUDA fallback for sm_80 and sm_90    Compile CUDA kernels for sm_80 and sm_90    2026-12-12T09:18:29.3625657Z ^[[36;1m  set -euo pipefail^[[0m
+Compile FP8 CUDA fallback for sm_80 and sm_90    Compile CUDA kernels for sm_80 and sm_90    2026-12-12T09:18:29.3626815Z ^[[36;1m  apt-get update^[[0m
+Compile FP8 CUDA fallback for sm_80 and sm_90    Compile CUDA kernels for sm_80 and sm_90    2026-12-12T09:18:29.3628136Z ^[[36;1m  apt-get install -y --no-install-recommends g++^[[0m
+Compile FP8 CUDA fallback for sm_80 and sm_90    Compile CUDA kernels for sm_80 and sm_90    2026-12-12T09:18:29.3629621Z ^[[36;1m  nvcc --version^[[0m
+Compile FP8 CUDA fallback for sm_80 and sm_90    Compile CUDA kernels for sm_80 and sm_90    2026-12-12T09:18:29.3632261Z ^[[36;1m  nvcc -std=c++17 -arch=sm_80 -Iinclude -Iinclude/neural_core/kernel -c kernel/quantization/quantize_cuda.cu -o /tmp/sneppx-quantize-sm80.o^[[0m
+Compile FP8 CUDA fallback for sm_80 and sm_90    Compile CUDA kernels for sm_80 and sm_90    2026-12-12T09:18:29.3636851Z ^[[36;1m  nvcc -std=c++17 -arch=sm_90 -Iinclude -Iinclude/neural_core/kernel -c kernel/quantization/quantize_cuda.cu -o /tmp/sneppx-quantize-sm90.o^[[0m
+Compile FP8 CUDA fallback for sm_80 and sm_90    Compile CUDA kernels for sm_80 and sm_90    2026-12-12T09:18:29.3639612Z ^[[36;1m'^[[0m
+Compile FP8 CUDA fallback for sm_80 and sm_90    Compile CUDA kernels for sm_80 and sm_90    2026-12-12T09:18:29.3680272Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+Compile FP8 CUDA fallback for sm_80 and sm_90    Compile CUDA kernels for sm_80 and sm_90    2026-12-12T09:18:29.3681836Z ##[endgroup]
+Compile FP8 CUDA fallback for sm_80 and sm_90    Compile CUDA kernels for sm_80 and sm_90    2026-12-12T09:18:29.4744695Z Unable to find image 'nvidia/cuda:12.6.3-devel-ubuntu22.04' locally
+Compile FP8 CUDA fallback for sm_80 and sm_90    Compile CUDA kernels for sm_80 and sm_90    2026-12-12T09:18:29.8691136Z 12.6.3-devel-ubuntu22.04: Pulling from nvidia/cuda
+Compile FP8 CUDA fallback for sm_80 and sm_90    Compile CUDA kernels for sm_80 and sm_90    2026-12-12T09:18:30.0705555Z 91376825b432: Pulling fs layer
+Compile FP8 CUDA fallback for sm_80 and sm_90    Compile CUDA kernels for sm_80 and sm_90    2026-12-12T09:18:30.0708857Z ed090066e06c: Pulling fs layer
+Compile FP8 CUDA fallback for sm_80 and sm_90    Compile CUDA kernels for sm_80 and sm_90    2026-12-12T09:18:30.0711044Z 6b55bfaf2c7e: Pulling fs layer
+Compile FP8 CUDA fallback for sm_80 and sm_90    Compile CUDA kernels for sm_80 and sm_90    2026-12-12T09:18:30.0713154Z df2824ac310a: Pulling fs layer
+Compile FP8 CUDA fallback for sm_80 and sm_90    Compile CUDA kernels for sm_80 and sm_90    2026-12-12T09:18:30.0715075Z 6414378b6477: Pulling fs layer
+Compile FP8 CUDA fallback for sm_80 and sm_90    Compile CUDA kernels for sm_80 and sm_90    2026-12-12T09:18:30.0717040Z 16e8a5a726fd: Pulling fs layer
+Compile FP8 CUDA fallback for sm_80 and sm_90    Compile CUDA kernels for sm_80 and sm_90    2026-12-12T09:18:30.0719050Z af813042aa5b: Pulling fs layer
+Compile FP8 CUDA fallback for sm_80 and sm_90    Compile CUDA kernels for sm_80 and sm_90    2026-12-12T09:18:30.0720906Z 150ae9de14cf: Pulling fs layer
+Compile FP8 CUDA fallback for sm_80 and sm_90    Compile CUDA kernels for sm_80 and sm_90    2026-12-12T09:18:30.0722673Z 6aee6792f0ce: Pulling fs layer
+Compile FP8 CUDA fallback for sm_80 and sm_90    Compile CUDA kernels for sm_80 and sm_90    2026-12-12T09:18:30.0726051Z 835e4741a0ed: Pulling fs layer
+Compile FP8 CUDA fallback for sm_80 and sm_90    Compile CUDA kernels for sm_80 and sm_90    2026-12-12T09:18:30.0727919Z 18ef190c1b6c: Pulling fs layer
+Compile FP8 CUDA fallback for sm_80 and sm_90    Compile CUDA kernels for sm_80 and sm_90    2026-12-12T09:18:30.1831737Z af813042aa5b: Download complete
+Compile FP8 CUDA fallback for sm_80 and sm_90    Compile CUDA kernels for sm_80 and sm_90    2026-12-12T09:18:30.1878461Z 91376825b432: Download complete
+Compile FP8 CUDA fallback for sm_80 and sm_90    Compile CUDA kernels for sm_80 and sm_90    2026-12-12T09:18:30.1930813Z 150ae9de14cf: Download complete
+Compile FP8 CUDA fallback for sm_80 and sm_90    Compile CUDA kernels for sm_80 and sm_90    2026-12-12T09:18:30.1934365Z 6aee6792f0ce: Download complete
+Compile FP8 CUDA fallback for sm_80 and sm_90    Compile CUDA kernels for sm_80 and sm_90    2026-12-12T09:18:30.2785791Z df2824ac310a: Download complete
+Compile FP8 CUDA fallback for sm_80 and sm_90    Compile CUDA kernels for sm_80 and sm_90    2026-12-12T09:18:30.2804902Z 835e4741a0ed: Download complete
+Compile FP8 CUDA fallback for sm_80 and sm_90    Compile CUDA kernels for sm_80 and sm_90    2026-12-12T09:18:30.2807244Z 18ef190c1b6c: Download complete
+Compile FP8 CUDA fallback for sm_80 and sm_90    Compile CUDA kernels for sm_80 and sm_90    2026-12-12T09:18:30.5804379Z 6414378b6477: Download complete
+Compile FP8 CUDA fallback for sm_80 and sm_90    Compile CUDA kernels for sm_80 and sm_90    2026-12-12T09:18:30.7788278Z 16e8a5a726fd: Download complete
+Compile FP8 CUDA fallback for sm_80 and sm_90    Compile CUDA kernels for sm_80 and sm_90    2026-12-12T09:18:31.8994825Z 6414378b6477: Pull complete
+Compile FP8 CUDA fallback for sm_80 and sm_90    Compile CUDA kernels for sm_80 and sm_90    2026-12-12T09:18:32.1888323Z df2824ac310a: Pull complete
+Compile FP8 CUDA fallback for sm_80 and sm_90    Compile CUDA kernels for sm_80 and sm_90    2026-12-12T09:18:33.5799173Z af813042aa5b: Pull complete
+Compile FP8 CUDA fallback for sm_80 and sm_90    Compile CUDA kernels for sm_80 and sm_90    2026-12-12T09:18:33.5845560Z 150ae9de14cf: Pull complete
+Compile FP8 CUDA fallback for sm_80 and sm_90    Compile CUDA kernels for sm_80 and sm_90    2026-12-12T09:18:33.5972856Z 16e8a5a726fd: Pull complete
+Compile FP8 CUDA fallback for sm_80 and sm_90    Compile CUDA kernels for sm_80 and sm_90    2026-12-12T09:18:39.5780514Z ed090066e06c: Download complete
+Compile FP8 CUDA fallback for sm_80 and sm_90    Compile CUDA kernels for sm_80 and sm_90    2026-12-12T09:18:43.6770954Z 6b55bfaf2c7e: Download complete
+Compile FP8 CUDA fallback for sm_80 and sm_90    Compile CUDA kernels for sm_80 and sm_90    2026-12-12T09:18:51.0794621Z 6aee6792f0ce: Pull complete
+Compile FP8 CUDA fallback for sm_80 and sm_90    Compile CUDA kernels for sm_80 and sm_90    2026-12-12T09:18:51.0821116Z 835e4741a0ed: Pull complete
+Compile FP8 CUDA fallback for sm_80 and sm_90    Compile CUDA kernels for sm_80 and sm_90    2026-12-12T09:18:51.0844878Z 18ef190c1b6c: Pull complete
+Compile FP8 CUDA fallback for sm_80 and sm_90    Compile CUDA kernels for sm_80 and sm_90    2026-12-12T09:18:51.0858587Z ed090066e06c: Pull complete
+Compile FP8 CUDA fallback for sm_80 and sm_90    Compile CUDA kernels for sm_80 and sm_90    2026-12-12T09:19:13.8125923Z 91376825b432: Pull complete
+Compile FP8 CUDA fallback for sm_80 and sm_90    Compile CUDA kernels for sm_80 and sm_90    2026-12-12T09:19:13.8143115Z 6b55bfaf2c7e: Pull complete
+Compile FP8 CUDA fallback for sm_80 and sm_90    Compile CUDA kernels for sm_80 and sm_90    2026-12-12T09:19:13.8146003Z Digest: sha256:d49bb8a4ff97fb5fe477947a3f02aa8c0a53eae77e11f00ec28618a0bcaa2ad1
+Compile FP8 CUDA fallback for sm_80 and sm_90    Compile CUDA kernels for sm_80 and sm_90    2026-12-12T09:19:13.8147050Z Status: Downloaded newer image for nvidia/cuda:12.6.3-devel-ubuntu22.04
+Compile FP8 CUDA fallback for sm_80 and sm_90    Compile CUDA kernels for sm_80 and sm_90    2026-12-12T09:19:16.9775650Z
+Compile FP8 CUDA fallback for sm_80 and sm_90    Compile CUDA kernels for sm_80 and sm_90    2026-12-12T09:19:16.9779851Z ==========
+Compile FP8 CUDA fallback for sm_80 and sm_90    Compile CUDA kernels for sm_80 and sm_90    2026-12-12T09:19:16.9780259Z == CUDA ==
+Compile FP8 CUDA fallback for sm_80 and sm_90    Compile CUDA kernels for sm_80 and sm_90    2026-12-12T09:19:16.9780696Z ==========
+Compile FP8 CUDA fallback for sm_80 and sm_90    Compile CUDA kernels for sm_80 and sm_90    2026-12-12T09:19:16.9804699Z
+Compile FP8 CUDA fallback for sm_80 and sm_90    Compile CUDA kernels for sm_80 and sm_90    2026-12-12T09:19:16.9805156Z CUDA Version 12.6.3
+Compile FP8 CUDA fallback for sm_80 and sm_90    Compile CUDA kernels for sm_80 and sm_90    2026-12-12T09:19:16.9818998Z
+Compile FP8 CUDA fallback for sm_80 and sm_90    Compile CUDA kernels for sm_80 and sm_90    2026-12-12T09:19:16.9820116Z Container image Copyright (c) 2016-2023, NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+Compile FP8 CUDA fallback for sm_80 and sm_90    Compile CUDA kernels for sm_80 and sm_90    2026-12-12T09:19:16.9822304Z
+Compile FP8 CUDA fallback for sm_80 and sm_90    Compile CUDA kernels for sm_80 and sm_90    2026-12-12T09:19:16.9823378Z This container image and its contents are governed by the NVIDIA Deep Learning Container License.
+Compile FP8 CUDA fallback for sm_80 and sm_90    Compile CUDA kernels for sm_80 and sm_90    2026-12-12T09:19:16.9825624Z By pulling and using the container, you accept the terms and conditions of this license:
+Compile FP8 CUDA fallback for sm_80 and sm_90    Compile CUDA kernels for sm_80 and sm_90    2026-12-12T09:19:16.9827732Z https://developer.nvidia.com/ngc/nvidia-deep-learning-container-license
+Compile FP8 CUDA fallback for sm_80 and sm_90    Compile CUDA kernels for sm_80 and sm_90    2026-12-12T09:19:16.9829532Z
+Compile FP8 CUDA fallback for sm_80 and sm_90    Compile CUDA kernels for sm_80 and sm_90    2026-12-12T09:19:16.9830970Z A copy of this license is made available in this container at /NGC-DL-CONTAINER-LICENSE for your convenience.
+Compile FP8 CUDA fallback for sm_80 and sm_90    Compile CUDA kernels for sm_80 and sm_90    2026-12-12T09:19:16.9897218Z
+Compile FP8 CUDA fallback for sm_80 and sm_90    Compile CUDA kernels for sm_80 and sm_90    2026-12-12T09:19:16.9897614Z WARNING: The NVIDIA Driver was not detected.  GPU functionality will not be available.
+Compile FP8 CUDA fallback for sm_80 and sm_90    Compile CUDA kernels for sm_80 and sm_90    2026-12-12T09:19:16.9898239Z    Use the NVIDIA Container Toolkit to start this container with GPU support; see
+Compile FP8 CUDA fallback for sm_80 and sm_90    Compile CUDA kernels for sm_80 and sm_90    2026-12-12T09:19:16.9898715Z    https://docs.nvidia.com/datacenter/cloud-native/ .
+Compile FP8 CUDA fallback for sm_80 and sm_90    Compile CUDA kernels for sm_80 and sm_90    2026-12-12T09:19:16.9900883Z
+Compile FP8 CUDA fallback for sm_80 and sm_90    Compile CUDA kernels for sm_80 and sm_90    2026-12-12T09:19:17.0597326Z Get:1 https://developer.download.nvidia.com/compute/cuda/repos/ubuntu2204/x86_64  InRelease [1578 B]
+Compile FP8 CUDA fallback for sm_80 and sm_90    Compile CUDA kernels for sm_80 and sm_90    2026-12-12T09:19:17.1143292Z Get:2 https://developer.download.nvidia.com/compute/cuda/repos/ubuntu2204/x86_64  Packages [3332 kB]
+Compile FP8 CUDA fallback for sm_80 and sm_90    Compile CUDA kernels for sm_80 and sm_90    2026-12-12T09:19:17.2539718Z Get:3 http://security.ubuntu.com/ubuntu jammy-security InRelease [129 kB]
+Compile FP8 CUDA fallback for sm_80 and sm_90    Compile CUDA kernels for sm_80 and sm_90    2026-12-12T09:19:17.3450834Z Get:4 http://archive.ubuntu.com/ubuntu jammy InRelease [270 kB]
+Compile FP8 CUDA fallback for sm_80 and sm_90    Compile CUDA kernels for sm_80 and sm_90    2026-12-12T09:19:17.8366684Z Get:5 http://security.ubuntu.com/ubuntu jammy-security/main amd64 Packages [4659 kB]
+Compile FP8 CUDA fallback for sm_80 and sm_90    Compile CUDA kernels for sm_80 and sm_90    2026-12-12T09:19:17.9620480Z Get:6 http://archive.ubuntu.com/ubuntu jammy-updates InRelease [128 kB]
+Compile FP8 CUDA fallback for sm_80 and sm_90    Compile CUDA kernels for sm_80 and sm_90    2026-12-12T09:19:18.1106413Z Get:7 http://archive.ubuntu.com/ubuntu jammy-backports InRelease [127 kB]
+Compile FP8 CUDA fallback for sm_80 and sm_90    Compile CUDA kernels for sm_80 and sm_90    2026-12-12T09:19:18.2603289Z Get:8 http://archive.ubuntu.com/ubuntu jammy/restricted amd64 Packages [164 kB]
+Compile FP8 CUDA fallback for sm_80 and sm_90    Compile CUDA kernels for sm_80 and sm_90    2026-12-12T09:19:18.3110353Z Get:9 http://archive.ubuntu.com/ubuntu jammy/multiverse amd64 Packages [266 kB]
+Compile FP8 CUDA fallback for sm_80 and sm_90    Compile CUDA kernels for sm_80 and sm_90    2026-12-12T09:19:18.3931769Z Get:10 http://archive.ubuntu.com/ubuntu jammy/main amd64 Packages [1792 kB]
+Compile FP8 CUDA fallback for sm_80 and sm_90    Compile CUDA kernels for sm_80 and sm_90    2026-12-12T09:19:18.5789398Z Get:11 http://security.ubuntu.com/ubuntu jammy-security/universe amd64 Packages [1381 kB]
+Compile FP8 CUDA fallback for sm_80 and sm_90    Compile CUDA kernels for sm_80 and sm_90    2026-12-12T09:19:18.6013620Z Get:12 http://security.ubuntu.com/ubuntu jammy-security/restricted amd64 Packages [8311 kB]
+Compile FP8 CUDA fallback for sm_80 and sm_90    Compile CUDA kernels for sm_80 and sm_90    2026-12-12T09:19:18.6320547Z Get:13 http://archive.ubuntu.com/ubuntu jammy/universe amd64 Packages [17.5 MB]
+Compile FP8 CUDA fallback for sm_80 and sm_90    Compile CUDA kernels for sm_80 and sm_90    2026-12-12T09:19:18.9412324Z Get:14 http://security.ubuntu.com/ubuntu jammy-security/multiverse amd64 Packages [110 kB]
+Compile FP8 CUDA fallback for sm_80 and sm_90    Compile CUDA kernels for sm_80 and sm_90    2026-12-12T09:19:19.3068999Z Get:15 http://archive.ubuntu.com/ubuntu jammy-updates/universe amd64 Packages [1677 kB]
+Compile FP8 CUDA fallback for sm_80 and sm_90    Compile CUDA kernels for sm_80 and sm_90    2026-12-12T09:19:19.3752667Z Get:16 http://archive.ubuntu.com/ubuntu jammy-updates/restricted amd64 Packages [8613 kB]
+Compile FP8 CUDA fallback for sm_80 and sm_90    Compile CUDA kernels for sm_80 and sm_90    2026-12-12T09:19:19.6793558Z Get:17 http://archive.ubuntu.com/ubuntu jammy-updates/main amd64 Packages [4976 kB]
+Compile FP8 CUDA fallback for sm_80 and sm_90    Compile CUDA kernels for sm_80 and sm_90    2026-12-12T09:19:19.8785690Z Get:18 http://archive.ubuntu.com/ubuntu jammy-updates/multiverse amd64 Packages [104 kB]
+Compile FP8 CUDA fallback for sm_80 and sm_90    Compile CUDA kernels for sm_80 and sm_90    2026-12-12T09:19:19.8794722Z Get:19 http://archive.ubuntu.com/ubuntu jammy-backports/universe amd64 Packages [35.6 kB]
+Compile FP8 CUDA fallback for sm_80 and sm_90    Compile CUDA kernels for sm_80 and sm_90    2026-12-12T09:19:19.8798729Z Get:20 http://archive.ubuntu.com/ubuntu jammy-backports/main amd64 Packages [82.9 kB]
+Compile FP8 CUDA fallback for sm_80 and sm_90    Compile CUDA kernels for sm_80 and sm_90    2026-12-12T09:19:20.3920702Z Fetched 53.6 MB in 3s (15.9 MB/s)
+Compile FP8 CUDA fallback for sm_80 and sm_90    Compile CUDA kernels for sm_80 and sm_90    2026-12-12T09:19:21.4750896Z Reading package lists...
+Compile FP8 CUDA fallback for sm_80 and sm_90    Compile CUDA kernels for sm_80 and sm_90    2026-12-12T09:19:22.6252456Z Reading package lists...
+Compile FP8 CUDA fallback for sm_80 and sm_90    Compile CUDA kernels for sm_80 and sm_90    2026-12-12T09:19:22.9055134Z Building dependency tree...
+Compile FP8 CUDA fallback for sm_80 and sm_90    Compile CUDA kernels for sm_80 and sm_90    2026-12-12T09:19:22.9055825Z Reading state information...
+Compile FP8 CUDA fallback for sm_80 and sm_90    Compile CUDA kernels for sm_80 and sm_90    2026-12-12T09:19:23.0967312Z g++ is already the newest version (4:11.2.0-1ubuntu1).
+Compile FP8 CUDA fallback for sm_80 and sm_90    Compile CUDA kernels for sm_80 and sm_90    2026-12-12T09:19:23.0967891Z g++ set to manually installed.
+Compile FP8 CUDA fallback for sm_80 and sm_90    Compile CUDA kernels for sm_80 and sm_90    2026-12-12T09:19:23.0968398Z 0 upgraded, 0 newly installed, 0 to remove and 105 not upgraded.
+Compile FP8 CUDA fallback for sm_80 and sm_90    Compile CUDA kernels for sm_80 and sm_90    2026-12-12T09:19:23.1006716Z nvcc: NVIDIA (R) Cuda compiler driver
+Compile FP8 CUDA fallback for sm_80 and sm_90    Compile CUDA kernels for sm_80 and sm_90    2026-12-12T09:19:23.1007236Z Copyright (c) 2005-2024 NVIDIA Corporation
+Compile FP8 CUDA fallback for sm_80 and sm_90    Compile CUDA kernels for sm_80 and sm_90    2026-12-12T09:19:23.1007664Z Built on Tue_Oct_29_23:50:19_PDT_2024
+Compile FP8 CUDA fallback for sm_80 and sm_90    Compile CUDA kernels for sm_80 and sm_90    2026-12-12T09:19:23.1008002Z Cuda compilation tools, release 12.6, V12.6.85
+Compile FP8 CUDA fallback for sm_80 and sm_90    Compile CUDA kernels for sm_80 and sm_90    2026-12-12T09:19:23.1008396Z Build cuda_12.6.r12.6/compiler.35059454_0
+Compile FP8 CUDA fallback for sm_80 and sm_90    Post Check out source    ﻿2026-12-12T09:19:25.0359990Z Post job cleanup.
+Compile FP8 CUDA fallback for sm_80 and sm_90    Post Check out source    2026-12-12T09:19:25.1247433Z [command]/usr/bin/git version
+Compile FP8 CUDA fallback for sm_80 and sm_90    Post Check out source    2026-12-12T09:19:25.1296992Z git version 2.56.1
+Compile FP8 CUDA fallback for sm_80 and sm_90    Post Check out source    2026-12-12T09:19:25.1337957Z Temporarily overriding HOME='/home/runner/work/_temp/292828e8-766d-445c-a931-fe228db828dc' before making global git config changes
+Compile FP8 CUDA fallback for sm_80 and sm_90    Post Check out source    2026-12-12T09:19:25.1339326Z Adding repository directory to the temporary git global config as a safe directory
+Compile FP8 CUDA fallback for sm_80 and sm_90    Post Check out source    2026-12-12T09:19:25.1344310Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/sneppx-alg/sneppx-alg
+Compile FP8 CUDA fallback for sm_80 and sm_90    Post Check out source    2026-12-12T09:19:25.1379714Z Removing SSH command configuration
+Compile FP8 CUDA fallback for sm_80 and sm_90    Post Check out source    2026-12-12T09:19:25.1386190Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+Compile FP8 CUDA fallback for sm_80 and sm_90    Post Check out source    2026-12-12T09:19:25.1431964Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+Compile FP8 CUDA fallback for sm_80 and sm_90    Post Check out source    2026-12-12T09:19:25.1766321Z Removing HTTP extra header
+Compile FP8 CUDA fallback for sm_80 and sm_90    Post Check out source    2026-12-12T09:19:25.1776371Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+Compile FP8 CUDA fallback for sm_80 and sm_90    Post Check out source    2026-12-12T09:19:25.1827814Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+Compile FP8 CUDA fallback for sm_80 and sm_90    Post Check out source    2026-12-12T09:19:25.2150700Z Removing includeIf entries pointing to credentials config files
+Compile FP8 CUDA fallback for sm_80 and sm_90    Post Check out source    2026-12-12T09:19:25.2170177Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+Compile FP8 CUDA fallback for sm_80 and sm_90    Post Check out source    2026-12-12T09:19:25.2202364Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+Compile FP8 CUDA fallback for sm_80 and sm_90    Complete job    ﻿2026-12-12T09:19:25.2637832Z Cleaning up orphan processes
