@@ -50,6 +50,8 @@ Documentation = "https://sneppx.github.io/sneppx-alg/"
 "License" = "https://github.com/SneppX/sneppx-alg/blob/main/LICENSES.md"
 
 [project.scripts]
+sneppx-alg = "SneppX_ALG.cli.main:main"
+sneppx = "SneppX_ALG.cli.main:main"
 sneppx-train = "SneppX_ALG.interface_bindings.train_cli:main"
 sneppx-serve = "SneppX_ALG.interface_bindings.serve_cli:main"
 sneppx-experiment = "SneppX_ALG.interface_bindings.experiment_cli:main"
