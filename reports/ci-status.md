@@ -3,15 +3,16 @@
 - Commit: `ce35d55b4b7404fda1e7adf48af7871e3f5b69b9`
 - Message: fix(packaging): register sneppx-alg and sneppx in the root pyproject (repairs Python package artifact validation)
 - Overall: failing
-- Failing: 1
+- Failing: 2
 - Passing: 5
-- Still running: 6
-- Updated: 2026-12-12 07:35:18 UTC
+- Still running: 5
+- Updated: 2026-12-12 07:36:00 UTC
 
 ## Failing workflows
 
 | Workflow | Result | Failed jobs | Failed steps | Run | Log |
 | --- | --- | --- | --- | --- | --- |
+| Code Formatting Check | failure | Verify repository formatting | Verify repository formatting: Verify all configured formatters and linters | [run](https://github.com/SneppX/sneppx-alg/actions/runs/48947604303) | [log](ci-logs/code-formatting-check.txt) |
 | Python package artifact validation | failure | python-bindings wheel and sdist | python-bindings wheel and sdist: Compare published PyPI 1.5.2 autograd source with the current bindings build | [run](https://github.com/SneppX/sneppx-alg/actions/runs/48947604270) | [log](ci-logs/python-package-artifact-validation.txt) |
 
 ## Passing workflows
@@ -26,4 +27,4 @@
 
 ## Still running
 
-CI, Code Formatting Check, Dependency SBOM and license inventory, Publish documentation to GitHub Pages, Repository-wide formatting verification, Secret scan
+CI, Dependency SBOM and license inventory, Publish documentation to GitHub Pages, Repository-wide formatting verification, Secret scan
