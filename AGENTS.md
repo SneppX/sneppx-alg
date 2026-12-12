@@ -7,14 +7,18 @@
 - **Core regression list** (run these for regression): `test_tensor.py`, `test_nn.py`, `test_optim.py`, `test_data.py`, `test_quantization.py`, `test_checkpoint.py`, `test_profiler.py`, `test_model_zoo.py`, `test_autograd_ops.py`, `test_autograd_grad_api.py`, `test_autograd_grad_mode.py`, `test_schedulers.py`, `test_amp.py`, `test_grad_checkpoint.py`, `test_tokenizer.py`, `test_data_loader.py`, `test_advanced_ops.py`, `test_augmentation.py`, `test_pruning.py`, `test_distillation.py`, `test_higher_order_ad.py`, `test_higher_order_ad2.py`, `test_higher_order_ad3.py`, `test_higher_order_ad4.py`, `test_higher_order_ad5.py`, `test_jvp_vjp.py`, `test_gap_fill.py`, `test_norm.py`, `test_functional_ns.py`, `test_state_dict.py`, `test_sparse.py`, `test_phase2_ops.py`, `test_losses.py`, `test_optimizers.py`, `test_nn_modules.py`, `test_ctc.py`, `test_init.py`, `test_scalar_ops.py`, `test_loss_diff.py`, `test_functional_diff.py`, `test_activation_autograd.py`, `test_trainable.py`, `test_conv2d_autograd.py`, `test_embedding_layernorm_autograd.py`.
 - Do not add imports of `transformers`, `llama_cpp`, or `from_pretrained()` calls to the core regression tests. Keep them dependency-light and CPU-based.
 
-## CI/CD & Pre-Commit Pipeline Gate (CRITICAL)
+## CI/CD Gate (CRITICAL — NON-NEGOTIABLE)
 
-CI/CD pipelines are configured in `.github/workflows/`. **Before every commit in any repo/work session:**
+Every workflow in `.github/workflows/` must be green before **every** commit and push, in any repo or work session. If you cannot show that, do not commit.
 
-1. Run the local checks that mirror CI (or the affected subset) and ensure **every required pipeline/check passes**.
-2. If any check fails, **fix the failure** (code, tests, config, or docs) and re-run until green.
-3. Only commit when required checks pass. Do not commit known-broken pipeline state.
-4. Do not bypass failures with `--no-verify` unless the user explicitly requests it and the reason is documented.
+1. **Read the live status first.** The workflow `.github/workflows/ci-status.yml` keeps the issue titled `CI status (automated)` up to date. Its comment marked `<!-- ci-status:main -->` lists every workflow for the head of `main` and starts with `Overall: green`, `Overall: pending` or `Overall: failing`. Read it before writing. Only `green` allows a new commit.
+2. **Red or pending main.** Do not commit new features, docs or refactors. Diagnose the failure from the log tail in that comment, fix the cause, and commit only the fix, saying in the message which workflow it repairs. Wait for `pending` to finish before the next commit.
+3. **Validate before you push.** Run every check that mirrors a workflow: all `pre-commit` hooks (ruff-format 0.5.0 with its default 88-column width, markdownlint, prettier, yamllint, actionlint, the secret scan), the Lint & Docs checks, the package validation build, the CI test suites, and the tests for what you changed. If a checker cannot run in your environment (for example no formatter is installed), you cannot be sure the commit will pass: stop, tell the maintainer exactly which check is missing, and do not push.
+4. **Confirm after you push.** When the new run finishes, read the status comment again. If anything is red, fix it immediately and tell the maintainer. Never leave `main` red.
+5. **Report honestly.** End every work message with the CI state you read (green, pending or failing, and which workflows) and which checks you ran. Sandbox or transcribed-code test results are not CI results and must be labelled that way.
+6. **No shortcuts.** Never use `--no-verify`, `continue-on-error`, `|| true`, skipped or deleted tests, or loosened checks to get green. If the status cannot be read, say so and stop.
+
+The `ci-status.yml` workflow was added on 2026-12-12 as a one-time exception with the maintainer's approval, because no available tool could read CI results before it existed.
 
 **Local checks (match CI where feasible):**
 
@@ -148,7 +152,7 @@ ctest -C Release -R test_kyber --output-on-failure
 Before **every** commit in any repo/work session:
 
 1. When a local checkout is available, run `.\\scripts\\precommit-gate.ps1` or the affected test subset. Run targeted native tests when the local toolchain supports them.
-2. If work is performed through a remote GitHub API because no local checkout is available, do not claim local tests were run. Include regression coverage in the change, push the focused commit to the authorized branch, and immediately inspect the resulting GitHub Actions runs.
+2. If work is performed through a remote GitHub API because no local checkout is available, do not claim local tests were run. Include regression coverage in the change, and do not push until the CI/CD Gate above is satisfied. After the push, read the CI status comment until every workflow has finished.
 3. Treat failed checks as blockers: diagnose the failure, fix it, push a corrective commit, and rerun the checks. Never hide failures with `continue-on-error`, `|| true`, or `--no-verify` without explicit justification.
 4. Preserve shared history. Never force-push or reset `main`; use the current branch head as the expected parent for direct updates.
 
