@@ -8,6 +8,7 @@ import shutil
 import sys
 
 from . import install, update
+from .groups import GROUPS
 
 COMMANDS = ("version", "update", "doctor", "info")
 LEGACY = {
@@ -46,6 +47,9 @@ def _build_parser():
 
     p = sub.add_parser("info", help="show installation details")
     p.add_argument("--json", action="store_true", help="machine-readable output")
+
+    for module in GROUPS:
+        module.register(sub)
 
     for name, tool in LEGACY.items():
         sub.add_parser(name, help=f"run {tool} (pass its arguments after the command)", add_help=False)
@@ -144,6 +148,9 @@ def main(argv=None, out=print):
             return 0
         parser.print_help()
         return 0
+    handler = getattr(args, "func", None)
+    if handler is not None:
+        return handler(args, out)
     if args.command == "version":
         return _cmd_version(args, out)
     if args.command == "update":
