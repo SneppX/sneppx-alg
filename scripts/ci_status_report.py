@@ -21,6 +21,9 @@ TAIL_LIMIT = 3000
 MAX_TAILS = 5
 PASSING_CONCLUSIONS = {"success", "skipped", "neutral"}
 ANSI = re.compile(r"\x1b\[[0-9;?]*[A-Za-z]")
+KEY_LINE = re.compile(r"\b(WARNING|ERROR|FAILED|Aborted)\b|##\[error\]")
+TIMESTAMP = re.compile(r"^\d{4}-\d{2}-\d{2}T\S+Z\s*")
+MAX_KEY_LINES = 12
 
 
 def gh(*args):
@@ -71,6 +74,16 @@ def sanitize_log(text, limit=LOG_LIMIT):
         body = body[body.find("\n") + 1 :]
         note = f"[Log shortened to its last {limit} characters.]\n\n"
     return note + body + "\n"
+
+
+def key_lines(text):
+    """Return the warning and error lines of a log, without prefixes."""
+    found = []
+    for raw in ANSI.sub("", text).replace("\r", "").split("\n"):
+        message = TIMESTAMP.sub("", raw.split("\t")[-1]).strip()
+        if message and KEY_LINE.search(message) and message not in found:
+            found.append(message[:300])
+    return found[:MAX_KEY_LINES]
 
 
 def is_bad(item):
@@ -177,9 +190,11 @@ def build_comment(sha, entries, updated, tails):
         run = entry["run"]
         state = "running" if entry["state"] == "running" else run["conclusion"]
         lines.append(f"| {cell(run['workflowName'])} | {state} | {run['url']} |")
-    for name, tail in tails:
-        lines += ["", f"### Failure: {cell(name)}", "", "```text"]
-        lines += [tail.rstrip(), "```"]
+    for name, keys, tail in tails:
+        lines += ["", f"### Failure: {cell(name)}", ""]
+        if keys:
+            lines += ["Key lines:", ""] + [f"- {key}" for key in keys] + [""]
+        lines += ["```text", tail.rstrip(), "```"]
     return "\n".join(lines) + "\n"
 
 
@@ -217,7 +232,7 @@ def failure_tails(entries, repo):
         run_id = str(entry["run"]["databaseId"])
         text = gh("run", "view", run_id, "--repo", repo, "--log-failed")
         tail = sanitize_log(text, TAIL_LIMIT).replace("```", "'``")
-        tails.append((entry["run"]["workflowName"], tail))
+        tails.append((entry["run"]["workflowName"], key_lines(text), tail))
     return tails
 
 

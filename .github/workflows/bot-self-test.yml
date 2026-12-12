@@ -1,0 +1,37 @@
+name: Bot self test
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - ".github/workflows/bot-self-test.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  self-test:
+    name: Check that SneppX-bot can act
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Create a SneppX-bot token
+        id: app
+        uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v3.4.0
+        with:
+          app-id: ${{ vars.SNEPPX_BOT_APP_ID }}
+          private-key: ${{ secrets.SNEPPX_BOT_PRIVATE_KEY }}
+          owner: ${{ github.repository_owner }}
+
+      - name: Show what the app can reach and comment on the status issue
+        env:
+          GH_TOKEN: ${{ steps.app.outputs.token }}
+          APP_SLUG: ${{ steps.app.outputs.app-slug }}
+          REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          echo "Token created for app: $APP_SLUG"
+          echo "Repositories this installation can reach:"
+          gh api /installation/repositories --jq '.repositories[].full_name'
+          gh api "repos/$REPO/issues/74/comments" -f body="SneppX-bot ($APP_SLUG) is connected. Self-test ran for commit $GITHUB_SHA." > /dev/null
+          echo "Posted a comment on issue 74."

@@ -53,7 +53,12 @@ class FakeGh:
             failed = args[2] == "2"
             return json.dumps(make_jobs(failed))
         if args[:2] == ("run", "view") and "--log-failed" in args:
-            return "build\tRun tests\t2026 \x1b[31mFAILED\x1b[0m  \n"
+            return (
+                "build\tRun tests\t2026-12-12T07:00:00.1Z \x1b[31mFAILED\x1b[0m  \n"
+                "build\tRun tests\t2026-12-12T07:00:00.2Z INFO - fine\n"
+                "build\tRun tests\t2026-12-12T07:00:00.3Z WARNING - broken link\n"
+                "build\tRun tests\t2026-12-12T07:00:00.4Z WARNING - broken link\n"
+            )
         if args[:2] == ("run", "view"):
             return f"log of run {args[2]}\r\nline\twith tab   \n"
         if args[0] == "api":
@@ -92,6 +97,15 @@ def test_sanitize_log_empty_and_truncated():
     assert cleaned.startswith("[Log shortened")
     assert cleaned.rstrip().endswith("line 999")
     assert len(cleaned) < 400
+
+
+def test_key_lines_strip_prefixes_and_duplicates():
+    text = "job\tstep\t2026-12-12T07:00:00.1Z \x1b[31mWARNING - x\x1b[0m\r\n"
+    text += "job\tstep\t2026-12-12T07:00:00.2Z INFO - ok\n"
+    text += "job\tstep\t2026-12-12T07:00:00.3Z WARNING - x\n"
+    text += "job\tstep\t2026-12-12T07:00:00.4Z Aborted with 1 warnings\n"
+    assert report.key_lines(text) == ["WARNING - x", "Aborted with 1 warnings"]
+    assert report.key_lines("nothing here\n") == []
 
 
 def test_overall_state():
@@ -133,6 +147,7 @@ def test_main_writes_report_logs_and_comment(tmp_path, monkeypatch):
     comment = (tmp_path / "ci-status-comment.md").read_text()
     assert comment.startswith("<!-- ci-status:main -->\nOverall: failing")
     assert "### Failure: Code Formatting Check" in comment and "FAILED" in comment
+    assert "Key lines:\n\n- FAILED\n- WARNING - broken link\n" in comment
 
 
 def test_main_all_green_lists_none_under_failing(tmp_path, monkeypatch):
