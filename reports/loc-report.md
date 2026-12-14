@@ -1,8 +1,11 @@
 ## Code size report
 
-**Commit:** ae2de3cd6a6d7e1c05dfd6b616d2fc3ff9b8130f
+**Commit:** ce24cbe8f8c92aac17c4c6450789eec6b400905e
+
 **Tracked text files:** 1,728
-**Total lines:** 365,335
+
+**Total lines:** 365,357
+
 **Binary or unreadable files skipped:** 4
 
 ### By extension (top 25)
@@ -17,7 +20,7 @@
 | `.cu` | 14 | 7,492 |
 | `.js` | 18 | 4,818 |
 | `.asm` | 20 | 4,302 |
-| `.yml` | 27 | 2,703 |
+| `.yml` | 27 | 2,725 |
 | `.css` | 7 | 1,687 |
 | `.rs` | 6 | 1,474 |
 | `.txt` | 23 | 1,460 |
@@ -50,13 +53,13 @@
 | `fs` | 22 | 8,138 |
 | `drivers` | 29 | 7,742 |
 | `model_hub` | 33 | 6,171 |
-| `(root)` | 60 | 4,667 |
+| `(root)` | 60 | 4,670 |
 | `ctm_tools` | 41 | 4,126 |
 | `onnx` | 16 | 3,902 |
 | `scripts` | 42 | 3,845 |
 | `lib` | 23 | 3,415 |
 | `mm` | 14 | 2,457 |
-| `.github` | 24 | 2,132 |
+| `.github` | 24 | 2,151 |
 | `examples` | 21 | 1,859 |
 | `specs` | 2 | 1,245 |
 | `integrations` | 8 | 676 |
