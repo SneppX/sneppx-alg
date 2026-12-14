@@ -46,21 +46,28 @@ def main() -> int:
         root_value = root_project.get(field)
         bindings_value = bindings_project.get(field)
         if not root_value or not bindings_value:
-            errors.append(f"Both project files must declare project.{field}.")
+            errors.append(
+                f"Both project files must declare project.{field} "
+                f"(root: {ROOT_PROJECT.relative_to(ROOT)}, "
+                f"bindings: {BINDINGS_PROJECT.relative_to(ROOT)})."
+            )
         elif field == "scripts":
             # The repository-root build also exposes the CTM console scripts,
             # which live outside bindings/python. The canonical bindings wheel
             # keeps the original core CLI set, so require that subset here.
             if not bindings_value.items() <= root_value.items():
                 errors.append(
-                    f"project.{field} differs: root scripts must be a superset "
-                    f"of bindings scripts; root={root_value!r}, "
-                    f"bindings={bindings_value!r}"
+                    "project.scripts differs: root scripts must be a superset "
+                    "of bindings/python scripts. Update both pyproject.toml and "
+                    "bindings/python/pyproject.toml together. "
+                    f"root={root_value!r}, bindings={bindings_value!r}"
                 )
         elif root_value != bindings_value:
             errors.append(
-                f"project.{field} differs: root={root_value!r}, "
-                f"bindings={bindings_value!r}"
+                f"project.{field} differs between pyproject.toml and "
+                f"bindings/python/pyproject.toml; dependency/metadata changes "
+                f"must be applied to both manifests. "
+                f"root={root_value!r}, bindings={bindings_value!r}"
             )
 
     root_build = root_config.get("build-system", {})
