@@ -4,9 +4,9 @@
 - Message: fix(nn): honor reduction and options in functional losses
 - Overall: pending
 - Failing: 0
-- Passing: 9
-- Still running: 2
-- Updated: 2026-12-14 13:07:21 UTC
+- Passing: 10
+- Still running: 1
+- Updated: 2026-12-14 13:08:16 UTC
 
 ## Failing workflows
 
@@ -16,6 +16,7 @@ None.
 
 | Workflow | Result | Jobs | Run | Log |
 | --- | --- | --- | --- | --- |
+| CI | success | 2 | [run](https://github.com/SneppX/sneppx-alg/actions/runs/49292619333) | [log](ci-logs/ci.txt) |
 | CUDA software fallback compile | success | 1 | [run](https://github.com/SneppX/sneppx-alg/actions/runs/49292619200) | [log](ci-logs/cuda-software-fallback-compile.txt) |
 | Cleanup merged automation branches | success | 1 | [run](https://github.com/SneppX/sneppx-alg/actions/runs/49292619095) | [log](ci-logs/cleanup-merged-automation-branches.txt) |
 | Code Formatting Check | success | 1 | [run](https://github.com/SneppX/sneppx-alg/actions/runs/49292619184) | [log](ci-logs/code-formatting-check.txt) |
@@ -28,4 +29,4 @@ None.
 
 ## Still running
 
-CI, Publish documentation to GitHub Pages
+Publish documentation to GitHub Pages
