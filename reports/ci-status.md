@@ -4,9 +4,9 @@
 - Message: fix(ci): repair docs strict build and bot self-test config
 - Overall: pending
 - Failing: 0
-- Passing: 9
-- Still running: 3
-- Updated: 2026-12-14 11:50:46 UTC
+- Passing: 10
+- Still running: 2
+- Updated: 2026-12-14 11:51:36 UTC
 
 ## Failing workflows
 
@@ -17,6 +17,7 @@ None.
 | Workflow | Result | Jobs | Run | Log |
 | --- | --- | --- | --- | --- |
 | Bot self test | success | 1 | [run](https://github.com/SneppX/sneppx-alg/actions/runs/49279143574) | [log](ci-logs/bot-self-test.txt) |
+| CI | success | 2 | [run](https://github.com/SneppX/sneppx-alg/actions/runs/49279143468) | [log](ci-logs/ci.txt) |
 | CUDA software fallback compile | success | 1 | [run](https://github.com/SneppX/sneppx-alg/actions/runs/49279143474) | [log](ci-logs/cuda-software-fallback-compile.txt) |
 | Cleanup merged automation branches | success | 1 | [run](https://github.com/SneppX/sneppx-alg/actions/runs/49279143530) | [log](ci-logs/cleanup-merged-automation-branches.txt) |
 | Code Formatting Check | success | 1 | [run](https://github.com/SneppX/sneppx-alg/actions/runs/49279143469) | [log](ci-logs/code-formatting-check.txt) |
@@ -28,4 +29,4 @@ None.
 
 ## Still running
 
-CI, Dependency SBOM and license inventory, Publish documentation to GitHub Pages
+Dependency SBOM and license inventory, Publish documentation to GitHub Pages
