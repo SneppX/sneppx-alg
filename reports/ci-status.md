@@ -4,9 +4,9 @@
 - Message: fix(ci): repair docs strict build and bot self-test config
 - Overall: pending
 - Failing: 0
-- Passing: 6
-- Still running: 6
-- Updated: 2026-12-14 11:49:55 UTC
+- Passing: 9
+- Still running: 3
+- Updated: 2026-12-14 11:50:46 UTC
 
 ## Failing workflows
 
@@ -19,10 +19,13 @@ None.
 | Bot self test | success | 1 | [run](https://github.com/SneppX/sneppx-alg/actions/runs/49279143574) | [log](ci-logs/bot-self-test.txt) |
 | CUDA software fallback compile | success | 1 | [run](https://github.com/SneppX/sneppx-alg/actions/runs/49279143474) | [log](ci-logs/cuda-software-fallback-compile.txt) |
 | Cleanup merged automation branches | success | 1 | [run](https://github.com/SneppX/sneppx-alg/actions/runs/49279143530) | [log](ci-logs/cleanup-merged-automation-branches.txt) |
+| Code Formatting Check | success | 1 | [run](https://github.com/SneppX/sneppx-alg/actions/runs/49279143469) | [log](ci-logs/code-formatting-check.txt) |
 | Code size report | success | 1 | [run](https://github.com/SneppX/sneppx-alg/actions/runs/49279143460) | [log](ci-logs/code-size-report.txt) |
 | Lint & Docs Checks | success | 1 | [run](https://github.com/SneppX/sneppx-alg/actions/runs/49279143496) | [log](ci-logs/lint-docs-checks.txt) |
 | Python package artifact validation | success | 3 | [run](https://github.com/SneppX/sneppx-alg/actions/runs/49279143275) | [log](ci-logs/python-package-artifact-validation.txt) |
+| Repository-wide formatting verification | success | 1 | [run](https://github.com/SneppX/sneppx-alg/actions/runs/49279143524) | [log](ci-logs/repository-wide-formatting-verification.txt) |
+| Secret scan | success | 1 | [run](https://github.com/SneppX/sneppx-alg/actions/runs/49279143272) | [log](ci-logs/secret-scan.txt) |
 
 ## Still running
 
-CI, Code Formatting Check, Dependency SBOM and license inventory, Publish documentation to GitHub Pages, Repository-wide formatting verification, Secret scan
+CI, Dependency SBOM and license inventory, Publish documentation to GitHub Pages
