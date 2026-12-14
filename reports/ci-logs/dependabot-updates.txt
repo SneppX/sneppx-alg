@@ -1,1 +1,517 @@
-(no log available)
+Dependabot    Set up job    ﻿2026-12-14T13:15:23.4102959Z Current runner version: '2.338.2'
+Dependabot    Set up job    2026-12-14T13:15:23.4126811Z ##[group]Runner Image Provisioner
+Dependabot    Set up job    2026-12-14T13:15:23.4128179Z Hosted Compute Agent
+Dependabot    Set up job    2026-12-14T13:15:23.4128706Z Version: 20261111.635
+Dependabot    Set up job    2026-12-14T13:15:23.4129339Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+Dependabot    Set up job    2026-12-14T13:15:23.4130006Z Build Date: 2026-11-11T01:49:01Z
+Dependabot    Set up job    2026-12-14T13:15:23.4130686Z Worker ID: {ecc0ab1e-810d-4542-ab88-712791cf7b82}
+Dependabot    Set up job    2026-12-14T13:15:23.4131302Z Region: eastus2
+Dependabot    Set up job    2026-12-14T13:15:23.4131854Z Cloud: Azure
+Dependabot    Set up job    2026-12-14T13:15:23.4132377Z ##[endgroup]
+Dependabot    Set up job    2026-12-14T13:15:23.4133583Z ##[group]Operating System
+Dependabot    Set up job    2026-12-14T13:15:23.4134233Z Ubuntu
+Dependabot    Set up job    2026-12-14T13:15:23.4134707Z 26.04.1
+Dependabot    Set up job    2026-12-14T13:15:23.4135191Z LTS
+Dependabot    Set up job    2026-12-14T13:15:23.4136040Z ##[endgroup]
+Dependabot    Set up job    2026-12-14T13:15:23.4136525Z ##[group]Runner Image
+Dependabot    Set up job    2026-12-14T13:15:23.4137120Z Image: ubuntu-26.04
+Dependabot    Set up job    2026-12-14T13:15:23.4137661Z Version: 20261129.15.1
+Dependabot    Set up job    2026-12-14T13:15:23.4138954Z Included Software: https://github.com/actions/runner-images/blob/ubuntu26/20261129.15/images/ubuntu/Ubuntu2604-Readme.md
+Dependabot    Set up job    2026-12-14T13:15:23.4140431Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu26%2F20261129.15
+Dependabot    Set up job    2026-12-14T13:15:23.4141258Z ##[endgroup]
+Dependabot    Set up job    2026-12-14T13:15:23.4142392Z ##[group]GITHUB_TOKEN Permissions
+Dependabot    Set up job    2026-12-14T13:15:23.4144894Z Contents: read
+Dependabot    Set up job    2026-12-14T13:15:23.4145719Z Metadata: read
+Dependabot    Set up job    2026-12-14T13:15:23.4146348Z Packages: read
+Dependabot    Set up job    2026-12-14T13:15:23.4146869Z ##[endgroup]
+Dependabot    Set up job    2026-12-14T13:15:23.4149253Z Secret source: None
+Dependabot    Set up job    2026-12-14T13:15:23.4150101Z Cache mode: read
+Dependabot    Set up job    2026-12-14T13:15:23.4151063Z Prepare workflow directory
+Dependabot    Set up job    2026-12-14T13:15:23.4416852Z Prepare all required actions
+Dependabot    Set up job    2026-12-14T13:15:23.4472471Z Getting action download info
+Dependabot    Set up job    2026-12-14T13:15:23.7304051Z Download action repository 'github/dependabot-action@main' (SHA:25fd4b0e346d902dfa37cbe6e55a2e8afe926365)
+Dependabot    Set up job    2026-12-14T13:15:24.3329382Z Complete job name: Dependabot
+Dependabot    Start background runner disk cleanup    ﻿2026-12-14T13:15:24.4100529Z ##[group]Run sudo -n rm -rf -- /usr/local/lib/android /usr/share/dotnet > /dev/null 2>&1 &
+Dependabot    Start background runner disk cleanup    2026-12-14T13:15:24.4101642Z ^[[36;1msudo -n rm -rf -- /usr/local/lib/android /usr/share/dotnet > /dev/null 2>&1 &^[[0m
+Dependabot    Start background runner disk cleanup    2026-12-14T13:15:24.4135063Z shell: /usr/bin/bash -e {0}
+Dependabot    Start background runner disk cleanup    2026-12-14T13:15:24.4136021Z ##[endgroup]
+Dependabot    Create job directory    ﻿2026-12-14T13:15:24.4396546Z ##[group]Run mkdir -p  ./dependabot-job-1789028369-1797254064
+Dependabot    Create job directory    2026-12-14T13:15:24.4398008Z ^[[36;1mmkdir -p  ./dependabot-job-1789028369-1797254064^[[0m
+Dependabot    Create job directory    2026-12-14T13:15:24.4431430Z shell: /usr/bin/bash -e {0}
+Dependabot    Create job directory    2026-12-14T13:15:24.4431963Z ##[endgroup]
+Dependabot    Run Dependabot    ﻿2026-12-14T13:15:24.4662930Z ##[group]Run github/dependabot-action@main
+Dependabot    Run Dependabot    2026-12-14T13:15:24.4663922Z env:
+Dependabot    Run Dependabot    2026-12-14T13:15:24.4664650Z   DEPENDABOT_DISABLE_CLEANUP: 1
+Dependabot    Run Dependabot    2026-12-14T13:15:24.4665712Z   DEPENDABOT_ENABLE_CONNECTIVITY_CHECK: 0
+Dependabot    Run Dependabot    2026-12-14T13:15:24.4671922Z   GITHUB_TOKEN: ***
+Dependabot    Run Dependabot    2026-12-14T13:15:24.4673279Z   GITHUB_DEPENDABOT_JOB_TOKEN: ***
+Dependabot    Run Dependabot    2026-12-14T13:15:24.4674682Z   GITHUB_DEPENDABOT_CRED_TOKEN: ***
+Dependabot    Run Dependabot    2026-12-14T13:15:24.4675821Z   GITHUB_REGISTRIES_PROXY: ***
+Dependabot    Run Dependabot    2026-12-14T13:15:24.4676643Z ##[endgroup]
+Dependabot    Run Dependabot    2026-12-14T13:15:25.1802310Z 🤖 ~ starting update ~
+Dependabot    Run Dependabot    2026-12-14T13:15:25.1826048Z Fetching job details
+Dependabot    Run Dependabot    2026-12-14T13:15:25.5227600Z ##[group]Pulling updater images
+Dependabot    Run Dependabot    2026-12-14T13:15:25.5551962Z Pulling image ghcr.io/dependabot/dependabot-updater-pip:8fba54d56fc7cd4ee0203569b5038e86451cab3c (attempt 1)...
+Dependabot    Run Dependabot    2026-12-14T13:15:25.7080614Z Successfully sent metric (dependabot.action.ghcr_image_pull) to remote API endpoint
+Dependabot    Run Dependabot    2026-12-14T13:15:45.1397231Z Pulled image ghcr.io/dependabot/dependabot-updater-pip:8fba54d56fc7cd4ee0203569b5038e86451cab3c
+Dependabot    Run Dependabot    2026-12-14T13:15:45.1418868Z Pulling image ghcr.io/dependabot/proxy:v2.0.20261209165351@sha256:34a3aa26d6030d26d0332063667f5ab5e61c86865ab4fef297c8bd376738353b (attempt 1)...
+Dependabot    Run Dependabot    2026-12-14T13:15:45.3023640Z Successfully sent metric (dependabot.action.ghcr_image_pull) to remote API endpoint
+Dependabot    Run Dependabot    2026-12-14T13:15:46.5359883Z Pulled image ghcr.io/dependabot/proxy:v2.0.20261209165351@sha256:34a3aa26d6030d26d0332063667f5ab5e61c86865ab4fef297c8bd376738353b
+Dependabot    Run Dependabot    2026-12-14T13:15:46.5362435Z ##[endgroup]
+Dependabot    Run Dependabot    2026-12-14T13:15:46.5363733Z Starting update process
+Dependabot    Run Dependabot    2026-12-14T13:15:55.2821955Z Created proxy container: 07a02677e3a822546309ed17fee12b9c52c24383ed6dea9ab3e51a189e5f3eee
+Dependabot    Run Dependabot    2026-12-14T13:15:56.1460263Z   proxy | 2026/12/14 13:15:56 proxy starting, commit: e4f3a32cbca2fefba56a608b08b08b4380317ca3
+Dependabot    Run Dependabot    2026-12-14T13:15:56.1461204Z   proxy | 2026/12/14 13:15:56 Listening (:1080)
+Dependabot    Run Dependabot    2026-12-14T13:15:56.4461413Z Created container: 6e8743f18abe99530698726c499eed8b6475505cdca106daa5426263f8af27d5
+Dependabot    Run Dependabot    2026-12-14T13:15:56.5772784Z Started container 6e8743f18abe99530698726c499eed8b6475505cdca106daa5426263f8af27d5
+Dependabot    Run Dependabot    2026-12-14T13:15:56.6151755Z updater | Updating certificates in /etc/ssl/certs...
+Dependabot    Run Dependabot    2026-12-14T13:15:57.0806795Z updater | rehash: warning: skipping ca-certificates.crt,it does not contain exactly one certificate or CRL
+Dependabot    Run Dependabot    2026-12-14T13:15:57.0844908Z updater | 1 added, 0 removed; done.
+Dependabot    Run Dependabot    2026-12-14T13:15:57.0845896Z Running hooks in /etc/ca-certificates/update.d...
+Dependabot    Run Dependabot    2026-12-14T13:15:57.0855133Z updater | done.
+Dependabot    Run Dependabot    2026-12-14T13:15:57.3611573Z updater | fetch_files command is no longer used directly
+Dependabot    Run Dependabot    2026-12-14T13:15:59.0773892Z updater | 2026/12/14 13:15:59 INFO <job_1789028369> Starting job processing
+Dependabot    Run Dependabot    2026-12-14T13:15:59.0781545Z updater | 2026/12/14 13:15:59 INFO <job_1789028369> Job definition: {"job":{"command":"version","allowed-updates":[{"dependency-type":"direct","update-type":"all"}],"commit-message-options":{"prefix":null,"prefix-development":null,"include-scope":null},"credentials-metadata":[{"type":"git_source","host":"github.com"}],"debug":null,"dependencies":null,"dependency-groups":[],"dependency-group-to-refresh":null,"existing-pull-requests":[{"pr-number":46,"dependencies":[{"dependency-name":"scipy","dependency-version":"1.15.3","directory":"/bindings/python"}]},{"pr-number":47,"dependencies":[{"dependency-name":"cryptography","dependency-version":"50.0.2","directory":"/bindings/python"}]},{"pr-number":48,"dependencies":[{"dependency-name":"mkdocs-autorefs","dependency-version":"1.4.4","directory":"/bindings/python"}]},{"pr-number":49,"dependencies":[{"dependency-name":"numpy","dependency-version":"2.2.6","directory":"/bindings/python"}]},{"pr-number":50,"dependencies":[{"dependency-name":"huggingface-hub","dependency-version":"2.4.0","directory":"/bindings/python"}]}],"existing-group-pull-requests":[],"experiments":{"record-ecosystem-versions":true,"record-update-job-unknown-error":true,"github-actions-lockfile":true,"async-retry":true,"automatic-github-packages-auth":true,"azure-registry-backup":true,"blocked-versions":true,"enable-npmrc-credential-generation":true,"enable-yarn-berry-conflicting-dependencies":true,"maven-wrapper-updater":true,"prioritize-scm-source":true,"proxy-egress-enforce":true,"proxy-egress-observe":true,"workflow-job-summary":true},"ignore-conditions":[],"lockfile-only":false,"package-manager":"pip","requirements-update-strategy":null,"reject-external-code":false,"security-advisories":[],"security-updates-only":false,"source":{"provider":"github","repo":"SneppX/sneppx-alg","branch":null,"directory":"/bindings/python","api-endpoint":"https://api.github.com/","hostname":"github.com"},"updating-a-pull-request":false,"update-subdependencies":false,"vendor-dependencies":false,"enable-beta-ecosystems":false,"repo-private":false,"multi-ecosystem-update":false,"exclude-paths":null,"runner-type":"actions"}}
+Dependabot    Run Dependabot    2026-12-14T13:15:59.1530014Z   proxy | 2026/12/14 13:15:59 [002] GET https://github.com:443/SneppX/sneppx-alg.git/info/refs?service=git-upload-pack
+Dependabot    Run Dependabot    2026-12-14T13:15:59.1531506Z   proxy | 2026/12/14 13:15:59 [002] * authenticating git server request (host: github.com)
+Dependabot    Run Dependabot    2026-12-14T13:15:59.2608545Z   proxy | 2026/12/14 13:15:59 [002] 200 https://github.com:443/SneppX/sneppx-alg.git/info/refs?service=git-upload-pack
+Dependabot    Run Dependabot    2026-12-14T13:15:59.3222031Z updater | 2026/12/14 13:15:59 INFO <job_1789028369> Started process PID: 937 with command: {} git clone --no-tags --depth 1 --recurse-submodules --shallow-submodules https://github.com/SneppX/sneppx-alg /home/dependabot/dependabot-updater/repo {}
+Dependabot    Run Dependabot    2026-12-14T13:15:59.3576590Z   proxy | 2026/12/14 13:15:59 [004] GET https://github.com:443/SneppX/sneppx-alg/info/refs?service=git-upload-pack
+Dependabot    Run Dependabot    2026-12-14T13:15:59.3606183Z   proxy | 2026/12/14 13:15:59 [004] * authenticating git server request (host: github.com)
+Dependabot    Run Dependabot    2026-12-14T13:15:59.4158124Z   proxy | 2026/12/14 13:15:59 [004] 200 https://github.com:443/SneppX/sneppx-alg/info/refs?service=git-upload-pack
+Dependabot    Run Dependabot    2026-12-14T13:15:59.4176242Z   proxy | 2026/12/14 13:15:59 [005] POST https://github.com:443/SneppX/sneppx-alg/git-upload-pack
+Dependabot    Run Dependabot    2026-12-14T13:15:59.4177205Z   proxy | 2026/12/14 13:15:59 [005] * authenticating git server request (host: github.com)
+Dependabot    Run Dependabot    2026-12-14T13:15:59.4653197Z   proxy | 2026/12/14 13:15:59 [005] 200 https://github.com:443/SneppX/sneppx-alg/git-upload-pack
+Dependabot    Run Dependabot    2026-12-14T13:15:59.4689418Z   proxy | 2026/12/14 13:15:59 [006] POST https://github.com:443/SneppX/sneppx-alg/git-upload-pack
+Dependabot    Run Dependabot    2026-12-14T13:15:59.4690277Z   proxy | 2026/12/14 13:15:59 [006] * authenticating git server request (host: github.com)
+Dependabot    Run Dependabot    2026-12-14T13:15:59.8126898Z   proxy | 2026/12/14 13:15:59 [006] 200 https://github.com:443/SneppX/sneppx-alg/git-upload-pack
+Dependabot    Run Dependabot    2026-12-14T13:16:00.1963570Z updater | 2026/12/14 13:16:00 INFO <job_1789028369> Process PID: 937 completed with status: pid 937 exit 0
+Dependabot    Run Dependabot    2026-12-14T13:16:00.1964375Z 2026/12/14 13:16:00 INFO <job_1789028369> Total execution time: 0.87 seconds
+Dependabot    Run Dependabot    2026-12-14T13:16:00.1970758Z updater | 2026/12/14 13:16:00 INFO <job_1789028369> Started process PID: 980 with command: {} git -C /home/dependabot/dependabot-updater/repo ls-files --stage {}
+Dependabot    Run Dependabot    2026-12-14T13:16:00.2019016Z updater | 2026/12/14 13:16:00 INFO <job_1789028369> Process PID: 980 completed with status: pid 980 exit 0
+Dependabot    Run Dependabot    2026-12-14T13:16:00.2020928Z updater | 2026/12/14 13:16:00 INFO <job_1789028369> Total execution time: 0.01 seconds
+Dependabot    Run Dependabot    2026-12-14T13:16:00.2562633Z updater | 2026/12/14 13:16:00 INFO <job_1789028369> Started process PID: 1075 with command: {} git rev-parse HEAD {}
+Dependabot    Run Dependabot    2026-12-14T13:16:00.2594333Z updater | 2026/12/14 13:16:00 INFO <job_1789028369> Process PID: 1075 completed with status: pid 1075 exit 0
+Dependabot    Run Dependabot    2026-12-14T13:16:00.2595033Z 2026/12/14 13:16:00 INFO <job_1789028369> Total execution time: 0.0 seconds
+Dependabot    Run Dependabot    2026-12-14T13:16:00.2630207Z updater | 2026/12/14 13:16:00 INFO <job_1789028369> DEBUG filter_excluded: entries=10, exclude_paths=[]
+Dependabot    Run Dependabot    2026-12-14T13:16:00.2638786Z updater | 2026/12/14 13:16:00 INFO <job_1789028369> DEBUG filter_excluded: entries=17, exclude_paths=[]
+Dependabot    Run Dependabot    2026-12-14T13:16:00.2642516Z updater | 2026/12/14 13:16:00 INFO <job_1789028369> DEBUG filter_excluded: entries=5, exclude_paths=[]
+Dependabot    Run Dependabot    2026-12-14T13:16:00.2681830Z updater | 2026/12/14 13:16:00 INFO <job_1789028369> Dependabot is using Python version '3.10.22'.
+Dependabot    Run Dependabot    2026-12-14T13:16:00.4979169Z   proxy | 2026/12/14 13:16:00 [008] POST /update_jobs/1789028369/record_ecosystem_versions
+Dependabot    Run Dependabot    2026-12-14T13:16:00.6481522Z   proxy | 2026/12/14 13:16:00 [008] 204 /update_jobs/1789028369/record_ecosystem_versions
+Dependabot    Run Dependabot    2026-12-14T13:16:00.6487958Z updater | 2026/12/14 13:16:00 INFO <job_1789028369> Base commit SHA: 6f9983b761ca66efd0d99229a0cf7d4690cf2bf7
+Dependabot    Run Dependabot    2026-12-14T13:16:00.6497347Z 2026/12/14 13:16:00 INFO <job_1789028369> Finished job processing
+Dependabot    Run Dependabot    2026-12-14T13:16:00.6503854Z updater | 2026/12/14 13:16:00 INFO <job_1789028369> Starting job processing
+Dependabot    Run Dependabot    2026-12-14T13:16:00.7262553Z   proxy | 2026/12/14 13:16:00 [010] GET /update_jobs/1789028369/blocked_versions?package-manager=pip
+Dependabot    Run Dependabot    2026-12-14T13:16:00.7753585Z   proxy | 2026/12/14 13:16:00 [010] 200 /update_jobs/1789028369/blocked_versions?package-manager=pip
+Dependabot    Run Dependabot    2026-12-14T13:16:00.7779263Z updater | 2026/12/14 13:16:00 INFO <job_1789028369> Started process PID: 1082 with command: {} pyenv versions {}
+Dependabot    Run Dependabot    2026-12-14T13:16:00.8197045Z updater | 2026/12/14 13:16:00 INFO <job_1789028369> Process PID: 1082 completed with status: pid 1082 exit 0
+Dependabot    Run Dependabot    2026-12-14T13:16:00.8197634Z 2026/12/14 13:16:00 INFO <job_1789028369> Total execution time: 0.04 seconds
+Dependabot    Run Dependabot    2026-12-14T13:16:00.8222841Z updater | 2026/12/14 13:16:00 INFO <job_1789028369> Started process PID: 1126 with command: {} tar -axf /usr/local/.pyenv/versions/3.10.22.tar.zst -C /usr/local/.pyenv/versions {}
+Dependabot    Run Dependabot    2026-12-14T13:16:01.2713818Z updater | 2026/12/14 13:16:01 INFO <job_1789028369> Process PID: 1126 completed with status: pid 1126 exit 0
+Dependabot    Run Dependabot    2026-12-14T13:16:01.2714375Z 2026/12/14 13:16:01 INFO <job_1789028369> Total execution time: 0.45 seconds
+Dependabot    Run Dependabot    2026-12-14T13:16:01.2724478Z updater | 2026/12/14 13:16:01 INFO <job_1789028369> Started process PID: 1131 with command: {} pyenv local 3.10 {}
+Dependabot    Run Dependabot    2026-12-14T13:16:01.3086246Z updater | 2026/12/14 13:16:01 INFO <job_1789028369> Process PID: 1131 completed with status: pid 1131 exit 0
+Dependabot    Run Dependabot    2026-12-14T13:16:01.3087014Z 2026/12/14 13:16:01 INFO <job_1789028369> Total execution time: 0.04 seconds
+Dependabot    Run Dependabot    2026-12-14T13:16:01.3110853Z updater | 2026/12/14 13:16:01 INFO <job_1789028369> Started process PID: 1175 with command: {} pyenv exec pip --version {}
+Dependabot    Run Dependabot    2026-12-14T13:16:01.9688520Z updater | 2026/12/14 13:16:01 INFO <job_1789028369> Process PID: 1175 completed with status: pid 1175 exit 0
+Dependabot    Run Dependabot    2026-12-14T13:16:01.9689593Z 2026/12/14 13:16:01 INFO <job_1789028369> Total execution time: 0.66 seconds
+Dependabot    Run Dependabot    2026-12-14T13:16:01.9690910Z updater | 2026/12/14 13:16:01 INFO <job_1789028369> Package manager pip, Info : pip 26.2.1 from /usr/local/.pyenv/versions/3.10.22/lib/python3.10/site-packages/pip (python 3.10)
+Dependabot    Run Dependabot    2026-12-14T13:16:01.9691672Z
+Dependabot    Run Dependabot    2026-12-14T13:16:01.9702103Z updater | 2026/12/14 13:16:01 INFO <job_1789028369> Started process PID: 1305 with command: {} pyenv exec python --version {}
+Dependabot    Run Dependabot    2026-12-14T13:16:02.0642433Z updater | 2026/12/14 13:16:02 INFO <job_1789028369> Process PID: 1305 completed with status: pid 1305 exit 0
+Dependabot    Run Dependabot    2026-12-14T13:16:02.0643264Z 2026/12/14 13:16:02 INFO <job_1789028369> Total execution time: 0.09 seconds
+Dependabot    Run Dependabot    2026-12-14T13:16:02.0679874Z updater | 2026/12/14 13:16:02 INFO <job_1789028369> Started process PID: 1414 with command: pyenv exec python3 /opt/python/run.py
+Dependabot    Run Dependabot    2026-12-14T13:16:03.6777386Z updater | 2026/12/14 13:16:03 INFO <job_1789028369> Process PID: 1414 completed with status: pid 1414 exit 0
+Dependabot    Run Dependabot    2026-12-14T13:16:03.6778164Z 2026/12/14 13:16:03 INFO <job_1789028369> Total execution time: 1.61 seconds
+Dependabot    Run Dependabot    2026-12-14T13:16:03.6846482Z updater | 2026/12/14 13:16:03 INFO <job_1789028369> Started process PID: 1524 with command: pyenv exec python3 /opt/python/run.py
+Dependabot    Run Dependabot    2026-12-14T13:16:04.3658183Z updater | 2026/12/14 13:16:04 INFO <job_1789028369> Process PID: 1524 completed with status: pid 1524 exit 1
+Dependabot    Run Dependabot    2026-12-14T13:16:04.3659414Z updater | 2026/12/14 13:16:04 INFO <job_1789028369> Total execution time: 0.68 seconds
+Dependabot    Run Dependabot    2026-12-14T13:16:04.3674516Z updater | 2026/12/14 13:16:04 INFO <job_1789028369> Started process PID: 1634 with command: pyenv exec python3 /opt/python/run.py
+Dependabot    Run Dependabot    2026-12-14T13:16:05.0471567Z updater | 2026/12/14 13:16:05 INFO <job_1789028369> Process PID: 1634 completed with status: pid 1634 exit 0
+Dependabot    Run Dependabot    2026-12-14T13:16:05.0472434Z 2026/12/14 13:16:05 INFO <job_1789028369> Total execution time: 0.68 seconds
+Dependabot    Run Dependabot    2026-12-14T13:16:05.0859772Z   proxy | 2026/12/14 13:16:05 [012] POST /update_jobs/1789028369/update_dependency_list
+Dependabot    Run Dependabot    2026-12-14T13:16:05.1545041Z   proxy | 2026/12/14 13:16:05 [012] 204 /update_jobs/1789028369/update_dependency_list
+Dependabot    Run Dependabot    2026-12-14T13:16:05.2272463Z   proxy | 2026/12/14 13:16:05 [014] POST /update_jobs/1789028369/increment_metric
+Dependabot    Run Dependabot    2026-12-14T13:16:05.2985489Z   proxy | 2026/12/14 13:16:05 [014] 204 /update_jobs/1789028369/increment_metric
+Dependabot    Run Dependabot    2026-12-14T13:16:05.3019793Z updater | 2026/12/14 13:16:05 INFO <job_1789028369> Starting update job for SneppX/sneppx-alg
+Dependabot    Run Dependabot    2026-12-14T13:16:05.3020570Z 2026/12/14 13:16:05 INFO <job_1789028369> Checking all dependencies for version updates...
+Dependabot    Run Dependabot    2026-12-14T13:16:05.3051589Z updater | 2026/12/14 13:16:05 INFO <job_1789028369> Checking if numpy  needs updating
+Dependabot    Run Dependabot    2026-12-14T13:16:05.3078520Z updater | 2026/12/14 13:16:05 INFO <job_1789028369> Fetching release information from json registry at https://pypi.org/pypi/ for numpy
+Dependabot    Run Dependabot    2026-12-14T13:16:05.4040873Z   proxy | 2026/12/14 13:16:05 [016] GET https://pypi.org:443/pypi/numpy/json
+Dependabot    Run Dependabot    2026-12-14T13:16:05.4424013Z   proxy | 2026/12/14 13:16:05 [016] 200 https://pypi.org:443/pypi/numpy/json
+Dependabot    Run Dependabot    2026-12-14T13:16:05.6813817Z updater | 2026/12/14 13:16:05 INFO <job_1789028369> Filtered out 1 yanked versions
+Dependabot    Run Dependabot    2026-12-14T13:16:05.6837793Z updater | 2026/12/14 13:16:05 INFO <job_1789028369> Filtered out 3 pre-release versions
+Dependabot    Run Dependabot    2026-12-14T13:16:05.6850243Z updater | 2026/12/14 13:16:05 INFO <job_1789028369> Latest version is 2.5.5
+Dependabot    Run Dependabot    2026-12-14T13:16:05.7572268Z   proxy | 2026/12/14 13:16:05 [018] GET https://pypi.org:443/pypi/sneppx-alg/json/
+Dependabot    Run Dependabot    2026-12-14T13:16:05.7628633Z   proxy | 2026/12/14 13:16:05 [018] 301 https://pypi.org:443/pypi/sneppx-alg/json/
+Dependabot    Run Dependabot    2026-12-14T13:16:05.8392171Z   proxy | 2026/12/14 13:16:05 [020] GET https://pypi.org:443/pypi/sneppx-alg/json
+Dependabot    Run Dependabot    2026-12-14T13:16:05.8627480Z   proxy | 2026/12/14 13:16:05 [020] 200 https://pypi.org:443/pypi/sneppx-alg/json
+Dependabot    Run Dependabot    2026-12-14T13:16:05.8695112Z updater | 2026/12/14 13:16:05 INFO <job_1789028369> Fetching release information from json registry at https://pypi.org/pypi/ for numpy
+Dependabot    Run Dependabot    2026-12-14T13:16:05.9402972Z   proxy | 2026/12/14 13:16:05 [022] GET https://pypi.org:443/pypi/numpy/json
+Dependabot    Run Dependabot    2026-12-14T13:16:05.9403839Z   proxy | 2026/12/14 13:16:05 [022] 200 https://pypi.org:443/pypi/numpy/json (cached)
+Dependabot    Run Dependabot    2026-12-14T13:16:06.1798556Z updater | 2026/12/14 13:16:06 INFO <job_1789028369> Filtered out 1 yanked versions
+Dependabot    Run Dependabot    2026-12-14T13:16:06.1816428Z updater | 2026/12/14 13:16:06 INFO <job_1789028369> Filtered out numpy 2.6.0rc1 because python requirement >= 3.12 is not satisfied by python 3.10.22
+Dependabot    Run Dependabot    2026-12-14T13:16:06.1819908Z updater | 2026/12/14 13:16:06 INFO <job_1789028369> Filtered out numpy 2.5.5 because python requirement >= 3.12 is not satisfied by python 3.10.22
+Dependabot    Run Dependabot    2026-12-14T13:16:06.1821314Z updater | 2026/12/14 13:16:06 INFO <job_1789028369> Filtered out numpy 2.5.4 because python requirement >= 3.12 is not satisfied by python 3.10.22
+Dependabot    Run Dependabot    2026-12-14T13:16:06.1822682Z updater | 2026/12/14 13:16:06 INFO <job_1789028369> Filtered out numpy 2.5.3 because python requirement >= 3.12 is not satisfied by python 3.10.22
+Dependabot    Run Dependabot    2026-12-14T13:16:06.1823966Z updater | 2026/12/14 13:16:06 INFO <job_1789028369> Filtered out numpy 2.5.2 because python requirement >= 3.12 is not satisfied by python 3.10.22
+Dependabot    Run Dependabot    2026-12-14T13:16:06.1825161Z updater | 2026/12/14 13:16:06 INFO <job_1789028369> Filtered out numpy 2.5.1 because python requirement >= 3.12 is not satisfied by python 3.10.22
+Dependabot    Run Dependabot    2026-12-14T13:16:06.1826489Z updater | 2026/12/14 13:16:06 INFO <job_1789028369> Filtered out numpy 2.5.0 because python requirement >= 3.12 is not satisfied by python 3.10.22
+Dependabot    Run Dependabot    2026-12-14T13:16:06.1827989Z updater | 2026/12/14 13:16:06 INFO <job_1789028369> Filtered out numpy 2.5.0rc1 because python requirement >= 3.12 is not satisfied by python 3.10.22
+Dependabot    Run Dependabot    2026-12-14T13:16:06.1829203Z updater | 2026/12/14 13:16:06 INFO <job_1789028369> Filtered out numpy 2.4.6 because python requirement >= 3.11 is not satisfied by python 3.10.22
+Dependabot    Run Dependabot    2026-12-14T13:16:06.1830197Z updater | 2026/12/14 13:16:06 INFO <job_1789028369> Filtered out numpy 2.4.5 because python requirement >= 3.11 is not satisfied by python 3.10.22
+Dependabot    Run Dependabot    2026-12-14T13:16:06.1831416Z updater | 2026/12/14 13:16:06 INFO <job_1789028369> Filtered out numpy 2.4.4 because python requirement >= 3.11 is not satisfied by python 3.10.22
+Dependabot    Run Dependabot    2026-12-14T13:16:06.1832529Z updater | 2026/12/14 13:16:06 INFO <job_1789028369> Filtered out numpy 2.4.3 because python requirement >= 3.11 is not satisfied by python 3.10.22
+Dependabot    Run Dependabot    2026-12-14T13:16:06.1833703Z updater | 2026/12/14 13:16:06 INFO <job_1789028369> Filtered out numpy 2.4.2 because python requirement >= 3.11 is not satisfied by python 3.10.22
+Dependabot    Run Dependabot    2026-12-14T13:16:06.1834869Z updater | 2026/12/14 13:16:06 INFO <job_1789028369> Filtered out numpy 2.4.1 because python requirement >= 3.11 is not satisfied by python 3.10.22
+Dependabot    Run Dependabot    2026-12-14T13:16:06.1835866Z updater | 2026/12/14 13:16:06 INFO <job_1789028369> Filtered out numpy 2.4.0rc1 because python requirement >= 3.11 is not satisfied by python 3.10.22
+Dependabot    Run Dependabot    2026-12-14T13:16:06.1837142Z updater | 2026/12/14 13:16:06 INFO <job_1789028369> Filtered out numpy 2.3.5 because python requirement >= 3.11 is not satisfied by python 3.10.22
+Dependabot    Run Dependabot    2026-12-14T13:16:06.1838363Z updater | 2026/12/14 13:16:06 INFO <job_1789028369> Filtered out numpy 2.3.4 because python requirement >= 3.11 is not satisfied by python 3.10.22
+Dependabot    Run Dependabot    2026-12-14T13:16:06.1839391Z updater | 2026/12/14 13:16:06 INFO <job_1789028369> Filtered out numpy 2.3.3 because python requirement >= 3.11 is not satisfied by python 3.10.22
+Dependabot    Run Dependabot    2026-12-14T13:16:06.1840580Z updater | 2026/12/14 13:16:06 INFO <job_1789028369> Filtered out numpy 2.3.2 because python requirement >= 3.11 is not satisfied by python 3.10.22
+Dependabot    Run Dependabot    2026-12-14T13:16:06.1841729Z updater | 2026/12/14 13:16:06 INFO <job_1789028369> Filtered out numpy 2.3.1 because python requirement >= 3.11 is not satisfied by python 3.10.22
+Dependabot    Run Dependabot    2026-12-14T13:16:06.1842763Z updater | 2026/12/14 13:16:06 INFO <job_1789028369> Filtered out numpy 2.3.0 because python requirement >= 3.11 is not satisfied by python 3.10.22
+Dependabot    Run Dependabot    2026-12-14T13:16:06.1899378Z updater | 2026/12/14 13:16:06 INFO <job_1789028369> Filtered out 21 unsupported Language 3.10.22 versions
+Dependabot    Run Dependabot    2026-12-14T13:16:06.1924950Z updater | 2026/12/14 13:16:06 INFO <job_1789028369> Requirements to unlock update_not_possible
+Dependabot    Run Dependabot    2026-12-14T13:16:06.1925671Z 2026/12/14 13:16:06 INFO <job_1789028369> Requirements update strategy widen_ranges
+Dependabot    Run Dependabot    2026-12-14T13:16:06.1926194Z 2026/12/14 13:16:06 INFO <job_1789028369> No update possible for numpy
+Dependabot    Run Dependabot    2026-12-14T13:16:06.2642787Z   proxy | 2026/12/14 13:16:06 [024] POST /update_jobs/1789028369/record_ecosystem_meta
+Dependabot    Run Dependabot    2026-12-14T13:16:06.3250003Z   proxy | 2026/12/14 13:16:06 [024] 204 /update_jobs/1789028369/record_ecosystem_meta
+Dependabot    Run Dependabot    2026-12-14T13:16:06.3969450Z   proxy | 2026/12/14 13:16:06 [026] POST /update_jobs/1789028369/record_cooldown_meta
+Dependabot    Run Dependabot    2026-12-14T13:16:06.4528213Z   proxy | 2026/12/14 13:16:06 [026] 204 /update_jobs/1789028369/record_cooldown_meta
+Dependabot    Run Dependabot    2026-12-14T13:16:06.4538017Z updater | 2026/12/14 13:16:06 INFO <job_1789028369> Checking if setuptools  needs updating
+Dependabot    Run Dependabot    2026-12-14T13:16:06.4549719Z updater | 2026/12/14 13:16:06 INFO <job_1789028369> Fetching release information from json registry at https://pypi.org/pypi/ for setuptools
+Dependabot    Run Dependabot    2026-12-14T13:16:06.5278082Z   proxy | 2026/12/14 13:16:06 [028] GET https://pypi.org:443/pypi/setuptools/json
+Dependabot    Run Dependabot    2026-12-14T13:16:06.5339179Z   proxy | 2026/12/14 13:16:06 [028] 200 https://pypi.org:443/pypi/setuptools/json
+Dependabot    Run Dependabot    2026-12-14T13:16:06.7190857Z updater | 2026/12/14 13:16:06 INFO <job_1789028369> Filtered out 10 yanked versions
+Dependabot    Run Dependabot    2026-12-14T13:16:06.7266473Z updater | 2026/12/14 13:16:06 INFO <job_1789028369> Filtered out 16 pre-release versions
+Dependabot    Run Dependabot    2026-12-14T13:16:06.7293481Z updater | 2026/12/14 13:16:06 INFO <job_1789028369> Latest version is 84.2.1
+Dependabot    Run Dependabot    2026-12-14T13:16:06.8072717Z   proxy | 2026/12/14 13:16:06 [030] GET https://pypi.org:443/pypi/sneppx-alg/json/
+Dependabot    Run Dependabot    2026-12-14T13:16:06.8073565Z   proxy | 2026/12/14 13:16:06 [030] 301 https://pypi.org:443/pypi/sneppx-alg/json/ (cached)
+Dependabot    Run Dependabot    2026-12-14T13:16:06.8822202Z   proxy | 2026/12/14 13:16:06 [032] GET https://pypi.org:443/pypi/sneppx-alg/json
+Dependabot    Run Dependabot    2026-12-14T13:16:06.8822905Z   proxy | 2026/12/14 13:16:06 [032] 200 https://pypi.org:443/pypi/sneppx-alg/json (cached)
+Dependabot    Run Dependabot    2026-12-14T13:16:06.8856576Z updater | 2026/12/14 13:16:06 INFO <job_1789028369> Fetching release information from json registry at https://pypi.org/pypi/ for setuptools
+Dependabot    Run Dependabot    2026-12-14T13:16:06.9552317Z   proxy | 2026/12/14 13:16:06 [034] GET https://pypi.org:443/pypi/setuptools/json
+Dependabot    Run Dependabot    2026-12-14T13:16:06.9555094Z   proxy | 2026/12/14 13:16:06 [034] 200 https://pypi.org:443/pypi/setuptools/json (cached)
+Dependabot    Run Dependabot    2026-12-14T13:16:07.1345166Z updater | 2026/12/14 13:16:07 INFO <job_1789028369> Filtered out 10 yanked versions
+Dependabot    Run Dependabot    2026-12-14T13:16:07.1659707Z updater | 2026/12/14 13:16:07 INFO <job_1789028369> Filtered out 16 pre-release versions
+Dependabot    Run Dependabot    2026-12-14T13:16:07.1700676Z updater | 2026/12/14 13:16:07 INFO <job_1789028369> Requirements to unlock update_not_possible
+Dependabot    Run Dependabot    2026-12-14T13:16:07.1701364Z 2026/12/14 13:16:07 INFO <job_1789028369> Requirements update strategy widen_ranges
+Dependabot    Run Dependabot    2026-12-14T13:16:07.1701764Z 2026/12/14 13:16:07 INFO <job_1789028369> No update possible for setuptools
+Dependabot    Run Dependabot    2026-12-14T13:16:07.2412273Z   proxy | 2026/12/14 13:16:07 [036] POST /update_jobs/1789028369/record_ecosystem_meta
+Dependabot    Run Dependabot    2026-12-14T13:16:07.2412896Z 2026/12/14 13:16:07 [036] 204 /update_jobs/1789028369/record_ecosystem_meta (cached)
+Dependabot    Run Dependabot    2026-12-14T13:16:07.3121818Z   proxy | 2026/12/14 13:16:07 [038] POST /update_jobs/1789028369/record_cooldown_meta
+Dependabot    Run Dependabot    2026-12-14T13:16:07.3122504Z 2026/12/14 13:16:07 [038] 204 /update_jobs/1789028369/record_cooldown_meta (cached)
+Dependabot    Run Dependabot    2026-12-14T13:16:07.3131003Z updater | 2026/12/14 13:16:07 INFO <job_1789028369> Checking if scipy  needs updating
+Dependabot    Run Dependabot    2026-12-14T13:16:07.3142189Z updater | 2026/12/14 13:16:07 INFO <job_1789028369> Fetching release information from json registry at https://pypi.org/pypi/ for scipy
+Dependabot    Run Dependabot    2026-12-14T13:16:07.3845189Z   proxy | 2026/12/14 13:16:07 [040] GET https://pypi.org:443/pypi/scipy/json
+Dependabot    Run Dependabot    2026-12-14T13:16:07.3903258Z   proxy | 2026/12/14 13:16:07 [040] 200 https://pypi.org:443/pypi/scipy/json
+Dependabot    Run Dependabot    2026-12-14T13:16:07.5543052Z updater | 2026/12/14 13:16:07 INFO <job_1789028369> Filtered out 2 yanked versions
+Dependabot    Run Dependabot    2026-12-14T13:16:07.5555944Z updater | 2026/12/14 13:16:07 INFO <job_1789028369> Filtered out 23 pre-release versions
+Dependabot    Run Dependabot    2026-12-14T13:16:07.5560377Z updater | 2026/12/14 13:16:07 INFO <job_1789028369> Latest version is 1.18.1
+Dependabot    Run Dependabot    2026-12-14T13:16:07.6272812Z   proxy | 2026/12/14 13:16:07 [042] GET https://pypi.org:443/pypi/sneppx-alg/json/
+Dependabot    Run Dependabot    2026-12-14T13:16:07.6273553Z   proxy | 2026/12/14 13:16:07 [042] 301 https://pypi.org:443/pypi/sneppx-alg/json/ (cached)
+Dependabot    Run Dependabot    2026-12-14T13:16:07.6971569Z   proxy | 2026/12/14 13:16:07 [044] GET https://pypi.org:443/pypi/sneppx-alg/json
+Dependabot    Run Dependabot    2026-12-14T13:16:07.6972476Z   proxy | 2026/12/14 13:16:07 [044] 200 https://pypi.org:443/pypi/sneppx-alg/json (cached)
+Dependabot    Run Dependabot    2026-12-14T13:16:07.7004672Z updater | 2026/12/14 13:16:07 INFO <job_1789028369> Fetching release information from json registry at https://pypi.org/pypi/ for scipy
+Dependabot    Run Dependabot    2026-12-14T13:16:07.7692239Z   proxy | 2026/12/14 13:16:07 [046] GET https://pypi.org:443/pypi/scipy/json
+Dependabot    Run Dependabot    2026-12-14T13:16:07.7692963Z   proxy | 2026/12/14 13:16:07 [046] 200 https://pypi.org:443/pypi/scipy/json (cached)
+Dependabot    Run Dependabot    2026-12-14T13:16:07.8706209Z updater | 2026/12/14 13:16:07 INFO <job_1789028369> Filtered out 2 yanked versions
+Dependabot    Run Dependabot    2026-12-14T13:16:07.8717501Z updater | 2026/12/14 13:16:07 INFO <job_1789028369> Filtered out scipy 1.18.1 because python requirement >= 3.12 is not satisfied by python 3.10.22
+Dependabot    Run Dependabot    2026-12-14T13:16:07.8719298Z updater | 2026/12/14 13:16:07 INFO <job_1789028369> Filtered out scipy 1.18.0 because python requirement >= 3.12 is not satisfied by python 3.10.22
+Dependabot    Run Dependabot    2026-12-14T13:16:07.8728046Z updater | 2026/12/14 13:16:07 INFO <job_1789028369> Filtered out scipy 1.18.0rc2 because python requirement >= 3.12 is not satisfied by python 3.10.22
+Dependabot    Run Dependabot    2026-12-14T13:16:07.8729198Z 2026/12/14 13:16:07 INFO <job_1789028369> Filtered out scipy 1.18.0rc1 because python requirement >= 3.12 is not satisfied by python 3.10.22
+Dependabot    Run Dependabot    2026-12-14T13:16:07.8730287Z 2026/12/14 13:16:07 INFO <job_1789028369> Filtered out scipy 1.17.1 because python requirement >= 3.11 is not satisfied by python 3.10.22
+Dependabot    Run Dependabot    2026-12-14T13:16:07.8731379Z 2026/12/14 13:16:07 INFO <job_1789028369> Filtered out scipy 1.17.0 because python requirement >= 3.11 is not satisfied by python 3.10.22
+Dependabot    Run Dependabot    2026-12-14T13:16:07.8732442Z 2026/12/14 13:16:07 INFO <job_1789028369> Filtered out scipy 1.17.0rc2 because python requirement >= 3.11 is not satisfied by python 3.10.22
+Dependabot    Run Dependabot    2026-12-14T13:16:07.8733512Z 2026/12/14 13:16:07 INFO <job_1789028369> Filtered out scipy 1.17.0rc1 because python requirement >= 3.11 is not satisfied by python 3.10.22
+Dependabot    Run Dependabot    2026-12-14T13:16:07.8734566Z 2026/12/14 13:16:07 INFO <job_1789028369> Filtered out scipy 1.16.3 because python requirement >= 3.11 is not satisfied by python 3.10.22
+Dependabot    Run Dependabot    2026-12-14T13:16:07.8735801Z 2026/12/14 13:16:07 INFO <job_1789028369> Filtered out scipy 1.16.2 because python requirement >= 3.11 is not satisfied by python 3.10.22
+Dependabot    Run Dependabot    2026-12-14T13:16:07.8736853Z 2026/12/14 13:16:07 INFO <job_1789028369> Filtered out scipy 1.16.1 because python requirement >= 3.11 is not satisfied by python 3.10.22
+Dependabot    Run Dependabot    2026-12-14T13:16:07.8738159Z 2026/12/14 13:16:07 INFO <job_1789028369> Filtered out scipy 1.16.0 because python requirement >= 3.11 is not satisfied by python 3.10.22
+Dependabot    Run Dependabot    2026-12-14T13:16:07.8739257Z updater | 2026/12/14 13:16:07 INFO <job_1789028369> Filtered out scipy 1.16.0rc2 because python requirement >= 3.11 is not satisfied by python 3.10.22
+Dependabot    Run Dependabot    2026-12-14T13:16:07.8740407Z updater | 2026/12/14 13:16:07 INFO <job_1789028369> Filtered out scipy 1.16.0rc1 because python requirement >= 3.11 is not satisfied by python 3.10.22
+Dependabot    Run Dependabot    2026-12-14T13:16:07.8759635Z updater | 2026/12/14 13:16:07 INFO <job_1789028369> Filtered out scipy 1.7.1 because python requirement >= 3.7, < 3.10 is not satisfied by python 3.10.22
+Dependabot    Run Dependabot    2026-12-14T13:16:07.8761277Z updater | 2026/12/14 13:16:07 INFO <job_1789028369> Filtered out scipy 1.7.0 because python requirement >= 3.7, < 3.10 is not satisfied by python 3.10.22
+Dependabot    Run Dependabot    2026-12-14T13:16:07.8762908Z updater | 2026/12/14 13:16:07 INFO <job_1789028369> Filtered out scipy 1.6.3 because python requirement >= 3.7, < 3.10 is not satisfied by python 3.10.22
+Dependabot    Run Dependabot    2026-12-14T13:16:07.8764103Z updater | 2026/12/14 13:16:07 INFO <job_1789028369> Filtered out scipy 1.6.2 because python requirement >= 3.7, < 3.10 is not satisfied by python 3.10.22
+Dependabot    Run Dependabot    2026-12-14T13:16:07.8777475Z updater | 2026/12/14 13:16:07 INFO <job_1789028369> Filtered out 18 unsupported Language 3.10.22 versions
+Dependabot    Run Dependabot    2026-12-14T13:16:07.8780351Z updater | 2026/12/14 13:16:07 INFO <job_1789028369> Filtered out 17 pre-release versions
+Dependabot    Run Dependabot    2026-12-14T13:16:07.8796350Z updater | 2026/12/14 13:16:07 INFO <job_1789028369> Requirements to unlock update_not_possible
+Dependabot    Run Dependabot    2026-12-14T13:16:07.8796986Z 2026/12/14 13:16:07 INFO <job_1789028369> Requirements update strategy widen_ranges
+Dependabot    Run Dependabot    2026-12-14T13:16:07.8797518Z 2026/12/14 13:16:07 INFO <job_1789028369> No update possible for scipy
+Dependabot    Run Dependabot    2026-12-14T13:16:07.9501980Z   proxy | 2026/12/14 13:16:07 [048] POST /update_jobs/1789028369/record_ecosystem_meta
+Dependabot    Run Dependabot    2026-12-14T13:16:07.9502842Z 2026/12/14 13:16:07 [048] 204 /update_jobs/1789028369/record_ecosystem_meta (cached)
+Dependabot    Run Dependabot    2026-12-14T13:16:08.0231768Z   proxy | 2026/12/14 13:16:08 [050] POST /update_jobs/1789028369/record_cooldown_meta
+Dependabot    Run Dependabot    2026-12-14T13:16:08.0232406Z 2026/12/14 13:16:08 [050] 204 /update_jobs/1789028369/record_cooldown_meta (cached)
+Dependabot    Run Dependabot    2026-12-14T13:16:08.0240092Z updater | 2026/12/14 13:16:08 INFO <job_1789028369> Checking if mkdocs-rss-plugin  needs updating
+Dependabot    Run Dependabot    2026-12-14T13:16:08.0249768Z updater | 2026/12/14 13:16:08 INFO <job_1789028369> Fetching release information from json registry at https://pypi.org/pypi/ for mkdocs-rss-plugin
+Dependabot    Run Dependabot    2026-12-14T13:16:08.0942221Z   proxy | 2026/12/14 13:16:08 [052] GET https://pypi.org:443/pypi/mkdocs-rss-plugin/json
+Dependabot    Run Dependabot    2026-12-14T13:16:08.1148543Z   proxy | 2026/12/14 13:16:08 [052] 200 https://pypi.org:443/pypi/mkdocs-rss-plugin/json
+Dependabot    Run Dependabot    2026-12-14T13:16:08.1367795Z updater | 2026/12/14 13:16:08 INFO <job_1789028369> Latest version is 1.20.0
+Dependabot    Run Dependabot    2026-12-14T13:16:08.2092130Z   proxy | 2026/12/14 13:16:08 [054] GET https://pypi.org:443/pypi/sneppx-alg/json/
+Dependabot    Run Dependabot    2026-12-14T13:16:08.2092927Z   proxy | 2026/12/14 13:16:08 [054] 301 https://pypi.org:443/pypi/sneppx-alg/json/ (cached)
+Dependabot    Run Dependabot    2026-12-14T13:16:08.2792812Z   proxy | 2026/12/14 13:16:08 [056] GET https://pypi.org:443/pypi/sneppx-alg/json
+Dependabot    Run Dependabot    2026-12-14T13:16:08.2794015Z   proxy | 2026/12/14 13:16:08 [056] 200 https://pypi.org:443/pypi/sneppx-alg/json (cached)
+Dependabot    Run Dependabot    2026-12-14T13:16:08.2826936Z updater | 2026/12/14 13:16:08 INFO <job_1789028369> Fetching release information from json registry at https://pypi.org/pypi/ for mkdocs-rss-plugin
+Dependabot    Run Dependabot    2026-12-14T13:16:08.3525549Z   proxy | 2026/12/14 13:16:08 [058] GET https://pypi.org:443/pypi/mkdocs-rss-plugin/json
+Dependabot    Run Dependabot    2026-12-14T13:16:08.3526374Z   proxy | 2026/12/14 13:16:08 [058] 200 https://pypi.org:443/pypi/mkdocs-rss-plugin/json (cached)
+Dependabot    Run Dependabot    2026-12-14T13:16:08.3723292Z updater | 2026/12/14 13:16:08 INFO <job_1789028369> Filtered out mkdocs-rss-plugin 1.20.0 because python requirement >= 3.11 is not satisfied by python 3.10.22
+Dependabot    Run Dependabot    2026-12-14T13:16:08.3763268Z updater | 2026/12/14 13:16:08 INFO <job_1789028369> Filtered out 1 unsupported Language 3.10.22 versions
+Dependabot    Run Dependabot    2026-12-14T13:16:08.3778695Z updater | 2026/12/14 13:16:08 INFO <job_1789028369> Requirements to unlock update_not_possible
+Dependabot    Run Dependabot    2026-12-14T13:16:08.3779344Z 2026/12/14 13:16:08 INFO <job_1789028369> Requirements update strategy widen_ranges
+Dependabot    Run Dependabot    2026-12-14T13:16:08.3779929Z updater | 2026/12/14 13:16:08 INFO <job_1789028369> No update possible for mkdocs-rss-plugin
+Dependabot    Run Dependabot    2026-12-14T13:16:08.4471480Z   proxy | 2026/12/14 13:16:08 [060] POST /update_jobs/1789028369/record_ecosystem_meta
+Dependabot    Run Dependabot    2026-12-14T13:16:08.4472078Z 2026/12/14 13:16:08 [060] 204 /update_jobs/1789028369/record_ecosystem_meta (cached)
+Dependabot    Run Dependabot    2026-12-14T13:16:08.5171832Z   proxy | 2026/12/14 13:16:08 [062] POST /update_jobs/1789028369/record_cooldown_meta
+Dependabot    Run Dependabot    2026-12-14T13:16:08.5172504Z 2026/12/14 13:16:08 [062] 204 /update_jobs/1789028369/record_cooldown_meta (cached)
+Dependabot    Run Dependabot    2026-12-14T13:16:08.5179091Z updater | 2026/12/14 13:16:08 INFO <job_1789028369> Checking if mkdocs-material 9.7.7 needs updating
+Dependabot    Run Dependabot    2026-12-14T13:16:08.5189277Z updater | 2026/12/14 13:16:08 INFO <job_1789028369> Fetching release information from json registry at https://pypi.org/pypi/ for mkdocs-material
+Dependabot    Run Dependabot    2026-12-14T13:16:08.5881429Z   proxy | 2026/12/14 13:16:08 [064] GET https://pypi.org:443/pypi/mkdocs-material/json
+Dependabot    Run Dependabot    2026-12-14T13:16:08.5978281Z   proxy | 2026/12/14 13:16:08 [064] 200 https://pypi.org:443/pypi/mkdocs-material/json
+Dependabot    Run Dependabot    2026-12-14T13:16:08.7338044Z updater | 2026/12/14 13:16:08 INFO <job_1789028369> Filtered out 23 pre-release versions
+Dependabot    Run Dependabot    2026-12-14T13:16:08.7356067Z updater | 2026/12/14 13:16:08 INFO <job_1789028369> Latest version is 9.8.2
+Dependabot    Run Dependabot    2026-12-14T13:16:08.8074095Z   proxy | 2026/12/14 13:16:08 [066] GET https://pypi.org:443/pypi/sneppx-alg/json/
+Dependabot    Run Dependabot    2026-12-14T13:16:08.8074780Z   proxy | 2026/12/14 13:16:08 [066] 301 https://pypi.org:443/pypi/sneppx-alg/json/ (cached)
+Dependabot    Run Dependabot    2026-12-14T13:16:08.8773488Z   proxy | 2026/12/14 13:16:08 [068] GET https://pypi.org:443/pypi/sneppx-alg/json
+Dependabot    Run Dependabot    2026-12-14T13:16:08.8774051Z   proxy | 2026/12/14 13:16:08 [068] 200 https://pypi.org:443/pypi/sneppx-alg/json (cached)
+Dependabot    Run Dependabot    2026-12-14T13:16:08.8810999Z updater | 2026/12/14 13:16:08 INFO <job_1789028369> Fetching release information from json registry at https://pypi.org/pypi/ for mkdocs-material
+Dependabot    Run Dependabot    2026-12-14T13:16:08.9509996Z   proxy | 2026/12/14 13:16:08 [070] GET https://pypi.org:443/pypi/mkdocs-material/json
+Dependabot    Run Dependabot    2026-12-14T13:16:08.9511044Z   proxy | 2026/12/14 13:16:08 [070] 200 https://pypi.org:443/pypi/mkdocs-material/json (cached)
+Dependabot    Run Dependabot    2026-12-14T13:16:09.0790284Z updater | 2026/12/14 13:16:09 INFO <job_1789028369> Filtered out mkdocs-material 9.8.2 because python requirement >= 3.11 is not satisfied by python 3.10.22
+Dependabot    Run Dependabot    2026-12-14T13:16:09.0791185Z 2026/12/14 13:16:09 INFO <job_1789028369> Filtered out mkdocs-material 9.8.1 because python requirement >= 3.11 is not satisfied by python 3.10.22
+Dependabot    Run Dependabot    2026-12-14T13:16:09.0804817Z updater | 2026/12/14 13:16:09 INFO <job_1789028369> Filtered out mkdocs-material 9.8.0 because python requirement >= 3.11 is not satisfied by python 3.10.22
+Dependabot    Run Dependabot    2026-12-14T13:16:09.0919801Z updater | 2026/12/14 13:16:09 INFO <job_1789028369> Filtered out 3 unsupported Language 3.10.22 versions
+Dependabot    Run Dependabot    2026-12-14T13:16:09.0927054Z updater | 2026/12/14 13:16:09 INFO <job_1789028369> Filtered out 23 pre-release versions
+Dependabot    Run Dependabot    2026-12-14T13:16:09.0954337Z updater | 2026/12/14 13:16:09 INFO <job_1789028369> Requirements to unlock update_not_possible
+Dependabot    Run Dependabot    2026-12-14T13:16:09.0954994Z 2026/12/14 13:16:09 INFO <job_1789028369> Requirements update strategy widen_ranges
+Dependabot    Run Dependabot    2026-12-14T13:16:09.0955824Z 2026/12/14 13:16:09 INFO <job_1789028369> No update possible for mkdocs-material 9.7.7
+Dependabot    Run Dependabot    2026-12-14T13:16:09.1661863Z   proxy | 2026/12/14 13:16:09 [072] POST /update_jobs/1789028369/record_ecosystem_meta
+Dependabot    Run Dependabot    2026-12-14T13:16:09.1662514Z 2026/12/14 13:16:09 [072] 204 /update_jobs/1789028369/record_ecosystem_meta (cached)
+Dependabot    Run Dependabot    2026-12-14T13:16:09.2382274Z   proxy | 2026/12/14 13:16:09 [074] POST /update_jobs/1789028369/record_cooldown_meta
+Dependabot    Run Dependabot    2026-12-14T13:16:09.2383638Z 2026/12/14 13:16:09 [074] 204 /update_jobs/1789028369/record_cooldown_meta (cached)
+Dependabot    Run Dependabot    2026-12-14T13:16:09.2391235Z updater | 2026/12/14 13:16:09 INFO <job_1789028369> Checking if mike  needs updating
+Dependabot    Run Dependabot    2026-12-14T13:16:09.2401936Z updater | 2026/12/14 13:16:09 INFO <job_1789028369> Fetching release information from json registry at https://pypi.org/pypi/ for mike
+Dependabot    Run Dependabot    2026-12-14T13:16:09.3101764Z   proxy | 2026/12/14 13:16:09 [076] GET https://pypi.org:443/pypi/mike/json
+Dependabot    Run Dependabot    2026-12-14T13:16:09.3179499Z   proxy | 2026/12/14 13:16:09 [076] 200 https://pypi.org:443/pypi/mike/json
+Dependabot    Run Dependabot    2026-12-14T13:16:09.3244031Z updater | 2026/12/14 13:16:09 INFO <job_1789028369> Filtered out 1 yanked versions
+Dependabot    Run Dependabot    2026-12-14T13:16:09.3251462Z updater | 2026/12/14 13:16:09 INFO <job_1789028369> Latest version is 2.2.0
+Dependabot    Run Dependabot    2026-12-14T13:16:09.3971932Z   proxy | 2026/12/14 13:16:09 [078] GET https://pypi.org:443/pypi/sneppx-alg/json/
+Dependabot    Run Dependabot    2026-12-14T13:16:09.3972922Z   proxy | 2026/12/14 13:16:09 [078] 301 https://pypi.org:443/pypi/sneppx-alg/json/ (cached)
+Dependabot    Run Dependabot    2026-12-14T13:16:09.4692959Z   proxy | 2026/12/14 13:16:09 [080] GET https://pypi.org:443/pypi/sneppx-alg/json
+Dependabot    Run Dependabot    2026-12-14T13:16:09.4693640Z   proxy | 2026/12/14 13:16:09 [080] 200 https://pypi.org:443/pypi/sneppx-alg/json (cached)
+Dependabot    Run Dependabot    2026-12-14T13:16:09.4725717Z updater | 2026/12/14 13:16:09 INFO <job_1789028369> Fetching release information from json registry at https://pypi.org/pypi/ for mike
+Dependabot    Run Dependabot    2026-12-14T13:16:09.5452625Z   proxy | 2026/12/14 13:16:09 [082] GET https://pypi.org:443/pypi/mike/json
+Dependabot    Run Dependabot    2026-12-14T13:16:09.5453393Z   proxy | 2026/12/14 13:16:09 [082] 200 https://pypi.org:443/pypi/mike/json (cached)
+Dependabot    Run Dependabot    2026-12-14T13:16:09.5518031Z updater | 2026/12/14 13:16:09 INFO <job_1789028369> Filtered out 1 yanked versions
+Dependabot    Run Dependabot    2026-12-14T13:16:09.5536524Z updater | 2026/12/14 13:16:09 INFO <job_1789028369> Requirements to unlock update_not_possible
+Dependabot    Run Dependabot    2026-12-14T13:16:09.5537417Z 2026/12/14 13:16:09 INFO <job_1789028369> Requirements update strategy widen_ranges
+Dependabot    Run Dependabot    2026-12-14T13:16:09.5538097Z 2026/12/14 13:16:09 INFO <job_1789028369> No update possible for mike
+Dependabot    Run Dependabot    2026-12-14T13:16:09.6271550Z   proxy | 2026/12/14 13:16:09 [084] POST /update_jobs/1789028369/record_ecosystem_meta
+Dependabot    Run Dependabot    2026-12-14T13:16:09.6272201Z 2026/12/14 13:16:09 [084] 204 /update_jobs/1789028369/record_ecosystem_meta (cached)
+Dependabot    Run Dependabot    2026-12-14T13:16:09.6971421Z   proxy | 2026/12/14 13:16:09 [086] POST /update_jobs/1789028369/record_cooldown_meta
+Dependabot    Run Dependabot    2026-12-14T13:16:09.6972071Z 2026/12/14 13:16:09 [086] 204 /update_jobs/1789028369/record_cooldown_meta (cached)
+Dependabot    Run Dependabot    2026-12-14T13:16:09.6978449Z updater | 2026/12/14 13:16:09 INFO <job_1789028369> Checking if mkdocstrings 1.0.7 needs updating
+Dependabot    Run Dependabot    2026-12-14T13:16:09.6988515Z updater | 2026/12/14 13:16:09 INFO <job_1789028369> Fetching release information from json registry at https://pypi.org/pypi/ for mkdocstrings
+Dependabot    Run Dependabot    2026-12-14T13:16:09.7682743Z   proxy | 2026/12/14 13:16:09 [088] GET https://pypi.org:443/pypi/mkdocstrings/json
+Dependabot    Run Dependabot    2026-12-14T13:16:09.7746650Z   proxy | 2026/12/14 13:16:09 [088] 200 https://pypi.org:443/pypi/mkdocstrings/json
+Dependabot    Run Dependabot    2026-12-14T13:16:09.8055726Z updater | 2026/12/14 13:16:09 INFO <job_1789028369> Filtered out 1 pre-release versions
+Dependabot    Run Dependabot    2026-12-14T13:16:09.8058520Z updater | 2026/12/14 13:16:09 INFO <job_1789028369> Latest version is 1.0.8
+Dependabot    Run Dependabot    2026-12-14T13:16:09.8796039Z   proxy | 2026/12/14 13:16:09 [090] GET https://pypi.org:443/pypi/sneppx-alg/json/
+Dependabot    Run Dependabot    2026-12-14T13:16:09.8796989Z   proxy | 2026/12/14 13:16:09 [090] 301 https://pypi.org:443/pypi/sneppx-alg/json/ (cached)
+Dependabot    Run Dependabot    2026-12-14T13:16:09.9503578Z   proxy | 2026/12/14 13:16:09 [092] GET https://pypi.org:443/pypi/sneppx-alg/json
+Dependabot    Run Dependabot    2026-12-14T13:16:09.9504534Z   proxy | 2026/12/14 13:16:09 [092] 200 https://pypi.org:443/pypi/sneppx-alg/json (cached)
+Dependabot    Run Dependabot    2026-12-14T13:16:09.9561245Z updater | 2026/12/14 13:16:09 INFO <job_1789028369> Fetching release information from json registry at https://pypi.org/pypi/ for mkdocstrings
+Dependabot    Run Dependabot    2026-12-14T13:16:10.0272612Z   proxy | 2026/12/14 13:16:10 [094] GET https://pypi.org:443/pypi/mkdocstrings/json
+Dependabot    Run Dependabot    2026-12-14T13:16:10.0274166Z   proxy | 2026/12/14 13:16:10 [094] 200 https://pypi.org:443/pypi/mkdocstrings/json (cached)
+Dependabot    Run Dependabot    2026-12-14T13:16:10.0541909Z updater | 2026/12/14 13:16:10 INFO <job_1789028369> Filtered out mkdocstrings 1.0.8 because python requirement >= 3.11 is not satisfied by python 3.10.22
+Dependabot    Run Dependabot    2026-12-14T13:16:10.0543229Z updater | 2026/12/14 13:16:10 INFO <job_1789028369> Filtered out mkdocstrings 1.0.7 because python requirement >= 3.11 is not satisfied by python 3.10.22
+Dependabot    Run Dependabot    2026-12-14T13:16:10.0589401Z updater | 2026/12/14 13:16:10 INFO <job_1789028369> Filtered out 2 unsupported Language 3.10.22 versions
+Dependabot    Run Dependabot    2026-12-14T13:16:10.0591720Z updater | 2026/12/14 13:16:10 INFO <job_1789028369> Filtered out 1 pre-release versions
+Dependabot    Run Dependabot    2026-12-14T13:16:10.0603458Z updater | 2026/12/14 13:16:10 INFO <job_1789028369> Requirements to unlock update_not_possible
+Dependabot    Run Dependabot    2026-12-14T13:16:10.0604330Z 2026/12/14 13:16:10 INFO <job_1789028369> Requirements update strategy widen_ranges
+Dependabot    Run Dependabot    2026-12-14T13:16:10.0604975Z updater | 2026/12/14 13:16:10 INFO <job_1789028369> No update possible for mkdocstrings 1.0.7
+Dependabot    Run Dependabot    2026-12-14T13:16:10.1302163Z   proxy | 2026/12/14 13:16:10 [096] POST /update_jobs/1789028369/record_ecosystem_meta
+Dependabot    Run Dependabot    2026-12-14T13:16:10.1303079Z 2026/12/14 13:16:10 [096] 204 /update_jobs/1789028369/record_ecosystem_meta (cached)
+Dependabot    Run Dependabot    2026-12-14T13:16:10.2051514Z   proxy | 2026/12/14 13:16:10 [098] POST /update_jobs/1789028369/record_cooldown_meta
+Dependabot    Run Dependabot    2026-12-14T13:16:10.2052427Z 2026/12/14 13:16:10 [098] 204 /update_jobs/1789028369/record_cooldown_meta (cached)
+Dependabot    Run Dependabot    2026-12-14T13:16:10.2063893Z updater | 2026/12/14 13:16:10 INFO <job_1789028369> Checking if mkdocs-autorefs 1.4.4 needs updating
+Dependabot    Run Dependabot    2026-12-14T13:16:10.2072485Z updater | 2026/12/14 13:16:10 INFO <job_1789028369> Fetching release information from json registry at https://pypi.org/pypi/ for mkdocs-autorefs
+Dependabot    Run Dependabot    2026-12-14T13:16:10.2783558Z   proxy | 2026/12/14 13:16:10 [100] GET https://pypi.org:443/pypi/mkdocs-autorefs/json
+Dependabot    Run Dependabot    2026-12-14T13:16:10.2859023Z   proxy | 2026/12/14 13:16:10 [100] 200 https://pypi.org:443/pypi/mkdocs-autorefs/json
+Dependabot    Run Dependabot    2026-12-14T13:16:10.3065831Z updater | 2026/12/14 13:16:10 INFO <job_1789028369> Latest version is 1.4.5
+Dependabot    Run Dependabot    2026-12-14T13:16:10.3822319Z   proxy | 2026/12/14 13:16:10 [102] GET https://pypi.org:443/pypi/sneppx-alg/json/
+Dependabot    Run Dependabot    2026-12-14T13:16:10.3823382Z   proxy | 2026/12/14 13:16:10 [102] 301 https://pypi.org:443/pypi/sneppx-alg/json/ (cached)
+Dependabot    Run Dependabot    2026-12-14T13:16:10.4545416Z   proxy | 2026/12/14 13:16:10 [104] GET https://pypi.org:443/pypi/sneppx-alg/json
+Dependabot    Run Dependabot    2026-12-14T13:16:10.4548116Z   proxy | 2026/12/14 13:16:10 [104] 200 https://pypi.org:443/pypi/sneppx-alg/json (cached)
+Dependabot    Run Dependabot    2026-12-14T13:16:10.4578712Z updater | 2026/12/14 13:16:10 INFO <job_1789028369> Fetching release information from json registry at https://pypi.org/pypi/ for mkdocs-autorefs
+Dependabot    Run Dependabot    2026-12-14T13:16:10.5292335Z   proxy | 2026/12/14 13:16:10 [106] GET https://pypi.org:443/pypi/mkdocs-autorefs/json
+Dependabot    Run Dependabot    2026-12-14T13:16:10.5307440Z   proxy | 2026/12/14 13:16:10 [106] 200 https://pypi.org:443/pypi/mkdocs-autorefs/json (cached)
+Dependabot    Run Dependabot    2026-12-14T13:16:10.5374737Z updater | 2026/12/14 13:16:10 INFO <job_1789028369> Filtered out mkdocs-autorefs 1.4.5 because python requirement >= 3.11 is not satisfied by python 3.10.22
+Dependabot    Run Dependabot    2026-12-14T13:16:10.5389502Z updater | 2026/12/14 13:16:10 INFO <job_1789028369> Filtered out 1 unsupported Language 3.10.22 versions
+Dependabot    Run Dependabot    2026-12-14T13:16:10.5401538Z updater | 2026/12/14 13:16:10 INFO <job_1789028369> Requirements to unlock update_not_possible
+Dependabot    Run Dependabot    2026-12-14T13:16:10.5402102Z 2026/12/14 13:16:10 INFO <job_1789028369> Requirements update strategy widen_ranges
+Dependabot    Run Dependabot    2026-12-14T13:16:10.5402542Z 2026/12/14 13:16:10 INFO <job_1789028369> No update possible for mkdocs-autorefs 1.4.4
+Dependabot    Run Dependabot    2026-12-14T13:16:10.6141850Z   proxy | 2026/12/14 13:16:10 [108] POST /update_jobs/1789028369/record_ecosystem_meta
+Dependabot    Run Dependabot    2026-12-14T13:16:10.6142668Z 2026/12/14 13:16:10 [108] 204 /update_jobs/1789028369/record_ecosystem_meta (cached)
+Dependabot    Run Dependabot    2026-12-14T13:16:10.6842440Z   proxy | 2026/12/14 13:16:10 [110] POST /update_jobs/1789028369/record_cooldown_meta
+Dependabot    Run Dependabot    2026-12-14T13:16:10.6843560Z 2026/12/14 13:16:10 [110] 204 /update_jobs/1789028369/record_cooldown_meta (cached)
+Dependabot    Run Dependabot    2026-12-14T13:16:10.6851268Z updater | 2026/12/14 13:16:10 INFO <job_1789028369> Checking if pyyaml  needs updating
+Dependabot    Run Dependabot    2026-12-14T13:16:10.6863102Z updater | 2026/12/14 13:16:10 INFO <job_1789028369> Fetching release information from json registry at https://pypi.org/pypi/ for pyyaml
+Dependabot    Run Dependabot    2026-12-14T13:16:10.7561854Z   proxy | 2026/12/14 13:16:10 [112] GET https://pypi.org:443/pypi/pyyaml/json
+Dependabot    Run Dependabot    2026-12-14T13:16:10.7622585Z   proxy | 2026/12/14 13:16:10 [112] 200 https://pypi.org:443/pypi/pyyaml/json
+Dependabot    Run Dependabot    2026-12-14T13:16:10.7993718Z updater | 2026/12/14 13:16:10 INFO <job_1789028369> Filtered out 1 yanked versions
+Dependabot    Run Dependabot    2026-12-14T13:16:10.7997515Z updater | 2026/12/14 13:16:10 INFO <job_1789028369> Filtered out 14 pre-release versions
+Dependabot    Run Dependabot    2026-12-14T13:16:10.8007339Z updater | 2026/12/14 13:16:10 INFO <job_1789028369> Latest version is 6.0.4
+Dependabot    Run Dependabot    2026-12-14T13:16:10.8732610Z   proxy | 2026/12/14 13:16:10 [114] GET https://pypi.org:443/pypi/sneppx-alg/json/
+Dependabot    Run Dependabot    2026-12-14T13:16:10.8733536Z   proxy | 2026/12/14 13:16:10 [114] 301 https://pypi.org:443/pypi/sneppx-alg/json/ (cached)
+Dependabot    Run Dependabot    2026-12-14T13:16:10.9492134Z   proxy | 2026/12/14 13:16:10 [116] GET https://pypi.org:443/pypi/sneppx-alg/json
+Dependabot    Run Dependabot    2026-12-14T13:16:10.9506343Z   proxy | 2026/12/14 13:16:10 [116] 200 https://pypi.org:443/pypi/sneppx-alg/json (cached)
+Dependabot    Run Dependabot    2026-12-14T13:16:10.9533121Z updater | 2026/12/14 13:16:10 INFO <job_1789028369> Fetching release information from json registry at https://pypi.org/pypi/ for pyyaml
+Dependabot    Run Dependabot    2026-12-14T13:16:11.0293631Z   proxy | 2026/12/14 13:16:11 [118] GET https://pypi.org:443/pypi/pyyaml/json
+Dependabot    Run Dependabot    2026-12-14T13:16:11.0294292Z   proxy | 2026/12/14 13:16:11 [118] 200 https://pypi.org:443/pypi/pyyaml/json (cached)
+Dependabot    Run Dependabot    2026-12-14T13:16:11.0640801Z updater | 2026/12/14 13:16:11 INFO <job_1789028369> Filtered out 1 yanked versions
+Dependabot    Run Dependabot    2026-12-14T13:16:11.0652192Z updater | 2026/12/14 13:16:11 INFO <job_1789028369> Filtered out 14 pre-release versions
+Dependabot    Run Dependabot    2026-12-14T13:16:11.0664067Z updater | 2026/12/14 13:16:11 INFO <job_1789028369> Requirements to unlock update_not_possible
+Dependabot    Run Dependabot    2026-12-14T13:16:11.0664755Z 2026/12/14 13:16:11 INFO <job_1789028369> Requirements update strategy widen_ranges
+Dependabot    Run Dependabot    2026-12-14T13:16:11.0665423Z 2026/12/14 13:16:11 INFO <job_1789028369> No update possible for pyyaml
+Dependabot    Run Dependabot    2026-12-14T13:16:11.1362700Z   proxy | 2026/12/14 13:16:11 [120] POST /update_jobs/1789028369/record_ecosystem_meta
+Dependabot    Run Dependabot    2026-12-14T13:16:11.1363618Z 2026/12/14 13:16:11 [120] 204 /update_jobs/1789028369/record_ecosystem_meta (cached)
+Dependabot    Run Dependabot    2026-12-14T13:16:11.2060913Z   proxy | 2026/12/14 13:16:11 [122] POST /update_jobs/1789028369/record_cooldown_meta
+Dependabot    Run Dependabot    2026-12-14T13:16:11.2061578Z 2026/12/14 13:16:11 [122] 204 /update_jobs/1789028369/record_cooldown_meta (cached)
+Dependabot    Run Dependabot    2026-12-14T13:16:11.2070384Z updater | 2026/12/14 13:16:11 INFO <job_1789028369> Checking if huggingface-hub  needs updating
+Dependabot    Run Dependabot    2026-12-14T13:16:11.2080436Z updater | 2026/12/14 13:16:11 INFO <job_1789028369> Fetching release information from json registry at https://pypi.org/pypi/ for huggingface-hub
+Dependabot    Run Dependabot    2026-12-14T13:16:11.2782544Z   proxy | 2026/12/14 13:16:11 [124] GET https://pypi.org:443/pypi/huggingface-hub/json
+Dependabot    Run Dependabot    2026-12-14T13:16:11.2868297Z   proxy | 2026/12/14 13:16:11 [124] 200 https://pypi.org:443/pypi/huggingface-hub/json
+Dependabot    Run Dependabot    2026-12-14T13:16:11.4199287Z updater | 2026/12/14 13:16:11 INFO <job_1789028369> Filtered out 8 yanked versions
+Dependabot    Run Dependabot    2026-12-14T13:16:11.4268756Z updater | 2026/12/14 13:16:11 INFO <job_1789028369> Filtered out 128 pre-release versions
+Dependabot    Run Dependabot    2026-12-14T13:16:11.4278876Z updater | 2026/12/14 13:16:11 INFO <job_1789028369> Latest version is 2.7.0
+Dependabot    Run Dependabot    2026-12-14T13:16:11.5034744Z   proxy | 2026/12/14 13:16:11 [126] GET https://pypi.org:443/pypi/sneppx-alg/json/
+Dependabot    Run Dependabot    2026-12-14T13:16:11.5035934Z   proxy | 2026/12/14 13:16:11 [126] 301 https://pypi.org:443/pypi/sneppx-alg/json/ (cached)
+Dependabot    Run Dependabot    2026-12-14T13:16:11.5772954Z   proxy | 2026/12/14 13:16:11 [128] GET https://pypi.org:443/pypi/sneppx-alg/json
+Dependabot    Run Dependabot    2026-12-14T13:16:11.5774495Z   proxy | 2026/12/14 13:16:11 [128] 200 https://pypi.org:443/pypi/sneppx-alg/json (cached)
+Dependabot    Run Dependabot    2026-12-14T13:16:11.5810142Z updater | 2026/12/14 13:16:11 INFO <job_1789028369> Fetching release information from json registry at https://pypi.org/pypi/ for huggingface-hub
+Dependabot    Run Dependabot    2026-12-14T13:16:11.6501985Z   proxy | 2026/12/14 13:16:11 [130] GET https://pypi.org:443/pypi/huggingface-hub/json
+Dependabot    Run Dependabot    2026-12-14T13:16:11.6502825Z   proxy | 2026/12/14 13:16:11 [130] 200 https://pypi.org:443/pypi/huggingface-hub/json (cached)
+Dependabot    Run Dependabot    2026-12-14T13:16:11.7262562Z updater | 2026/12/14 13:16:11 INFO <job_1789028369> Filtered out 8 yanked versions
+Dependabot    Run Dependabot    2026-12-14T13:16:11.7486839Z updater | 2026/12/14 13:16:11 INFO <job_1789028369> Filtered out 128 pre-release versions
+Dependabot    Run Dependabot    2026-12-14T13:16:11.7508084Z updater | 2026/12/14 13:16:11 INFO <job_1789028369> Requirements to unlock update_not_possible
+Dependabot    Run Dependabot    2026-12-14T13:16:11.7508561Z 2026/12/14 13:16:11 INFO <job_1789028369> Requirements update strategy widen_ranges
+Dependabot    Run Dependabot    2026-12-14T13:16:11.7509068Z 2026/12/14 13:16:11 INFO <job_1789028369> No update possible for huggingface-hub
+Dependabot    Run Dependabot    2026-12-14T13:16:11.8222247Z   proxy | 2026/12/14 13:16:11 [132] POST /update_jobs/1789028369/record_ecosystem_meta
+Dependabot    Run Dependabot    2026-12-14T13:16:11.8223018Z 2026/12/14 13:16:11 [132] 204 /update_jobs/1789028369/record_ecosystem_meta (cached)
+Dependabot    Run Dependabot    2026-12-14T13:16:11.8922000Z   proxy | 2026/12/14 13:16:11 [134] POST /update_jobs/1789028369/record_cooldown_meta
+Dependabot    Run Dependabot    2026-12-14T13:16:11.8922686Z 2026/12/14 13:16:11 [134] 204 /update_jobs/1789028369/record_cooldown_meta (cached)
+Dependabot    Run Dependabot    2026-12-14T13:16:11.8931369Z updater | 2026/12/14 13:16:11 INFO <job_1789028369> Checking if uvicorn  needs updating
+Dependabot    Run Dependabot    2026-12-14T13:16:11.8941564Z updater | 2026/12/14 13:16:11 INFO <job_1789028369> Fetching release information from json registry at https://pypi.org/pypi/ for uvicorn
+Dependabot    Run Dependabot    2026-12-14T13:16:11.9642024Z   proxy | 2026/12/14 13:16:11 [136] GET https://pypi.org:443/pypi/uvicorn/json
+Dependabot    Run Dependabot    2026-12-14T13:16:11.9727025Z   proxy | 2026/12/14 13:16:11 [136] 200 https://pypi.org:443/pypi/uvicorn/json
+Dependabot    Run Dependabot    2026-12-14T13:16:12.0112140Z updater | 2026/12/14 13:16:12 INFO <job_1789028369> Filtered out 1 yanked versions
+Dependabot    Run Dependabot    2026-12-14T13:16:12.0131316Z updater | 2026/12/14 13:16:12 INFO <job_1789028369> Filtered out 1 versions due to cooldown
+Dependabot    Run Dependabot    2026-12-14T13:16:12.0137904Z updater | 2026/12/14 13:16:12 INFO <job_1789028369> Filtered out 2 pre-release versions
+Dependabot    Run Dependabot    2026-12-14T13:16:12.0153406Z updater | 2026/12/14 13:16:12 INFO <job_1789028369> Latest version is 0.56.0
+Dependabot    Run Dependabot    2026-12-14T13:16:12.0872714Z   proxy | 2026/12/14 13:16:12 [138] GET https://pypi.org:443/pypi/sneppx-alg/json/
+Dependabot    Run Dependabot    2026-12-14T13:16:12.0873802Z   proxy | 2026/12/14 13:16:12 [138] 301 https://pypi.org:443/pypi/sneppx-alg/json/ (cached)
+Dependabot    Run Dependabot    2026-12-14T13:16:12.1583099Z   proxy | 2026/12/14 13:16:12 [140] GET https://pypi.org:443/pypi/sneppx-alg/json
+Dependabot    Run Dependabot    2026-12-14T13:16:12.1583660Z   proxy | 2026/12/14 13:16:12 [140] 200 https://pypi.org:443/pypi/sneppx-alg/json (cached)
+Dependabot    Run Dependabot    2026-12-14T13:16:12.1614130Z updater | 2026/12/14 13:16:12 INFO <job_1789028369> Fetching release information from json registry at https://pypi.org/pypi/ for uvicorn
+Dependabot    Run Dependabot    2026-12-14T13:16:12.2302113Z   proxy | 2026/12/14 13:16:12 [142] GET https://pypi.org:443/pypi/uvicorn/json
+Dependabot    Run Dependabot    2026-12-14T13:16:12.2302669Z   proxy | 2026/12/14 13:16:12 [142] 200 https://pypi.org:443/pypi/uvicorn/json (cached)
+Dependabot    Run Dependabot    2026-12-14T13:16:12.2735843Z updater | 2026/12/14 13:16:12 INFO <job_1789028369> Filtered out 1 yanked versions
+Dependabot    Run Dependabot    2026-12-14T13:16:12.2755572Z updater | 2026/12/14 13:16:12 INFO <job_1789028369> Filtered out 1 versions due to cooldown
+Dependabot    Run Dependabot    2026-12-14T13:16:12.2757402Z updater | 2026/12/14 13:16:12 INFO <job_1789028369> Filtered out uvicorn 0.56.0 because python requirement >= 3.11 is not satisfied by python 3.10.22
+Dependabot    Run Dependabot    2026-12-14T13:16:12.2758827Z updater | 2026/12/14 13:16:12 INFO <job_1789028369> Filtered out uvicorn 0.55.0 because python requirement >= 3.11 is not satisfied by python 3.10.22
+Dependabot    Run Dependabot    2026-12-14T13:16:12.2801801Z updater | 2026/12/14 13:16:12 INFO <job_1789028369> Filtered out 2 unsupported Language 3.10.22 versions
+Dependabot    Run Dependabot    2026-12-14T13:16:12.2806430Z updater | 2026/12/14 13:16:12 INFO <job_1789028369> Filtered out 2 pre-release versions
+Dependabot    Run Dependabot    2026-12-14T13:16:12.2825989Z updater | 2026/12/14 13:16:12 INFO <job_1789028369> Requirements to unlock update_not_possible
+Dependabot    Run Dependabot    2026-12-14T13:16:12.2826433Z 2026/12/14 13:16:12 INFO <job_1789028369> Requirements update strategy widen_ranges
+Dependabot    Run Dependabot    2026-12-14T13:16:12.2826802Z 2026/12/14 13:16:12 INFO <job_1789028369> No update possible for uvicorn
+Dependabot    Run Dependabot    2026-12-14T13:16:12.3551577Z   proxy | 2026/12/14 13:16:12 [144] POST /update_jobs/1789028369/record_ecosystem_meta
+Dependabot    Run Dependabot    2026-12-14T13:16:12.3552243Z 2026/12/14 13:16:12 [144] 204 /update_jobs/1789028369/record_ecosystem_meta (cached)
+Dependabot    Run Dependabot    2026-12-14T13:16:12.4261940Z   proxy | 2026/12/14 13:16:12 [146] POST /update_jobs/1789028369/record_cooldown_meta
+Dependabot    Run Dependabot    2026-12-14T13:16:12.4262694Z 2026/12/14 13:16:12 [146] 204 /update_jobs/1789028369/record_cooldown_meta (cached)
+Dependabot    Run Dependabot    2026-12-14T13:16:12.4270607Z updater | 2026/12/14 13:16:12 INFO <job_1789028369> Checking if mkdocs  needs updating
+Dependabot    Run Dependabot    2026-12-14T13:16:12.4282241Z updater | 2026/12/14 13:16:12 INFO <job_1789028369> Fetching release information from json registry at https://pypi.org/pypi/ for mkdocs
+Dependabot    Run Dependabot    2026-12-14T13:16:12.4984432Z   proxy | 2026/12/14 13:16:12 [148] GET https://pypi.org:443/pypi/mkdocs/json
+Dependabot    Run Dependabot    2026-12-14T13:16:12.5051114Z   proxy | 2026/12/14 13:16:12 [148] 200 https://pypi.org:443/pypi/mkdocs/json
+Dependabot    Run Dependabot    2026-12-14T13:16:12.5220159Z updater | 2026/12/14 13:16:12 INFO <job_1789028369> Filtered out 10 pre-release versions
+Dependabot    Run Dependabot    2026-12-14T13:16:12.5221822Z updater | 2026/12/14 13:16:12 INFO <job_1789028369> Latest version is 1.6.1
+Dependabot    Run Dependabot    2026-12-14T13:16:12.5921971Z   proxy | 2026/12/14 13:16:12 [150] GET https://pypi.org:443/pypi/sneppx-alg/json/
+Dependabot    Run Dependabot    2026-12-14T13:16:12.5922607Z   proxy | 2026/12/14 13:16:12 [150] 301 https://pypi.org:443/pypi/sneppx-alg/json/ (cached)
+Dependabot    Run Dependabot    2026-12-14T13:16:12.6632703Z   proxy | 2026/12/14 13:16:12 [152] GET https://pypi.org:443/pypi/sneppx-alg/json
+Dependabot    Run Dependabot    2026-12-14T13:16:12.6633350Z   proxy | 2026/12/14 13:16:12 [152] 200 https://pypi.org:443/pypi/sneppx-alg/json (cached)
+Dependabot    Run Dependabot    2026-12-14T13:16:12.6665002Z updater | 2026/12/14 13:16:12 INFO <job_1789028369> Fetching release information from json registry at https://pypi.org/pypi/ for mkdocs
+Dependabot    Run Dependabot    2026-12-14T13:16:12.7361807Z   proxy | 2026/12/14 13:16:12 [154] GET https://pypi.org:443/pypi/mkdocs/json
+Dependabot    Run Dependabot    2026-12-14T13:16:12.7362680Z   proxy | 2026/12/14 13:16:12 [154] 200 https://pypi.org:443/pypi/mkdocs/json (cached)
+Dependabot    Run Dependabot    2026-12-14T13:16:12.7549060Z updater | 2026/12/14 13:16:12 INFO <job_1789028369> Filtered out 10 pre-release versions
+Dependabot    Run Dependabot    2026-12-14T13:16:12.7562692Z updater | 2026/12/14 13:16:12 INFO <job_1789028369> Requirements to unlock update_not_possible
+Dependabot    Run Dependabot    2026-12-14T13:16:12.7563889Z 2026/12/14 13:16:12 INFO <job_1789028369> Requirements update strategy widen_ranges
+Dependabot    Run Dependabot    2026-12-14T13:16:12.7564579Z 2026/12/14 13:16:12 INFO <job_1789028369> No update possible for mkdocs
+Dependabot    Run Dependabot    2026-12-14T13:16:12.8261888Z   proxy | 2026/12/14 13:16:12 [156] POST /update_jobs/1789028369/record_ecosystem_meta
+Dependabot    Run Dependabot    2026-12-14T13:16:12.8262527Z 2026/12/14 13:16:12 [156] 204 /update_jobs/1789028369/record_ecosystem_meta (cached)
+Dependabot    Run Dependabot    2026-12-14T13:16:12.8951473Z   proxy | 2026/12/14 13:16:12 [158] POST /update_jobs/1789028369/record_cooldown_meta
+Dependabot    Run Dependabot    2026-12-14T13:16:12.8952113Z 2026/12/14 13:16:12 [158] 204 /update_jobs/1789028369/record_cooldown_meta (cached)
+Dependabot    Run Dependabot    2026-12-14T13:16:12.8959161Z updater | 2026/12/14 13:16:12 INFO <job_1789028369> Checking if cryptography  needs updating
+Dependabot    Run Dependabot    2026-12-14T13:16:12.8968863Z updater | 2026/12/14 13:16:12 INFO <job_1789028369> Fetching release information from json registry at https://pypi.org/pypi/ for cryptography
+Dependabot    Run Dependabot    2026-12-14T13:16:12.9651183Z   proxy | 2026/12/14 13:16:12 [160] GET https://pypi.org:443/pypi/cryptography/json
+Dependabot    Run Dependabot    2026-12-14T13:16:12.9717040Z   proxy | 2026/12/14 13:16:12 [160] 200 https://pypi.org:443/pypi/cryptography/json
+Dependabot    Run Dependabot    2026-12-14T13:16:13.1893885Z updater | 2026/12/14 13:16:13 INFO <job_1789028369> Filtered out 3 yanked versions
+Dependabot    Run Dependabot    2026-12-14T13:16:13.1919524Z updater | 2026/12/14 13:16:13 INFO <job_1789028369> Latest version is 51.0.1
+Dependabot    Run Dependabot    2026-12-14T13:16:13.2642407Z   proxy | 2026/12/14 13:16:13 [162] GET https://pypi.org:443/pypi/sneppx-alg/json/
+Dependabot    Run Dependabot    2026-12-14T13:16:13.2643269Z   proxy | 2026/12/14 13:16:13 [162] 301 https://pypi.org:443/pypi/sneppx-alg/json/ (cached)
+Dependabot    Run Dependabot    2026-12-14T13:16:13.3352632Z   proxy | 2026/12/14 13:16:13 [164] GET https://pypi.org:443/pypi/sneppx-alg/json
+Dependabot    Run Dependabot    2026-12-14T13:16:13.3353347Z   proxy | 2026/12/14 13:16:13 [164] 200 https://pypi.org:443/pypi/sneppx-alg/json (cached)
+Dependabot    Run Dependabot    2026-12-14T13:16:13.3384778Z updater | 2026/12/14 13:16:13 INFO <job_1789028369> Fetching release information from json registry at https://pypi.org/pypi/ for cryptography
+Dependabot    Run Dependabot    2026-12-14T13:16:13.4109592Z   proxy | 2026/12/14 13:16:13 [166] GET https://pypi.org:443/pypi/cryptography/json
+Dependabot    Run Dependabot    2026-12-14T13:16:13.4110281Z   proxy | 2026/12/14 13:16:13 [166] 200 https://pypi.org:443/pypi/cryptography/json (cached)
+Dependabot    Run Dependabot    2026-12-14T13:16:13.5776164Z updater | 2026/12/14 13:16:13 INFO <job_1789028369> Filtered out 3 yanked versions
+Dependabot    Run Dependabot    2026-12-14T13:16:13.5873649Z updater | 2026/12/14 13:16:13 INFO <job_1789028369> Requirements to unlock update_not_possible
+Dependabot    Run Dependabot    2026-12-14T13:16:13.5874355Z 2026/12/14 13:16:13 INFO <job_1789028369> Requirements update strategy widen_ranges
+Dependabot    Run Dependabot    2026-12-14T13:16:13.5874908Z 2026/12/14 13:16:13 INFO <job_1789028369> No update possible for cryptography
+Dependabot    Run Dependabot    2026-12-14T13:16:13.6581475Z   proxy | 2026/12/14 13:16:13 [168] POST /update_jobs/1789028369/record_ecosystem_meta
+Dependabot    Run Dependabot    2026-12-14T13:16:13.6581998Z 2026/12/14 13:16:13 [168] 204 /update_jobs/1789028369/record_ecosystem_meta (cached)
+Dependabot    Run Dependabot    2026-12-14T13:16:13.7291807Z   proxy | 2026/12/14 13:16:13 [170] POST /update_jobs/1789028369/record_cooldown_meta
+Dependabot    Run Dependabot    2026-12-14T13:16:13.7292491Z 2026/12/14 13:16:13 [170] 204 /update_jobs/1789028369/record_cooldown_meta (cached)
+Dependabot    Run Dependabot    2026-12-14T13:16:13.7300453Z updater | 2026/12/14 13:16:13 INFO <job_1789028369> Checking if properdocs-theme-mkdocs  needs updating
+Dependabot    Run Dependabot    2026-12-14T13:16:13.7310200Z updater | 2026/12/14 13:16:13 INFO <job_1789028369> Fetching release information from json registry at https://pypi.org/pypi/ for properdocs-theme-mkdocs
+Dependabot    Run Dependabot    2026-12-14T13:16:13.8012191Z   proxy | 2026/12/14 13:16:13 [172] GET https://pypi.org:443/pypi/properdocs-theme-mkdocs/json
+Dependabot    Run Dependabot    2026-12-14T13:16:13.8087676Z   proxy | 2026/12/14 13:16:13 [172] 200 https://pypi.org:443/pypi/properdocs-theme-mkdocs/json
+Dependabot    Run Dependabot    2026-12-14T13:16:13.8108429Z updater | 2026/12/14 13:16:13 INFO <job_1789028369> Latest version is 1.6.7
+Dependabot    Run Dependabot    2026-12-14T13:16:13.8112927Z updater | 2026/12/14 13:16:13 INFO <job_1789028369> No update needed for properdocs-theme-mkdocs
+Dependabot    Run Dependabot    2026-12-14T13:16:13.8811857Z   proxy | 2026/12/14 13:16:13 [174] POST /update_jobs/1789028369/record_ecosystem_meta
+Dependabot    Run Dependabot    2026-12-14T13:16:13.8812522Z 2026/12/14 13:16:13 [174] 204 /update_jobs/1789028369/record_ecosystem_meta (cached)
+Dependabot    Run Dependabot    2026-12-14T13:16:13.9511891Z   proxy | 2026/12/14 13:16:13 [176] POST /update_jobs/1789028369/record_cooldown_meta
+Dependabot    Run Dependabot    2026-12-14T13:16:13.9512554Z 2026/12/14 13:16:13 [176] 204 /update_jobs/1789028369/record_cooldown_meta (cached)
+Dependabot    Run Dependabot    2026-12-14T13:16:13.9520951Z updater | 2026/12/14 13:16:13 INFO <job_1789028369> Checking if pytest  needs updating
+Dependabot    Run Dependabot    2026-12-14T13:16:13.9532024Z updater | 2026/12/14 13:16:13 INFO <job_1789028369> Fetching release information from json registry at https://pypi.org/pypi/ for pytest
+Dependabot    Run Dependabot    2026-12-14T13:16:14.0232212Z   proxy | 2026/12/14 13:16:14 [178] GET https://pypi.org:443/pypi/pytest/json
+Dependabot    Run Dependabot    2026-12-14T13:16:14.0295031Z   proxy | 2026/12/14 13:16:14 [178] 200 https://pypi.org:443/pypi/pytest/json
+Dependabot    Run Dependabot    2026-12-14T13:16:14.0948769Z updater | 2026/12/14 13:16:14 INFO <job_1789028369> Filtered out 1 yanked versions
+Dependabot    Run Dependabot    2026-12-14T13:16:14.0971830Z updater | 2026/12/14 13:16:14 INFO <job_1789028369> Filtered out 4 pre-release versions
+Dependabot    Run Dependabot    2026-12-14T13:16:14.0979841Z updater | 2026/12/14 13:16:14 INFO <job_1789028369> Latest version is 9.2.0
+Dependabot    Run Dependabot    2026-12-14T13:16:14.1721754Z   proxy | 2026/12/14 13:16:14 [180] GET https://pypi.org:443/pypi/sneppx-alg/json/
+Dependabot    Run Dependabot    2026-12-14T13:16:14.1722445Z   proxy | 2026/12/14 13:16:14 [180] 301 https://pypi.org:443/pypi/sneppx-alg/json/ (cached)
+Dependabot    Run Dependabot    2026-12-14T13:16:14.2432748Z   proxy | 2026/12/14 13:16:14 [182] GET https://pypi.org:443/pypi/sneppx-alg/json
+Dependabot    Run Dependabot    2026-12-14T13:16:14.2433981Z   proxy | 2026/12/14 13:16:14 [182] 200 https://pypi.org:443/pypi/sneppx-alg/json (cached)
+Dependabot    Run Dependabot    2026-12-14T13:16:14.2469317Z updater | 2026/12/14 13:16:14 INFO <job_1789028369> Fetching release information from json registry at https://pypi.org/pypi/ for pytest
+Dependabot    Run Dependabot    2026-12-14T13:16:14.3172162Z   proxy | 2026/12/14 13:16:14 [184] GET https://pypi.org:443/pypi/pytest/json
+Dependabot    Run Dependabot    2026-12-14T13:16:14.3173018Z   proxy | 2026/12/14 13:16:14 [184] 200 https://pypi.org:443/pypi/pytest/json (cached)
+Dependabot    Run Dependabot    2026-12-14T13:16:14.3683380Z updater | 2026/12/14 13:16:14 INFO <job_1789028369> Filtered out 1 yanked versions
+Dependabot    Run Dependabot    2026-12-14T13:16:14.3788051Z updater | 2026/12/14 13:16:14 INFO <job_1789028369> Filtered out 4 pre-release versions
+Dependabot    Run Dependabot    2026-12-14T13:16:14.3810190Z updater | 2026/12/14 13:16:14 INFO <job_1789028369> Requirements to unlock update_not_possible
+Dependabot    Run Dependabot    2026-12-14T13:16:14.3810887Z updater | 2026/12/14 13:16:14 INFO <job_1789028369> Requirements update strategy widen_ranges
+Dependabot    Run Dependabot    2026-12-14T13:16:14.3811523Z 2026/12/14 13:16:14 INFO <job_1789028369> No update possible for pytest
+Dependabot    Run Dependabot    2026-12-14T13:16:14.4511787Z   proxy | 2026/12/14 13:16:14 [186] POST /update_jobs/1789028369/record_ecosystem_meta
+Dependabot    Run Dependabot    2026-12-14T13:16:14.4512293Z 2026/12/14 13:16:14 [186] 204 /update_jobs/1789028369/record_ecosystem_meta (cached)
+Dependabot    Run Dependabot    2026-12-14T13:16:14.5211871Z   proxy | 2026/12/14 13:16:14 [188] POST /update_jobs/1789028369/record_cooldown_meta
+Dependabot    Run Dependabot    2026-12-14T13:16:14.5212614Z 2026/12/14 13:16:14 [188] 204 /update_jobs/1789028369/record_cooldown_meta (cached)
+Dependabot    Run Dependabot    2026-12-14T13:16:14.5921290Z   proxy | 2026/12/14 13:16:14 [190] PATCH /update_jobs/1789028369/mark_as_processed
+Dependabot    Run Dependabot    2026-12-14T13:16:14.8103189Z   proxy | 2026/12/14 13:16:14 [190] 204 /update_jobs/1789028369/mark_as_processed
+Dependabot    Run Dependabot    2026-12-14T13:16:14.8107434Z updater | 2026/12/14 13:16:14 INFO <job_1789028369> Finished job processing
+Dependabot    Run Dependabot    2026-12-14T13:16:17.8285718Z Cleaned up container 6e8743f18abe99530698726c499eed8b6475505cdca106daa5426263f8af27d5
+Dependabot    Run Dependabot    2026-12-14T13:16:17.8483756Z   proxy | 2026/12/14 13:16:17 68/96 calls cached (70%)
+Dependabot    Run Dependabot    2026-12-14T13:16:17.8487512Z   proxy | 2026/12/14 13:16:17 Posting metrics to remote API endpoint
+Dependabot    Run Dependabot    2026-12-14T13:16:18.0497622Z 🤖 ~ finished ~
+Dependabot    Post Run Dependabot    ﻿2026-12-14T13:16:18.0646987Z Post job cleanup.
+Dependabot    Complete job    ﻿2026-12-14T13:16:18.1853812Z Cleaning up orphan processes
