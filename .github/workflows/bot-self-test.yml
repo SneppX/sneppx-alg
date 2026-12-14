@@ -15,8 +15,23 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
+      - name: Check bot configuration
+        id: cfg
+        env:
+          APP_ID: ${{ vars.SNEPPX_BOT_APP_ID }}
+          APP_KEY: ${{ secrets.SNEPPX_BOT_PRIVATE_KEY }}
+        run: |
+          set -euo pipefail
+          if [ -z "$APP_ID" ] || [ -z "$APP_KEY" ]; then
+            echo "configured=false" >> "$GITHUB_OUTPUT"
+            echo "SneppX-bot is not configured for this repository (missing SNEPPX_BOT_APP_ID variable or SNEPPX_BOT_PRIVATE_KEY secret). Skipping."
+            exit 0
+          fi
+          echo "configured=true" >> "$GITHUB_OUTPUT"
+
       - name: Create a SneppX-bot token
         id: app
+        if: steps.cfg.outputs.configured == 'true'
         uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v3.4.0
         with:
           app-id: ${{ vars.SNEPPX_BOT_APP_ID }}
@@ -24,6 +39,7 @@ jobs:
           owner: ${{ github.repository_owner }}
 
       - name: Show what the app can reach and comment on the status issue
+        if: steps.cfg.outputs.configured == 'true'
         env:
           GH_TOKEN: ${{ steps.app.outputs.token }}
           APP_SLUG: ${{ steps.app.outputs.app-slug }}

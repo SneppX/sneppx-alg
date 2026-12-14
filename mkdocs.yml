@@ -16,6 +16,7 @@ copyright: >
 exclude_docs: |
   README.md
   /404.md
+  shortcutsforsite.md
 
 validation:
   nav:
@@ -254,6 +255,7 @@ nav:
       - Video series: learn/videos.md
   - Development:
       - Development workflow: DEVELOPMENT.md
+      - Command-line interface: cli.md
       - Formatting guide: FORMATTING.md
       - Python packaging and release: dev/python-packaging.md
       - Testing: TESTING.md
@@ -287,6 +289,7 @@ nav:
           - Upstream README: README_upstream.md
   - Blog: blog/index.md
   - Releases and migration:
+      - Versioning policy: versioning.md
       - Changelog: changelog/index.md
       - Release notes:
           - v1.5.2: release_notes/v1.5.2.md
