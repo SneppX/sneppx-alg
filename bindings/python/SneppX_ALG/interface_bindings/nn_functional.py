@@ -805,24 +805,105 @@ def fold(
 # ---------------------------------------------------------------------------
 # Losses
 # ---------------------------------------------------------------------------
+_VALID_REDUCTIONS = ("none", "sum", "mean")
+
+
+def _check_reduction(reduction: str) -> None:
+    if reduction not in _VALID_REDUCTIONS:
+        raise ValueError(
+            f"reduction must be one of {_VALID_REDUCTIONS}, got {reduction!r}"
+        )
+
+
+def _numeric_dtype(input: Tensor):
+    return np.asarray(input.data).dtype
+
+
+def _numeric_target(target, input: Tensor) -> Tensor:
+    """Return ``target`` as a Tensor with the same floating dtype as ``input``."""
+    data = target.data if isinstance(target, Tensor) else target
+    return Tensor(np.asarray(data, dtype=_numeric_dtype(input)), dtype=input.dtype)
+
+
+def _index_target(target) -> np.ndarray:
+    data = target.data if isinstance(target, Tensor) else target
+    return np.asarray(data, dtype=np.int64)
+
+
+def _class_weight(weight, input: Tensor) -> np.ndarray:
+    data = weight.data if isinstance(weight, Tensor) else weight
+    return np.asarray(data, dtype=_numeric_dtype(input))
+
+
+def _masked_class_loss(
+    per_sample: Tensor,
+    sample_weights: Optional[np.ndarray],
+    valid: np.ndarray,
+    input: Tensor,
+    reduction: str,
+) -> Tensor:
+    """Apply per-sample weights and the ignore mask to class-target losses."""
+    if sample_weights is not None:
+        per_sample = per_sample * Tensor(sample_weights, dtype=input.dtype)
+    mask = valid.astype(_numeric_dtype(input))
+    masked = per_sample * Tensor(mask, dtype=input.dtype)
+    if reduction == "none":
+        return masked
+    if reduction == "sum":
+        return masked.sum()
+    if sample_weights is not None:
+        denominator = float(np.asarray(sample_weights)[valid].sum())
+    else:
+        denominator = float(np.count_nonzero(valid))
+    return masked.sum() / denominator
+
+
+def _class_sample_weights(
+    weight, indices: np.ndarray, valid: np.ndarray, input: Tensor
+):
+    if weight is None:
+        return None
+    weights = _class_weight(weight, input)
+    safe = np.where(valid, indices, 0)
+    return np.asarray(weights)[safe]
+
+
 def mse_loss(input: Tensor, target: Tensor, reduction: str = "mean") -> Tensor:
-    return input.mse_loss(target)
+    _check_reduction(reduction)
+    diff = input - _numeric_target(target, input)
+    return _reduce(diff.square(), reduction)
 
 
 def l1_loss(input: Tensor, target: Tensor, reduction: str = "mean") -> Tensor:
-    return input.mae_loss(target)
+    _check_reduction(reduction)
+    diff = input - _numeric_target(target, input)
+    return _reduce(diff.abs(), reduction)
 
 
 def smooth_l1_loss(
     input: Tensor, target: Tensor, reduction: str = "mean", beta: float = 1.0
 ) -> Tensor:
-    return input.smooth_l1_loss(target, beta)
+    _check_reduction(reduction)
+    if beta <= 0:
+        raise ValueError(f"beta must be positive, got {beta!r}")
+    diff = input - _numeric_target(target, input)
+    abs_diff = diff.abs()
+    capped = abs_diff.clamp_max(beta)
+    loss = 0.5 * capped.square() / beta + (abs_diff - capped)
+    return _reduce(loss, reduction)
 
 
 def huber_loss(
     input: Tensor, target: Tensor, reduction: str = "mean", delta: float = 1.0
 ) -> Tensor:
-    return input.huber_loss(target, delta)
+    _check_reduction(reduction)
+    if delta <= 0:
+        raise ValueError(f"delta must be positive, got {delta!r}")
+    diff = input - _numeric_target(target, input)
+    abs_diff = diff.abs()
+    capped = abs_diff.clamp_max(delta)
+    loss = 0.5 * capped.square() + delta * (abs_diff - capped)
+    return _reduce(loss, reduction)
 
 
 def cross_entropy(
@@ -833,7 +914,44 @@ def cross_entropy(
     reduction: str = "mean",
     label_smoothing: float = 0.0,
 ) -> Tensor:
-    return input.cross_entropy(target)
+    _check_reduction(reduction)
+    if not 0.0 <= label_smoothing < 1.0:
+        raise ValueError(f"label_smoothing must be in [0, 1), got {label_smoothing!r}")
+    log_probs = input.log_softmax(dim=-1)
+    target_data = target.data if isinstance(target, Tensor) else target
+    target_array = np.asarray(target_data)
+    if target_array.ndim == input.ndim:
+        # Probability targets: every class contributes to each sample.
+        if label_smoothing:
+            raise ValueError(
+                "label_smoothing is not supported with probability targets"
+            )
+        per_sample = -(log_probs * _numeric_target(target, input))
+        if weight is not None:
+            per_sample = per_sample * Tensor(
+                _class_weight(weight, input), dtype=input.dtype
+            )
+        return _reduce(per_sample.sum(dim=-1), reduction)
+
+    indices = _index_target(target)
+    valid = indices != ignore_index
+    safe_indices = np.where(valid, indices, 0)
+    sample_weights = _class_sample_weights(weight, safe_indices, valid, input)
+    if input.ndim == 1:
+        loss = -log_probs[safe_indices]
+        if sample_weights is not None:
+            loss = loss * float(np.asarray(sample_weights))
+        if not bool(valid):
+            loss = loss * 0.0
+        return _reduce(loss, reduction)
+
+    classes = input.shape[-1]
+    rows = np.arange(indices.shape[0])
+    loss = -log_probs[rows, safe_indices]
+    if label_smoothing:
+        smooth = -(label_smoothing / classes) * log_probs.sum(dim=-1)
+        loss = (1.0 - label_smoothing) * loss + smooth
+    return _masked_class_loss(loss, sample_weights, valid, input, reduction)
 
 
 def nll_loss(
@@ -843,25 +961,70 @@ def nll_loss(
     ignore_index=-100,
     reduction: str = "mean",
 ) -> Tensor:
-    return input.nll_loss(target)
+    _check_reduction(reduction)
+    target_data = target.data if isinstance(target, Tensor) else target
+    target_array = np.asarray(target_data)
+    if target_array.ndim == input.ndim:
+        # One-hot / probability targets.
+        per_sample = -(input * _numeric_target(target, input))
+        if weight is not None:
+            per_sample = per_sample * Tensor(
+                _class_weight(weight, input), dtype=input.dtype
+            )
+        return _reduce(per_sample.sum(dim=-1), reduction)
+
+    indices = _index_target(target)
+    valid = indices != ignore_index
+    safe_indices = np.where(valid, indices, 0)
+    sample_weights = _class_sample_weights(weight, safe_indices, valid, input)
+    if input.ndim == 1:
+        loss = -input[safe_indices]
+        if sample_weights is not None:
+            loss = loss * float(np.asarray(sample_weights))
+        if not bool(valid):
+            loss = loss * 0.0
+        return _reduce(loss, reduction)
+
+    rows = np.arange(indices.shape[0])
+    loss = -input[rows, safe_indices]
+    return _masked_class_loss(loss, sample_weights, valid, input, reduction)
 
 
 def kl_div(
     input: Tensor, target: Tensor, reduction: str = "mean", log_target: bool = False
 ) -> Tensor:
-    return input.kl_div(target)
+    _check_reduction(reduction)
+    target_tensor = _numeric_target(target, input)
+    if log_target:
+        loss = target_tensor.exp() * (target_tensor - input)
+    else:
+        loss = target_tensor * (target_tensor.log() - input)
+    return _reduce(loss, reduction)
 
 
 def binary_cross_entropy(
     input: Tensor, target: Tensor, weight=None, reduction: str = "mean"
 ) -> Tensor:
-    return input.bce_loss(target)
+    _check_reduction(reduction)
+    if weight is not None:
+        raise NotImplementedError("binary_cross_entropy does not support weight yet")
+    target_tensor = _numeric_target(target, input)
+    loss = -(target_tensor * input.log() + (1.0 - target_tensor) * (1.0 - input).log())
+    return _reduce(loss, reduction)
 
 
 def binary_cross_entropy_with_logits(
     input: Tensor, target: Tensor, weight=None, pos_weight=None, reduction: str = "mean"
 ) -> Tensor:
-    return input.bce_with_logits_loss(target)
+    _check_reduction(reduction)
+    if weight is not None or pos_weight is not None:
+        raise NotImplementedError(
+            "binary_cross_entropy_with_logits does not support weight or "
+            "pos_weight yet"
+        )
+    target_tensor = _numeric_target(target, input)
+    loss = input.relu() - input * target_tensor + (1.0 + (-input.abs()).exp()).log()
+    return _reduce(loss, reduction)
 
 
 def margin_ranking_loss(
@@ -871,7 +1034,16 @@ def margin_ranking_loss(
     margin: float = 0.0,
     reduction: str = "mean",
 ) -> Tensor:
-    return input.margin_ranking_loss(input2, target, margin)
+    _check_reduction(reduction)
+    target_tensor = _numeric_target(target, input1)
+    loss = (-target_tensor * (input1 - input2) + margin).clamp_min(0.0)
+    return _reduce(loss, reduction)
+
+
+def _pairwise_distance(x1: Tensor, x2: Tensor, p: float, eps: float) -> Tensor:
+    diff = (x1 - x2).abs()
+    distance = (diff**p).sum(dim=-1) ** (1.0 / p)
+    return distance + eps
 
 
 def triplet_margin_loss(
@@ -884,7 +1056,13 @@ def triplet_margin_loss(
     swap: bool = False,
     reduction: str = "mean",
 ) -> Tensor:
-    return anchor.triplet_margin_loss(positive, negative, margin, p)
+    _check_reduction(reduction)
+    if swap:
+        raise NotImplementedError("triplet_margin_loss does not support swap=True yet")
+    distance_positive = _pairwise_distance(anchor, positive, p, eps)
+    distance_negative = _pairwise_distance(anchor, negative, p, eps)
+    loss = (distance_positive - distance_negative + margin).clamp_min(0.0)
+    return _reduce(loss, reduction)
 
 
 def cosine_embedding_loss(
@@ -894,7 +1072,23 @@ def cosine_embedding_loss(
     margin: float = 0.0,
     reduction: str = "mean",
 ) -> Tensor:
-    return input1.cosine_embedding_loss(input2, target, margin)
+    _check_reduction(reduction)
+    target_array = np.asarray(
+        target.data if isinstance(target, Tensor) else target
+    ).ravel()
+    if not np.all((target_array == 1) | (target_array == -1)):
+        raise ValueError("cosine_embedding_loss target must contain only 1 or -1")
+    target_tensor = Tensor(
+        target_array.astype(_numeric_dtype(input1)), dtype=input1.dtype
+    )
+    numerator = (input1 * input2).sum(dim=-1)
+    denominator = (input1.square().sum(dim=-1).sqrt() + 1e-10) * (
+        input2.square().sum(dim=-1).sqrt() + 1e-10
+    )
+    cosine = numerator / denominator
+    positive = 0.5 * (1.0 - target_tensor) * (cosine - margin).relu()
+    negative = 0.5 * (1.0 + target_tensor) * (1.0 - cosine)
+    return _reduce(positive + negative, reduction)
 
 
 def ctc_loss(
@@ -1027,6 +1221,7 @@ def _triple(x):
 
 
 def _reduce(x, reduction: str):
+    _check_reduction(reduction)
     if reduction == "none":
         return x
     if reduction == "sum":
