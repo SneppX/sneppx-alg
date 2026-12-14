@@ -1,390 +1,390 @@
-docs-and-metadata    Set up job    ﻿2026-12-14T11:47:55.6083932Z Current runner version: '2.338.2'
-docs-and-metadata    Set up job    2026-12-14T11:47:55.6121513Z ##[group]Runner Image Provisioner
-docs-and-metadata    Set up job    2026-12-14T11:47:55.6122914Z Hosted Compute Agent
-docs-and-metadata    Set up job    2026-12-14T11:47:55.6124050Z Version: 20261111.635
-docs-and-metadata    Set up job    2026-12-14T11:47:55.6125351Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
-docs-and-metadata    Set up job    2026-12-14T11:47:55.6126655Z Build Date: 2026-11-11T01:49:01Z
-docs-and-metadata    Set up job    2026-12-14T11:47:55.6128020Z Worker ID: {06fbea34-7715-4dcd-9d27-539400c42884}
-docs-and-metadata    Set up job    2026-12-14T11:47:55.6129320Z Region: eastus
-docs-and-metadata    Set up job    2026-12-14T11:47:55.6130410Z Cloud: Azure
-docs-and-metadata    Set up job    2026-12-14T11:47:55.6131677Z ##[endgroup]
-docs-and-metadata    Set up job    2026-12-14T11:47:55.6134567Z ##[group]Operating System
-docs-and-metadata    Set up job    2026-12-14T11:47:55.6135666Z Ubuntu
-docs-and-metadata    Set up job    2026-12-14T11:47:55.6136648Z 26.04.1
-docs-and-metadata    Set up job    2026-12-14T11:47:55.6137582Z LTS
-docs-and-metadata    Set up job    2026-12-14T11:47:55.6138549Z ##[endgroup]
-docs-and-metadata    Set up job    2026-12-14T11:47:55.6139676Z ##[group]Runner Image
-docs-and-metadata    Set up job    2026-12-14T11:47:55.6140723Z Image: ubuntu-26.04
-docs-and-metadata    Set up job    2026-12-14T11:47:55.6142109Z Version: 20261129.15.1
-docs-and-metadata    Set up job    2026-12-14T11:47:55.6144040Z Included Software: https://github.com/actions/runner-images/blob/ubuntu26/20261129.15/images/ubuntu/Ubuntu2604-Readme.md
-docs-and-metadata    Set up job    2026-12-14T11:47:55.6147249Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu26%2F20261129.15
-docs-and-metadata    Set up job    2026-12-14T11:47:55.6148965Z ##[endgroup]
-docs-and-metadata    Set up job    2026-12-14T11:47:55.6151273Z ##[group]GITHUB_TOKEN Permissions
-docs-and-metadata    Set up job    2026-12-14T11:47:55.6154304Z Contents: read
-docs-and-metadata    Set up job    2026-12-14T11:47:55.6155460Z Metadata: read
-docs-and-metadata    Set up job    2026-12-14T11:47:55.6156546Z ##[endgroup]
-docs-and-metadata    Set up job    2026-12-14T11:47:55.6159654Z Secret source: Actions
-docs-and-metadata    Set up job    2026-12-14T11:47:55.6161510Z Cache mode: write
-docs-and-metadata    Set up job    2026-12-14T11:47:55.6162803Z Prepare workflow directory
-docs-and-metadata    Set up job    2026-12-14T11:47:55.6658314Z Prepare all required actions
-docs-and-metadata    Set up job    2026-12-14T11:47:55.6766660Z Getting action download info
-docs-and-metadata    Set up job    2026-12-14T11:47:55.9317747Z Download action repository 'actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1' (SHA:3d3c42e5aac5ba805825da76410c181273ba90b1)
-docs-and-metadata    Set up job    2026-12-14T11:47:56.0300151Z Download action repository 'actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0' (SHA:6d4fd22b20465ccc0f7354476588e8df7c9ca0e0)
-docs-and-metadata    Set up job    2026-12-14T11:47:56.2427888Z Complete job name: docs-and-metadata
-docs-and-metadata    Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1    ﻿2026-12-14T11:47:56.3400143Z ##[group]Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
-docs-and-metadata    Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1    2026-12-14T11:47:56.3401476Z with:
-docs-and-metadata    Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1    2026-12-14T11:47:56.3401965Z   persist-credentials: false
-docs-and-metadata    Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1    2026-12-14T11:47:56.3402550Z   repository: SneppX/sneppx-alg
-docs-and-metadata    Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1    2026-12-14T11:47:56.3406836Z   token: ***
-docs-and-metadata    Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1    2026-12-14T11:47:56.3407316Z   ssh-strict: true
-docs-and-metadata    Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1    2026-12-14T11:47:56.3407791Z   ssh-user: git
-docs-and-metadata    Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1    2026-12-14T11:47:56.3408248Z   clean: true
-docs-and-metadata    Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1    2026-12-14T11:47:56.3408727Z   sparse-checkout-cone-mode: true
-docs-and-metadata    Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1    2026-12-14T11:47:56.3409297Z   fetch-depth: 1
-docs-and-metadata    Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1    2026-12-14T11:47:56.3409763Z   fetch-tags: false
-docs-and-metadata    Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1    2026-12-14T11:47:56.3410245Z   show-progress: true
-docs-and-metadata    Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1    2026-12-14T11:47:56.3410731Z   lfs: false
-docs-and-metadata    Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1    2026-12-14T11:47:56.3411303Z   submodules: false
-docs-and-metadata    Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1    2026-12-14T11:47:56.3411793Z   set-safe-directory: true
-docs-and-metadata    Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1    2026-12-14T11:47:56.3412346Z   allow-unsafe-pr-checkout: false
-docs-and-metadata    Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1    2026-12-14T11:47:56.3413157Z ##[endgroup]
-docs-and-metadata    Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1    2026-12-14T11:47:56.6895368Z Syncing repository: SneppX/sneppx-alg
-docs-and-metadata    Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1    2026-12-14T11:47:56.6898440Z ##[group]Getting Git version info
-docs-and-metadata    Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1    2026-12-14T11:47:56.6899605Z Working directory is '/home/runner/work/sneppx-alg/sneppx-alg'
-docs-and-metadata    Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1    2026-12-14T11:47:56.6901177Z [command]/usr/bin/git version
-docs-and-metadata    Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1    2026-12-14T11:47:56.6935186Z git version 2.56.1
-docs-and-metadata    Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1    2026-12-14T11:47:56.6962042Z ##[endgroup]
-docs-and-metadata    Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1    2026-12-14T11:47:56.6978524Z Temporarily overriding HOME='/home/runner/work/_temp/f6cfe99f-3426-4454-97ec-c1105894558d' before making global git config changes
-docs-and-metadata    Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1    2026-12-14T11:47:56.6981353Z Adding repository directory to the temporary git global config as a safe directory
-docs-and-metadata    Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1    2026-12-14T11:47:56.6984817Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/sneppx-alg/sneppx-alg
-docs-and-metadata    Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1    2026-12-14T11:47:56.7065318Z Deleting the contents of '/home/runner/work/sneppx-alg/sneppx-alg'
-docs-and-metadata    Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1    2026-12-14T11:47:56.7070365Z ##[group]Determining repository object format
-docs-and-metadata    Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1    2026-12-14T11:47:56.7073443Z ##[endgroup]
-docs-and-metadata    Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1    2026-12-14T11:47:56.7075328Z ##[group]Initializing the repository
-docs-and-metadata    Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1    2026-12-14T11:47:56.7078699Z [command]/usr/bin/git init /home/runner/work/sneppx-alg/sneppx-alg
-docs-and-metadata    Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1    2026-12-14T11:47:56.7220257Z hint: Using 'master' as the name for the initial branch. This default branch name
-docs-and-metadata    Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1    2026-12-14T11:47:56.7222632Z hint: will change to "main" in Git 3.0. To configure the initial branch name
-docs-and-metadata    Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1    2026-12-14T11:47:56.7224263Z hint: to use in all of your new repositories, which will suppress this warning,
-docs-and-metadata    Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1    2026-12-14T11:47:56.7225886Z hint: call:
-docs-and-metadata    Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1    2026-12-14T11:47:56.7226601Z hint:
-docs-and-metadata    Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1    2026-12-14T11:47:56.7227433Z hint:     git config --global init.defaultBranch <name>
-docs-and-metadata    Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1    2026-12-14T11:47:56.7228469Z hint:
-docs-and-metadata    Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1    2026-12-14T11:47:56.7229659Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
-docs-and-metadata    Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1    2026-12-14T11:47:56.7231691Z hint: 'development'. The just-created branch can be renamed via this command:
-docs-and-metadata    Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1    2026-12-14T11:47:56.7233123Z hint:
-docs-and-metadata    Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1    2026-12-14T11:47:56.7234125Z hint:     git branch -m <name>
-docs-and-metadata    Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1    2026-12-14T11:47:56.7235096Z hint:
-docs-and-metadata    Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1    2026-12-14T11:47:56.7236420Z hint: Disable this message with "git config set advice.defaultBranchName false"
-docs-and-metadata    Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1    2026-12-14T11:47:56.7244649Z Initialized empty Git repository in /home/runner/work/sneppx-alg/sneppx-alg/.git/
-docs-and-metadata    Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1    2026-12-14T11:47:56.7254652Z [command]/usr/bin/git remote add origin https://github.com/SneppX/sneppx-alg
-docs-and-metadata    Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1    2026-12-14T11:47:56.7343360Z ##[endgroup]
-docs-and-metadata    Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1    2026-12-14T11:47:56.7345094Z ##[group]Disabling automatic garbage collection
-docs-and-metadata    Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1    2026-12-14T11:47:56.7352361Z [command]/usr/bin/git config --local gc.auto 0
-docs-and-metadata    Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1    2026-12-14T11:47:56.7385449Z ##[endgroup]
-docs-and-metadata    Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1    2026-12-14T11:47:56.7386843Z ##[group]Setting up auth
-docs-and-metadata    Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1    2026-12-14T11:47:56.7387568Z Removing SSH command configuration
-docs-and-metadata    Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1    2026-12-14T11:47:56.7393532Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
-docs-and-metadata    Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1    2026-12-14T11:47:56.7443727Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
-docs-and-metadata    Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1    2026-12-14T11:47:56.7986776Z Removing HTTP extra header
-docs-and-metadata    Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1    2026-12-14T11:47:56.7992515Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
-docs-and-metadata    Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1    2026-12-14T11:47:56.8027466Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
-docs-and-metadata    Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1    2026-12-14T11:47:56.8317342Z Removing includeIf entries pointing to credentials config files
-docs-and-metadata    Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1    2026-12-14T11:47:56.8323536Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
-docs-and-metadata    Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1    2026-12-14T11:47:56.8375466Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
-docs-and-metadata    Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1    2026-12-14T11:47:56.8669553Z [command]/usr/bin/git config --file /home/runner/work/_temp/git-credentials-e4943042-46eb-4892-a580-50bab7a5c4ab.config http.https://github.com/.extraheader AUTHORIZATION: basic ***
-docs-and-metadata    Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1    2026-12-14T11:47:56.8714153Z [command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/sneppx-alg/sneppx-alg/.git.path /home/runner/work/_temp/git-credentials-e4943042-46eb-4892-a580-50bab7a5c4ab.config
-docs-and-metadata    Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1    2026-12-14T11:47:56.8752069Z [command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/sneppx-alg/sneppx-alg/.git/worktrees/*.path /home/runner/work/_temp/git-credentials-e4943042-46eb-4892-a580-50bab7a5c4ab.config
-docs-and-metadata    Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1    2026-12-14T11:47:56.8791849Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git.path /github/runner_temp/git-credentials-e4943042-46eb-4892-a580-50bab7a5c4ab.config
-docs-and-metadata    Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1    2026-12-14T11:47:56.8825810Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git/worktrees/*.path /github/runner_temp/git-credentials-e4943042-46eb-4892-a580-50bab7a5c4ab.config
-docs-and-metadata    Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1    2026-12-14T11:47:56.8858656Z ##[endgroup]
-docs-and-metadata    Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1    2026-12-14T11:47:56.8860508Z ##[group]Fetching the repository
-docs-and-metadata    Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1    2026-12-14T11:47:56.8867833Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +ce24cbe8f8c92aac17c4c6450789eec6b400905e:refs/remotes/origin/main
-docs-and-metadata    Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1    2026-12-14T11:47:57.6088287Z From https://github.com/SneppX/sneppx-alg
-docs-and-metadata    Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1    2026-12-14T11:47:57.6101973Z  * [new ref]         ce24cbe8f8c92aac17c4c6450789eec6b400905e -> origin/main
-docs-and-metadata    Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1    2026-12-14T11:47:57.6107455Z [command]/usr/bin/git branch --list --remote origin/main
-docs-and-metadata    Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1    2026-12-14T11:47:57.6135814Z   origin/main
-docs-and-metadata    Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1    2026-12-14T11:47:57.6144816Z [command]/usr/bin/git rev-parse refs/remotes/origin/main
-docs-and-metadata    Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1    2026-12-14T11:47:57.6170409Z ce24cbe8f8c92aac17c4c6450789eec6b400905e
-docs-and-metadata    Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1    2026-12-14T11:47:57.6176538Z ##[endgroup]
-docs-and-metadata    Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1    2026-12-14T11:47:57.6178941Z ##[group]Determining the checkout info
-docs-and-metadata    Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1    2026-12-14T11:47:57.6181774Z ##[endgroup]
-docs-and-metadata    Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1    2026-12-14T11:47:57.6182851Z [command]/usr/bin/git sparse-checkout disable
-docs-and-metadata    Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1    2026-12-14T11:47:57.6239916Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
-docs-and-metadata    Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1    2026-12-14T11:47:57.6274142Z ##[group]Checking out the ref
-docs-and-metadata    Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1    2026-12-14T11:47:57.6277857Z [command]/usr/bin/git checkout --progress --force -B main refs/remotes/origin/main
-docs-and-metadata    Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1    2026-12-14T11:47:57.7604145Z Switched to a new branch 'main'
-docs-and-metadata    Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1    2026-12-14T11:47:57.7610653Z branch 'main' set up to track 'origin/main'.
-docs-and-metadata    Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1    2026-12-14T11:47:57.7625590Z ##[endgroup]
-docs-and-metadata    Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1    2026-12-14T11:47:57.7681720Z [command]/usr/bin/git log -1 --format=%H
-docs-and-metadata    Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1    2026-12-14T11:47:57.7712843Z ce24cbe8f8c92aac17c4c6450789eec6b400905e
-docs-and-metadata    Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1    2026-12-14T11:47:57.7726016Z ##[group]Removing auth
-docs-and-metadata    Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1    2026-12-14T11:47:57.7728256Z Removing SSH command configuration
-docs-and-metadata    Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1    2026-12-14T11:47:57.7731705Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
-docs-and-metadata    Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1    2026-12-14T11:47:57.7769730Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
-docs-and-metadata    Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1    2026-12-14T11:47:57.8060385Z Removing HTTP extra header
-docs-and-metadata    Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1    2026-12-14T11:47:57.8065575Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
-docs-and-metadata    Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1    2026-12-14T11:47:57.8107486Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
-docs-and-metadata    Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1    2026-12-14T11:47:57.8403894Z Removing includeIf entries pointing to credentials config files
-docs-and-metadata    Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1    2026-12-14T11:47:57.8409775Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
-docs-and-metadata    Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1    2026-12-14T11:47:57.8446566Z includeif.gitdir:/home/runner/work/sneppx-alg/sneppx-alg/.git.path
-docs-and-metadata    Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1    2026-12-14T11:47:57.8458792Z includeif.gitdir:/home/runner/work/sneppx-alg/sneppx-alg/.git/worktrees/*.path
-docs-and-metadata    Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1    2026-12-14T11:47:57.8462380Z includeif.gitdir:/github/workspace/.git.path
-docs-and-metadata    Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1    2026-12-14T11:47:57.8469539Z includeif.gitdir:/github/workspace/.git/worktrees/*.path
-docs-and-metadata    Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1    2026-12-14T11:47:57.8477181Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/sneppx-alg/sneppx-alg/.git.path
-docs-and-metadata    Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1    2026-12-14T11:47:57.8490378Z /home/runner/work/_temp/git-credentials-e4943042-46eb-4892-a580-50bab7a5c4ab.config
-docs-and-metadata    Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1    2026-12-14T11:47:57.8504622Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/sneppx-alg/sneppx-alg/.git.path \/home\/runner\/work\/_temp\/git\-credentials\-e4943042\-46eb\-4892\-a580\-50bab7a5c4ab\.config
-docs-and-metadata    Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1    2026-12-14T11:47:57.8553374Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/sneppx-alg/sneppx-alg/.git/worktrees/*.path
-docs-and-metadata    Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1    2026-12-14T11:47:57.8589275Z /home/runner/work/_temp/git-credentials-e4943042-46eb-4892-a580-50bab7a5c4ab.config
-docs-and-metadata    Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1    2026-12-14T11:47:57.8604890Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/sneppx-alg/sneppx-alg/.git/worktrees/*.path \/home\/runner\/work\/_temp\/git\-credentials\-e4943042\-46eb\-4892\-a580\-50bab7a5c4ab\.config
-docs-and-metadata    Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1    2026-12-14T11:47:57.8646734Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git.path
-docs-and-metadata    Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1    2026-12-14T11:47:57.8674278Z /github/runner_temp/git-credentials-e4943042-46eb-4892-a580-50bab7a5c4ab.config
-docs-and-metadata    Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1    2026-12-14T11:47:57.8684889Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git.path \/github\/runner_temp\/git\-credentials\-e4943042\-46eb\-4892\-a580\-50bab7a5c4ab\.config
-docs-and-metadata    Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1    2026-12-14T11:47:57.8721354Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git/worktrees/*.path
-docs-and-metadata    Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1    2026-12-14T11:47:57.8745578Z /github/runner_temp/git-credentials-e4943042-46eb-4892-a580-50bab7a5c4ab.config
-docs-and-metadata    Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1    2026-12-14T11:47:57.8756119Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git/worktrees/*.path \/github\/runner_temp\/git\-credentials\-e4943042\-46eb\-4892\-a580\-50bab7a5c4ab\.config
-docs-and-metadata    Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1    2026-12-14T11:47:57.8791999Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
-docs-and-metadata    Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1    2026-12-14T11:47:57.9096484Z Removing credentials config '/home/runner/work/_temp/git-credentials-e4943042-46eb-4892-a580-50bab7a5c4ab.config'
-docs-and-metadata    Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1    2026-12-14T11:47:57.9105279Z ##[endgroup]
-docs-and-metadata    Run actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0    ﻿2026-12-14T11:47:57.9599072Z ##[group]Run actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
-docs-and-metadata    Run actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0    2026-12-14T11:47:57.9600931Z with:
-docs-and-metadata    Run actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0    2026-12-14T11:47:57.9601807Z   python-version: 3.11
-docs-and-metadata    Run actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0    2026-12-14T11:47:57.9602832Z   check-latest: false
-docs-and-metadata    Run actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0    2026-12-14T11:47:57.9612417Z   token: ***
-docs-and-metadata    Run actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0    2026-12-14T11:47:57.9613834Z   mirror: https://raw.githubusercontent.com/actions/python-versions/main
-docs-and-metadata    Run actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0    2026-12-14T11:47:57.9615563Z   update-environment: true
-docs-and-metadata    Run actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0    2026-12-14T11:47:57.9616661Z   allow-prereleases: false
-docs-and-metadata    Run actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0    2026-12-14T11:47:57.9617724Z   freethreaded: false
-docs-and-metadata    Run actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0    2026-12-14T11:47:57.9618703Z ##[endgroup]
-docs-and-metadata    Run actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0    2026-12-14T11:47:58.0981684Z ##[group]Installed versions
-docs-and-metadata    Run actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0    2026-12-14T11:47:58.1124467Z Successfully set up CPython (3.11.18)
-docs-and-metadata    Run actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0    2026-12-14T11:47:58.1128182Z ##[endgroup]
-docs-and-metadata    Validate key files parse    ﻿2026-12-14T11:47:58.1295547Z ##[group]Run python -m pip install --upgrade pip
-docs-and-metadata    Validate key files parse    2026-12-14T11:47:58.1296815Z ^[[36;1mpython -m pip install --upgrade pip^[[0m
-docs-and-metadata    Validate key files parse    2026-12-14T11:47:58.1297915Z ^[[36;1mpython -m pip install numpy pytest pyyaml^[[0m
-docs-and-metadata    Validate key files parse    2026-12-14T11:47:58.1299484Z ^[[36;1mpython -c "import json; json.load(open('CMakePresets.json')) if __import__('os').path.exists('CMakePresets.json') else None"^[[0m
-docs-and-metadata    Validate key files parse    2026-12-14T11:47:58.1301609Z ^[[36;1mpython -c "import yaml; yaml.safe_load(open('mkdocs.yml', encoding='utf-8'))"^[[0m
-docs-and-metadata    Validate key files parse    2026-12-14T11:47:58.1303162Z ^[[36;1mpython -m py_compile scripts/build_git_browser_index.py^[[0m
-docs-and-metadata    Validate key files parse    2026-12-14T11:47:58.1304441Z ^[[36;1mnode --check docs/javascripts/git-browser.js^[[0m
-docs-and-metadata    Validate key files parse    2026-12-14T11:47:58.1305646Z ^[[36;1mnode --check docs/javascripts/playground.js^[[0m
-docs-and-metadata    Validate key files parse    2026-12-14T11:47:58.1306846Z ^[[36;1mnode --check docs/javascripts/run-snippet.js^[[0m
-docs-and-metadata    Validate key files parse    2026-12-14T11:47:58.1308063Z ^[[36;1mnode --check docs/javascripts/command-palette.js^[[0m
-docs-and-metadata    Validate key files parse    2026-12-14T11:47:58.1309282Z ^[[36;1mnode --check docs/javascripts/shortcuts.js^[[0m
-docs-and-metadata    Validate key files parse    2026-12-14T11:47:58.1310515Z ^[[36;1mnode --test tests/js/test_site_scripts.test.js^[[0m
-docs-and-metadata    Validate key files parse    2026-12-14T11:47:58.1311964Z ^[[36;1mnode tests/js/test_visualizer_smoke.js^[[0m
-docs-and-metadata    Validate key files parse    2026-12-14T11:47:58.1313419Z ^[[36;1mpython -m pytest tests/test_git_browser_index.py tests/test_git_browser_frontend.py -q -p no:cacheprovider^[[0m
-docs-and-metadata    Validate key files parse    2026-12-14T11:47:58.1314915Z ^[[36;1mnode --test tests/test_git_browser_highlighter.test.js^[[0m
-docs-and-metadata    Validate key files parse    2026-12-14T11:47:58.1316428Z ^[[36;1mpython -c "import glob, yaml; [yaml.safe_load(open(p, encoding='utf-8')) for p in glob.glob('.github/workflows/*.yml')]"^[[0m
-docs-and-metadata    Validate key files parse    2026-12-14T11:47:58.1319520Z ^[[36;1mpython -m compileall -q bindings/python/SneppX_ALG/interface_bindings/generation.py bindings/python/SneppX_ALG/interface_bindings/inference_server.py bindings/python/SneppX_ALG/interface_bindings/hf_integration.py bindings/python/SneppX_ALG/interface_bindings/model_zoo.py bindings/python/SneppX_ALG/interface_bindings/serve_cli.py^[[0m
-docs-and-metadata    Validate key files parse    2026-12-14T11:47:58.1419327Z shell: /usr/bin/bash -e {0}
-docs-and-metadata    Validate key files parse    2026-12-14T11:47:58.1420539Z env:
-docs-and-metadata    Validate key files parse    2026-12-14T11:47:58.1422108Z   pythonLocation: /opt/hostedtoolcache/Python/3.11.18/x64
-docs-and-metadata    Validate key files parse    2026-12-14T11:47:58.1423752Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib/pkgconfig
-docs-and-metadata    Validate key files parse    2026-12-14T11:47:58.1425370Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
-docs-and-metadata    Validate key files parse    2026-12-14T11:47:58.1426886Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
-docs-and-metadata    Validate key files parse    2026-12-14T11:47:58.1428422Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
-docs-and-metadata    Validate key files parse    2026-12-14T11:47:58.1430234Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib
-docs-and-metadata    Validate key files parse    2026-12-14T11:47:58.1431574Z ##[endgroup]
-docs-and-metadata    Validate key files parse    2026-12-14T11:48:00.5691771Z Requirement already satisfied: pip in /opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages (26.3)
-docs-and-metadata    Validate key files parse    2026-12-14T11:48:00.6260368Z Collecting pip
-docs-and-metadata    Validate key files parse    2026-12-14T11:48:00.6493761Z   Downloading pip-26.3.1-py3-none-any.whl.metadata (4.6 kB)
-docs-and-metadata    Validate key files parse    2026-12-14T11:48:00.6571716Z Downloading pip-26.3.1-py3-none-any.whl (2.0 MB)
-docs-and-metadata    Validate key files parse    2026-12-14T11:48:00.6818955Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 2.0/2.0 MB 203.6 MB/s  0:00:00
-docs-and-metadata    Validate key files parse    2026-12-14T11:48:00.8882008Z Installing collected packages: pip
-docs-and-metadata    Validate key files parse    2026-12-14T11:48:00.8883527Z   Attempting uninstall: pip
-docs-and-metadata    Validate key files parse    2026-12-14T11:48:00.8897230Z     Found existing installation: pip 26.3
-docs-and-metadata    Validate key files parse    2026-12-14T11:48:00.9517204Z     Uninstalling pip-26.3:
-docs-and-metadata    Validate key files parse    2026-12-14T11:48:00.9582015Z       Successfully uninstalled pip-26.3
-docs-and-metadata    Validate key files parse    2026-12-14T11:48:01.8893350Z Successfully installed pip-26.3.1
-docs-and-metadata    Validate key files parse    2026-12-14T11:48:02.5055698Z Collecting numpy
-docs-and-metadata    Validate key files parse    2026-12-14T11:48:02.5279191Z   Downloading numpy-2.4.6-cp311-cp311-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl.metadata (6.6 kB)
-docs-and-metadata    Validate key files parse    2026-12-14T11:48:02.5598736Z Collecting pytest
-docs-and-metadata    Validate key files parse    2026-12-14T11:48:02.5639031Z   Downloading pytest-9.2.0-py3-none-any.whl.metadata (7.9 kB)
-docs-and-metadata    Validate key files parse    2026-12-14T11:48:02.6051900Z Collecting pyyaml
-docs-and-metadata    Validate key files parse    2026-12-14T11:48:02.6090201Z   Downloading pyyaml-6.0.4-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (2.3 kB)
-docs-and-metadata    Validate key files parse    2026-12-14T11:48:02.6211494Z Collecting iniconfig>=2 (from pytest)
-docs-and-metadata    Validate key files parse    2026-12-14T11:48:02.6246543Z   Downloading iniconfig-2.3.1-py3-none-any.whl.metadata (2.8 kB)
-docs-and-metadata    Validate key files parse    2026-12-14T11:48:02.6396228Z Collecting packaging>=24 (from pytest)
-docs-and-metadata    Validate key files parse    2026-12-14T11:48:02.6430369Z   Downloading packaging-26.4-py3-none-any.whl.metadata (3.5 kB)
-docs-and-metadata    Validate key files parse    2026-12-14T11:48:02.6560281Z Collecting pluggy<2,>=1.6 (from pytest)
-docs-and-metadata    Validate key files parse    2026-12-14T11:48:02.6592257Z   Downloading pluggy-1.7.0-py3-none-any.whl.metadata (5.0 kB)
-docs-and-metadata    Validate key files parse    2026-12-14T11:48:02.6765939Z Collecting pygments>=2.15 (from pytest)
-docs-and-metadata    Validate key files parse    2026-12-14T11:48:02.6800569Z   Downloading pygments-2.21.0-py3-none-any.whl.metadata (2.5 kB)
-docs-and-metadata    Validate key files parse    2026-12-14T11:48:02.6881793Z Downloading numpy-2.4.6-cp311-cp311-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (16.9 MB)
-docs-and-metadata    Validate key files parse    2026-12-14T11:48:02.7456942Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 16.9/16.9 MB 345.7 MB/s  0:00:00
-docs-and-metadata    Validate key files parse    2026-12-14T11:48:02.7499221Z Downloading pytest-9.2.0-py3-none-any.whl (411 kB)
-docs-and-metadata    Validate key files parse    2026-12-14T11:48:02.7564680Z Downloading pluggy-1.7.0-py3-none-any.whl (27 kB)
-docs-and-metadata    Validate key files parse    2026-12-14T11:48:02.7618885Z Downloading pyyaml-6.0.4-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (828 kB)
-docs-and-metadata    Validate key files parse    2026-12-14T11:48:02.7674525Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 828.0/828.0 kB 174.5 MB/s  0:00:00
-docs-and-metadata    Validate key files parse    2026-12-14T11:48:02.7709354Z Downloading iniconfig-2.3.1-py3-none-any.whl (7.6 kB)
-docs-and-metadata    Validate key files parse    2026-12-14T11:48:02.7759303Z Downloading packaging-26.4-py3-none-any.whl (140 kB)
-docs-and-metadata    Validate key files parse    2026-12-14T11:48:02.7813817Z Downloading pygments-2.21.0-py3-none-any.whl (1.3 MB)
-docs-and-metadata    Validate key files parse    2026-12-14T11:48:02.7878703Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.3/1.3 MB 230.5 MB/s  0:00:00
-docs-and-metadata    Validate key files parse    2026-12-14T11:48:02.8572483Z Installing collected packages: pyyaml, pygments, pluggy, packaging, numpy, iniconfig, pytest
-docs-and-metadata    Validate key files parse    2026-12-14T11:48:05.9075607Z
-docs-and-metadata    Validate key files parse    2026-12-14T11:48:05.9088664Z Successfully installed iniconfig-2.3.1 numpy-2.4.6 packaging-26.4 pluggy-1.7.0 pygments-2.21.0 pytest-9.2.0 pyyaml-6.0.4
-docs-and-metadata    Validate key files parse    2026-12-14T11:48:06.5876031Z ✔ MLP example joins Python lines with actual newline characters (1.990399ms)
-docs-and-metadata    Validate key files parse    2026-12-14T11:48:06.5881019Z ✔ playground indentation handles cursors and multi-line selections (1.344663ms)
-docs-and-metadata    Validate key files parse    2026-12-14T11:48:06.5884501Z ✔ playground package URL is resolved from the active page (3.832407ms)
-docs-and-metadata    Validate key files parse    2026-12-14T11:48:06.5886569Z ✔ code-block runner resolves and validates the package archive (0.240543ms)
-docs-and-metadata    Validate key files parse    2026-12-14T11:48:06.5889908Z ✔ keyboard controls target the actual MkDocs Material inputs (0.250101ms)
-docs-and-metadata    Validate key files parse    2026-12-14T11:48:06.5892666Z ✔ command palette exposes accessible page and site-control actions (0.31366ms)
-docs-and-metadata    Validate key files parse    2026-12-14T11:48:06.5897014Z ✔ reduced-motion preference preserves non-animated site controls (0.283905ms)
-docs-and-metadata    Validate key files parse    2026-12-14T11:48:06.5899397Z ✔ back-to-top control is hidden and non-interactive before it is revealed (0.200348ms)
-docs-and-metadata    Validate key files parse    2026-12-14T11:48:06.5905076Z ✔ reduced-motion stylesheet disables global animations and smooth scrolling (0.245272ms)
-docs-and-metadata    Validate key files parse    2026-12-14T11:48:06.6024115Z ℹ tests 9
-docs-and-metadata    Validate key files parse    2026-12-14T11:48:06.6024660Z ℹ suites 0
-docs-and-metadata    Validate key files parse    2026-12-14T11:48:06.6024965Z ℹ pass 9
-docs-and-metadata    Validate key files parse    2026-12-14T11:48:06.6025275Z ℹ fail 0
-docs-and-metadata    Validate key files parse    2026-12-14T11:48:06.6025565Z ℹ cancelled 0
-docs-and-metadata    Validate key files parse    2026-12-14T11:48:06.6025892Z ℹ skipped 0
-docs-and-metadata    Validate key files parse    2026-12-14T11:48:06.6026240Z ℹ todo 0
-docs-and-metadata    Validate key files parse    2026-12-14T11:48:06.6026554Z ℹ duration_ms 89.405914
-docs-and-metadata    Validate key files parse    2026-12-14T11:48:06.6449645Z site and visualizer smoke: 10 scripts loaded, no host -> no crash
-docs-and-metadata    Validate key files parse    2026-12-14T11:48:07.1651009Z .........................                                                [100%]
-docs-and-metadata    Validate key files parse    2026-12-14T11:48:07.1651922Z 25 passed in 0.05s
-docs-and-metadata    Validate key files parse    2026-12-14T11:48:07.2868592Z ✔ maps common source extensions (0.941053ms)
-docs-and-metadata    Validate key files parse    2026-12-14T11:48:07.2869735Z ✔ highlights language keywords, strings, comments and numbers (2.945197ms)
-docs-and-metadata    Validate key files parse    2026-12-14T11:48:07.2871136Z ✔ recognizes CSS hex, functional and named colors (1.168741ms)
-docs-and-metadata    Validate key files parse    2026-12-14T11:48:07.2872237Z ✔ does not mistake CSS keywords or custom properties for colors (0.22289ms)
-docs-and-metadata    Validate key files parse    2026-12-14T11:48:07.2977534Z ℹ tests 4
-docs-and-metadata    Validate key files parse    2026-12-14T11:48:07.2978035Z ℹ suites 0
-docs-and-metadata    Validate key files parse    2026-12-14T11:48:07.2978518Z ℹ pass 4
-docs-and-metadata    Validate key files parse    2026-12-14T11:48:07.2979032Z ℹ fail 0
-docs-and-metadata    Validate key files parse    2026-12-14T11:48:07.2979999Z ℹ cancelled 0
-docs-and-metadata    Validate key files parse    2026-12-14T11:48:07.2980343Z ℹ skipped 0
-docs-and-metadata    Validate key files parse    2026-12-14T11:48:07.2980649Z ℹ todo 0
-docs-and-metadata    Validate key files parse    2026-12-14T11:48:07.2981295Z ℹ duration_ms 72.13166
-docs-and-metadata    Validate SEO metadata and structured data    ﻿2026-12-14T11:48:07.4827192Z ##[group]Run python -m pytest tests/test_site_seo.py -q -p no:cacheprovider
-docs-and-metadata    Validate SEO metadata and structured data    2026-12-14T11:48:07.4827986Z ^[[36;1mpython -m pytest tests/test_site_seo.py -q -p no:cacheprovider^[[0m
-docs-and-metadata    Validate SEO metadata and structured data    2026-12-14T11:48:07.4865025Z shell: /usr/bin/bash -e {0}
-docs-and-metadata    Validate SEO metadata and structured data    2026-12-14T11:48:07.4865413Z env:
-docs-and-metadata    Validate SEO metadata and structured data    2026-12-14T11:48:07.4865824Z   pythonLocation: /opt/hostedtoolcache/Python/3.11.18/x64
-docs-and-metadata    Validate SEO metadata and structured data    2026-12-14T11:48:07.4866528Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib/pkgconfig
-docs-and-metadata    Validate SEO metadata and structured data    2026-12-14T11:48:07.4867246Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
-docs-and-metadata    Validate SEO metadata and structured data    2026-12-14T11:48:07.4867865Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
-docs-and-metadata    Validate SEO metadata and structured data    2026-12-14T11:48:07.4868480Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
-docs-and-metadata    Validate SEO metadata and structured data    2026-12-14T11:48:07.4869120Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib
-docs-and-metadata    Validate SEO metadata and structured data    2026-12-14T11:48:07.4869640Z ##[endgroup]
-docs-and-metadata    Validate SEO metadata and structured data    2026-12-14T11:48:07.7895166Z ...........                                                              [100%]
-docs-and-metadata    Validate SEO metadata and structured data    2026-12-14T11:48:07.7896441Z 11 passed in 0.12s
-docs-and-metadata    Validate MkDocs navigation    ﻿2026-12-14T11:48:07.8148665Z ##[group]Run python -m pytest tests/test_validate_mkdocs_nav.py -q -p no:cacheprovider && python scripts/validate_mkdocs_nav.py
-docs-and-metadata    Validate MkDocs navigation    2026-12-14T11:48:07.8150120Z ^[[36;1mpython -m pytest tests/test_validate_mkdocs_nav.py -q -p no:cacheprovider && python scripts/validate_mkdocs_nav.py^[[0m
-docs-and-metadata    Validate MkDocs navigation    2026-12-14T11:48:07.8186893Z shell: /usr/bin/bash -e {0}
-docs-and-metadata    Validate MkDocs navigation    2026-12-14T11:48:07.8187289Z env:
-docs-and-metadata    Validate MkDocs navigation    2026-12-14T11:48:07.8187861Z   pythonLocation: /opt/hostedtoolcache/Python/3.11.18/x64
-docs-and-metadata    Validate MkDocs navigation    2026-12-14T11:48:07.8188599Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib/pkgconfig
-docs-and-metadata    Validate MkDocs navigation    2026-12-14T11:48:07.8189310Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
-docs-and-metadata    Validate MkDocs navigation    2026-12-14T11:48:07.8189937Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
-docs-and-metadata    Validate MkDocs navigation    2026-12-14T11:48:07.8190560Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
-docs-and-metadata    Validate MkDocs navigation    2026-12-14T11:48:07.8191421Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib
-docs-and-metadata    Validate MkDocs navigation    2026-12-14T11:48:07.8191968Z ##[endgroup]
-docs-and-metadata    Validate MkDocs navigation    2026-12-14T11:48:08.0408970Z ....                                                                     [100%]
-docs-and-metadata    Validate MkDocs navigation    2026-12-14T11:48:08.0410025Z 4 passed in 0.03s
-docs-and-metadata    Validate MkDocs navigation    2026-12-14T11:48:08.1293626Z MkDocs navigation passed: 136 unique Markdown targets.
-docs-and-metadata    Validate CTM link checker and audit documentation links    ﻿2026-12-14T11:48:08.1404179Z ##[group]Run python -m pytest tests/python/test_ctm_new_tools.py -q -p no:cacheprovider
-docs-and-metadata    Validate CTM link checker and audit documentation links    2026-12-14T11:48:08.1405134Z ^[[36;1mpython -m pytest tests/python/test_ctm_new_tools.py -q -p no:cacheprovider^[[0m
-docs-and-metadata    Validate CTM link checker and audit documentation links    2026-12-14T11:48:08.1406197Z ^[[36;1mpython ctm_tools/py/ctm_doc_links.py docs --format json > /tmp/docs-link-audit.json^[[0m
-docs-and-metadata    Validate CTM link checker and audit documentation links    2026-12-14T11:48:08.1406867Z ^[[36;1mpython - <<'PY'^[[0m
-docs-and-metadata    Validate CTM link checker and audit documentation links    2026-12-14T11:48:08.1407197Z ^[[36;1mimport json^[[0m
-docs-and-metadata    Validate CTM link checker and audit documentation links    2026-12-14T11:48:08.1407518Z ^[[36;1mfrom pathlib import Path^[[0m
-docs-and-metadata    Validate CTM link checker and audit documentation links    2026-12-14T11:48:08.1407872Z ^[[36;1m^[[0m
-docs-and-metadata    Validate CTM link checker and audit documentation links    2026-12-14T11:48:08.1408397Z ^[[36;1mreport = json.loads(Path("/tmp/docs-link-audit.json").read_text(encoding="utf-8"))^[[0m
-docs-and-metadata    Validate CTM link checker and audit documentation links    2026-12-14T11:48:08.1409073Z ^[[36;1mchecked = report["links_checked"]^[[0m
-docs-and-metadata    Validate CTM link checker and audit documentation links    2026-12-14T11:48:08.1409488Z ^[[36;1missues = report["issues"]^[[0m
-docs-and-metadata    Validate CTM link checker and audit documentation links    2026-12-14T11:48:08.1409855Z ^[[36;1mif checked == 0:^[[0m
-docs-and-metadata    Validate CTM link checker and audit documentation links    2026-12-14T11:48:08.1410414Z ^[[36;1m    raise SystemExit("Documentation link audit found no links; refusing an empty audit.")^[[0m
-docs-and-metadata    Validate CTM link checker and audit documentation links    2026-12-14T11:48:08.1411489Z ^[[36;1mprint(f"Documentation relative Markdown links checked: {checked}")^[[0m
-docs-and-metadata    Validate CTM link checker and audit documentation links    2026-12-14T11:48:08.1412212Z ^[[36;1mprint(f"Potential broken relative targets: {report['broken']}")^[[0m
-docs-and-metadata    Validate CTM link checker and audit documentation links    2026-12-14T11:48:08.1412720Z ^[[36;1mfor issue in issues:^[[0m
-docs-and-metadata    Validate CTM link checker and audit documentation links    2026-12-14T11:48:08.1413167Z ^[[36;1m    print(f"  {issue['path']}:{issue['line']} -> {issue['target']}")^[[0m
-docs-and-metadata    Validate CTM link checker and audit documentation links    2026-12-14T11:48:08.1413642Z ^[[36;1mPY^[[0m
-docs-and-metadata    Validate CTM link checker and audit documentation links    2026-12-14T11:48:08.1447901Z shell: /usr/bin/bash -e {0}
-docs-and-metadata    Validate CTM link checker and audit documentation links    2026-12-14T11:48:08.1448262Z env:
-docs-and-metadata    Validate CTM link checker and audit documentation links    2026-12-14T11:48:08.1448637Z   pythonLocation: /opt/hostedtoolcache/Python/3.11.18/x64
-docs-and-metadata    Validate CTM link checker and audit documentation links    2026-12-14T11:48:08.1449268Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib/pkgconfig
-docs-and-metadata    Validate CTM link checker and audit documentation links    2026-12-14T11:48:08.1449891Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
-docs-and-metadata    Validate CTM link checker and audit documentation links    2026-12-14T11:48:08.1450452Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
-docs-and-metadata    Validate CTM link checker and audit documentation links    2026-12-14T11:48:08.1451155Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
-docs-and-metadata    Validate CTM link checker and audit documentation links    2026-12-14T11:48:08.1451721Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib
-docs-and-metadata    Validate CTM link checker and audit documentation links    2026-12-14T11:48:08.1452207Z ##[endgroup]
-docs-and-metadata    Validate CTM link checker and audit documentation links    2026-12-14T11:48:08.7321272Z ................                                                         [100%]
-docs-and-metadata    Validate CTM link checker and audit documentation links    2026-12-14T11:48:08.7322211Z 16 passed in 0.40s
-docs-and-metadata    Validate CTM link checker and audit documentation links    2026-12-14T11:48:08.8609583Z Documentation relative Markdown links checked: 260
-docs-and-metadata    Validate CTM link checker and audit documentation links    2026-12-14T11:48:08.8611052Z Potential broken relative targets: 6
-docs-and-metadata    Validate CTM link checker and audit documentation links    2026-12-14T11:48:08.8611690Z   api/index.md:38 -> doxygen/html/index.html
-docs-and-metadata    Validate CTM link checker and audit documentation links    2026-12-14T11:48:08.8612382Z   code-browser/index.md:15 -> /sneppx-alg/tree/main/
-docs-and-metadata    Validate CTM link checker and audit documentation links    2026-12-14T11:48:08.8613235Z   code-browser/index.md:16 -> /sneppx-alg/branches/
-docs-and-metadata    Validate CTM link checker and audit documentation links    2026-12-14T11:48:08.8613952Z   code-browser/index.md:17 -> /sneppx-alg/tags/
-docs-and-metadata    Validate CTM link checker and audit documentation links    2026-12-14T11:48:08.8614678Z   code-browser/index.md:18 -> /sneppx-alg/commits/main/
-docs-and-metadata    Validate CTM link checker and audit documentation links    2026-12-14T11:48:08.8615414Z   code-browser/index.md:19 -> /sneppx-alg/search/
-docs-and-metadata    Validate C API header references    ﻿2026-12-14T11:48:08.8695224Z ##[group]Run python -m pytest tests/test_validate_c_api_docs.py -q -p no:cacheprovider && python scripts/validate_c_api_docs.py
-docs-and-metadata    Validate C API header references    2026-12-14T11:48:08.8696538Z ^[[36;1mpython -m pytest tests/test_validate_c_api_docs.py -q -p no:cacheprovider && python scripts/validate_c_api_docs.py^[[0m
-docs-and-metadata    Validate C API header references    2026-12-14T11:48:08.8731690Z shell: /usr/bin/bash -e {0}
-docs-and-metadata    Validate C API header references    2026-12-14T11:48:08.8732091Z env:
-docs-and-metadata    Validate C API header references    2026-12-14T11:48:08.8732506Z   pythonLocation: /opt/hostedtoolcache/Python/3.11.18/x64
-docs-and-metadata    Validate C API header references    2026-12-14T11:48:08.8733230Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib/pkgconfig
-docs-and-metadata    Validate C API header references    2026-12-14T11:48:08.8733944Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
-docs-and-metadata    Validate C API header references    2026-12-14T11:48:08.8734575Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
-docs-and-metadata    Validate C API header references    2026-12-14T11:48:08.8735202Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
-docs-and-metadata    Validate C API header references    2026-12-14T11:48:08.8735832Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib
-docs-and-metadata    Validate C API header references    2026-12-14T11:48:08.8736356Z ##[endgroup]
-docs-and-metadata    Validate C API header references    2026-12-14T11:48:09.0829892Z ...                                                                      [100%]
-docs-and-metadata    Validate C API header references    2026-12-14T11:48:09.0831228Z 3 passed in 0.02s
-docs-and-metadata    Validate C API header references    2026-12-14T11:48:09.1286487Z C API documentation passed: all referenced native headers exist.
-docs-and-metadata    README integrity test    ﻿2026-12-14T11:48:09.1404211Z ##[group]Run python -m pytest tests/python/test_readme_integrity.py tests/python/test_docs_api_examples.py -q -p no:cacheprovider
-docs-and-metadata    README integrity test    2026-12-14T11:48:09.1405793Z ^[[36;1mpython -m pytest tests/python/test_readme_integrity.py tests/python/test_docs_api_examples.py -q -p no:cacheprovider^[[0m
-docs-and-metadata    README integrity test    2026-12-14T11:48:09.1440284Z shell: /usr/bin/bash -e {0}
-docs-and-metadata    README integrity test    2026-12-14T11:48:09.1440630Z env:
-docs-and-metadata    README integrity test    2026-12-14T11:48:09.1441215Z   pythonLocation: /opt/hostedtoolcache/Python/3.11.18/x64
-docs-and-metadata    README integrity test    2026-12-14T11:48:09.1441848Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib/pkgconfig
-docs-and-metadata    README integrity test    2026-12-14T11:48:09.1442471Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
-docs-and-metadata    README integrity test    2026-12-14T11:48:09.1443023Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
-docs-and-metadata    README integrity test    2026-12-14T11:48:09.1443577Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
-docs-and-metadata    README integrity test    2026-12-14T11:48:09.1444136Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib
-docs-and-metadata    README integrity test    2026-12-14T11:48:09.1444627Z   PYTHONPATH: bindings/python
-docs-and-metadata    README integrity test    2026-12-14T11:48:09.1444966Z ##[endgroup]
-docs-and-metadata    README integrity test    2026-12-14T11:48:10.4432260Z ............                                                             [100%]
-docs-and-metadata    README integrity test    2026-12-14T11:48:10.4433483Z 12 passed in 1.09s
-docs-and-metadata    CTM compile and smoke test    ﻿2026-12-14T11:48:10.5184678Z ##[group]Run python -m compileall -q ctm_tools/py
-docs-and-metadata    CTM compile and smoke test    2026-12-14T11:48:10.5185486Z ^[[36;1mpython -m compileall -q ctm_tools/py^[[0m
-docs-and-metadata    CTM compile and smoke test    2026-12-14T11:48:10.5186242Z ^[[36;1mpython ctm_tools/py/ctm.py . --format json > /tmp/ctm-report.json^[[0m
-docs-and-metadata    CTM compile and smoke test    2026-12-14T11:48:10.5187606Z ^[[36;1mpython -c "import json; r=json.load(open('/tmp/ctm-report.json', encoding='utf-8')); assert r['schema_version'] == 1 and r['files'] > 0"^[[0m
-docs-and-metadata    CTM compile and smoke test    2026-12-14T11:48:10.5189106Z ^[[36;1mpython ctm_tools/py/ctm_summary_report.py . --format json > /tmp/ctm-summary.json^[[0m
-docs-and-metadata    CTM compile and smoke test    2026-12-14T11:48:10.5190646Z ^[[36;1mpython -c "import json; r=json.load(open('/tmp/ctm-summary.json', encoding='utf-8')); assert r['tool'] == 'ctm_summary_report' and r['files'] > 0"^[[0m
-docs-and-metadata    CTM compile and smoke test    2026-12-14T11:48:10.5192562Z ^[[36;1mpython ctm_tools/py/ctm_find_large_files.py . --min-size 999999999 --format json > /tmp/ctm-large.json^[[0m
-docs-and-metadata    CTM compile and smoke test    2026-12-14T11:48:10.5193970Z ^[[36;1mpython -c "import json; r=json.load(open('/tmp/ctm-large.json', encoding='utf-8')); assert 'files' in r"^[[0m
-docs-and-metadata    CTM compile and smoke test    2026-12-14T11:48:10.5195081Z ^[[36;1mcmake -S ctm_tools -B /tmp/ctm-build^[[0m
-docs-and-metadata    CTM compile and smoke test    2026-12-14T11:48:10.5195769Z ^[[36;1mcmake --build /tmp/ctm-build --target ctm-help^[[0m
-docs-and-metadata    CTM compile and smoke test    2026-12-14T11:48:10.5238915Z shell: /usr/bin/bash -e {0}
-docs-and-metadata    CTM compile and smoke test    2026-12-14T11:48:10.5239187Z env:
-docs-and-metadata    CTM compile and smoke test    2026-12-14T11:48:10.5239472Z   pythonLocation: /opt/hostedtoolcache/Python/3.11.18/x64
-docs-and-metadata    CTM compile and smoke test    2026-12-14T11:48:10.5239939Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib/pkgconfig
-docs-and-metadata    CTM compile and smoke test    2026-12-14T11:48:10.5240406Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
-docs-and-metadata    CTM compile and smoke test    2026-12-14T11:48:10.5241005Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
-docs-and-metadata    CTM compile and smoke test    2026-12-14T11:48:10.5241435Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
-docs-and-metadata    CTM compile and smoke test    2026-12-14T11:48:10.5241858Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib
-docs-and-metadata    CTM compile and smoke test    2026-12-14T11:48:10.5242203Z ##[endgroup]
-docs-and-metadata    CTM compile and smoke test    2026-12-14T11:48:11.6951444Z -- CTM: the supported implementation is the Python standard-library scanner.
-docs-and-metadata    CTM compile and smoke test    2026-12-14T11:48:11.6953203Z -- CTM: legacy C prototypes are intentionally not exposed as build targets.
-docs-and-metadata    CTM compile and smoke test    2026-12-14T11:48:11.7187450Z -- Configuring done (0.2s)
-docs-and-metadata    CTM compile and smoke test    2026-12-14T11:48:11.7724196Z -- Generating done (0.1s)
-docs-and-metadata    CTM compile and smoke test    2026-12-14T11:48:11.7726637Z -- Build files have been written to: /tmp/ctm-build
-docs-and-metadata    CTM compile and smoke test    2026-12-14T11:48:11.8246996Z Run: python /home/runner/work/sneppx-alg/sneppx-alg/ctm_tools/py/ctm.py .
-docs-and-metadata    CTM compile and smoke test    2026-12-14T11:48:11.8273992Z Built target ctm-help
-docs-and-metadata    Post Run actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0    ﻿2026-12-14T11:48:11.8441352Z Post job cleanup.
-docs-and-metadata    Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1    ﻿2026-12-14T11:48:11.9977900Z Post job cleanup.
-docs-and-metadata    Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1    2026-12-14T11:48:12.0953447Z [command]/usr/bin/git version
-docs-and-metadata    Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1    2026-12-14T11:48:12.1011281Z git version 2.56.1
-docs-and-metadata    Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1    2026-12-14T11:48:12.1058692Z Temporarily overriding HOME='/home/runner/work/_temp/15a4d43c-32fc-4132-83c0-7c4560be461d' before making global git config changes
-docs-and-metadata    Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1    2026-12-14T11:48:12.1060946Z Adding repository directory to the temporary git global config as a safe directory
-docs-and-metadata    Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1    2026-12-14T11:48:12.1065265Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/sneppx-alg/sneppx-alg
-docs-and-metadata    Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1    2026-12-14T11:48:12.1109660Z Removing SSH command configuration
-docs-and-metadata    Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1    2026-12-14T11:48:12.1118060Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
-docs-and-metadata    Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1    2026-12-14T11:48:12.1165414Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
-docs-and-metadata    Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1    2026-12-14T11:48:12.1517511Z Removing HTTP extra header
-docs-and-metadata    Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1    2026-12-14T11:48:12.1524931Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
-docs-and-metadata    Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1    2026-12-14T11:48:12.1584733Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
-docs-and-metadata    Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1    2026-12-14T11:48:12.1926909Z Removing includeIf entries pointing to credentials config files
-docs-and-metadata    Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1    2026-12-14T11:48:12.1953560Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
-docs-and-metadata    Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1    2026-12-14T11:48:12.2005903Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
-docs-and-metadata    Complete job    ﻿2026-12-14T11:48:12.2479527Z Cleaning up orphan processes
+docs-and-metadata    Set up job    ﻿2026-12-14T13:03:46.3943344Z Current runner version: '2.338.2'
+docs-and-metadata    Set up job    2026-12-14T13:03:46.3968867Z ##[group]Runner Image Provisioner
+docs-and-metadata    Set up job    2026-12-14T13:03:46.3969799Z Hosted Compute Agent
+docs-and-metadata    Set up job    2026-12-14T13:03:46.3970400Z Version: 20261111.635
+docs-and-metadata    Set up job    2026-12-14T13:03:46.3971134Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+docs-and-metadata    Set up job    2026-12-14T13:03:46.3971900Z Build Date: 2026-11-11T01:49:01Z
+docs-and-metadata    Set up job    2026-12-14T13:03:46.3972601Z Worker ID: {14785260-d19e-4225-a0eb-d7c888bbb4d8}
+docs-and-metadata    Set up job    2026-12-14T13:03:46.3973408Z Region: westus2
+docs-and-metadata    Set up job    2026-12-14T13:03:46.3973955Z Cloud: Azure
+docs-and-metadata    Set up job    2026-12-14T13:03:46.3975001Z ##[endgroup]
+docs-and-metadata    Set up job    2026-12-14T13:03:46.3976524Z ##[group]Operating System
+docs-and-metadata    Set up job    2026-12-14T13:03:46.3977177Z Ubuntu
+docs-and-metadata    Set up job    2026-12-14T13:03:46.3977806Z 26.04.1
+docs-and-metadata    Set up job    2026-12-14T13:03:46.3978312Z LTS
+docs-and-metadata    Set up job    2026-12-14T13:03:46.3979236Z ##[endgroup]
+docs-and-metadata    Set up job    2026-12-14T13:03:46.3979846Z ##[group]Runner Image
+docs-and-metadata    Set up job    2026-12-14T13:03:46.3980515Z Image: ubuntu-26.04
+docs-and-metadata    Set up job    2026-12-14T13:03:46.3981162Z Version: 20261129.15.1
+docs-and-metadata    Set up job    2026-12-14T13:03:46.3982253Z Included Software: https://github.com/actions/runner-images/blob/ubuntu26/20261129.15/images/ubuntu/Ubuntu2604-Readme.md
+docs-and-metadata    Set up job    2026-12-14T13:03:46.3984027Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu26%2F20261129.15
+docs-and-metadata    Set up job    2026-12-14T13:03:46.3985360Z ##[endgroup]
+docs-and-metadata    Set up job    2026-12-14T13:03:46.3986560Z ##[group]GITHUB_TOKEN Permissions
+docs-and-metadata    Set up job    2026-12-14T13:03:46.3988487Z Contents: read
+docs-and-metadata    Set up job    2026-12-14T13:03:46.3989231Z Metadata: read
+docs-and-metadata    Set up job    2026-12-14T13:03:46.3989798Z ##[endgroup]
+docs-and-metadata    Set up job    2026-12-14T13:03:46.3992262Z Secret source: Actions
+docs-and-metadata    Set up job    2026-12-14T13:03:46.3993322Z Cache mode: write
+docs-and-metadata    Set up job    2026-12-14T13:03:46.3994446Z Prepare workflow directory
+docs-and-metadata    Set up job    2026-12-14T13:03:46.4370031Z Prepare all required actions
+docs-and-metadata    Set up job    2026-12-14T13:03:46.4471263Z Getting action download info
+docs-and-metadata    Set up job    2026-12-14T13:03:46.8838992Z Download action repository 'actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1' (SHA:3d3c42e5aac5ba805825da76410c181273ba90b1)
+docs-and-metadata    Set up job    2026-12-14T13:03:46.9942185Z Download action repository 'actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0' (SHA:6d4fd22b20465ccc0f7354476588e8df7c9ca0e0)
+docs-and-metadata    Set up job    2026-12-14T13:03:47.2029227Z Complete job name: docs-and-metadata
+docs-and-metadata    Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1    ﻿2026-12-14T13:03:47.3081470Z ##[group]Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+docs-and-metadata    Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1    2026-12-14T13:03:47.3083272Z with:
+docs-and-metadata    Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1    2026-12-14T13:03:47.3084074Z   persist-credentials: false
+docs-and-metadata    Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1    2026-12-14T13:03:47.3085239Z   repository: SneppX/sneppx-alg
+docs-and-metadata    Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1    2026-12-14T13:03:47.3089023Z   token: ***
+docs-and-metadata    Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1    2026-12-14T13:03:47.3089457Z   ssh-strict: true
+docs-and-metadata    Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1    2026-12-14T13:03:47.3089892Z   ssh-user: git
+docs-and-metadata    Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1    2026-12-14T13:03:47.3090311Z   clean: true
+docs-and-metadata    Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1    2026-12-14T13:03:47.3090758Z   sparse-checkout-cone-mode: true
+docs-and-metadata    Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1    2026-12-14T13:03:47.3091279Z   fetch-depth: 1
+docs-and-metadata    Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1    2026-12-14T13:03:47.3091706Z   fetch-tags: false
+docs-and-metadata    Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1    2026-12-14T13:03:47.3092155Z   show-progress: true
+docs-and-metadata    Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1    2026-12-14T13:03:47.3092604Z   lfs: false
+docs-and-metadata    Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1    2026-12-14T13:03:47.3093009Z   submodules: false
+docs-and-metadata    Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1    2026-12-14T13:03:47.3093519Z   set-safe-directory: true
+docs-and-metadata    Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1    2026-12-14T13:03:47.3094039Z   allow-unsafe-pr-checkout: false
+docs-and-metadata    Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1    2026-12-14T13:03:47.3095204Z ##[endgroup]
+docs-and-metadata    Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1    2026-12-14T13:03:47.6751614Z Syncing repository: SneppX/sneppx-alg
+docs-and-metadata    Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1    2026-12-14T13:03:47.6753586Z ##[group]Getting Git version info
+docs-and-metadata    Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1    2026-12-14T13:03:47.6754809Z Working directory is '/home/runner/work/sneppx-alg/sneppx-alg'
+docs-and-metadata    Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1    2026-12-14T13:03:47.6756209Z [command]/usr/bin/git version
+docs-and-metadata    Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1    2026-12-14T13:03:47.6783378Z git version 2.56.1
+docs-and-metadata    Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1    2026-12-14T13:03:47.6806384Z ##[endgroup]
+docs-and-metadata    Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1    2026-12-14T13:03:47.6817993Z Temporarily overriding HOME='/home/runner/work/_temp/3293cb28-6da8-4a62-859b-77e49ad68341' before making global git config changes
+docs-and-metadata    Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1    2026-12-14T13:03:47.6820408Z Adding repository directory to the temporary git global config as a safe directory
+docs-and-metadata    Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1    2026-12-14T13:03:47.6824714Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/sneppx-alg/sneppx-alg
+docs-and-metadata    Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1    2026-12-14T13:03:47.6907596Z Deleting the contents of '/home/runner/work/sneppx-alg/sneppx-alg'
+docs-and-metadata    Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1    2026-12-14T13:03:47.6918048Z ##[group]Determining repository object format
+docs-and-metadata    Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1    2026-12-14T13:03:47.6919780Z ##[endgroup]
+docs-and-metadata    Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1    2026-12-14T13:03:47.6921080Z ##[group]Initializing the repository
+docs-and-metadata    Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1    2026-12-14T13:03:47.6925067Z [command]/usr/bin/git init /home/runner/work/sneppx-alg/sneppx-alg
+docs-and-metadata    Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1    2026-12-14T13:03:47.7072475Z hint: Using 'master' as the name for the initial branch. This default branch name
+docs-and-metadata    Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1    2026-12-14T13:03:47.7074585Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+docs-and-metadata    Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1    2026-12-14T13:03:47.7076008Z hint: to use in all of your new repositories, which will suppress this warning,
+docs-and-metadata    Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1    2026-12-14T13:03:47.7076896Z hint: call:
+docs-and-metadata    Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1    2026-12-14T13:03:47.7077408Z hint:
+docs-and-metadata    Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1    2026-12-14T13:03:47.7078048Z hint:     git config --global init.defaultBranch <name>
+docs-and-metadata    Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1    2026-12-14T13:03:47.7078792Z hint:
+docs-and-metadata    Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1    2026-12-14T13:03:47.7079483Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+docs-and-metadata    Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1    2026-12-14T13:03:47.7080565Z hint: 'development'. The just-created branch can be renamed via this command:
+docs-and-metadata    Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1    2026-12-14T13:03:47.7081467Z hint:
+docs-and-metadata    Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1    2026-12-14T13:03:47.7081987Z hint:     git branch -m <name>
+docs-and-metadata    Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1    2026-12-14T13:03:47.7082585Z hint:
+docs-and-metadata    Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1    2026-12-14T13:03:47.7083331Z hint: Disable this message with "git config set advice.defaultBranchName false"
+docs-and-metadata    Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1    2026-12-14T13:03:47.7100945Z Initialized empty Git repository in /home/runner/work/sneppx-alg/sneppx-alg/.git/
+docs-and-metadata    Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1    2026-12-14T13:03:47.7114961Z [command]/usr/bin/git remote add origin https://github.com/SneppX/sneppx-alg
+docs-and-metadata    Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1    2026-12-14T13:03:47.7193470Z ##[endgroup]
+docs-and-metadata    Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1    2026-12-14T13:03:47.7195640Z ##[group]Disabling automatic garbage collection
+docs-and-metadata    Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1    2026-12-14T13:03:47.7198449Z [command]/usr/bin/git config --local gc.auto 0
+docs-and-metadata    Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1    2026-12-14T13:03:47.7250598Z ##[endgroup]
+docs-and-metadata    Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1    2026-12-14T13:03:47.7251886Z ##[group]Setting up auth
+docs-and-metadata    Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1    2026-12-14T13:03:47.7253033Z Removing SSH command configuration
+docs-and-metadata    Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1    2026-12-14T13:03:47.7254737Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+docs-and-metadata    Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1    2026-12-14T13:03:47.7296212Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+docs-and-metadata    Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1    2026-12-14T13:03:47.7899210Z Removing HTTP extra header
+docs-and-metadata    Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1    2026-12-14T13:03:47.7905885Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+docs-and-metadata    Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1    2026-12-14T13:03:47.7939998Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+docs-and-metadata    Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1    2026-12-14T13:03:47.8218976Z Removing includeIf entries pointing to credentials config files
+docs-and-metadata    Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1    2026-12-14T13:03:47.8226024Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+docs-and-metadata    Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1    2026-12-14T13:03:47.8291682Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+docs-and-metadata    Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1    2026-12-14T13:03:47.8543991Z [command]/usr/bin/git config --file /home/runner/work/_temp/git-credentials-cfc08fd6-eb5e-4c08-b709-6987de904ca7.config http.https://github.com/.extraheader AUTHORIZATION: basic ***
+docs-and-metadata    Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1    2026-12-14T13:03:47.8583368Z [command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/sneppx-alg/sneppx-alg/.git.path /home/runner/work/_temp/git-credentials-cfc08fd6-eb5e-4c08-b709-6987de904ca7.config
+docs-and-metadata    Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1    2026-12-14T13:03:47.8614873Z [command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/sneppx-alg/sneppx-alg/.git/worktrees/*.path /home/runner/work/_temp/git-credentials-cfc08fd6-eb5e-4c08-b709-6987de904ca7.config
+docs-and-metadata    Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1    2026-12-14T13:03:47.8653087Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git.path /github/runner_temp/git-credentials-cfc08fd6-eb5e-4c08-b709-6987de904ca7.config
+docs-and-metadata    Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1    2026-12-14T13:03:47.8687186Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git/worktrees/*.path /github/runner_temp/git-credentials-cfc08fd6-eb5e-4c08-b709-6987de904ca7.config
+docs-and-metadata    Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1    2026-12-14T13:03:47.8718869Z ##[endgroup]
+docs-and-metadata    Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1    2026-12-14T13:03:47.8720333Z ##[group]Fetching the repository
+docs-and-metadata    Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1    2026-12-14T13:03:47.8726515Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +567b392548c3aa542b2b0a3fe157803f3152db6b:refs/remotes/origin/main
+docs-and-metadata    Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1    2026-12-14T13:03:48.5060208Z From https://github.com/SneppX/sneppx-alg
+docs-and-metadata    Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1    2026-12-14T13:03:48.5061882Z  * [new ref]         567b392548c3aa542b2b0a3fe157803f3152db6b -> origin/main
+docs-and-metadata    Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1    2026-12-14T13:03:48.5070922Z [command]/usr/bin/git branch --list --remote origin/main
+docs-and-metadata    Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1    2026-12-14T13:03:48.5098284Z   origin/main
+docs-and-metadata    Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1    2026-12-14T13:03:48.5107679Z [command]/usr/bin/git rev-parse refs/remotes/origin/main
+docs-and-metadata    Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1    2026-12-14T13:03:48.5131328Z 567b392548c3aa542b2b0a3fe157803f3152db6b
+docs-and-metadata    Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1    2026-12-14T13:03:48.5136465Z ##[endgroup]
+docs-and-metadata    Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1    2026-12-14T13:03:48.5137386Z ##[group]Determining the checkout info
+docs-and-metadata    Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1    2026-12-14T13:03:48.5138398Z ##[endgroup]
+docs-and-metadata    Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1    2026-12-14T13:03:48.5141411Z [command]/usr/bin/git sparse-checkout disable
+docs-and-metadata    Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1    2026-12-14T13:03:48.5203664Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+docs-and-metadata    Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1    2026-12-14T13:03:48.5240401Z ##[group]Checking out the ref
+docs-and-metadata    Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1    2026-12-14T13:03:48.5241446Z [command]/usr/bin/git checkout --progress --force -B main refs/remotes/origin/main
+docs-and-metadata    Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1    2026-12-14T13:03:48.6538152Z Switched to a new branch 'main'
+docs-and-metadata    Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1    2026-12-14T13:03:48.6542788Z branch 'main' set up to track 'origin/main'.
+docs-and-metadata    Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1    2026-12-14T13:03:48.6552905Z ##[endgroup]
+docs-and-metadata    Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1    2026-12-14T13:03:48.6607666Z [command]/usr/bin/git log -1 --format=%H
+docs-and-metadata    Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1    2026-12-14T13:03:48.6634980Z 567b392548c3aa542b2b0a3fe157803f3152db6b
+docs-and-metadata    Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1    2026-12-14T13:03:48.6644973Z ##[group]Removing auth
+docs-and-metadata    Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1    2026-12-14T13:03:48.6645720Z Removing SSH command configuration
+docs-and-metadata    Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1    2026-12-14T13:03:48.6648859Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+docs-and-metadata    Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1    2026-12-14T13:03:48.6682220Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+docs-and-metadata    Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1    2026-12-14T13:03:48.6960659Z Removing HTTP extra header
+docs-and-metadata    Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1    2026-12-14T13:03:48.6964441Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+docs-and-metadata    Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1    2026-12-14T13:03:48.6997208Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+docs-and-metadata    Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1    2026-12-14T13:03:48.7288335Z Removing includeIf entries pointing to credentials config files
+docs-and-metadata    Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1    2026-12-14T13:03:48.7291150Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+docs-and-metadata    Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1    2026-12-14T13:03:48.7318703Z includeif.gitdir:/home/runner/work/sneppx-alg/sneppx-alg/.git.path
+docs-and-metadata    Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1    2026-12-14T13:03:48.7321320Z includeif.gitdir:/home/runner/work/sneppx-alg/sneppx-alg/.git/worktrees/*.path
+docs-and-metadata    Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1    2026-12-14T13:03:48.7323487Z includeif.gitdir:/github/workspace/.git.path
+docs-and-metadata    Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1    2026-12-14T13:03:48.7325652Z includeif.gitdir:/github/workspace/.git/worktrees/*.path
+docs-and-metadata    Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1    2026-12-14T13:03:48.7330782Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/sneppx-alg/sneppx-alg/.git.path
+docs-and-metadata    Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1    2026-12-14T13:03:48.7356756Z /home/runner/work/_temp/git-credentials-cfc08fd6-eb5e-4c08-b709-6987de904ca7.config
+docs-and-metadata    Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1    2026-12-14T13:03:48.7370547Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/sneppx-alg/sneppx-alg/.git.path \/home\/runner\/work\/_temp\/git\-credentials\-cfc08fd6\-eb5e\-4c08\-b709\-6987de904ca7\.config
+docs-and-metadata    Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1    2026-12-14T13:03:48.7408563Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/sneppx-alg/sneppx-alg/.git/worktrees/*.path
+docs-and-metadata    Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1    2026-12-14T13:03:48.7433300Z /home/runner/work/_temp/git-credentials-cfc08fd6-eb5e-4c08-b709-6987de904ca7.config
+docs-and-metadata    Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1    2026-12-14T13:03:48.7444478Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/sneppx-alg/sneppx-alg/.git/worktrees/*.path \/home\/runner\/work\/_temp\/git\-credentials\-cfc08fd6\-eb5e\-4c08\-b709\-6987de904ca7\.config
+docs-and-metadata    Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1    2026-12-14T13:03:48.7480139Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git.path
+docs-and-metadata    Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1    2026-12-14T13:03:48.7509551Z /github/runner_temp/git-credentials-cfc08fd6-eb5e-4c08-b709-6987de904ca7.config
+docs-and-metadata    Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1    2026-12-14T13:03:48.7518181Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git.path \/github\/runner_temp\/git\-credentials\-cfc08fd6\-eb5e\-4c08\-b709\-6987de904ca7\.config
+docs-and-metadata    Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1    2026-12-14T13:03:48.7552751Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git/worktrees/*.path
+docs-and-metadata    Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1    2026-12-14T13:03:48.7576879Z /github/runner_temp/git-credentials-cfc08fd6-eb5e-4c08-b709-6987de904ca7.config
+docs-and-metadata    Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1    2026-12-14T13:03:48.7586091Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git/worktrees/*.path \/github\/runner_temp\/git\-credentials\-cfc08fd6\-eb5e\-4c08\-b709\-6987de904ca7\.config
+docs-and-metadata    Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1    2026-12-14T13:03:48.7620121Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+docs-and-metadata    Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1    2026-12-14T13:03:48.7893159Z Removing credentials config '/home/runner/work/_temp/git-credentials-cfc08fd6-eb5e-4c08-b709-6987de904ca7.config'
+docs-and-metadata    Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1    2026-12-14T13:03:48.7903005Z ##[endgroup]
+docs-and-metadata    Run actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0    ﻿2026-12-14T13:03:48.8351064Z ##[group]Run actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+docs-and-metadata    Run actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0    2026-12-14T13:03:48.8352637Z with:
+docs-and-metadata    Run actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0    2026-12-14T13:03:48.8353404Z   python-version: 3.11
+docs-and-metadata    Run actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0    2026-12-14T13:03:48.8354470Z   check-latest: false
+docs-and-metadata    Run actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0    2026-12-14T13:03:48.8363451Z   token: ***
+docs-and-metadata    Run actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0    2026-12-14T13:03:48.8364782Z   mirror: https://raw.githubusercontent.com/actions/python-versions/main
+docs-and-metadata    Run actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0    2026-12-14T13:03:48.8366339Z   update-environment: true
+docs-and-metadata    Run actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0    2026-12-14T13:03:48.8367311Z   allow-prereleases: false
+docs-and-metadata    Run actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0    2026-12-14T13:03:48.8368258Z   freethreaded: false
+docs-and-metadata    Run actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0    2026-12-14T13:03:48.8369122Z ##[endgroup]
+docs-and-metadata    Run actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0    2026-12-14T13:03:48.9594916Z ##[group]Installed versions
+docs-and-metadata    Run actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0    2026-12-14T13:03:48.9728325Z Successfully set up CPython (3.11.18)
+docs-and-metadata    Run actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0    2026-12-14T13:03:48.9731130Z ##[endgroup]
+docs-and-metadata    Validate key files parse    ﻿2026-12-14T13:03:48.9955754Z ##[group]Run python -m pip install --upgrade pip
+docs-and-metadata    Validate key files parse    2026-12-14T13:03:48.9957785Z ^[[36;1mpython -m pip install --upgrade pip^[[0m
+docs-and-metadata    Validate key files parse    2026-12-14T13:03:48.9959392Z ^[[36;1mpython -m pip install numpy pytest pyyaml^[[0m
+docs-and-metadata    Validate key files parse    2026-12-14T13:03:48.9962092Z ^[[36;1mpython -c "import json; json.load(open('CMakePresets.json')) if __import__('os').path.exists('CMakePresets.json') else None"^[[0m
+docs-and-metadata    Validate key files parse    2026-12-14T13:03:48.9965467Z ^[[36;1mpython -c "import yaml; yaml.safe_load(open('mkdocs.yml', encoding='utf-8'))"^[[0m
+docs-and-metadata    Validate key files parse    2026-12-14T13:03:48.9968186Z ^[[36;1mpython -m py_compile scripts/build_git_browser_index.py^[[0m
+docs-and-metadata    Validate key files parse    2026-12-14T13:03:48.9969982Z ^[[36;1mnode --check docs/javascripts/git-browser.js^[[0m
+docs-and-metadata    Validate key files parse    2026-12-14T13:03:48.9971423Z ^[[36;1mnode --check docs/javascripts/playground.js^[[0m
+docs-and-metadata    Validate key files parse    2026-12-14T13:03:48.9972782Z ^[[36;1mnode --check docs/javascripts/run-snippet.js^[[0m
+docs-and-metadata    Validate key files parse    2026-12-14T13:03:48.9974500Z ^[[36;1mnode --check docs/javascripts/command-palette.js^[[0m
+docs-and-metadata    Validate key files parse    2026-12-14T13:03:48.9975958Z ^[[36;1mnode --check docs/javascripts/shortcuts.js^[[0m
+docs-and-metadata    Validate key files parse    2026-12-14T13:03:48.9977375Z ^[[36;1mnode --test tests/js/test_site_scripts.test.js^[[0m
+docs-and-metadata    Validate key files parse    2026-12-14T13:03:48.9978696Z ^[[36;1mnode tests/js/test_visualizer_smoke.js^[[0m
+docs-and-metadata    Validate key files parse    2026-12-14T13:03:48.9980753Z ^[[36;1mpython -m pytest tests/test_git_browser_index.py tests/test_git_browser_frontend.py -q -p no:cacheprovider^[[0m
+docs-and-metadata    Validate key files parse    2026-12-14T13:03:48.9982994Z ^[[36;1mnode --test tests/test_git_browser_highlighter.test.js^[[0m
+docs-and-metadata    Validate key files parse    2026-12-14T13:03:48.9985538Z ^[[36;1mpython -c "import glob, yaml; [yaml.safe_load(open(p, encoding='utf-8')) for p in glob.glob('.github/workflows/*.yml')]"^[[0m
+docs-and-metadata    Validate key files parse    2026-12-14T13:03:48.9991469Z ^[[36;1mpython -m compileall -q bindings/python/SneppX_ALG/interface_bindings/generation.py bindings/python/SneppX_ALG/interface_bindings/inference_server.py bindings/python/SneppX_ALG/interface_bindings/hf_integration.py bindings/python/SneppX_ALG/interface_bindings/model_zoo.py bindings/python/SneppX_ALG/interface_bindings/serve_cli.py^[[0m
+docs-and-metadata    Validate key files parse    2026-12-14T13:03:49.0104302Z shell: /usr/bin/bash -e {0}
+docs-and-metadata    Validate key files parse    2026-12-14T13:03:49.0105275Z env:
+docs-and-metadata    Validate key files parse    2026-12-14T13:03:49.0106264Z   pythonLocation: /opt/hostedtoolcache/Python/3.11.18/x64
+docs-and-metadata    Validate key files parse    2026-12-14T13:03:49.0107889Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib/pkgconfig
+docs-and-metadata    Validate key files parse    2026-12-14T13:03:49.0109501Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+docs-and-metadata    Validate key files parse    2026-12-14T13:03:49.0110959Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+docs-and-metadata    Validate key files parse    2026-12-14T13:03:49.0112427Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+docs-and-metadata    Validate key files parse    2026-12-14T13:03:49.0114245Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib
+docs-and-metadata    Validate key files parse    2026-12-14T13:03:49.0115521Z ##[endgroup]
+docs-and-metadata    Validate key files parse    2026-12-14T13:03:52.0842854Z Requirement already satisfied: pip in /opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages (26.3)
+docs-and-metadata    Validate key files parse    2026-12-14T13:03:52.1525686Z Collecting pip
+docs-and-metadata    Validate key files parse    2026-12-14T13:03:52.1864813Z   Downloading pip-26.3.1-py3-none-any.whl.metadata (4.6 kB)
+docs-and-metadata    Validate key files parse    2026-12-14T13:03:52.1973567Z Downloading pip-26.3.1-py3-none-any.whl (2.0 MB)
+docs-and-metadata    Validate key files parse    2026-12-14T13:03:52.2385596Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 2.0/2.0 MB 109.5 MB/s  0:00:00
+docs-and-metadata    Validate key files parse    2026-12-14T13:03:52.4913036Z Installing collected packages: pip
+docs-and-metadata    Validate key files parse    2026-12-14T13:03:52.4914528Z   Attempting uninstall: pip
+docs-and-metadata    Validate key files parse    2026-12-14T13:03:52.4928108Z     Found existing installation: pip 26.3
+docs-and-metadata    Validate key files parse    2026-12-14T13:03:52.5680741Z     Uninstalling pip-26.3:
+docs-and-metadata    Validate key files parse    2026-12-14T13:03:52.5764683Z       Successfully uninstalled pip-26.3
+docs-and-metadata    Validate key files parse    2026-12-14T13:03:53.5224760Z Successfully installed pip-26.3.1
+docs-and-metadata    Validate key files parse    2026-12-14T13:03:54.5919997Z Collecting numpy
+docs-and-metadata    Validate key files parse    2026-12-14T13:03:54.6255467Z   Downloading numpy-2.4.6-cp311-cp311-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl.metadata (6.6 kB)
+docs-and-metadata    Validate key files parse    2026-12-14T13:03:54.6584748Z Collecting pytest
+docs-and-metadata    Validate key files parse    2026-12-14T13:03:54.6661138Z   Downloading pytest-9.2.0-py3-none-any.whl.metadata (7.9 kB)
+docs-and-metadata    Validate key files parse    2026-12-14T13:03:54.7091797Z Collecting pyyaml
+docs-and-metadata    Validate key files parse    2026-12-14T13:03:54.7167730Z   Downloading pyyaml-6.0.4-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (2.3 kB)
+docs-and-metadata    Validate key files parse    2026-12-14T13:03:54.7308461Z Collecting iniconfig>=2 (from pytest)
+docs-and-metadata    Validate key files parse    2026-12-14T13:03:54.7380682Z   Downloading iniconfig-2.3.1-py3-none-any.whl.metadata (2.8 kB)
+docs-and-metadata    Validate key files parse    2026-12-14T13:03:54.7546713Z Collecting packaging>=24 (from pytest)
+docs-and-metadata    Validate key files parse    2026-12-14T13:03:54.7619614Z   Downloading packaging-26.4-py3-none-any.whl.metadata (3.5 kB)
+docs-and-metadata    Validate key files parse    2026-12-14T13:03:54.7775755Z Collecting pluggy<2,>=1.6 (from pytest)
+docs-and-metadata    Validate key files parse    2026-12-14T13:03:54.7852487Z   Downloading pluggy-1.7.0-py3-none-any.whl.metadata (5.0 kB)
+docs-and-metadata    Validate key files parse    2026-12-14T13:03:54.8044475Z Collecting pygments>=2.15 (from pytest)
+docs-and-metadata    Validate key files parse    2026-12-14T13:03:54.8117693Z   Downloading pygments-2.21.0-py3-none-any.whl.metadata (2.5 kB)
+docs-and-metadata    Validate key files parse    2026-12-14T13:03:54.8232761Z Downloading numpy-2.4.6-cp311-cp311-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (16.9 MB)
+docs-and-metadata    Validate key files parse    2026-12-14T13:03:54.9065041Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 16.9/16.9 MB 264.3 MB/s  0:00:00
+docs-and-metadata    Validate key files parse    2026-12-14T13:03:54.9141310Z Downloading pytest-9.2.0-py3-none-any.whl (411 kB)
+docs-and-metadata    Validate key files parse    2026-12-14T13:03:54.9242165Z Downloading pluggy-1.7.0-py3-none-any.whl (27 kB)
+docs-and-metadata    Validate key files parse    2026-12-14T13:03:54.9340858Z Downloading pyyaml-6.0.4-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (828 kB)
+docs-and-metadata    Validate key files parse    2026-12-14T13:03:54.9395506Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 828.0/828.0 kB 175.7 MB/s  0:00:00
+docs-and-metadata    Validate key files parse    2026-12-14T13:03:54.9471006Z Downloading iniconfig-2.3.1-py3-none-any.whl (7.6 kB)
+docs-and-metadata    Validate key files parse    2026-12-14T13:03:54.9568505Z Downloading packaging-26.4-py3-none-any.whl (140 kB)
+docs-and-metadata    Validate key files parse    2026-12-14T13:03:54.9670728Z Downloading pygments-2.21.0-py3-none-any.whl (1.3 MB)
+docs-and-metadata    Validate key files parse    2026-12-14T13:03:54.9729465Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.3/1.3 MB 238.4 MB/s  0:00:00
+docs-and-metadata    Validate key files parse    2026-12-14T13:03:55.0404665Z Installing collected packages: pyyaml, pygments, pluggy, packaging, numpy, iniconfig, pytest
+docs-and-metadata    Validate key files parse    2026-12-14T13:03:57.9623130Z
+docs-and-metadata    Validate key files parse    2026-12-14T13:03:57.9633472Z Successfully installed iniconfig-2.3.1 numpy-2.4.6 packaging-26.4 pluggy-1.7.0 pygments-2.21.0 pytest-9.2.0 pyyaml-6.0.4
+docs-and-metadata    Validate key files parse    2026-12-14T13:03:58.7594770Z ✔ MLP example joins Python lines with actual newline characters (9.63259ms)
+docs-and-metadata    Validate key files parse    2026-12-14T13:03:58.7606971Z ✔ playground indentation handles cursors and multi-line selections (1.285202ms)
+docs-and-metadata    Validate key files parse    2026-12-14T13:03:58.7610604Z ✔ playground package URL is resolved from the active page (3.995397ms)
+docs-and-metadata    Validate key files parse    2026-12-14T13:03:58.7612142Z ✔ code-block runner resolves and validates the package archive (0.221953ms)
+docs-and-metadata    Validate key files parse    2026-12-14T13:03:58.7613012Z ✔ keyboard controls target the actual MkDocs Material inputs (0.277637ms)
+docs-and-metadata    Validate key files parse    2026-12-14T13:03:58.7614393Z ✔ command palette exposes accessible page and site-control actions (0.278118ms)
+docs-and-metadata    Validate key files parse    2026-12-14T13:03:58.7617390Z ✔ reduced-motion preference preserves non-animated site controls (0.268209ms)
+docs-and-metadata    Validate key files parse    2026-12-14T13:03:58.7619905Z ✔ back-to-top control is hidden and non-interactive before it is revealed (0.240187ms)
+docs-and-metadata    Validate key files parse    2026-12-14T13:03:58.7624854Z ✔ reduced-motion stylesheet disables global animations and smooth scrolling (0.29032ms)
+docs-and-metadata    Validate key files parse    2026-12-14T13:03:58.7738241Z ℹ tests 9
+docs-and-metadata    Validate key files parse    2026-12-14T13:03:58.7738665Z ℹ suites 0
+docs-and-metadata    Validate key files parse    2026-12-14T13:03:58.7739205Z ℹ pass 9
+docs-and-metadata    Validate key files parse    2026-12-14T13:03:58.7739528Z ℹ fail 0
+docs-and-metadata    Validate key files parse    2026-12-14T13:03:58.7739848Z ℹ cancelled 0
+docs-and-metadata    Validate key files parse    2026-12-14T13:03:58.7740191Z ℹ skipped 0
+docs-and-metadata    Validate key files parse    2026-12-14T13:03:58.7740511Z ℹ todo 0
+docs-and-metadata    Validate key files parse    2026-12-14T13:03:58.7740903Z ℹ duration_ms 101.277562
+docs-and-metadata    Validate key files parse    2026-12-14T13:03:58.8174661Z site and visualizer smoke: 10 scripts loaded, no host -> no crash
+docs-and-metadata    Validate key files parse    2026-12-14T13:03:59.3073999Z .........................                                                [100%]
+docs-and-metadata    Validate key files parse    2026-12-14T13:03:59.3075069Z 25 passed in 0.05s
+docs-and-metadata    Validate key files parse    2026-12-14T13:03:59.4138423Z ✔ maps common source extensions (0.920674ms)
+docs-and-metadata    Validate key files parse    2026-12-14T13:03:59.4147492Z ✔ highlights language keywords, strings, comments and numbers (3.065136ms)
+docs-and-metadata    Validate key files parse    2026-12-14T13:03:59.4148167Z ✔ recognizes CSS hex, functional and named colors (1.172302ms)
+docs-and-metadata    Validate key files parse    2026-12-14T13:03:59.4183243Z ✔ does not mistake CSS keywords or custom properties for colors (0.195995ms)
+docs-and-metadata    Validate key files parse    2026-12-14T13:03:59.4291875Z ℹ tests 4
+docs-and-metadata    Validate key files parse    2026-12-14T13:03:59.4292320Z ℹ suites 0
+docs-and-metadata    Validate key files parse    2026-12-14T13:03:59.4292709Z ℹ pass 4
+docs-and-metadata    Validate key files parse    2026-12-14T13:03:59.4293121Z ℹ fail 0
+docs-and-metadata    Validate key files parse    2026-12-14T13:03:59.4294639Z ℹ cancelled 0
+docs-and-metadata    Validate key files parse    2026-12-14T13:03:59.4294921Z ℹ skipped 0
+docs-and-metadata    Validate key files parse    2026-12-14T13:03:59.4295159Z ℹ todo 0
+docs-and-metadata    Validate key files parse    2026-12-14T13:03:59.4295412Z ℹ duration_ms 72.200583
+docs-and-metadata    Validate SEO metadata and structured data    ﻿2026-12-14T13:03:59.6100065Z ##[group]Run python -m pytest tests/test_site_seo.py -q -p no:cacheprovider
+docs-and-metadata    Validate SEO metadata and structured data    2026-12-14T13:03:59.6100707Z ^[[36;1mpython -m pytest tests/test_site_seo.py -q -p no:cacheprovider^[[0m
+docs-and-metadata    Validate SEO metadata and structured data    2026-12-14T13:03:59.6136638Z shell: /usr/bin/bash -e {0}
+docs-and-metadata    Validate SEO metadata and structured data    2026-12-14T13:03:59.6136919Z env:
+docs-and-metadata    Validate SEO metadata and structured data    2026-12-14T13:03:59.6137210Z   pythonLocation: /opt/hostedtoolcache/Python/3.11.18/x64
+docs-and-metadata    Validate SEO metadata and structured data    2026-12-14T13:03:59.6137708Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib/pkgconfig
+docs-and-metadata    Validate SEO metadata and structured data    2026-12-14T13:03:59.6138234Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+docs-and-metadata    Validate SEO metadata and structured data    2026-12-14T13:03:59.6138685Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+docs-and-metadata    Validate SEO metadata and structured data    2026-12-14T13:03:59.6139125Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+docs-and-metadata    Validate SEO metadata and structured data    2026-12-14T13:03:59.6139569Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib
+docs-and-metadata    Validate SEO metadata and structured data    2026-12-14T13:03:59.6139933Z ##[endgroup]
+docs-and-metadata    Validate SEO metadata and structured data    2026-12-14T13:03:59.9108291Z ...........                                                              [100%]
+docs-and-metadata    Validate SEO metadata and structured data    2026-12-14T13:03:59.9108938Z 11 passed in 0.12s
+docs-and-metadata    Validate MkDocs navigation    ﻿2026-12-14T13:03:59.9349742Z ##[group]Run python -m pytest tests/test_validate_mkdocs_nav.py -q -p no:cacheprovider && python scripts/validate_mkdocs_nav.py
+docs-and-metadata    Validate MkDocs navigation    2026-12-14T13:03:59.9350711Z ^[[36;1mpython -m pytest tests/test_validate_mkdocs_nav.py -q -p no:cacheprovider && python scripts/validate_mkdocs_nav.py^[[0m
+docs-and-metadata    Validate MkDocs navigation    2026-12-14T13:03:59.9386032Z shell: /usr/bin/bash -e {0}
+docs-and-metadata    Validate MkDocs navigation    2026-12-14T13:03:59.9386290Z env:
+docs-and-metadata    Validate MkDocs navigation    2026-12-14T13:03:59.9386584Z   pythonLocation: /opt/hostedtoolcache/Python/3.11.18/x64
+docs-and-metadata    Validate MkDocs navigation    2026-12-14T13:03:59.9387046Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib/pkgconfig
+docs-and-metadata    Validate MkDocs navigation    2026-12-14T13:03:59.9387513Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+docs-and-metadata    Validate MkDocs navigation    2026-12-14T13:03:59.9387918Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+docs-and-metadata    Validate MkDocs navigation    2026-12-14T13:03:59.9388324Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+docs-and-metadata    Validate MkDocs navigation    2026-12-14T13:03:59.9388733Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib
+docs-and-metadata    Validate MkDocs navigation    2026-12-14T13:03:59.9389079Z ##[endgroup]
+docs-and-metadata    Validate MkDocs navigation    2026-12-14T13:04:00.1520553Z ....                                                                     [100%]
+docs-and-metadata    Validate MkDocs navigation    2026-12-14T13:04:00.1521416Z 4 passed in 0.03s
+docs-and-metadata    Validate MkDocs navigation    2026-12-14T13:04:00.2391516Z MkDocs navigation passed: 136 unique Markdown targets.
+docs-and-metadata    Validate CTM link checker and audit documentation links    ﻿2026-12-14T13:04:00.2485976Z ##[group]Run python -m pytest tests/python/test_ctm_new_tools.py -q -p no:cacheprovider
+docs-and-metadata    Validate CTM link checker and audit documentation links    2026-12-14T13:04:00.2486681Z ^[[36;1mpython -m pytest tests/python/test_ctm_new_tools.py -q -p no:cacheprovider^[[0m
+docs-and-metadata    Validate CTM link checker and audit documentation links    2026-12-14T13:04:00.2487493Z ^[[36;1mpython ctm_tools/py/ctm_doc_links.py docs --format json > /tmp/docs-link-audit.json^[[0m
+docs-and-metadata    Validate CTM link checker and audit documentation links    2026-12-14T13:04:00.2487965Z ^[[36;1mpython - <<'PY'^[[0m
+docs-and-metadata    Validate CTM link checker and audit documentation links    2026-12-14T13:04:00.2488199Z ^[[36;1mimport json^[[0m
+docs-and-metadata    Validate CTM link checker and audit documentation links    2026-12-14T13:04:00.2488427Z ^[[36;1mfrom pathlib import Path^[[0m
+docs-and-metadata    Validate CTM link checker and audit documentation links    2026-12-14T13:04:00.2488686Z ^[[36;1m^[[0m
+docs-and-metadata    Validate CTM link checker and audit documentation links    2026-12-14T13:04:00.2489051Z ^[[36;1mreport = json.loads(Path("/tmp/docs-link-audit.json").read_text(encoding="utf-8"))^[[0m
+docs-and-metadata    Validate CTM link checker and audit documentation links    2026-12-14T13:04:00.2489522Z ^[[36;1mchecked = report["links_checked"]^[[0m
+docs-and-metadata    Validate CTM link checker and audit documentation links    2026-12-14T13:04:00.2489814Z ^[[36;1missues = report["issues"]^[[0m
+docs-and-metadata    Validate CTM link checker and audit documentation links    2026-12-14T13:04:00.2490069Z ^[[36;1mif checked == 0:^[[0m
+docs-and-metadata    Validate CTM link checker and audit documentation links    2026-12-14T13:04:00.2490493Z ^[[36;1m    raise SystemExit("Documentation link audit found no links; refusing an empty audit.")^[[0m
+docs-and-metadata    Validate CTM link checker and audit documentation links    2026-12-14T13:04:00.2491084Z ^[[36;1mprint(f"Documentation relative Markdown links checked: {checked}")^[[0m
+docs-and-metadata    Validate CTM link checker and audit documentation links    2026-12-14T13:04:00.2491616Z ^[[36;1mprint(f"Potential broken relative targets: {report['broken']}")^[[0m
+docs-and-metadata    Validate CTM link checker and audit documentation links    2026-12-14T13:04:00.2492001Z ^[[36;1mfor issue in issues:^[[0m
+docs-and-metadata    Validate CTM link checker and audit documentation links    2026-12-14T13:04:00.2492335Z ^[[36;1m    print(f"  {issue['path']}:{issue['line']} -> {issue['target']}")^[[0m
+docs-and-metadata    Validate CTM link checker and audit documentation links    2026-12-14T13:04:00.2492688Z ^[[36;1mPY^[[0m
+docs-and-metadata    Validate CTM link checker and audit documentation links    2026-12-14T13:04:00.2526513Z shell: /usr/bin/bash -e {0}
+docs-and-metadata    Validate CTM link checker and audit documentation links    2026-12-14T13:04:00.2526777Z env:
+docs-and-metadata    Validate CTM link checker and audit documentation links    2026-12-14T13:04:00.2527051Z   pythonLocation: /opt/hostedtoolcache/Python/3.11.18/x64
+docs-and-metadata    Validate CTM link checker and audit documentation links    2026-12-14T13:04:00.2527499Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib/pkgconfig
+docs-and-metadata    Validate CTM link checker and audit documentation links    2026-12-14T13:04:00.2527950Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+docs-and-metadata    Validate CTM link checker and audit documentation links    2026-12-14T13:04:00.2528346Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+docs-and-metadata    Validate CTM link checker and audit documentation links    2026-12-14T13:04:00.2528733Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+docs-and-metadata    Validate CTM link checker and audit documentation links    2026-12-14T13:04:00.2529124Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib
+docs-and-metadata    Validate CTM link checker and audit documentation links    2026-12-14T13:04:00.2529469Z ##[endgroup]
+docs-and-metadata    Validate CTM link checker and audit documentation links    2026-12-14T13:04:00.8098410Z ................                                                         [100%]
+docs-and-metadata    Validate CTM link checker and audit documentation links    2026-12-14T13:04:00.8099107Z 16 passed in 0.38s
+docs-and-metadata    Validate CTM link checker and audit documentation links    2026-12-14T13:04:00.9282962Z Documentation relative Markdown links checked: 260
+docs-and-metadata    Validate CTM link checker and audit documentation links    2026-12-14T13:04:00.9283929Z Potential broken relative targets: 6
+docs-and-metadata    Validate CTM link checker and audit documentation links    2026-12-14T13:04:00.9284870Z   api/index.md:38 -> doxygen/html/index.html
+docs-and-metadata    Validate CTM link checker and audit documentation links    2026-12-14T13:04:00.9285702Z   code-browser/index.md:15 -> /sneppx-alg/tree/main/
+docs-and-metadata    Validate CTM link checker and audit documentation links    2026-12-14T13:04:00.9286368Z   code-browser/index.md:16 -> /sneppx-alg/branches/
+docs-and-metadata    Validate CTM link checker and audit documentation links    2026-12-14T13:04:00.9286949Z   code-browser/index.md:17 -> /sneppx-alg/tags/
+docs-and-metadata    Validate CTM link checker and audit documentation links    2026-12-14T13:04:00.9287562Z   code-browser/index.md:18 -> /sneppx-alg/commits/main/
+docs-and-metadata    Validate CTM link checker and audit documentation links    2026-12-14T13:04:00.9288206Z   code-browser/index.md:19 -> /sneppx-alg/search/
+docs-and-metadata    Validate C API header references    ﻿2026-12-14T13:04:00.9357634Z ##[group]Run python -m pytest tests/test_validate_c_api_docs.py -q -p no:cacheprovider && python scripts/validate_c_api_docs.py
+docs-and-metadata    Validate C API header references    2026-12-14T13:04:00.9359165Z ^[[36;1mpython -m pytest tests/test_validate_c_api_docs.py -q -p no:cacheprovider && python scripts/validate_c_api_docs.py^[[0m
+docs-and-metadata    Validate C API header references    2026-12-14T13:04:00.9404676Z shell: /usr/bin/bash -e {0}
+docs-and-metadata    Validate C API header references    2026-12-14T13:04:00.9405102Z env:
+docs-and-metadata    Validate C API header references    2026-12-14T13:04:00.9405522Z   pythonLocation: /opt/hostedtoolcache/Python/3.11.18/x64
+docs-and-metadata    Validate C API header references    2026-12-14T13:04:00.9406256Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib/pkgconfig
+docs-and-metadata    Validate C API header references    2026-12-14T13:04:00.9407000Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+docs-and-metadata    Validate C API header references    2026-12-14T13:04:00.9407641Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+docs-and-metadata    Validate C API header references    2026-12-14T13:04:00.9408289Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+docs-and-metadata    Validate C API header references    2026-12-14T13:04:00.9408956Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib
+docs-and-metadata    Validate C API header references    2026-12-14T13:04:00.9409508Z ##[endgroup]
+docs-and-metadata    Validate C API header references    2026-12-14T13:04:01.1501595Z ...                                                                      [100%]
+docs-and-metadata    Validate C API header references    2026-12-14T13:04:01.1502693Z 3 passed in 0.02s
+docs-and-metadata    Validate C API header references    2026-12-14T13:04:01.1930782Z C API documentation passed: all referenced native headers exist.
+docs-and-metadata    README integrity test    ﻿2026-12-14T13:04:01.2025309Z ##[group]Run python -m pytest tests/python/test_readme_integrity.py tests/python/test_docs_api_examples.py -q -p no:cacheprovider
+docs-and-metadata    README integrity test    2026-12-14T13:04:01.2026577Z ^[[36;1mpython -m pytest tests/python/test_readme_integrity.py tests/python/test_docs_api_examples.py -q -p no:cacheprovider^[[0m
+docs-and-metadata    README integrity test    2026-12-14T13:04:01.2060565Z shell: /usr/bin/bash -e {0}
+docs-and-metadata    README integrity test    2026-12-14T13:04:01.2060845Z env:
+docs-and-metadata    README integrity test    2026-12-14T13:04:01.2061142Z   pythonLocation: /opt/hostedtoolcache/Python/3.11.18/x64
+docs-and-metadata    README integrity test    2026-12-14T13:04:01.2061647Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib/pkgconfig
+docs-and-metadata    README integrity test    2026-12-14T13:04:01.2062144Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+docs-and-metadata    README integrity test    2026-12-14T13:04:01.2062576Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+docs-and-metadata    README integrity test    2026-12-14T13:04:01.2063016Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+docs-and-metadata    README integrity test    2026-12-14T13:04:01.2063451Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib
+docs-and-metadata    README integrity test    2026-12-14T13:04:01.2063838Z   PYTHONPATH: bindings/python
+docs-and-metadata    README integrity test    2026-12-14T13:04:01.2064301Z ##[endgroup]
+docs-and-metadata    README integrity test    2026-12-14T13:04:02.4896153Z ............                                                             [100%]
+docs-and-metadata    README integrity test    2026-12-14T13:04:02.4896890Z 12 passed in 1.08s
+docs-and-metadata    CTM compile and smoke test    ﻿2026-12-14T13:04:02.5517030Z ##[group]Run python -m compileall -q ctm_tools/py
+docs-and-metadata    CTM compile and smoke test    2026-12-14T13:04:02.5517476Z ^[[36;1mpython -m compileall -q ctm_tools/py^[[0m
+docs-and-metadata    CTM compile and smoke test    2026-12-14T13:04:02.5517904Z ^[[36;1mpython ctm_tools/py/ctm.py . --format json > /tmp/ctm-report.json^[[0m
+docs-and-metadata    CTM compile and smoke test    2026-12-14T13:04:02.5518644Z ^[[36;1mpython -c "import json; r=json.load(open('/tmp/ctm-report.json', encoding='utf-8')); assert r['schema_version'] == 1 and r['files'] > 0"^[[0m
+docs-and-metadata    CTM compile and smoke test    2026-12-14T13:04:02.5519424Z ^[[36;1mpython ctm_tools/py/ctm_summary_report.py . --format json > /tmp/ctm-summary.json^[[0m
+docs-and-metadata    CTM compile and smoke test    2026-12-14T13:04:02.5520227Z ^[[36;1mpython -c "import json; r=json.load(open('/tmp/ctm-summary.json', encoding='utf-8')); assert r['tool'] == 'ctm_summary_report' and r['files'] > 0"^[[0m
+docs-and-metadata    CTM compile and smoke test    2026-12-14T13:04:02.5521068Z ^[[36;1mpython ctm_tools/py/ctm_find_large_files.py . --min-size 999999999 --format json > /tmp/ctm-large.json^[[0m
+docs-and-metadata    CTM compile and smoke test    2026-12-14T13:04:02.5521790Z ^[[36;1mpython -c "import json; r=json.load(open('/tmp/ctm-large.json', encoding='utf-8')); assert 'files' in r"^[[0m
+docs-and-metadata    CTM compile and smoke test    2026-12-14T13:04:02.5522374Z ^[[36;1mcmake -S ctm_tools -B /tmp/ctm-build^[[0m
+docs-and-metadata    CTM compile and smoke test    2026-12-14T13:04:02.5522719Z ^[[36;1mcmake --build /tmp/ctm-build --target ctm-help^[[0m
+docs-and-metadata    CTM compile and smoke test    2026-12-14T13:04:02.5556795Z shell: /usr/bin/bash -e {0}
+docs-and-metadata    CTM compile and smoke test    2026-12-14T13:04:02.5557062Z env:
+docs-and-metadata    CTM compile and smoke test    2026-12-14T13:04:02.5557343Z   pythonLocation: /opt/hostedtoolcache/Python/3.11.18/x64
+docs-and-metadata    CTM compile and smoke test    2026-12-14T13:04:02.5557813Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib/pkgconfig
+docs-and-metadata    CTM compile and smoke test    2026-12-14T13:04:02.5558279Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+docs-and-metadata    CTM compile and smoke test    2026-12-14T13:04:02.5558692Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+docs-and-metadata    CTM compile and smoke test    2026-12-14T13:04:02.5559105Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+docs-and-metadata    CTM compile and smoke test    2026-12-14T13:04:02.5559514Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib
+docs-and-metadata    CTM compile and smoke test    2026-12-14T13:04:02.5559854Z ##[endgroup]
+docs-and-metadata    CTM compile and smoke test    2026-12-14T13:04:03.8449004Z -- CTM: the supported implementation is the Python standard-library scanner.
+docs-and-metadata    CTM compile and smoke test    2026-12-14T13:04:03.8449961Z -- CTM: legacy C prototypes are intentionally not exposed as build targets.
+docs-and-metadata    CTM compile and smoke test    2026-12-14T13:04:03.8751269Z -- Configuring done (0.2s)
+docs-and-metadata    CTM compile and smoke test    2026-12-14T13:04:03.9465032Z -- Generating done (0.1s)
+docs-and-metadata    CTM compile and smoke test    2026-12-14T13:04:03.9467076Z -- Build files have been written to: /tmp/ctm-build
+docs-and-metadata    CTM compile and smoke test    2026-12-14T13:04:03.9832710Z Run: python /home/runner/work/sneppx-alg/sneppx-alg/ctm_tools/py/ctm.py .
+docs-and-metadata    CTM compile and smoke test    2026-12-14T13:04:03.9859317Z Built target ctm-help
+docs-and-metadata    Post Run actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0    ﻿2026-12-14T13:04:04.0012243Z Post job cleanup.
+docs-and-metadata    Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1    ﻿2026-12-14T13:04:04.1410663Z Post job cleanup.
+docs-and-metadata    Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1    2026-12-14T13:04:04.2347671Z [command]/usr/bin/git version
+docs-and-metadata    Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1    2026-12-14T13:04:04.2400760Z git version 2.56.1
+docs-and-metadata    Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1    2026-12-14T13:04:04.2445375Z Temporarily overriding HOME='/home/runner/work/_temp/b8d2e09a-dadc-4a33-b1d2-c100635e6f3f' before making global git config changes
+docs-and-metadata    Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1    2026-12-14T13:04:04.2447428Z Adding repository directory to the temporary git global config as a safe directory
+docs-and-metadata    Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1    2026-12-14T13:04:04.2451679Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/sneppx-alg/sneppx-alg
+docs-and-metadata    Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1    2026-12-14T13:04:04.2492323Z Removing SSH command configuration
+docs-and-metadata    Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1    2026-12-14T13:04:04.2500059Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+docs-and-metadata    Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1    2026-12-14T13:04:04.2543225Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+docs-and-metadata    Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1    2026-12-14T13:04:04.2908938Z Removing HTTP extra header
+docs-and-metadata    Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1    2026-12-14T13:04:04.2914791Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+docs-and-metadata    Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1    2026-12-14T13:04:04.2963672Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+docs-and-metadata    Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1    2026-12-14T13:04:04.3299610Z Removing includeIf entries pointing to credentials config files
+docs-and-metadata    Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1    2026-12-14T13:04:04.3308490Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+docs-and-metadata    Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1    2026-12-14T13:04:04.3342904Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+docs-and-metadata    Complete job    ﻿2026-12-14T13:04:04.3778621Z Cleaning up orphan processes
