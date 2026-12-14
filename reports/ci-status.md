@@ -4,9 +4,9 @@
 - Message: fix(nn): honor reduction and options in functional losses
 - Overall: pending
 - Failing: 0
-- Passing: 8
-- Still running: 3
-- Updated: 2026-12-14 13:06:27 UTC
+- Passing: 9
+- Still running: 2
+- Updated: 2026-12-14 13:07:21 UTC
 
 ## Failing workflows
 
@@ -23,8 +23,9 @@ None.
 | Dependency SBOM and license inventory | success | 22 | [run](https://github.com/SneppX/sneppx-alg/actions/runs/49292619335) | [log](ci-logs/dependency-sbom-and-license-inventory.txt) |
 | Lint & Docs Checks | success | 1 | [run](https://github.com/SneppX/sneppx-alg/actions/runs/49292619442) | [log](ci-logs/lint-docs-checks.txt) |
 | Python package artifact validation | success | 3 | [run](https://github.com/SneppX/sneppx-alg/actions/runs/49292619515) | [log](ci-logs/python-package-artifact-validation.txt) |
+| Repository-wide formatting verification | success | 1 | [run](https://github.com/SneppX/sneppx-alg/actions/runs/49292619238) | [log](ci-logs/repository-wide-formatting-verification.txt) |
 | Secret scan | success | 1 | [run](https://github.com/SneppX/sneppx-alg/actions/runs/49292619419) | [log](ci-logs/secret-scan.txt) |
 
 ## Still running
 
-CI, Publish documentation to GitHub Pages, Repository-wide formatting verification
+CI, Publish documentation to GitHub Pages
