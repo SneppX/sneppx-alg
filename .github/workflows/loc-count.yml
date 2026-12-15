@@ -115,7 +115,22 @@ jobs:
           git add reports/loc-report.md
           if git diff --cached --quiet; then
             echo "No report change"
-          else
-            git commit -m "ci: update code size report [skip ci]"
-            git push origin HEAD:main
+            exit 0
+          fi
+          git commit -m "ci: update code size report [skip ci]"
+          # Other automation workflows also commit to main. A plain push can
+          # be rejected as non-fast-forward; rebase and retry so a concurrent
+          # bot commit does not fail Code size report.
+          pushed=0
+          for attempt in 1 2 3; do
+            if git pull --rebase origin main && git push origin HEAD:main; then
+              pushed=1
+              break
+            fi
+            echo "Push attempt $attempt failed; retrying."
+            sleep 5
+          done
+          if [ "$pushed" -ne 1 ]; then
+            echo "Failed to push the code size report after 3 attempts."
+            exit 1
           fi
