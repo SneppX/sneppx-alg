@@ -5,6 +5,17 @@ file(GLOB_RECURSE SECURITY_TEST_SRCS ../tests/security/*.c)
 # Tests excluded because they reference APIs that were never implemented
 set(EXCLUDED_TESTS test_secure_allocator test_firewall_engine test_object_pool)
 
+# Keep C assert() checks active in every native test configuration. Release
+# builds normally define NDEBUG, which would otherwise compile test checks
+# (including calls with side effects) out of the test executables.
+function(sneppx_enable_test_assertions target_name)
+    if(MSVC)
+        target_compile_options(${target_name} PRIVATE /UNDEBUG)
+    else()
+        target_compile_options(${target_name} PRIVATE -UNDEBUG)
+    endif()
+endfunction()
+
 # --- GoogleTest discovery -------------------------------------------------
 # Prefer an installed GTest; fall back to FetchContent. The C test sources
 # are migrated to the GoogleTest framework (see tests/test_gtest.h) and are
@@ -44,6 +55,7 @@ macro(add_neural_test test_src link_libs)
         message(STATUS "Skipping excluded test: ${test_name}")
     else()
         add_executable(${test_name} ${test_src})
+        sneppx_enable_test_assertions(${test_name})
         target_link_libraries(${test_name} PRIVATE ${link_libs})
         if(SNEPPX_USE_GTEST)
             # The migrated test sources are C files that now use GoogleTest;
@@ -137,6 +149,7 @@ if(TARGET neural_security_c)
         test_firewall_engine_native
         ../tests/security/test_firewall_engine.c
     )
+sneppx_enable_test_assertions(test_firewall_engine_native)
     target_link_libraries(test_firewall_engine_native PRIVATE neural_security_c)
     target_include_directories(
         test_firewall_engine_native
@@ -151,6 +164,7 @@ if(TARGET neural_security_c)
         test_entropy_pool_native
         ../tests/native/test_entropy_pool_native.c
     )
+sneppx_enable_test_assertions(test_entropy_pool_native)
     target_link_libraries(test_entropy_pool_native PRIVATE neural_security_c)
     target_include_directories(
         test_entropy_pool_native
@@ -169,6 +183,7 @@ macro(add_neural_cpp_test test_src link_libs)
         message(STATUS "Skipping excluded test: ${test_name}")
     else()
         add_executable(${test_name} ${test_src})
+        sneppx_enable_test_assertions(${test_name})
         target_link_libraries(${test_name} ${link_libs})
         target_include_directories(
             ${test_name}
@@ -201,6 +216,7 @@ add_executable(
     ../tests/unit/memory/test_object_pool.c
     ../mm/pool/object_pool.c
 )
+sneppx_enable_test_assertions(test_object_pool_native)
 target_include_directories(
     test_object_pool_native
     PRIVATE ${CMAKE_SOURCE_DIR}/mm/pool
@@ -211,6 +227,7 @@ add_test(NAME object_pool_native COMMAND test_object_pool_native)
 # Real tensor API fuzz target. The native driver runs deterministic seeds
 # under CTest; LLVMFuzzerTestOneInput can also be linked with libFuzzer.
 add_executable(test_fuzz_tensor_native ../tests/fuzz/fuzz_tensor.c)
+sneppx_enable_test_assertions(test_fuzz_tensor_native)
 target_link_libraries(test_fuzz_tensor_native PRIVATE neural_core_kernel)
 target_include_directories(
     test_fuzz_tensor_native
@@ -223,6 +240,7 @@ add_test(NAME fuzz_tensor_native COMMAND test_fuzz_tensor_native)
 
 # Checkpoint parser integrity regression tests (independent of GoogleTest).
 add_executable(test_checkpoint_integrity_native ../tests/fuzz/fuzz_checkpoint.c)
+sneppx_enable_test_assertions(test_checkpoint_integrity_native)
 target_link_libraries(
     test_checkpoint_integrity_native
     PRIVATE neural_core_kernel

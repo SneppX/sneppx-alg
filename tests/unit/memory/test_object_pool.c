@@ -34,10 +34,21 @@ int main(void)
     assert(SNEPPX_objpool_release(pool, b) == 0);
     assert(SNEPPX_objpool_release(pool, c) == 0);
     assert(SNEPPX_objpool_release(pool, &pool) == -1);
+
+    /* Clearing must fail without changing the pool while an object is held. */
+    assert(SNEPPX_objpool_clear(pool) == -1);
+    assert(SNEPPX_objpool_available(pool) == 2);
+    assert(*a == 11);
+    assert(SNEPPX_objpool_release(pool, a) == 0);
     assert(SNEPPX_objpool_clear(pool) == 0);
     assert(SNEPPX_objpool_available(pool) == 3);
-    assert(SNEPPX_objpool_acquire(pool) != NULL);
+
+    /* A successful acquire blocks clear until the object is released. */
+    a = (unsigned long*) SNEPPX_objpool_acquire(pool);
+    assert(a != NULL);
     assert(SNEPPX_objpool_clear(pool) == -1);
+    assert(SNEPPX_objpool_release(pool, a) == 0);
+    assert(SNEPPX_objpool_clear(pool) == 0);
 
     SNEPPX_objpool_destroy(pool);
     assert(SNEPPX_objpool_create(0, 3, 0) == NULL);
