@@ -1,1 +1,629 @@
-(no log available)
+Verify repository formatting    Set up job    ﻿2026-12-15T20:57:59.4151666Z Current runner version: '2.338.2'
+Verify repository formatting    Set up job    2026-12-15T20:57:59.4169209Z ##[group]Runner Image Provisioner
+Verify repository formatting    Set up job    2026-12-15T20:57:59.4169741Z Hosted Compute Agent
+Verify repository formatting    Set up job    2026-12-15T20:57:59.4170071Z Version: 20261111.635
+Verify repository formatting    Set up job    2026-12-15T20:57:59.4170524Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+Verify repository formatting    Set up job    2026-12-15T20:57:59.4170941Z Build Date: 2026-11-11T01:49:01Z
+Verify repository formatting    Set up job    2026-12-15T20:57:59.4171393Z Worker ID: {1be99813-4bf1-454e-9c17-69b85a358ce0}
+Verify repository formatting    Set up job    2026-12-15T20:57:59.4171798Z Region: northcentralus
+Verify repository formatting    Set up job    2026-12-15T20:57:59.4172124Z Cloud: Azure
+Verify repository formatting    Set up job    2026-12-15T20:57:59.4172713Z ##[endgroup]
+Verify repository formatting    Set up job    2026-12-15T20:57:59.4173481Z ##[group]Operating System
+Verify repository formatting    Set up job    2026-12-15T20:57:59.4173896Z Ubuntu
+Verify repository formatting    Set up job    2026-12-15T20:57:59.4174216Z 26.04.1
+Verify repository formatting    Set up job    2026-12-15T20:57:59.4174518Z LTS
+Verify repository formatting    Set up job    2026-12-15T20:57:59.4174886Z ##[endgroup]
+Verify repository formatting    Set up job    2026-12-15T20:57:59.4175205Z ##[group]Runner Image
+Verify repository formatting    Set up job    2026-12-15T20:57:59.4175894Z Image: ubuntu-26.04
+Verify repository formatting    Set up job    2026-12-15T20:57:59.4176229Z Version: 20261129.15.1
+Verify repository formatting    Set up job    2026-12-15T20:57:59.4176813Z Included Software: https://github.com/actions/runner-images/blob/ubuntu26/20261129.15/images/ubuntu/Ubuntu2604-Readme.md
+Verify repository formatting    Set up job    2026-12-15T20:57:59.4177806Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu26%2F20261129.15
+Verify repository formatting    Set up job    2026-12-15T20:57:59.4178390Z ##[endgroup]
+Verify repository formatting    Set up job    2026-12-15T20:57:59.4179017Z ##[group]GITHUB_TOKEN Permissions
+Verify repository formatting    Set up job    2026-12-15T20:57:59.4180219Z Contents: read
+Verify repository formatting    Set up job    2026-12-15T20:57:59.4180569Z Metadata: read
+Verify repository formatting    Set up job    2026-12-15T20:57:59.4180928Z ##[endgroup]
+Verify repository formatting    Set up job    2026-12-15T20:57:59.4182177Z Secret source: Actions
+Verify repository formatting    Set up job    2026-12-15T20:57:59.4182892Z Cache mode: write
+Verify repository formatting    Set up job    2026-12-15T20:57:59.4183349Z Prepare workflow directory
+Verify repository formatting    Set up job    2026-12-15T20:57:59.4408645Z Prepare all required actions
+Verify repository formatting    Set up job    2026-12-15T20:57:59.4450529Z Getting action download info
+Verify repository formatting    Set up job    2026-12-15T20:57:59.7583110Z Download action repository 'actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1' (SHA:3d3c42e5aac5ba805825da76410c181273ba90b1)
+Verify repository formatting    Set up job    2026-12-15T20:57:59.8155753Z Download action repository 'actions/setup-go@b7ad1dad31e06c5925ef5d2fc7ad053ef454303e' (SHA:b7ad1dad31e06c5925ef5d2fc7ad053ef454303e)
+Verify repository formatting    Set up job    2026-12-15T20:58:00.1594340Z Download action repository 'dtolnay/rust-toolchain@df2a88e9fe4098bad09cb42c3dec7187f15861fc' (SHA:df2a88e9fe4098bad09cb42c3dec7187f15861fc)
+Verify repository formatting    Set up job    2026-12-15T20:58:00.2871644Z Download action repository 'actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0' (SHA:6d4fd22b20465ccc0f7354476588e8df7c9ca0e0)
+Verify repository formatting    Set up job    2026-12-15T20:58:00.4732065Z Complete job name: Verify repository formatting
+Verify repository formatting    Check out source    ﻿2026-12-15T20:58:00.5299789Z ##[group]Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+Verify repository formatting    Check out source    2026-12-15T20:58:00.5300607Z with:
+Verify repository formatting    Check out source    2026-12-15T20:58:00.5300997Z   persist-credentials: false
+Verify repository formatting    Check out source    2026-12-15T20:58:00.5301489Z   repository: SneppX/sneppx-alg
+Verify repository formatting    Check out source    2026-12-15T20:58:00.5305768Z   token: ***
+Verify repository formatting    Check out source    2026-12-15T20:58:00.5306151Z   ssh-strict: true
+Verify repository formatting    Check out source    2026-12-15T20:58:00.5306559Z   ssh-user: git
+Verify repository formatting    Check out source    2026-12-15T20:58:00.5306946Z   clean: true
+Verify repository formatting    Check out source    2026-12-15T20:58:00.5307359Z   sparse-checkout-cone-mode: true
+Verify repository formatting    Check out source    2026-12-15T20:58:00.5307850Z   fetch-depth: 1
+Verify repository formatting    Check out source    2026-12-15T20:58:00.5308300Z   fetch-tags: false
+Verify repository formatting    Check out source    2026-12-15T20:58:00.5308834Z   show-progress: true
+Verify repository formatting    Check out source    2026-12-15T20:58:00.5309270Z   lfs: false
+Verify repository formatting    Check out source    2026-12-15T20:58:00.5309655Z   submodules: false
+Verify repository formatting    Check out source    2026-12-15T20:58:00.5310088Z   set-safe-directory: true
+Verify repository formatting    Check out source    2026-12-15T20:58:00.5310617Z   allow-unsafe-pr-checkout: false
+Verify repository formatting    Check out source    2026-12-15T20:58:00.5311317Z ##[endgroup]
+Verify repository formatting    Check out source    2026-12-15T20:58:00.7078849Z Syncing repository: SneppX/sneppx-alg
+Verify repository formatting    Check out source    2026-12-15T20:58:00.7081106Z ##[group]Getting Git version info
+Verify repository formatting    Check out source    2026-12-15T20:58:00.7082166Z Working directory is '/home/runner/work/sneppx-alg/sneppx-alg'
+Verify repository formatting    Check out source    2026-12-15T20:58:00.7083951Z [command]/usr/bin/git version
+Verify repository formatting    Check out source    2026-12-15T20:58:00.7084643Z git version 2.56.1
+Verify repository formatting    Check out source    2026-12-15T20:58:00.7086792Z ##[endgroup]
+Verify repository formatting    Check out source    2026-12-15T20:58:00.7092493Z Temporarily overriding HOME='/home/runner/work/_temp/2eaef410-78d0-4f85-b095-b694e79bd66b' before making global git config changes
+Verify repository formatting    Check out source    2026-12-15T20:58:00.7094504Z Adding repository directory to the temporary git global config as a safe directory
+Verify repository formatting    Check out source    2026-12-15T20:58:00.7095572Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/sneppx-alg/sneppx-alg
+Verify repository formatting    Check out source    2026-12-15T20:58:00.7132174Z Deleting the contents of '/home/runner/work/sneppx-alg/sneppx-alg'
+Verify repository formatting    Check out source    2026-12-15T20:58:00.7134227Z ##[group]Determining repository object format
+Verify repository formatting    Check out source    2026-12-15T20:58:00.7135695Z ##[endgroup]
+Verify repository formatting    Check out source    2026-12-15T20:58:00.7136726Z ##[group]Initializing the repository
+Verify repository formatting    Check out source    2026-12-15T20:58:00.7137777Z [command]/usr/bin/git init /home/runner/work/sneppx-alg/sneppx-alg
+Verify repository formatting    Check out source    2026-12-15T20:58:00.7205258Z hint: Using 'master' as the name for the initial branch. This default branch name
+Verify repository formatting    Check out source    2026-12-15T20:58:00.7206943Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+Verify repository formatting    Check out source    2026-12-15T20:58:00.7208571Z hint: to use in all of your new repositories, which will suppress this warning,
+Verify repository formatting    Check out source    2026-12-15T20:58:00.7209827Z hint: call:
+Verify repository formatting    Check out source    2026-12-15T20:58:00.7210513Z hint:
+Verify repository formatting    Check out source    2026-12-15T20:58:00.7211504Z hint:     git config --global init.defaultBranch <name>
+Verify repository formatting    Check out source    2026-12-15T20:58:00.7212459Z hint:
+Verify repository formatting    Check out source    2026-12-15T20:58:00.7213314Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+Verify repository formatting    Check out source    2026-12-15T20:58:00.7214671Z hint: 'development'. The just-created branch can be renamed via this command:
+Verify repository formatting    Check out source    2026-12-15T20:58:00.7215796Z hint:
+Verify repository formatting    Check out source    2026-12-15T20:58:00.7216327Z hint:     git branch -m <name>
+Verify repository formatting    Check out source    2026-12-15T20:58:00.7216952Z hint:
+Verify repository formatting    Check out source    2026-12-15T20:58:00.7217809Z hint: Disable this message with "git config set advice.defaultBranchName false"
+Verify repository formatting    Check out source    2026-12-15T20:58:00.7218785Z Initialized empty Git repository in /home/runner/work/sneppx-alg/sneppx-alg/.git/
+Verify repository formatting    Check out source    2026-12-15T20:58:00.7223194Z [command]/usr/bin/git remote add origin https://github.com/SneppX/sneppx-alg
+Verify repository formatting    Check out source    2026-12-15T20:58:00.7267144Z ##[endgroup]
+Verify repository formatting    Check out source    2026-12-15T20:58:00.7268303Z ##[group]Disabling automatic garbage collection
+Verify repository formatting    Check out source    2026-12-15T20:58:00.7303052Z [command]/usr/bin/git config --local gc.auto 0
+Verify repository formatting    Check out source    2026-12-15T20:58:00.7306145Z ##[endgroup]
+Verify repository formatting    Check out source    2026-12-15T20:58:00.7307387Z ##[group]Setting up auth
+Verify repository formatting    Check out source    2026-12-15T20:58:00.7308321Z Removing SSH command configuration
+Verify repository formatting    Check out source    2026-12-15T20:58:00.7309391Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+Verify repository formatting    Check out source    2026-12-15T20:58:00.7334490Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+Verify repository formatting    Check out source    2026-12-15T20:58:00.7670129Z Removing HTTP extra header
+Verify repository formatting    Check out source    2026-12-15T20:58:00.7671462Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+Verify repository formatting    Check out source    2026-12-15T20:58:00.7700409Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+Verify repository formatting    Check out source    2026-12-15T20:58:00.7902613Z Removing includeIf entries pointing to credentials config files
+Verify repository formatting    Check out source    2026-12-15T20:58:00.7906287Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+Verify repository formatting    Check out source    2026-12-15T20:58:00.7931024Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+Verify repository formatting    Check out source    2026-12-15T20:58:00.8131307Z [command]/usr/bin/git config --file /home/runner/work/_temp/git-credentials-08aa7219-6ef4-46af-8e5f-9e6f539470ae.config http.https://github.com/.extraheader AUTHORIZATION: basic ***
+Verify repository formatting    Check out source    2026-12-15T20:58:00.8160403Z [command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/sneppx-alg/sneppx-alg/.git.path /home/runner/work/_temp/git-credentials-08aa7219-6ef4-46af-8e5f-9e6f539470ae.config
+Verify repository formatting    Check out source    2026-12-15T20:58:00.8185023Z [command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/sneppx-alg/sneppx-alg/.git/worktrees/*.path /home/runner/work/_temp/git-credentials-08aa7219-6ef4-46af-8e5f-9e6f539470ae.config
+Verify repository formatting    Check out source    2026-12-15T20:58:00.8211581Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git.path /github/runner_temp/git-credentials-08aa7219-6ef4-46af-8e5f-9e6f539470ae.config
+Verify repository formatting    Check out source    2026-12-15T20:58:00.8237354Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git/worktrees/*.path /github/runner_temp/git-credentials-08aa7219-6ef4-46af-8e5f-9e6f539470ae.config
+Verify repository formatting    Check out source    2026-12-15T20:58:00.8260578Z ##[endgroup]
+Verify repository formatting    Check out source    2026-12-15T20:58:00.8261255Z ##[group]Fetching the repository
+Verify repository formatting    Check out source    2026-12-15T20:58:00.8264737Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +3e34494b3d361f3325eddf1134e2e4279129f0a9:refs/remotes/origin/main
+Verify repository formatting    Check out source    2026-12-15T20:58:01.3267038Z From https://github.com/SneppX/sneppx-alg
+Verify repository formatting    Check out source    2026-12-15T20:58:01.3268614Z  * [new ref]         3e34494b3d361f3325eddf1134e2e4279129f0a9 -> origin/main
+Verify repository formatting    Check out source    2026-12-15T20:58:01.3269966Z [command]/usr/bin/git branch --list --remote origin/main
+Verify repository formatting    Check out source    2026-12-15T20:58:01.3270339Z   origin/main
+Verify repository formatting    Check out source    2026-12-15T20:58:01.3271059Z [command]/usr/bin/git rev-parse refs/remotes/origin/main
+Verify repository formatting    Check out source    2026-12-15T20:58:01.3273280Z 3e34494b3d361f3325eddf1134e2e4279129f0a9
+Verify repository formatting    Check out source    2026-12-15T20:58:01.3276556Z ##[endgroup]
+Verify repository formatting    Check out source    2026-12-15T20:58:01.3277134Z ##[group]Determining the checkout info
+Verify repository formatting    Check out source    2026-12-15T20:58:01.3277660Z ##[endgroup]
+Verify repository formatting    Check out source    2026-12-15T20:58:01.3279618Z [command]/usr/bin/git sparse-checkout disable
+Verify repository formatting    Check out source    2026-12-15T20:58:01.3319329Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+Verify repository formatting    Check out source    2026-12-15T20:58:01.3344172Z ##[group]Checking out the ref
+Verify repository formatting    Check out source    2026-12-15T20:58:01.3346435Z [command]/usr/bin/git checkout --progress --force -B main refs/remotes/origin/main
+Verify repository formatting    Check out source    2026-12-15T20:58:01.4236035Z Switched to a new branch 'main'
+Verify repository formatting    Check out source    2026-12-15T20:58:01.4240180Z branch 'main' set up to track 'origin/main'.
+Verify repository formatting    Check out source    2026-12-15T20:58:01.4247704Z ##[endgroup]
+Verify repository formatting    Check out source    2026-12-15T20:58:01.4286499Z [command]/usr/bin/git log -1 --format=%H
+Verify repository formatting    Check out source    2026-12-15T20:58:01.4309760Z 3e34494b3d361f3325eddf1134e2e4279129f0a9
+Verify repository formatting    Check out source    2026-12-15T20:58:01.4318237Z ##[group]Removing auth
+Verify repository formatting    Check out source    2026-12-15T20:58:01.4319075Z Removing SSH command configuration
+Verify repository formatting    Check out source    2026-12-15T20:58:01.4321354Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+Verify repository formatting    Check out source    2026-12-15T20:58:01.4348825Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+Verify repository formatting    Check out source    2026-12-15T20:58:01.4569742Z Removing HTTP extra header
+Verify repository formatting    Check out source    2026-12-15T20:58:01.4571520Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+Verify repository formatting    Check out source    2026-12-15T20:58:01.4596820Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+Verify repository formatting    Check out source    2026-12-15T20:58:01.4807757Z Removing includeIf entries pointing to credentials config files
+Verify repository formatting    Check out source    2026-12-15T20:58:01.4809319Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+Verify repository formatting    Check out source    2026-12-15T20:58:01.4830808Z includeif.gitdir:/home/runner/work/sneppx-alg/sneppx-alg/.git.path
+Verify repository formatting    Check out source    2026-12-15T20:58:01.4831598Z includeif.gitdir:/home/runner/work/sneppx-alg/sneppx-alg/.git/worktrees/*.path
+Verify repository formatting    Check out source    2026-12-15T20:58:01.4832703Z includeif.gitdir:/github/workspace/.git.path
+Verify repository formatting    Check out source    2026-12-15T20:58:01.4833380Z includeif.gitdir:/github/workspace/.git/worktrees/*.path
+Verify repository formatting    Check out source    2026-12-15T20:58:01.4836949Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/sneppx-alg/sneppx-alg/.git.path
+Verify repository formatting    Check out source    2026-12-15T20:58:01.4855607Z /home/runner/work/_temp/git-credentials-08aa7219-6ef4-46af-8e5f-9e6f539470ae.config
+Verify repository formatting    Check out source    2026-12-15T20:58:01.4862837Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/sneppx-alg/sneppx-alg/.git.path \/home\/runner\/work\/_temp\/git\-credentials\-08aa7219\-6ef4\-46af\-8e5f\-9e6f539470ae\.config
+Verify repository formatting    Check out source    2026-12-15T20:58:01.4890073Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/sneppx-alg/sneppx-alg/.git/worktrees/*.path
+Verify repository formatting    Check out source    2026-12-15T20:58:01.4908867Z /home/runner/work/_temp/git-credentials-08aa7219-6ef4-46af-8e5f-9e6f539470ae.config
+Verify repository formatting    Check out source    2026-12-15T20:58:01.4913866Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/sneppx-alg/sneppx-alg/.git/worktrees/*.path \/home\/runner\/work\/_temp\/git\-credentials\-08aa7219\-6ef4\-46af\-8e5f\-9e6f539470ae\.config
+Verify repository formatting    Check out source    2026-12-15T20:58:01.4943818Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git.path
+Verify repository formatting    Check out source    2026-12-15T20:58:01.4963735Z /github/runner_temp/git-credentials-08aa7219-6ef4-46af-8e5f-9e6f539470ae.config
+Verify repository formatting    Check out source    2026-12-15T20:58:01.4968658Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git.path \/github\/runner_temp\/git\-credentials\-08aa7219\-6ef4\-46af\-8e5f\-9e6f539470ae\.config
+Verify repository formatting    Check out source    2026-12-15T20:58:01.4994165Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git/worktrees/*.path
+Verify repository formatting    Check out source    2026-12-15T20:58:01.5012576Z /github/runner_temp/git-credentials-08aa7219-6ef4-46af-8e5f-9e6f539470ae.config
+Verify repository formatting    Check out source    2026-12-15T20:58:01.5017367Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git/worktrees/*.path \/github\/runner_temp\/git\-credentials\-08aa7219\-6ef4\-46af\-8e5f\-9e6f539470ae\.config
+Verify repository formatting    Check out source    2026-12-15T20:58:01.5042944Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+Verify repository formatting    Check out source    2026-12-15T20:58:01.5250298Z Removing credentials config '/home/runner/work/_temp/git-credentials-08aa7219-6ef4-46af-8e5f-9e6f539470ae.config'
+Verify repository formatting    Check out source    2026-12-15T20:58:01.5251727Z ##[endgroup]
+Verify repository formatting    Set up Go    ﻿2026-12-15T20:58:01.5435678Z ##[group]Run actions/setup-go@b7ad1dad31e06c5925ef5d2fc7ad053ef454303e
+Verify repository formatting    Set up Go    2026-12-15T20:58:01.5436115Z with:
+Verify repository formatting    Set up Go    2026-12-15T20:58:01.5436417Z   go-version: 1.25
+Verify repository formatting    Set up Go    2026-12-15T20:58:01.5436728Z   check-latest: false
+Verify repository formatting    Set up Go    2026-12-15T20:58:01.5438227Z   token: ***
+Verify repository formatting    Set up Go    2026-12-15T20:58:01.5438518Z   cache: true
+Verify repository formatting    Set up Go    2026-12-15T20:58:01.5438817Z ##[endgroup]
+Verify repository formatting    Set up Go    2026-12-15T20:58:01.6178691Z Setup go version spec 1.25
+Verify repository formatting    Set up Go    2026-12-15T20:58:01.6219259Z Found in cache @ /opt/hostedtoolcache/go/1.25.14/x64
+Verify repository formatting    Set up Go    2026-12-15T20:58:01.6228911Z Added go to the path
+Verify repository formatting    Set up Go    2026-12-15T20:58:01.6229797Z Successfully set up Go version 1.25
+Verify repository formatting    Set up Go    2026-12-15T20:58:02.2617959Z [command]/opt/hostedtoolcache/go/1.25.14/x64/bin/go env GOMODCACHE
+Verify repository formatting    Set up Go    2026-12-15T20:58:02.2655886Z [command]/opt/hostedtoolcache/go/1.25.14/x64/bin/go env GOCACHE
+Verify repository formatting    Set up Go    2026-12-15T20:58:02.2670504Z /home/runner/go/pkg/mod
+Verify repository formatting    Set up Go    2026-12-15T20:58:02.2684344Z /home/runner/.cache/go-build
+Verify repository formatting    Set up Go    2026-12-15T20:58:02.2703994Z ##[warning]Restore cache failed: Dependencies file is not found in /home/runner/work/sneppx-alg/sneppx-alg. Supported file pattern: go.mod
+Verify repository formatting    Set up Go    2026-12-15T20:58:02.2722138Z go version go1.25.14 linux/amd64
+Verify repository formatting    Set up Go    2026-12-15T20:58:02.2722618Z
+Verify repository formatting    Set up Go    2026-12-15T20:58:02.2722835Z ##[group]go env
+Verify repository formatting    Set up Go    2026-12-15T20:58:02.3838241Z AR='ar'
+Verify repository formatting    Set up Go    2026-12-15T20:58:02.3838502Z CC='gcc'
+Verify repository formatting    Set up Go    2026-12-15T20:58:02.3838674Z CGO_CFLAGS='-O2 -g'
+Verify repository formatting    Set up Go    2026-12-15T20:58:02.3838869Z CGO_CPPFLAGS=''
+Verify repository formatting    Set up Go    2026-12-15T20:58:02.3839060Z CGO_CXXFLAGS='-O2 -g'
+Verify repository formatting    Set up Go    2026-12-15T20:58:02.3839253Z CGO_ENABLED='1'
+Verify repository formatting    Set up Go    2026-12-15T20:58:02.3839483Z CGO_FFLAGS='-O2 -g'
+Verify repository formatting    Set up Go    2026-12-15T20:58:02.3839730Z CGO_LDFLAGS='-O2 -g'
+Verify repository formatting    Set up Go    2026-12-15T20:58:02.3839924Z CXX='g++'
+Verify repository formatting    Set up Go    2026-12-15T20:58:02.3840109Z GCCGO='gccgo'
+Verify repository formatting    Set up Go    2026-12-15T20:58:02.3840286Z GO111MODULE=''
+Verify repository formatting    Set up Go    2026-12-15T20:58:02.3840469Z GOAMD64='v1'
+Verify repository formatting    Set up Go    2026-12-15T20:58:02.3840667Z GOARCH='amd64'
+Verify repository formatting    Set up Go    2026-12-15T20:58:02.3840841Z GOAUTH='netrc'
+Verify repository formatting    Set up Go    2026-12-15T20:58:02.3841000Z GOBIN=''
+Verify repository formatting    Set up Go    2026-12-15T20:58:02.3841224Z GOCACHE='/home/runner/.cache/go-build'
+Verify repository formatting    Set up Go    2026-12-15T20:58:02.3841487Z GOCACHEPROG=''
+Verify repository formatting    Set up Go    2026-12-15T20:58:02.3841685Z GODEBUG=''
+Verify repository formatting    Set up Go    2026-12-15T20:58:02.3841876Z GOENV='/home/runner/.config/go/env'
+Verify repository formatting    Set up Go    2026-12-15T20:58:02.3842115Z GOEXE=''
+Verify repository formatting    Set up Go    2026-12-15T20:58:02.3842421Z GOEXPERIMENT=''
+Verify repository formatting    Set up Go    2026-12-15T20:58:02.3842607Z GOFIPS140='off'
+Verify repository formatting    Set up Go    2026-12-15T20:58:02.3842859Z GOFLAGS=''
+Verify repository formatting    Set up Go    2026-12-15T20:58:02.3843561Z GOGCCFLAGS='-fPIC -m64 -pthread -Wl,--no-gc-sections -fmessage-length=0 -ffile-prefix-map=/tmp/go-build1360675402=/tmp/go-build -gno-record-gcc-switches'
+Verify repository formatting    Set up Go    2026-12-15T20:58:02.3844106Z GOHOSTARCH='amd64'
+Verify repository formatting    Set up Go    2026-12-15T20:58:02.3844289Z GOHOSTOS='linux'
+Verify repository formatting    Set up Go    2026-12-15T20:58:02.3844463Z GOINSECURE=''
+Verify repository formatting    Set up Go    2026-12-15T20:58:02.3844671Z GOMOD='/dev/null'
+Verify repository formatting    Set up Go    2026-12-15T20:58:02.3844876Z GOMODCACHE='/home/runner/go/pkg/mod'
+Verify repository formatting    Set up Go    2026-12-15T20:58:02.3845099Z GONOPROXY=''
+Verify repository formatting    Set up Go    2026-12-15T20:58:02.3845275Z GONOSUMDB=''
+Verify repository formatting    Set up Go    2026-12-15T20:58:02.3845440Z GOOS='linux'
+Verify repository formatting    Set up Go    2026-12-15T20:58:02.3845619Z GOPATH='/home/runner/go'
+Verify repository formatting    Set up Go    2026-12-15T20:58:02.3845811Z GOPRIVATE=''
+Verify repository formatting    Set up Go    2026-12-15T20:58:02.3846272Z GOPROXY='https://proxy.golang.org,direct'
+Verify repository formatting    Set up Go    2026-12-15T20:58:02.3846557Z GOROOT='/opt/hostedtoolcache/go/1.25.14/x64'
+Verify repository formatting    Set up Go    2026-12-15T20:58:02.3846788Z GOSUMDB='sum.golang.org'
+Verify repository formatting    Set up Go    2026-12-15T20:58:02.3846980Z GOTELEMETRY='local'
+Verify repository formatting    Set up Go    2026-12-15T20:58:02.3847211Z GOTELEMETRYDIR='/home/runner/.config/go/telemetry'
+Verify repository formatting    Set up Go    2026-12-15T20:58:02.3847460Z GOTMPDIR=''
+Verify repository formatting    Set up Go    2026-12-15T20:58:02.3847636Z GOTOOLCHAIN='local'
+Verify repository formatting    Set up Go    2026-12-15T20:58:02.3847916Z GOTOOLDIR='/opt/hostedtoolcache/go/1.25.14/x64/pkg/tool/linux_amd64'
+Verify repository formatting    Set up Go    2026-12-15T20:58:02.3848211Z GOVCS=''
+Verify repository formatting    Set up Go    2026-12-15T20:58:02.3848387Z GOVERSION='go1.25.14'
+Verify repository formatting    Set up Go    2026-12-15T20:58:02.3848578Z GOWORK=''
+Verify repository formatting    Set up Go    2026-12-15T20:58:02.3848758Z PKG_CONFIG='pkg-config'
+Verify repository formatting    Set up Go    2026-12-15T20:58:02.3848882Z
+Verify repository formatting    Set up Go    2026-12-15T20:58:02.3849237Z ##[endgroup]
+Verify repository formatting    Set up Rust    ﻿2026-12-15T20:58:02.4077413Z ##[group]Run dtolnay/rust-toolchain@df2a88e9fe4098bad09cb42c3dec7187f15861fc
+Verify repository formatting    Set up Rust    2026-12-15T20:58:02.4077658Z with:
+Verify repository formatting    Set up Rust    2026-12-15T20:58:02.4077768Z   toolchain: stable
+Verify repository formatting    Set up Rust    2026-12-15T20:58:02.4077885Z   components: rustfmt
+Verify repository formatting    Set up Rust    2026-12-15T20:58:02.4078013Z env:
+Verify repository formatting    Set up Rust    2026-12-15T20:58:02.4078118Z   GOTOOLCHAIN: local
+Verify repository formatting    Set up Rust    2026-12-15T20:58:02.4078238Z ##[endgroup]
+Verify repository formatting    Set up Rust    2026-12-15T20:58:02.4118471Z ##[start-action display=Parse toolchain version;id=__dtolnay_rust-toolchain.parse]
+Verify repository formatting    Set up Rust    2026-12-15T20:58:02.4152110Z ##[group]Run if [[ -z $toolchain ]]; then
+Verify repository formatting    Set up Rust    2026-12-15T20:58:02.4152467Z ^[[36;1mif [[ -z $toolchain ]]; then^[[0m
+Verify repository formatting    Set up Rust    2026-12-15T20:58:02.4152767Z ^[[36;1m  # GitHub does not enforce `required: true` inputs itself. https://github.com/actions/runner/issues/1070^[[0m
+Verify repository formatting    Set up Rust    2026-12-15T20:58:02.4153058Z ^[[36;1m  echo "'toolchain' is a required input" >&2^[[0m
+Verify repository formatting    Set up Rust    2026-12-15T20:58:02.4153227Z ^[[36;1m  exit 1^[[0m
+Verify repository formatting    Set up Rust    2026-12-15T20:58:02.4153411Z ^[[36;1melif [[ $toolchain =~ ^stable' '[0-9]+' '(year|month|week|day)s?' 'ago$ ]]; then^[[0m
+Verify repository formatting    Set up Rust    2026-12-15T20:58:02.4153635Z ^[[36;1m  if [[ Linux == macOS ]]; then^[[0m
+Verify repository formatting    Set up Rust    2026-12-15T20:58:02.4153957Z ^[[36;1m    echo "toolchain=1.$((($(date -v-$(sed 's/stable \([0-9]*\) \(.\).*/\1\2/' <<< $toolchain) +%s)/60/60/24-16569)/7/6))" >> $GITHUB_OUTPUT^[[0m
+Verify repository formatting    Set up Rust    2026-12-15T20:58:02.4154231Z ^[[36;1m  else^[[0m
+Verify repository formatting    Set up Rust    2026-12-15T20:58:02.4154448Z ^[[36;1m    echo "toolchain=1.$((($(date --date "${toolchain#stable }" +%s)/60/60/24-16569)/7/6))" >> $GITHUB_OUTPUT^[[0m
+Verify repository formatting    Set up Rust    2026-12-15T20:58:02.4154684Z ^[[36;1m  fi^[[0m
+Verify repository formatting    Set up Rust    2026-12-15T20:58:02.4154854Z ^[[36;1melif [[ $toolchain =~ ^stable' 'minus' '[0-9]+' 'releases?$ ]]; then^[[0m
+Verify repository formatting    Set up Rust    2026-12-15T20:58:02.4155131Z ^[[36;1m  echo "toolchain=1.$((($(date +%s)/60/60/24-16569)/7/6-${toolchain//[^0-9]/}))" >> $GITHUB_OUTPUT^[[0m
+Verify repository formatting    Set up Rust    2026-12-15T20:58:02.4155378Z ^[[36;1melif [[ $toolchain =~ ^1\.[0-9]+$ ]]; then^[[0m
+Verify repository formatting    Set up Rust    2026-12-15T20:58:02.4155653Z ^[[36;1m  echo "toolchain=1.$((i=${toolchain#1.}, c=($(date +%s)/60/60/24-16569)/7/6, i+9*i*(10*i<=c)+90*i*(100*i<=c)))" >> $GITHUB_OUTPUT^[[0m
+Verify repository formatting    Set up Rust    2026-12-15T20:58:02.4155908Z ^[[36;1melse^[[0m
+Verify repository formatting    Set up Rust    2026-12-15T20:58:02.4156024Z ^[[36;1m  delimiter=EOF^[[0m
+Verify repository formatting    Set up Rust    2026-12-15T20:58:02.4156194Z ^[[36;1m  while [[ $toolchain == *$delimiter* ]]; do delimiter+=_; done^[[0m
+Verify repository formatting    Set up Rust    2026-12-15T20:58:02.4156461Z ^[[36;1m  printf 'toolchain<<%s\n%s\n%s\n' "$delimiter" "$toolchain" "$delimiter" >> $GITHUB_OUTPUT^[[0m
+Verify repository formatting    Set up Rust    2026-12-15T20:58:02.4156680Z ^[[36;1mfi^[[0m
+Verify repository formatting    Set up Rust    2026-12-15T20:58:02.4187297Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+Verify repository formatting    Set up Rust    2026-12-15T20:58:02.4187493Z env:
+Verify repository formatting    Set up Rust    2026-12-15T20:58:02.4187606Z   GOTOOLCHAIN: local
+Verify repository formatting    Set up Rust    2026-12-15T20:58:02.4187729Z   toolchain: stable
+Verify repository formatting    Set up Rust    2026-12-15T20:58:02.4187848Z ##[endgroup]
+Verify repository formatting    Set up Rust    2026-12-15T20:58:02.4272812Z ##[end-action id=__dtolnay_rust-toolchain.parse;outcome=success;conclusion=success;duration_ms=15]
+Verify repository formatting    Set up Rust    2026-12-15T20:58:02.4275620Z ##[start-action display=Set $CARGO_HOME;id=__dtolnay_rust-toolchain.__run]
+Verify repository formatting    Set up Rust    2026-12-15T20:58:02.4287466Z ##[group]Run echo CARGO_HOME=${CARGO_HOME:-"$HOME/.cargo"} >> $GITHUB_ENV
+Verify repository formatting    Set up Rust    2026-12-15T20:58:02.4287735Z ^[[36;1mecho CARGO_HOME=${CARGO_HOME:-"$HOME/.cargo"} >> $GITHUB_ENV^[[0m
+Verify repository formatting    Set up Rust    2026-12-15T20:58:02.4311051Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+Verify repository formatting    Set up Rust    2026-12-15T20:58:02.4311229Z env:
+Verify repository formatting    Set up Rust    2026-12-15T20:58:02.4311338Z   GOTOOLCHAIN: local
+Verify repository formatting    Set up Rust    2026-12-15T20:58:02.4311465Z ##[endgroup]
+Verify repository formatting    Set up Rust    2026-12-15T20:58:02.4354246Z ##[end-action id=__dtolnay_rust-toolchain.__run;outcome=success;conclusion=success;duration_ms=7]
+Verify repository formatting    Set up Rust    2026-12-15T20:58:02.4355457Z ##[start-action display=Install rustup if needed;id=__dtolnay_rust-toolchain.__run_2]
+Verify repository formatting    Set up Rust    2026-12-15T20:58:02.4368667Z ##[group]Run if ! command -v rustup &>/dev/null; then
+Verify repository formatting    Set up Rust    2026-12-15T20:58:02.4368877Z ^[[36;1mif ! command -v rustup &>/dev/null; then^[[0m
+Verify repository formatting    Set up Rust    2026-12-15T20:58:02.4369273Z ^[[36;1m  curl --proto '=https' --tlsv1.2 --retry 10 --retry-connrefused --location --silent --show-error --fail https://sh.rustup.rs | sh -s -- --default-toolchain none -y^[[0m
+Verify repository formatting    Set up Rust    2026-12-15T20:58:02.4369645Z ^[[36;1m  echo "$CARGO_HOME/bin" >> $GITHUB_PATH^[[0m
+Verify repository formatting    Set up Rust    2026-12-15T20:58:02.4369797Z ^[[36;1mfi^[[0m
+Verify repository formatting    Set up Rust    2026-12-15T20:58:02.4392173Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+Verify repository formatting    Set up Rust    2026-12-15T20:58:02.4392626Z env:
+Verify repository formatting    Set up Rust    2026-12-15T20:58:02.4392738Z   GOTOOLCHAIN: local
+Verify repository formatting    Set up Rust    2026-12-15T20:58:02.4392868Z   CARGO_HOME: /home/runner/.cargo
+Verify repository formatting    Set up Rust    2026-12-15T20:58:02.4393009Z ##[endgroup]
+Verify repository formatting    Set up Rust    2026-12-15T20:58:02.4433507Z ##[end-action id=__dtolnay_rust-toolchain.__run_2;outcome=success;conclusion=success;duration_ms=7]
+Verify repository formatting    Set up Rust    2026-12-15T20:58:02.4434731Z ##[start-action display=Install rustup if needed on windows;id=__dtolnay_rust-toolchain.__run_3]
+Verify repository formatting    Set up Rust    2026-12-15T20:58:02.4456463Z ##[end-action id=__dtolnay_rust-toolchain.__run_3;outcome=skipped;conclusion=skipped;duration_ms=0]
+Verify repository formatting    Set up Rust    2026-12-15T20:58:02.4466079Z ##[start-action display=rustup toolchain install stable;id=__dtolnay_rust-toolchain.__run_4]
+Verify repository formatting    Set up Rust    2026-12-15T20:58:02.4476874Z ##[group]Run set -f  # split targets and components on commas and whitespace, without glob expansion
+Verify repository formatting    Set up Rust    2026-12-15T20:58:02.4477236Z ^[[36;1mset -f  # split targets and components on commas and whitespace, without glob expansion^[[0m
+Verify repository formatting    Set up Rust    2026-12-15T20:58:02.4477464Z ^[[36;1mflags=()^[[0m
+Verify repository formatting    Set up Rust    2026-12-15T20:58:02.4477627Z ^[[36;1mfor t in ${targets//,/ }; do flags+=(--target "$t"); done^[[0m
+Verify repository formatting    Set up Rust    2026-12-15T20:58:02.4477849Z ^[[36;1mfor c in ${components//,/ }; do flags+=(--component "$c"); done^[[0m
+Verify repository formatting    Set up Rust    2026-12-15T20:58:02.4478119Z ^[[36;1mif [[ $toolchain == nightly && -n $components ]]; then flags+=(--allow-downgrade); fi^[[0m
+Verify repository formatting    Set up Rust    2026-12-15T20:58:02.4478348Z ^[[36;1mlog=$(mktemp)^[[0m
+Verify repository formatting    Set up Rust    2026-12-15T20:58:02.4478481Z ^[[36;1mtrap 'rm -f "$log"' EXIT^[[0m
+Verify repository formatting    Set up Rust    2026-12-15T20:58:02.4478642Z ^[[36;1mfor attempt in 1 2 3 4 5; do^[[0m
+Verify repository formatting    Set up Rust    2026-12-15T20:58:02.4478966Z ^[[36;1m  if rustup toolchain install "$toolchain" "${flags[@]}" --profile minimal --no-self-update --force-non-host 2>&1 | tee "$log"; then^[[0m
+Verify repository formatting    Set up Rust    2026-12-15T20:58:02.4479261Z ^[[36;1m    break^[[0m
+Verify repository formatting    Set up Rust    2026-12-15T20:58:02.4479380Z ^[[36;1m  else^[[0m
+Verify repository formatting    Set up Rust    2026-12-15T20:58:02.4479495Z ^[[36;1m    status=$?^[[0m
+Verify repository formatting    Set up Rust    2026-12-15T20:58:02.4479613Z ^[[36;1m  fi^[[0m
+Verify repository formatting    Set up Rust    2026-12-15T20:58:02.4479774Z ^[[36;1m  if [[ $attempt == 5 ]] || ! grep -Fq 'checksum failed for ' "$log" \^[[0m
+Verify repository formatting    Set up Rust    2026-12-15T20:58:02.4480066Z ^[[36;1m      || ! grep -Fq 'this is likely due to an ongoing update of the official release server' "$log"; then^[[0m
+Verify repository formatting    Set up Rust    2026-12-15T20:58:02.4480312Z ^[[36;1m    exit "$status"^[[0m
+Verify repository formatting    Set up Rust    2026-12-15T20:58:02.4480437Z ^[[36;1m  fi^[[0m
+Verify repository formatting    Set up Rust    2026-12-15T20:58:02.4480632Z ^[[36;1m  echo "Retrying rustup toolchain install in 30 seconds (retry $attempt of 4)" >&2^[[0m
+Verify repository formatting    Set up Rust    2026-12-15T20:58:02.4480854Z ^[[36;1m  sleep 30^[[0m
+Verify repository formatting    Set up Rust    2026-12-15T20:58:02.4480977Z ^[[36;1mdone^[[0m
+Verify repository formatting    Set up Rust    2026-12-15T20:58:02.4504586Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+Verify repository formatting    Set up Rust    2026-12-15T20:58:02.4504766Z env:
+Verify repository formatting    Set up Rust    2026-12-15T20:58:02.4504879Z   GOTOOLCHAIN: local
+Verify repository formatting    Set up Rust    2026-12-15T20:58:02.4505003Z   CARGO_HOME: /home/runner/.cargo
+Verify repository formatting    Set up Rust    2026-12-15T20:58:02.4505138Z   toolchain: stable
+Verify repository formatting    Set up Rust    2026-12-15T20:58:02.4505273Z   targets:
+Verify repository formatting    Set up Rust    2026-12-15T20:58:02.4505381Z   components: rustfmt
+Verify repository formatting    Set up Rust    2026-12-15T20:58:02.4505509Z   RUSTUP_PERMIT_COPY_RENAME: 1
+Verify repository formatting    Set up Rust    2026-12-15T20:58:02.4505643Z ##[endgroup]
+Verify repository formatting    Set up Rust    2026-12-15T20:58:02.5714886Z info: syncing channel updates for stable-x86_64-unknown-linux-gnu
+Verify repository formatting    Set up Rust    2026-12-15T20:58:02.6528835Z info: latest update on 2026-11-27 for version 1.100.1 (20ddd0171 2026-11-25)
+Verify repository formatting    Set up Rust    2026-12-15T20:58:02.6609693Z info: component rustfmt is up to date
+Verify repository formatting    Set up Rust    2026-12-15T20:58:02.6617891Z
+Verify repository formatting    Set up Rust    2026-12-15T20:58:02.6686113Z   stable-x86_64-unknown-linux-gnu unchanged - rustc 1.100.1 (20ddd0171 2026-11-25)
+Verify repository formatting    Set up Rust    2026-12-15T20:58:02.6686774Z
+Verify repository formatting    Set up Rust    2026-12-15T20:58:02.6734409Z ##[end-action id=__dtolnay_rust-toolchain.__run_4;outcome=success;conclusion=success;duration_ms=226]
+Verify repository formatting    Set up Rust    2026-12-15T20:58:02.6738125Z ##[start-action display=rustup default stable;id=__dtolnay_rust-toolchain.__run_5]
+Verify repository formatting    Set up Rust    2026-12-15T20:58:02.6749569Z ##[group]Run rustup default "$toolchain" --force-non-host
+Verify repository formatting    Set up Rust    2026-12-15T20:58:02.6749812Z ^[[36;1mrustup default "$toolchain" --force-non-host^[[0m
+Verify repository formatting    Set up Rust    2026-12-15T20:58:02.6777195Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+Verify repository formatting    Set up Rust    2026-12-15T20:58:02.6777371Z env:
+Verify repository formatting    Set up Rust    2026-12-15T20:58:02.6777487Z   GOTOOLCHAIN: local
+Verify repository formatting    Set up Rust    2026-12-15T20:58:02.6777616Z   CARGO_HOME: /home/runner/.cargo
+Verify repository formatting    Set up Rust    2026-12-15T20:58:02.6777753Z   toolchain: stable
+Verify repository formatting    Set up Rust    2026-12-15T20:58:02.6778014Z ##[endgroup]
+Verify repository formatting    Set up Rust    2026-12-15T20:58:02.6849767Z info: using existing install for stable-x86_64-unknown-linux-gnu
+Verify repository formatting    Set up Rust    2026-12-15T20:58:02.6858750Z info: default toolchain set to stable-x86_64-unknown-linux-gnu
+Verify repository formatting    Set up Rust    2026-12-15T20:58:02.6858980Z
+Verify repository formatting    Set up Rust    2026-12-15T20:58:02.6919857Z   stable-x86_64-unknown-linux-gnu unchanged - rustc 1.100.1 (20ddd0171 2026-11-25)
+Verify repository formatting    Set up Rust    2026-12-15T20:58:02.6920052Z
+Verify repository formatting    Set up Rust    2026-12-15T20:58:02.6932486Z ##[end-action id=__dtolnay_rust-toolchain.__run_5;outcome=success;conclusion=success;duration_ms=19]
+Verify repository formatting    Set up Rust    2026-12-15T20:58:02.6934523Z ##[start-action display=Create cachekey;id=__dtolnay_rust-toolchain.rustc-version]
+Verify repository formatting    Set up Rust    2026-12-15T20:58:02.6945902Z ##[group]Run DATE=$(rustc +"$toolchain" --version --verbose | sed -ne 's/^commit-date: \(20[0-9][0-9]\)-\([01][0-9]\)-\([0-3][0-9]\)$/\1\2\3/p')
+Verify repository formatting    Set up Rust    2026-12-15T20:58:02.6946353Z ^[[36;1mDATE=$(rustc +"$toolchain" --version --verbose | sed -ne 's/^commit-date: \(20[0-9][0-9]\)-\([01][0-9]\)-\([0-3][0-9]\)$/\1\2\3/p')^[[0m
+Verify repository formatting    Set up Rust    2026-12-15T20:58:02.6946698Z ^[[36;1mHASH=$(rustc +"$toolchain" --version --verbose | sed -ne 's/^commit-hash: //p')^[[0m
+Verify repository formatting    Set up Rust    2026-12-15T20:58:02.6946980Z ^[[36;1mecho "cachekey=$(echo $DATE$HASH | head -c12)" >> $GITHUB_OUTPUT^[[0m
+Verify repository formatting    Set up Rust    2026-12-15T20:58:02.6970629Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+Verify repository formatting    Set up Rust    2026-12-15T20:58:02.6970809Z env:
+Verify repository formatting    Set up Rust    2026-12-15T20:58:02.6970919Z   GOTOOLCHAIN: local
+Verify repository formatting    Set up Rust    2026-12-15T20:58:02.6971046Z   CARGO_HOME: /home/runner/.cargo
+Verify repository formatting    Set up Rust    2026-12-15T20:58:02.6971184Z   toolchain: stable
+Verify repository formatting    Set up Rust    2026-12-15T20:58:02.6971301Z ##[endgroup]
+Verify repository formatting    Set up Rust    2026-12-15T20:58:02.7248051Z ##[end-action id=__dtolnay_rust-toolchain.rustc-version;outcome=success;conclusion=success;duration_ms=31]
+Verify repository formatting    Set up Rust    2026-12-15T20:58:02.7249725Z ##[start-action display=Disable incremental compilation;id=__dtolnay_rust-toolchain.__run_6]
+Verify repository formatting    Set up Rust    2026-12-15T20:58:02.7261856Z ##[group]Run if [ -z "${CARGO_INCREMENTAL+set}" ]; then
+Verify repository formatting    Set up Rust    2026-12-15T20:58:02.7262068Z ^[[36;1mif [ -z "${CARGO_INCREMENTAL+set}" ]; then^[[0m
+Verify repository formatting    Set up Rust    2026-12-15T20:58:02.7262246Z ^[[36;1m  echo CARGO_INCREMENTAL=0 >> $GITHUB_ENV^[[0m
+Verify repository formatting    Set up Rust    2026-12-15T20:58:02.7262600Z ^[[36;1mfi^[[0m
+Verify repository formatting    Set up Rust    2026-12-15T20:58:02.7288988Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+Verify repository formatting    Set up Rust    2026-12-15T20:58:02.7289164Z env:
+Verify repository formatting    Set up Rust    2026-12-15T20:58:02.7289278Z   GOTOOLCHAIN: local
+Verify repository formatting    Set up Rust    2026-12-15T20:58:02.7289410Z   CARGO_HOME: /home/runner/.cargo
+Verify repository formatting    Set up Rust    2026-12-15T20:58:02.7289553Z ##[endgroup]
+Verify repository formatting    Set up Rust    2026-12-15T20:58:02.7331371Z ##[end-action id=__dtolnay_rust-toolchain.__run_6;outcome=success;conclusion=success;duration_ms=8]
+Verify repository formatting    Set up Rust    2026-12-15T20:58:02.7332777Z ##[start-action display=Enable colors in Cargo output;id=__dtolnay_rust-toolchain.__run_7]
+Verify repository formatting    Set up Rust    2026-12-15T20:58:02.7343699Z ##[group]Run if [ -z "${CARGO_TERM_COLOR+set}" ]; then
+Verify repository formatting    Set up Rust    2026-12-15T20:58:02.7343913Z ^[[36;1mif [ -z "${CARGO_TERM_COLOR+set}" ]; then^[[0m
+Verify repository formatting    Set up Rust    2026-12-15T20:58:02.7344092Z ^[[36;1m  echo CARGO_TERM_COLOR=always >> $GITHUB_ENV^[[0m
+Verify repository formatting    Set up Rust    2026-12-15T20:58:02.7344256Z ^[[36;1mfi^[[0m
+Verify repository formatting    Set up Rust    2026-12-15T20:58:02.7367184Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+Verify repository formatting    Set up Rust    2026-12-15T20:58:02.7367359Z env:
+Verify repository formatting    Set up Rust    2026-12-15T20:58:02.7367467Z   GOTOOLCHAIN: local
+Verify repository formatting    Set up Rust    2026-12-15T20:58:02.7367602Z   CARGO_HOME: /home/runner/.cargo
+Verify repository formatting    Set up Rust    2026-12-15T20:58:02.7367740Z   CARGO_INCREMENTAL: 0
+Verify repository formatting    Set up Rust    2026-12-15T20:58:02.7367858Z ##[endgroup]
+Verify repository formatting    Set up Rust    2026-12-15T20:58:02.7408539Z ##[end-action id=__dtolnay_rust-toolchain.__run_7;outcome=success;conclusion=success;duration_ms=7]
+Verify repository formatting    Set up Rust    2026-12-15T20:58:02.7410486Z ##[start-action display=Enable Cargo sparse registry;id=__dtolnay_rust-toolchain.__run_8]
+Verify repository formatting    Set up Rust    2026-12-15T20:58:02.7421699Z ##[group]Run # implemented in 1.66, stabilized in 1.68, made default in 1.70
+Verify repository formatting    Set up Rust    2026-12-15T20:58:02.7421976Z ^[[36;1m# implemented in 1.66, stabilized in 1.68, made default in 1.70^[[0m
+Verify repository formatting    Set up Rust    2026-12-15T20:58:02.7422502Z ^[[36;1mif [ -z "${CARGO_REGISTRIES_CRATES_IO_PROTOCOL+set}" -o -f "/home/runner/work/_temp"/.implicit_cargo_registries_crates_io_protocol ]; then^[[0m
+Verify repository formatting    Set up Rust    2026-12-15T20:58:02.7422888Z ^[[36;1m  if rustc +"$toolchain" --version --verbose | grep -q '^release: 1\.6[89]\.'; then^[[0m
+Verify repository formatting    Set up Rust    2026-12-15T20:58:02.7423199Z ^[[36;1m    touch "/home/runner/work/_temp"/.implicit_cargo_registries_crates_io_protocol || true^[[0m
+Verify repository formatting    Set up Rust    2026-12-15T20:58:02.7423614Z ^[[36;1m    echo CARGO_REGISTRIES_CRATES_IO_PROTOCOL=sparse >> $GITHUB_ENV^[[0m
+Verify repository formatting    Set up Rust    2026-12-15T20:58:02.7423883Z ^[[36;1m  elif rustc +"$toolchain" --version --verbose | grep -q '^release: 1\.6[67]\.'; then^[[0m
+Verify repository formatting    Set up Rust    2026-12-15T20:58:02.7424192Z ^[[36;1m    touch "/home/runner/work/_temp"/.implicit_cargo_registries_crates_io_protocol || true^[[0m
+Verify repository formatting    Set up Rust    2026-12-15T20:58:02.7424462Z ^[[36;1m    echo CARGO_REGISTRIES_CRATES_IO_PROTOCOL=git >> $GITHUB_ENV^[[0m
+Verify repository formatting    Set up Rust    2026-12-15T20:58:02.7424646Z ^[[36;1m  fi^[[0m
+Verify repository formatting    Set up Rust    2026-12-15T20:58:02.7424755Z ^[[36;1mfi^[[0m
+Verify repository formatting    Set up Rust    2026-12-15T20:58:02.7448069Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+Verify repository formatting    Set up Rust    2026-12-15T20:58:02.7448251Z env:
+Verify repository formatting    Set up Rust    2026-12-15T20:58:02.7448362Z   GOTOOLCHAIN: local
+Verify repository formatting    Set up Rust    2026-12-15T20:58:02.7448489Z   CARGO_HOME: /home/runner/.cargo
+Verify repository formatting    Set up Rust    2026-12-15T20:58:02.7448630Z   CARGO_INCREMENTAL: 0
+Verify repository formatting    Set up Rust    2026-12-15T20:58:02.7448759Z   CARGO_TERM_COLOR: always
+Verify repository formatting    Set up Rust    2026-12-15T20:58:02.7448886Z   toolchain: stable
+Verify repository formatting    Set up Rust    2026-12-15T20:58:02.7449001Z ##[endgroup]
+Verify repository formatting    Set up Rust    2026-12-15T20:58:02.7681793Z ##[end-action id=__dtolnay_rust-toolchain.__run_8;outcome=success;conclusion=success;duration_ms=27]
+Verify repository formatting    Set up Rust    2026-12-15T20:58:02.7684398Z ##[start-action display=Work around spurious network errors in curl 8.0;id=__dtolnay_rust-toolchain.__run_9]
+Verify repository formatting    Set up Rust    2026-12-15T20:58:02.7695789Z ##[group]Run # https://rust-lang.zulipchat.com/#narrow/stream/246057-t-cargo/topic/timeout.20investigation
+Verify repository formatting    Set up Rust    2026-12-15T20:58:02.7696183Z ^[[36;1m# https://rust-lang.zulipchat.com/#narrow/stream/246057-t-cargo/topic/timeout.20investigation^[[0m
+Verify repository formatting    Set up Rust    2026-12-15T20:58:02.7696509Z ^[[36;1mif rustc +"$toolchain" --version --verbose | grep -q '^release: 1\.7[01]\.'; then^[[0m
+Verify repository formatting    Set up Rust    2026-12-15T20:58:02.7696760Z ^[[36;1m  echo CARGO_HTTP_MULTIPLEXING=false >> $GITHUB_ENV^[[0m
+Verify repository formatting    Set up Rust    2026-12-15T20:58:02.7696926Z ^[[36;1mfi^[[0m
+Verify repository formatting    Set up Rust    2026-12-15T20:58:02.7722482Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+Verify repository formatting    Set up Rust    2026-12-15T20:58:02.7722678Z env:
+Verify repository formatting    Set up Rust    2026-12-15T20:58:02.7722790Z   GOTOOLCHAIN: local
+Verify repository formatting    Set up Rust    2026-12-15T20:58:02.7722922Z   CARGO_HOME: /home/runner/.cargo
+Verify repository formatting    Set up Rust    2026-12-15T20:58:02.7723073Z   CARGO_INCREMENTAL: 0
+Verify repository formatting    Set up Rust    2026-12-15T20:58:02.7723200Z   CARGO_TERM_COLOR: always
+Verify repository formatting    Set up Rust    2026-12-15T20:58:02.7723332Z   toolchain: stable
+Verify repository formatting    Set up Rust    2026-12-15T20:58:02.7723449Z ##[endgroup]
+Verify repository formatting    Set up Rust    2026-12-15T20:58:02.7858875Z ##[end-action id=__dtolnay_rust-toolchain.__run_9;outcome=success;conclusion=success;duration_ms=17]
+Verify repository formatting    Set up Rust    2026-12-15T20:58:02.7861357Z ##[start-action display=rustc +stable --version --verbose;id=__dtolnay_rust-toolchain.__run_10]
+Verify repository formatting    Set up Rust    2026-12-15T20:58:02.7872499Z ##[group]Run rustc +"$toolchain" --version --verbose
+Verify repository formatting    Set up Rust    2026-12-15T20:58:02.7872707Z ^[[36;1mrustc +"$toolchain" --version --verbose^[[0m
+Verify repository formatting    Set up Rust    2026-12-15T20:58:02.7896166Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+Verify repository formatting    Set up Rust    2026-12-15T20:58:02.7896338Z env:
+Verify repository formatting    Set up Rust    2026-12-15T20:58:02.7896452Z   GOTOOLCHAIN: local
+Verify repository formatting    Set up Rust    2026-12-15T20:58:02.7896578Z   CARGO_HOME: /home/runner/.cargo
+Verify repository formatting    Set up Rust    2026-12-15T20:58:02.7896714Z   CARGO_INCREMENTAL: 0
+Verify repository formatting    Set up Rust    2026-12-15T20:58:02.7896836Z   CARGO_TERM_COLOR: always
+Verify repository formatting    Set up Rust    2026-12-15T20:58:02.7896964Z   toolchain: stable
+Verify repository formatting    Set up Rust    2026-12-15T20:58:02.7897092Z ##[endgroup]
+Verify repository formatting    Set up Rust    2026-12-15T20:58:02.8013602Z rustc 1.100.1 (20ddd0171 2026-11-25)
+Verify repository formatting    Set up Rust    2026-12-15T20:58:02.8013856Z binary: rustc
+Verify repository formatting    Set up Rust    2026-12-15T20:58:02.8014082Z commit-hash: 20ddd01716a87c0fcf06ae4752d85a4abc15bcdf
+Verify repository formatting    Set up Rust    2026-12-15T20:58:02.8014535Z commit-date: 2026-11-25
+Verify repository formatting    Set up Rust    2026-12-15T20:58:02.8014744Z host: x86_64-unknown-linux-gnu
+Verify repository formatting    Set up Rust    2026-12-15T20:58:02.8014945Z release: 1.100.1
+Verify repository formatting    Set up Rust    2026-12-15T20:58:02.8015122Z LLVM version: 23.1.5
+Verify repository formatting    Set up Rust    2026-12-15T20:58:02.8029777Z ##[end-action id=__dtolnay_rust-toolchain.__run_10;outcome=success;conclusion=success;duration_ms=16]
+Verify repository formatting    Set up Python    ﻿2026-12-15T20:58:02.8105167Z ##[group]Run actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+Verify repository formatting    Set up Python    2026-12-15T20:58:02.8105378Z with:
+Verify repository formatting    Set up Python    2026-12-15T20:58:02.8105492Z   python-version: 3.11
+Verify repository formatting    Set up Python    2026-12-15T20:58:02.8105615Z   check-latest: false
+Verify repository formatting    Set up Python    2026-12-15T20:58:02.8106791Z   token: ***
+Verify repository formatting    Set up Python    2026-12-15T20:58:02.8106955Z   mirror: https://raw.githubusercontent.com/actions/python-versions/main
+Verify repository formatting    Set up Python    2026-12-15T20:58:02.8107161Z   update-environment: true
+Verify repository formatting    Set up Python    2026-12-15T20:58:02.8107292Z   allow-prereleases: false
+Verify repository formatting    Set up Python    2026-12-15T20:58:02.8107418Z   freethreaded: false
+Verify repository formatting    Set up Python    2026-12-15T20:58:02.8107531Z env:
+Verify repository formatting    Set up Python    2026-12-15T20:58:02.8107636Z   GOTOOLCHAIN: local
+Verify repository formatting    Set up Python    2026-12-15T20:58:02.8107757Z   CARGO_HOME: /home/runner/.cargo
+Verify repository formatting    Set up Python    2026-12-15T20:58:02.8107902Z   CARGO_INCREMENTAL: 0
+Verify repository formatting    Set up Python    2026-12-15T20:58:02.8108027Z   CARGO_TERM_COLOR: always
+Verify repository formatting    Set up Python    2026-12-15T20:58:02.8108150Z ##[endgroup]
+Verify repository formatting    Set up Python    2026-12-15T20:58:02.8804691Z ##[group]Installed versions
+Verify repository formatting    Set up Python    2026-12-15T20:58:02.8870326Z Successfully set up CPython (3.11.18)
+Verify repository formatting    Set up Python    2026-12-15T20:58:02.8870732Z ##[endgroup]
+Verify repository formatting    Install pre-commit    ﻿2026-12-15T20:58:02.8942692Z ##[group]Run python -m pip install --disable-pip-version-check pre-commit==4.2.0
+Verify repository formatting    Install pre-commit    2026-12-15T20:58:02.8943160Z ^[[36;1mpython -m pip install --disable-pip-version-check pre-commit==4.2.0^[[0m
+Verify repository formatting    Install pre-commit    2026-12-15T20:58:02.8986797Z shell: /usr/bin/bash -e {0}
+Verify repository formatting    Install pre-commit    2026-12-15T20:58:02.8987017Z env:
+Verify repository formatting    Install pre-commit    2026-12-15T20:58:02.8987186Z   GOTOOLCHAIN: local
+Verify repository formatting    Install pre-commit    2026-12-15T20:58:02.8987391Z   CARGO_HOME: /home/runner/.cargo
+Verify repository formatting    Install pre-commit    2026-12-15T20:58:02.8987609Z   CARGO_INCREMENTAL: 0
+Verify repository formatting    Install pre-commit    2026-12-15T20:58:02.8987800Z   CARGO_TERM_COLOR: always
+Verify repository formatting    Install pre-commit    2026-12-15T20:58:02.8988058Z   pythonLocation: /opt/hostedtoolcache/Python/3.11.18/x64
+Verify repository formatting    Install pre-commit    2026-12-15T20:58:02.8988417Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib/pkgconfig
+Verify repository formatting    Install pre-commit    2026-12-15T20:58:02.8988792Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+Verify repository formatting    Install pre-commit    2026-12-15T20:58:02.8989117Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+Verify repository formatting    Install pre-commit    2026-12-15T20:58:02.8989441Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+Verify repository formatting    Install pre-commit    2026-12-15T20:58:02.8989770Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib
+Verify repository formatting    Install pre-commit    2026-12-15T20:58:02.8990076Z ##[endgroup]
+Verify repository formatting    Install pre-commit    2026-12-15T20:58:03.2819380Z Collecting pre-commit==4.2.0
+Verify repository formatting    Install pre-commit    2026-12-15T20:58:03.3047535Z   Downloading pre_commit-4.2.0-py2.py3-none-any.whl.metadata (1.3 kB)
+Verify repository formatting    Install pre-commit    2026-12-15T20:58:03.3128070Z Collecting cfgv>=2.0.0 (from pre-commit==4.2.0)
+Verify repository formatting    Install pre-commit    2026-12-15T20:58:03.3152002Z   Downloading cfgv-3.5.0-py2.py3-none-any.whl.metadata (8.9 kB)
+Verify repository formatting    Install pre-commit    2026-12-15T20:58:03.3313734Z Collecting identify>=1.0.0 (from pre-commit==4.2.0)
+Verify repository formatting    Install pre-commit    2026-12-15T20:58:03.3339447Z   Downloading identify-2.6.20-py2.py3-none-any.whl.metadata (4.4 kB)
+Verify repository formatting    Install pre-commit    2026-12-15T20:58:03.3422975Z Collecting nodeenv>=0.11.1 (from pre-commit==4.2.0)
+Verify repository formatting    Install pre-commit    2026-12-15T20:58:03.3448374Z   Downloading nodeenv-1.12.0-py3-none-any.whl.metadata (49 kB)
+Verify repository formatting    Install pre-commit    2026-12-15T20:58:03.3790475Z Collecting pyyaml>=5.1 (from pre-commit==4.2.0)
+Verify repository formatting    Install pre-commit    2026-12-15T20:58:03.3816721Z   Downloading pyyaml-6.0.5-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (2.3 kB)
+Verify repository formatting    Install pre-commit    2026-12-15T20:58:03.4030919Z Collecting virtualenv>=20.10.0 (from pre-commit==4.2.0)
+Verify repository formatting    Install pre-commit    2026-12-15T20:58:03.4054644Z   Downloading virtualenv-21.18.1-py3-none-any.whl.metadata (3.9 kB)
+Verify repository formatting    Install pre-commit    2026-12-15T20:58:03.4136749Z Collecting distlib<1,>=0.4.3 (from virtualenv>=20.10.0->pre-commit==4.2.0)
+Verify repository formatting    Install pre-commit    2026-12-15T20:58:03.4160151Z   Downloading distlib-0.4.5-py2.py3-none-any.whl.metadata (5.3 kB)
+Verify repository formatting    Install pre-commit    2026-12-15T20:58:03.4294490Z Collecting filelock<5,>=3.24.2 (from virtualenv>=20.10.0->pre-commit==4.2.0)
+Verify repository formatting    Install pre-commit    2026-12-15T20:58:03.4320006Z   Downloading filelock-4.6.1-py3-none-any.whl.metadata (2.3 kB)
+Verify repository formatting    Install pre-commit    2026-12-15T20:58:03.4527750Z Collecting packaging>=26.3 (from virtualenv>=20.10.0->pre-commit==4.2.0)
+Verify repository formatting    Install pre-commit    2026-12-15T20:58:03.4551824Z   Downloading packaging-26.4-py3-none-any.whl.metadata (3.5 kB)
+Verify repository formatting    Install pre-commit    2026-12-15T20:58:03.4660632Z Collecting platformdirs<5,>=4.4 (from virtualenv>=20.10.0->pre-commit==4.2.0)
+Verify repository formatting    Install pre-commit    2026-12-15T20:58:03.4683755Z   Downloading platformdirs-4.15.1-py3-none-any.whl.metadata (5.7 kB)
+Verify repository formatting    Install pre-commit    2026-12-15T20:58:03.4761322Z Collecting python-discovery>=1.9.2 (from virtualenv>=20.10.0->pre-commit==4.2.0)
+Verify repository formatting    Install pre-commit    2026-12-15T20:58:03.4785516Z   Downloading python_discovery-1.9.14-py3-none-any.whl.metadata (4.2 kB)
+Verify repository formatting    Install pre-commit    2026-12-15T20:58:03.4848172Z Downloading pre_commit-4.2.0-py2.py3-none-any.whl (220 kB)
+Verify repository formatting    Install pre-commit    2026-12-15T20:58:03.4900503Z Downloading cfgv-3.5.0-py2.py3-none-any.whl (7.4 kB)
+Verify repository formatting    Install pre-commit    2026-12-15T20:58:03.4935648Z Downloading identify-2.6.20-py2.py3-none-any.whl (99 kB)
+Verify repository formatting    Install pre-commit    2026-12-15T20:58:03.4974529Z Downloading nodeenv-1.12.0-py3-none-any.whl (39 kB)
+Verify repository formatting    Install pre-commit    2026-12-15T20:58:03.5009754Z Downloading pyyaml-6.0.5-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (828 kB)
+Verify repository formatting    Install pre-commit    2026-12-15T20:58:03.5080712Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 828.8/828.8 kB 147.4 MB/s  0:00:00
+Verify repository formatting    Install pre-commit    2026-12-15T20:58:03.5104375Z Downloading virtualenv-21.18.1-py3-none-any.whl (3.0 MB)
+Verify repository formatting    Install pre-commit    2026-12-15T20:58:03.5266228Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 3.0/3.0 MB 185.1 MB/s  0:00:00
+Verify repository formatting    Install pre-commit    2026-12-15T20:58:03.5291328Z Downloading distlib-0.4.5-py2.py3-none-any.whl (474 kB)
+Verify repository formatting    Install pre-commit    2026-12-15T20:58:03.5334256Z Downloading filelock-4.6.1-py3-none-any.whl (250 kB)
+Verify repository formatting    Install pre-commit    2026-12-15T20:58:03.5371803Z Downloading platformdirs-4.15.1-py3-none-any.whl (95 kB)
+Verify repository formatting    Install pre-commit    2026-12-15T20:58:03.5407945Z Downloading packaging-26.4-py3-none-any.whl (140 kB)
+Verify repository formatting    Install pre-commit    2026-12-15T20:58:03.5444724Z Downloading python_discovery-1.9.14-py3-none-any.whl (101 kB)
+Verify repository formatting    Install pre-commit    2026-12-15T20:58:03.6027227Z Installing collected packages: distlib, pyyaml, platformdirs, packaging, nodeenv, identify, filelock, cfgv, python-discovery, virtualenv, pre-commit
+Verify repository formatting    Install pre-commit    2026-12-15T20:58:03.9790711Z
+Verify repository formatting    Install pre-commit    2026-12-15T20:58:03.9798085Z Successfully installed cfgv-3.5.0 distlib-0.4.5 filelock-4.6.1 identify-2.6.20 nodeenv-1.12.0 packaging-26.4 platformdirs-4.15.1 pre-commit-4.2.0 python-discovery-1.9.14 pyyaml-6.0.5 virtualenv-21.18.1
+Verify repository formatting    Verify all configured formatters and linters    ﻿2026-12-15T20:58:04.0258052Z ##[group]Run set +e
+Verify repository formatting    Verify all configured formatters and linters    2026-12-15T20:58:04.0258227Z ^[[36;1mset +e^[[0m
+Verify repository formatting    Verify all configured formatters and linters    2026-12-15T20:58:04.0258370Z ^[[36;1mSKIP=sneppx-docs pre-commit run --all-files^[[0m
+Verify repository formatting    Verify all configured formatters and linters    2026-12-15T20:58:04.0258542Z ^[[36;1mstatus=$?^[[0m
+Verify repository formatting    Verify all configured formatters and linters    2026-12-15T20:58:04.0258674Z ^[[36;1mgit --no-pager diff --no-ext-diff^[[0m
+Verify repository formatting    Verify all configured formatters and linters    2026-12-15T20:58:04.0258833Z ^[[36;1mexit "$status"^[[0m
+Verify repository formatting    Verify all configured formatters and linters    2026-12-15T20:58:04.0284718Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+Verify repository formatting    Verify all configured formatters and linters    2026-12-15T20:58:04.0284894Z env:
+Verify repository formatting    Verify all configured formatters and linters    2026-12-15T20:58:04.0285002Z   GOTOOLCHAIN: local
+Verify repository formatting    Verify all configured formatters and linters    2026-12-15T20:58:04.0285126Z   CARGO_HOME: /home/runner/.cargo
+Verify repository formatting    Verify all configured formatters and linters    2026-12-15T20:58:04.0285264Z   CARGO_INCREMENTAL: 0
+Verify repository formatting    Verify all configured formatters and linters    2026-12-15T20:58:04.0285384Z   CARGO_TERM_COLOR: always
+Verify repository formatting    Verify all configured formatters and linters    2026-12-15T20:58:04.0285544Z   pythonLocation: /opt/hostedtoolcache/Python/3.11.18/x64
+Verify repository formatting    Verify all configured formatters and linters    2026-12-15T20:58:04.0285771Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib/pkgconfig
+Verify repository formatting    Verify all configured formatters and linters    2026-12-15T20:58:04.0285995Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+Verify repository formatting    Verify all configured formatters and linters    2026-12-15T20:58:04.0286210Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+Verify repository formatting    Verify all configured formatters and linters    2026-12-15T20:58:04.0286441Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+Verify repository formatting    Verify all configured formatters and linters    2026-12-15T20:58:04.0286644Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib
+Verify repository formatting    Verify all configured formatters and linters    2026-12-15T20:58:04.0286817Z ##[endgroup]
+Verify repository formatting    Verify all configured formatters and linters    2026-12-15T20:58:04.1728310Z [INFO] Initializing environment for https://github.com/pre-commit/pre-commit-hooks.
+Verify repository formatting    Verify all configured formatters and linters    2026-12-15T20:58:04.4685674Z [WARNING] repo `https://github.com/pre-commit/pre-commit-hooks` uses deprecated stage names (commit, push) which will be removed in a future version.  Hint: often `pre-commit autoupdate --repo https://github.com/pre-commit/pre-commit-hooks` will fix this.  if it does not -- consider reporting an issue to that repo.
+Verify repository formatting    Verify all configured formatters and linters    2026-12-15T20:58:04.4709378Z [INFO] Initializing environment for https://github.com/BlankSpruce/gersemi.
+Verify repository formatting    Verify all configured formatters and linters    2026-12-15T20:58:05.8571064Z [INFO] Initializing environment for https://github.com/pocc/pre-commit-hooks.
+Verify repository formatting    Verify all configured formatters and linters    2026-12-15T20:58:06.1319024Z [INFO] Initializing environment for https://github.com/astral-sh/ruff-pre-commit.
+Verify repository formatting    Verify all configured formatters and linters    2026-12-15T20:58:06.3406451Z [INFO] Initializing environment for https://github.com/rbubley/mirrors-prettier.
+Verify repository formatting    Verify all configured formatters and linters    2026-12-15T20:58:06.5765054Z [INFO] Initializing environment for https://github.com/rbubley/mirrors-prettier:prettier@3.9.7.
+Verify repository formatting    Verify all configured formatters and linters    2026-12-15T20:58:06.7899213Z [INFO] Initializing environment for https://github.com/ComPWA/taplo-pre-commit.
+Verify repository formatting    Verify all configured formatters and linters    2026-12-15T20:58:07.0613908Z [INFO] Initializing environment for https://github.com/scop/pre-commit-shfmt.
+Verify repository formatting    Verify all configured formatters and linters    2026-12-15T20:58:07.3165110Z [INFO] Initializing environment for https://github.com/igorshubovych/markdownlint-cli.
+Verify repository formatting    Verify all configured formatters and linters    2026-12-15T20:58:07.6227477Z [INFO] Initializing environment for https://github.com/adrienverge/yamllint.
+Verify repository formatting    Verify all configured formatters and linters    2026-12-15T20:58:07.9225871Z [INFO] Initializing environment for https://github.com/shellcheck-py/shellcheck-py.
+Verify repository formatting    Verify all configured formatters and linters    2026-12-15T20:58:08.1929922Z [INFO] Initializing environment for https://github.com/rhysd/actionlint.
+Verify repository formatting    Verify all configured formatters and linters    2026-12-15T20:58:08.5649671Z [INFO] Initializing environment for https://github.com/gitleaks/gitleaks.
+Verify repository formatting    Verify all configured formatters and linters    2026-12-15T20:58:08.8925944Z [INFO] Installing environment for https://github.com/pre-commit/pre-commit-hooks.
+Verify repository formatting    Verify all configured formatters and linters    2026-12-15T20:58:08.8926298Z [INFO] Once installed this environment will be reused.
+Verify repository formatting    Verify all configured formatters and linters    2026-12-15T20:58:08.8926542Z [INFO] This may take a few minutes...
+Verify repository formatting    Verify all configured formatters and linters    2026-12-15T20:58:11.0901613Z [INFO] Installing environment for https://github.com/BlankSpruce/gersemi.
+Verify repository formatting    Verify all configured formatters and linters    2026-12-15T20:58:11.0901996Z [INFO] Once installed this environment will be reused.
+Verify repository formatting    Verify all configured formatters and linters    2026-12-15T20:58:11.0902433Z [INFO] This may take a few minutes...
+Verify repository formatting    Verify all configured formatters and linters    2026-12-15T20:58:12.7430039Z [INFO] Installing environment for https://github.com/pocc/pre-commit-hooks.
+Verify repository formatting    Verify all configured formatters and linters    2026-12-15T20:58:12.7430550Z [INFO] Once installed this environment will be reused.
+Verify repository formatting    Verify all configured formatters and linters    2026-12-15T20:58:12.7430836Z [INFO] This may take a few minutes...
+Verify repository formatting    Verify all configured formatters and linters    2026-12-15T20:58:14.2010760Z [INFO] Installing environment for https://github.com/astral-sh/ruff-pre-commit.
+Verify repository formatting    Verify all configured formatters and linters    2026-12-15T20:58:14.2011251Z [INFO] Once installed this environment will be reused.
+Verify repository formatting    Verify all configured formatters and linters    2026-12-15T20:58:14.2011482Z [INFO] This may take a few minutes...
+Verify repository formatting    Verify all configured formatters and linters    2026-12-15T20:58:16.1128689Z [INFO] Installing environment for https://github.com/rbubley/mirrors-prettier.
+Verify repository formatting    Verify all configured formatters and linters    2026-12-15T20:58:16.1129386Z [INFO] Once installed this environment will be reused.
+Verify repository formatting    Verify all configured formatters and linters    2026-12-15T20:58:16.1129582Z [INFO] This may take a few minutes...
+Verify repository formatting    Verify all configured formatters and linters    2026-12-15T20:58:17.1532126Z [INFO] Installing environment for https://github.com/ComPWA/taplo-pre-commit.
+Verify repository formatting    Verify all configured formatters and linters    2026-12-15T20:58:17.1532654Z [INFO] Once installed this environment will be reused.
+Verify repository formatting    Verify all configured formatters and linters    2026-12-15T20:58:17.1532852Z [INFO] This may take a few minutes...
+Verify repository formatting    Verify all configured formatters and linters    2026-12-15T20:58:18.7166808Z [INFO] Installing environment for https://github.com/scop/pre-commit-shfmt.
+Verify repository formatting    Verify all configured formatters and linters    2026-12-15T20:58:18.7167300Z [INFO] Once installed this environment will be reused.
+Verify repository formatting    Verify all configured formatters and linters    2026-12-15T20:58:18.7167525Z [INFO] This may take a few minutes...
+Verify repository formatting    Verify all configured formatters and linters    2026-12-15T20:58:20.8658343Z [INFO] Installing environment for https://github.com/igorshubovych/markdownlint-cli.
+Verify repository formatting    Verify all configured formatters and linters    2026-12-15T20:58:20.8658724Z [INFO] Once installed this environment will be reused.
+Verify repository formatting    Verify all configured formatters and linters    2026-12-15T20:58:20.8658945Z [INFO] This may take a few minutes...
+Verify repository formatting    Verify all configured formatters and linters    2026-12-15T20:58:47.4444364Z [INFO] Installing environment for https://github.com/adrienverge/yamllint.
+Verify repository formatting    Verify all configured formatters and linters    2026-12-15T20:58:47.4444801Z [INFO] Once installed this environment will be reused.
+Verify repository formatting    Verify all configured formatters and linters    2026-12-15T20:58:47.4445084Z [INFO] This may take a few minutes...
+Verify repository formatting    Verify all configured formatters and linters    2026-12-15T20:58:49.1492055Z [INFO] Installing environment for https://github.com/shellcheck-py/shellcheck-py.
+Verify repository formatting    Verify all configured formatters and linters    2026-12-15T20:58:49.1492598Z [INFO] Once installed this environment will be reused.
+Verify repository formatting    Verify all configured formatters and linters    2026-12-15T20:58:49.1492873Z [INFO] This may take a few minutes...
+Verify repository formatting    Verify all configured formatters and linters    2026-12-15T20:58:51.5198076Z [INFO] Installing environment for https://github.com/rhysd/actionlint.
+Verify repository formatting    Verify all configured formatters and linters    2026-12-15T20:58:51.5198591Z [INFO] Once installed this environment will be reused.
+Verify repository formatting    Verify all configured formatters and linters    2026-12-15T20:58:51.5198891Z [INFO] This may take a few minutes...
+Verify repository formatting    Verify all configured formatters and linters    2026-12-15T20:59:05.7081417Z [INFO] Installing environment for https://github.com/gitleaks/gitleaks.
+Verify repository formatting    Verify all configured formatters and linters    2026-12-15T20:59:05.7081893Z [INFO] Once installed this environment will be reused.
+Verify repository formatting    Verify all configured formatters and linters    2026-12-15T20:59:05.7084229Z [INFO] This may take a few minutes...
+Verify repository formatting    Verify all configured formatters and linters    2026-12-15T20:59:14.7087961Z trim trailing whitespace.................................................Passed
+Verify repository formatting    Verify all configured formatters and linters    2026-12-15T20:59:14.7897319Z fix end of files.........................................................Passed
+Verify repository formatting    Verify all configured formatters and linters    2026-12-15T20:59:14.9321148Z check yaml...............................................................Passed
+Verify repository formatting    Verify all configured formatters and linters    2026-12-15T20:59:15.0015111Z check toml...............................................................Passed
+Verify repository formatting    Verify all configured formatters and linters    2026-12-15T20:59:15.0787503Z check json...............................................................Passed
+Verify repository formatting    Verify all configured formatters and linters    2026-12-15T20:59:15.1654322Z check for added large files..............................................Passed
+Verify repository formatting    Verify all configured formatters and linters    2026-12-15T20:59:15.2467984Z check for merge conflicts................................................Passed
+Verify repository formatting    Verify all configured formatters and linters    2026-12-15T20:59:15.3331081Z detect private key.......................................................Passed
+Verify repository formatting    Verify all configured formatters and linters    2026-12-15T20:59:15.4189469Z check for case conflicts.................................................Passed
+Verify repository formatting    Verify all configured formatters and linters    2026-12-15T20:59:15.5526724Z mixed line ending........................................................Passed
+Verify repository formatting    Verify all configured formatters and linters    2026-12-15T20:59:15.9393611Z gersemi..................................................................Passed
+Verify repository formatting    Verify all configured formatters and linters    2026-12-15T20:59:19.7696809Z clang-format.............................................................Passed
+Verify repository formatting    Verify all configured formatters and linters    2026-12-15T20:59:19.9084347Z ruff-format..............................................................Failed
+Verify repository formatting    Verify all configured formatters and linters    2026-12-15T20:59:19.9084695Z - hook id: ruff-format
+Verify repository formatting    Verify all configured formatters and linters    2026-12-15T20:59:19.9084844Z - files were modified by this hook
+Verify repository formatting    Verify all configured formatters and linters    2026-12-15T20:59:19.9085229Z
+Verify repository formatting    Verify all configured formatters and linters    2026-12-15T20:59:19.9085349Z 1 file reformatted, 607 files left unchanged
+Verify repository formatting    Verify all configured formatters and linters    2026-12-15T20:59:19.9085511Z
+Verify repository formatting    Verify all configured formatters and linters    2026-12-15T20:59:20.8204675Z prettier.................................................................Passed
+Verify repository formatting    Verify all configured formatters and linters    2026-12-15T20:59:20.8717040Z taplo-format.............................................................Passed
+Verify repository formatting    Verify all configured formatters and linters    2026-12-15T20:59:20.9223999Z shfmt....................................................................Passed
+Verify repository formatting    Verify all configured formatters and linters    2026-12-15T20:59:22.3051663Z markdownlint.............................................................Passed
+Verify repository formatting    Verify all configured formatters and linters    2026-12-15T20:59:22.4969769Z yamllint.................................................................Passed
+Verify repository formatting    Verify all configured formatters and linters    2026-12-15T20:59:22.7932060Z shellcheck...............................................................Passed
+Verify repository formatting    Verify all configured formatters and linters    2026-12-15T20:59:22.8457849Z Lint GitHub Actions workflow files.......................................Passed
+Verify repository formatting    Verify all configured formatters and linters    2026-12-15T20:59:23.3968311Z scan tracked files for credential literals...............................Passed
+Verify repository formatting    Verify all configured formatters and linters    2026-12-15T20:59:23.6013480Z rustfmt workspace........................................................Passed
+Verify repository formatting    Verify all configured formatters and linters    2026-12-15T20:59:23.6580311Z rustfmt security crate...................................................Passed
+Verify repository formatting    Verify all configured formatters and linters    2026-12-15T20:59:23.8732859Z gofmt....................................................................Passed
+Verify repository formatting    Verify all configured formatters and linters    2026-12-15T20:59:23.9475160Z Detect hardcoded secrets.................................................Passed
+Verify repository formatting    Verify all configured formatters and linters    2026-12-15T20:59:23.9479800Z sneppx-format --docs (Layer 1/4 doc coverage)...........................Skipped
+Verify repository formatting    Verify all configured formatters and linters    2026-12-15T20:59:24.0090360Z diff --git a/tests/python/test_mkdocs_nav.py b/tests/python/test_mkdocs_nav.py
+Verify repository formatting    Verify all configured formatters and linters    2026-12-15T20:59:24.0090794Z index 7a3e50d..7a25cfe 100644
+Verify repository formatting    Verify all configured formatters and linters    2026-12-15T20:59:24.0091030Z --- a/tests/python/test_mkdocs_nav.py
+Verify repository formatting    Verify all configured formatters and linters    2026-12-15T20:59:24.0091266Z +++ b/tests/python/test_mkdocs_nav.py
+Verify repository formatting    Verify all configured formatters and linters    2026-12-15T20:59:24.0091606Z @@ -37,9 +37,7 @@ def test_duplicate_sibling_label_detected(tmp_path: Path):
+Verify repository formatting    Verify all configured formatters and linters    2026-12-15T20:59:24.0091968Z      old_docs = mod.DOCS
+Verify repository formatting    Verify all configured formatters and linters    2026-12-15T20:59:24.0092206Z      mod.DOCS = docs.resolve()
+Verify repository formatting    Verify all configured formatters and linters    2026-12-15T20:59:24.0092530Z      try:
+Verify repository formatting    Verify all configured formatters and linters    2026-12-15T20:59:24.0092714Z -        errors = mod.validate_group(
+Verify repository formatting    Verify all configured formatters and linters    2026-12-15T20:59:24.0092913Z -            [{"Intro": "a.md"}, {"Intro": "b.md"}], "nav", {}
+Verify repository formatting    Verify all configured formatters and linters    2026-12-15T20:59:24.0093090Z -        )
+Verify repository formatting    Verify all configured formatters and linters    2026-12-15T20:59:24.0093272Z +        errors = mod.validate_group([{"Intro": "a.md"}, {"Intro": "b.md"}], "nav", {})
+Verify repository formatting    Verify all configured formatters and linters    2026-12-15T20:59:24.0093488Z      finally:
+Verify repository formatting    Verify all configured formatters and linters    2026-12-15T20:59:24.0093971Z          mod.DOCS = old_docs
+Verify repository formatting    Verify all configured formatters and linters    2026-12-15T20:59:24.0094199Z      assert any("duplicate sibling navigation label" in e for e in errors)
+Verify repository formatting    Verify all configured formatters and linters    2026-12-15T20:59:24.0094455Z @@ -53,9 +51,7 @@ def test_duplicate_target_detected(tmp_path: Path):
+Verify repository formatting    Verify all configured formatters and linters    2026-12-15T20:59:24.0094657Z      old_docs = mod.DOCS
+Verify repository formatting    Verify all configured formatters and linters    2026-12-15T20:59:24.0094809Z      mod.DOCS = docs.resolve()
+Verify repository formatting    Verify all configured formatters and linters    2026-12-15T20:59:24.0095027Z      try:
+Verify repository formatting    Verify all configured formatters and linters    2026-12-15T20:59:24.0095358Z -        errors = mod.validate_group(
+Verify repository formatting    Verify all configured formatters and linters    2026-12-15T20:59:24.0095606Z -            [{"One": "a.md"}, {"Two": "a.md"}], "nav", {}
+Verify repository formatting    Verify all configured formatters and linters    2026-12-15T20:59:24.0095835Z -        )
+Verify repository formatting    Verify all configured formatters and linters    2026-12-15T20:59:24.0096084Z +        errors = mod.validate_group([{"One": "a.md"}, {"Two": "a.md"}], "nav", {})
+Verify repository formatting    Verify all configured formatters and linters    2026-12-15T20:59:24.0096285Z      finally:
+Verify repository formatting    Verify all configured formatters and linters    2026-12-15T20:59:24.0096426Z          mod.DOCS = old_docs
+Verify repository formatting    Verify all configured formatters and linters    2026-12-15T20:59:24.0096635Z      assert any("duplicate navigation target" in e for e in errors)
+Verify repository formatting    Verify all configured formatters and linters    2026-12-15T20:59:24.0100432Z ##[error]Process completed with exit code 1.
+Verify repository formatting    Post Check out source    ﻿2026-12-15T20:59:24.0178477Z Post job cleanup.
+Verify repository formatting    Post Check out source    2026-12-15T20:59:24.0713710Z [command]/usr/bin/git version
+Verify repository formatting    Post Check out source    2026-12-15T20:59:24.0747208Z git version 2.56.1
+Verify repository formatting    Post Check out source    2026-12-15T20:59:24.0769706Z Temporarily overriding HOME='/home/runner/work/_temp/6db77c10-88ad-4f38-9595-37968a7a45f5' before making global git config changes
+Verify repository formatting    Post Check out source    2026-12-15T20:59:24.0770199Z Adding repository directory to the temporary git global config as a safe directory
+Verify repository formatting    Post Check out source    2026-12-15T20:59:24.0772947Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/sneppx-alg/sneppx-alg
+Verify repository formatting    Post Check out source    2026-12-15T20:59:24.0801126Z Removing SSH command configuration
+Verify repository formatting    Post Check out source    2026-12-15T20:59:24.0805746Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+Verify repository formatting    Post Check out source    2026-12-15T20:59:24.0834128Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+Verify repository formatting    Post Check out source    2026-12-15T20:59:24.1071033Z Removing HTTP extra header
+Verify repository formatting    Post Check out source    2026-12-15T20:59:24.1075796Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+Verify repository formatting    Post Check out source    2026-12-15T20:59:24.1109252Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+Verify repository formatting    Post Check out source    2026-12-15T20:59:24.1332069Z Removing includeIf entries pointing to credentials config files
+Verify repository formatting    Post Check out source    2026-12-15T20:59:24.1337224Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+Verify repository formatting    Post Check out source    2026-12-15T20:59:24.1364982Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+Verify repository formatting    Complete job    ﻿2026-12-15T20:59:24.1689624Z Cleaning up orphan processes
