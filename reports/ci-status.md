@@ -4,9 +4,9 @@
 - Message: test(docs): guard mkdocs nav and add nav/packaging checks to CI
 - Overall: failing
 - Failing: 3
-- Passing: 4
-- Still running: 4
-- Updated: 2026-12-15 21:00:03 UTC
+- Passing: 6
+- Still running: 2
+- Updated: 2026-12-15 21:00:54 UTC
 
 ## Failing workflows
 
@@ -20,11 +20,13 @@
 
 | Workflow | Result | Jobs | Run | Log |
 | --- | --- | --- | --- | --- |
+| CI | success | 2 | [run](https://github.com/SneppX/sneppx-alg/actions/runs/49645560449) | [log](ci-logs/ci.txt) |
 | CUDA software fallback compile | success | 1 | [run](https://github.com/SneppX/sneppx-alg/actions/runs/49645560366) | [log](ci-logs/cuda-software-fallback-compile.txt) |
 | Cleanup merged automation branches | success | 1 | [run](https://github.com/SneppX/sneppx-alg/actions/runs/49645560252) | [log](ci-logs/cleanup-merged-automation-branches.txt) |
 | Lint & Docs Checks | success | 1 | [run](https://github.com/SneppX/sneppx-alg/actions/runs/49645560417) | [log](ci-logs/lint-docs-checks.txt) |
 | Python package artifact validation | success | 3 | [run](https://github.com/SneppX/sneppx-alg/actions/runs/49645560250) | [log](ci-logs/python-package-artifact-validation.txt) |
+| Secret scan | success | 1 | [run](https://github.com/SneppX/sneppx-alg/actions/runs/49645560573) | [log](ci-logs/secret-scan.txt) |
 
 ## Still running
 
-CI, Dependency SBOM and license inventory, Publish documentation to GitHub Pages, Secret scan
+Dependency SBOM and license inventory, Publish documentation to GitHub Pages
