@@ -37,9 +37,7 @@ def test_duplicate_sibling_label_detected(tmp_path: Path):
     old_docs = mod.DOCS
     mod.DOCS = docs.resolve()
     try:
-        errors = mod.validate_group(
-            [{"Intro": "a.md"}, {"Intro": "b.md"}], "nav", {}
-        )
+        errors = mod.validate_group([{"Intro": "a.md"}, {"Intro": "b.md"}], "nav", {})
     finally:
         mod.DOCS = old_docs
     assert any("duplicate sibling navigation label" in e for e in errors)
@@ -53,9 +51,7 @@ def test_duplicate_target_detected(tmp_path: Path):
     old_docs = mod.DOCS
     mod.DOCS = docs.resolve()
     try:
-        errors = mod.validate_group(
-            [{"One": "a.md"}, {"Two": "a.md"}], "nav", {}
-        )
+        errors = mod.validate_group([{"One": "a.md"}, {"Two": "a.md"}], "nav", {})
     finally:
         mod.DOCS = old_docs
     assert any("duplicate navigation target" in e for e in errors)
