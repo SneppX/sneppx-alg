@@ -602,10 +602,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#5-serve-a-quantized-model" class="md-nav__link">
+  <a href="#5-serve-a-model-reference-api" class="md-nav__link">
     <span class="md-ellipsis">
       
-        5. Serve a quantized model
+        5. Serve a model (reference API)
       
     </span>
   </a>
@@ -5424,10 +5424,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#5-serve-a-quantized-model" class="md-nav__link">
+  <a href="#5-serve-a-model-reference-api" class="md-nav__link">
     <span class="md-ellipsis">
       
-        5. Serve a quantized model
+        5. Serve a model (reference API)
       
     </span>
   </a>
@@ -5497,99 +5497,66 @@ cmake<span class="w"> </span>--build<span class="w"> </span>build<span class="w"
 pip<span class="w"> </span>install<span class="w"> </span>-e<span class="w"> </span>bindings/python
 python<span class="w"> </span>-c<span class="w"> </span><span class="s2">"from SneppX_ALG import Tensor, Linear, AdamW, Trainer; print('ok')"</span>
 </code></pre></div>
-<p>The bindings fall back to a pure-NumPy engine when no native <code>_SNEPPX_c</code>/<code>_SNEPPX_c</code>
-extension is present, so imports succeed on any Python 3.11+ machine.</p>
+<p>The bindings fall back to a pure-NumPy engine when no native <code>_SNEPPX_c</code>
+extension is present, so imports succeed on any Python 3.9+ machine.</p>
 <h2 id="3-run-your-first-tensor-op">3. Run your first tensor op<a class="headerlink" href="#3-run-your-first-tensor-op" title="Permanent link">&para;</a></h2>
-<div class="highlight"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">SneppX_ALG</span><span class="w"> </span><span class="kn">import</span> <span class="n">Tensor</span><span class="p">,</span> <span class="n">SNEPPXDtype</span>
+<div class="highlight"><pre><span></span><code><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">SneppX_ALG</span><span class="w"> </span><span class="kn">import</span> <span class="n">Tensor</span>
 
-<span class="n">a</span> <span class="o">=</span> <span class="n">Tensor</span><span class="p">([[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">],</span>
-            <span class="p">[</span><span class="mi">4</span><span class="p">,</span> <span class="mi">5</span><span class="p">,</span> <span class="mi">6</span><span class="p">]],</span> <span class="n">dtype</span><span class="o">=</span><span class="n">SNEPPXDtype</span><span class="o">.</span><span class="n">FLOAT32</span><span class="p">)</span>
-<span class="n">b</span> <span class="o">=</span> <span class="n">Tensor</span><span class="p">([[</span><span class="mf">0.1</span><span class="p">,</span> <span class="mf">0.2</span><span class="p">],</span>
-            <span class="p">[</span><span class="mf">0.3</span><span class="p">,</span> <span class="mf">0.4</span><span class="p">],</span>
-            <span class="p">[</span><span class="mf">0.5</span><span class="p">,</span> <span class="mf">0.6</span><span class="p">]],</span> <span class="n">dtype</span><span class="o">=</span><span class="n">SNEPPXDtype</span><span class="o">.</span><span class="n">FLOAT32</span><span class="p">)</span>
+<span class="n">a</span> <span class="o">=</span> <span class="n">Tensor</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">],</span> <span class="p">[</span><span class="mi">4</span><span class="p">,</span> <span class="mi">5</span><span class="p">,</span> <span class="mi">6</span><span class="p">]],</span> <span class="n">dtype</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">float32</span><span class="p">))</span>
+<span class="n">b</span> <span class="o">=</span> <span class="n">Tensor</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([[</span><span class="mf">0.1</span><span class="p">,</span> <span class="mf">0.2</span><span class="p">],</span> <span class="p">[</span><span class="mf">0.3</span><span class="p">,</span> <span class="mf">0.4</span><span class="p">],</span> <span class="p">[</span><span class="mf">0.5</span><span class="p">,</span> <span class="mf">0.6</span><span class="p">]],</span> <span class="n">dtype</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">float32</span><span class="p">))</span>
 
-<span class="c1"># HSS (state space) projection: y = a @ b  +  gelu(b @ a.T)</span>
-<span class="n">y</span> <span class="o">=</span> <span class="n">a</span><span class="o">.</span><span class="n">matmul</span><span class="p">(</span><span class="n">b</span><span class="p">)</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">b</span><span class="o">.</span><span class="n">matmul</span><span class="p">(</span><span class="n">a</span><span class="p">)</span><span class="o">.</span><span class="n">transpose</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span><span class="mi">1</span><span class="p">)</span><span class="o">.</span><span class="n">gelu</span><span class="p">())</span>
-<span class="nb">print</span><span class="p">(</span><span class="n">y</span><span class="o">.</span><span class="n">shape</span><span class="p">)</span>      <span class="c1"># (2, 2)</span>
-<span class="nb">print</span><span class="p">(</span><span class="n">y</span><span class="o">.</span><span class="n">to_numpy</span><span class="p">())</span>
+<span class="c1"># Matrix multiply + activation: (2, 3) @ (3, 2) -&gt; (2, 2)</span>
+<span class="n">y</span> <span class="o">=</span> <span class="p">(</span><span class="n">a</span> <span class="o">@</span> <span class="n">b</span><span class="p">)</span> <span class="o">+</span> <span class="p">(</span><span class="n">a</span> <span class="o">@</span> <span class="n">b</span><span class="p">)</span><span class="o">.</span><span class="n">gelu</span><span class="p">()</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">y</span><span class="o">.</span><span class="n">shape</span><span class="p">)</span>   <span class="c1"># (2, 2)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">y</span><span class="o">.</span><span class="n">numpy</span><span class="p">())</span>
 </code></pre></div>
 <h2 id="4-train-a-tiny-classifier-end-to-end">4. Train a tiny classifier end-to-end<a class="headerlink" href="#4-train-a-tiny-classifier-end-to-end" title="Permanent link">&para;</a></h2>
-<div class="highlight"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">SneppX_ALG</span><span class="w"> </span><span class="kn">import</span> <span class="n">Tensor</span><span class="p">,</span> <span class="n">Linear</span><span class="p">,</span> <span class="n">AdamW</span><span class="p">,</span> <span class="n">Trainer</span><span class="p">,</span> <span class="n">SNEPPXDtype</span>
-<span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<div class="highlight"><pre><span></span><code><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">SneppX_ALG</span><span class="w"> </span><span class="kn">import</span> <span class="n">F</span><span class="p">,</span> <span class="n">Tensor</span><span class="p">,</span> <span class="n">Linear</span><span class="p">,</span> <span class="n">AdamW</span>
+
+<span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">seed</span><span class="p">(</span><span class="mi">0</span><span class="p">)</span>
 
 <span class="c1"># 2-class synthetic batch</span>
-<span class="n">X</span> <span class="o">=</span> <span class="n">Tensor</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">randn</span><span class="p">(</span><span class="mi">64</span><span class="p">,</span> <span class="mi">16</span><span class="p">)</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="s1">'float32'</span><span class="p">))</span>
-<span class="n">y</span> <span class="o">=</span> <span class="n">Tensor</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">randint</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="n">size</span><span class="o">=</span><span class="p">(</span><span class="mi">64</span><span class="p">,))</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="s1">'int64'</span><span class="p">))</span>
+<span class="n">X</span> <span class="o">=</span> <span class="n">Tensor</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">randn</span><span class="p">(</span><span class="mi">64</span><span class="p">,</span> <span class="mi">16</span><span class="p">)</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">float32</span><span class="p">))</span>
+<span class="n">y</span> <span class="o">=</span> <span class="n">Tensor</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">randint</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="n">size</span><span class="o">=</span><span class="p">(</span><span class="mi">64</span><span class="p">,))</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">int64</span><span class="p">))</span>
 
-<span class="n">model</span> <span class="o">=</span> <span class="n">Linear</span><span class="p">(</span><span class="mi">16</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="n">SNEPPXDtype</span><span class="o">.</span><span class="n">FLOAT32</span><span class="p">)</span>
-<span class="n">opt</span>   <span class="o">=</span> <span class="n">AdamW</span><span class="p">(</span><span class="n">model</span><span class="o">.</span><span class="n">parameters</span><span class="p">(),</span> <span class="n">lr</span><span class="o">=</span><span class="mf">1e-2</span><span class="p">,</span> <span class="n">weight_decay</span><span class="o">=</span><span class="mf">1e-2</span><span class="p">)</span>
+<span class="n">model</span> <span class="o">=</span> <span class="n">Linear</span><span class="p">(</span><span class="mi">16</span><span class="p">,</span> <span class="mi">2</span><span class="p">)</span>
+<span class="n">opt</span> <span class="o">=</span> <span class="n">AdamW</span><span class="p">(</span><span class="n">model</span><span class="o">.</span><span class="n">parameters</span><span class="p">(),</span> <span class="n">lr</span><span class="o">=</span><span class="mf">1e-2</span><span class="p">,</span> <span class="n">weight_decay</span><span class="o">=</span><span class="mf">1e-2</span><span class="p">)</span>
 
 <span class="k">for</span> <span class="n">step</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">200</span><span class="p">):</span>
-    <span class="n">logits</span> <span class="o">=</span> <span class="n">model</span><span class="p">(</span><span class="n">X</span><span class="p">)</span>                      <span class="c1"># HSS -&gt; SER logits</span>
-    <span class="n">loss</span>   <span class="o">=</span> <span class="n">logits</span><span class="o">.</span><span class="n">sparse_softmax_cross_entropy</span><span class="p">(</span><span class="n">y</span><span class="p">)</span>
+    <span class="n">logits</span> <span class="o">=</span> <span class="n">model</span><span class="p">(</span><span class="n">X</span><span class="p">)</span>
+    <span class="n">loss</span> <span class="o">=</span> <span class="n">F</span><span class="o">.</span><span class="n">cross_entropy</span><span class="p">(</span><span class="n">logits</span><span class="p">,</span> <span class="n">y</span><span class="p">)</span>
     <span class="n">loss</span><span class="o">.</span><span class="n">backward</span><span class="p">()</span>
     <span class="n">opt</span><span class="o">.</span><span class="n">step</span><span class="p">()</span>
     <span class="n">opt</span><span class="o">.</span><span class="n">zero_grad</span><span class="p">()</span>
     <span class="k">if</span> <span class="n">step</span> <span class="o">%</span> <span class="mi">50</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
-        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"step </span><span class="si">{</span><span class="n">step</span><span class="si">:</span><span class="s2">3d</span><span class="si">}</span><span class="s2">  loss=</span><span class="si">{</span><span class="n">loss</span><span class="o">.</span><span class="n">item</span><span class="p">()</span><span class="si">:</span><span class="s2">.4f</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"step </span><span class="si">{</span><span class="n">step</span><span class="si">:</span><span class="s2">3d</span><span class="si">}</span><span class="s2">  loss=</span><span class="si">{</span><span class="nb">float</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">loss</span><span class="o">.</span><span class="n">data</span><span class="p">)</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="o">-</span><span class="mi">1</span><span class="p">)[</span><span class="mi">0</span><span class="p">])</span><span class="si">:</span><span class="s2">.4f</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
 </code></pre></div>
-<p>The same pipeline applies to the other four stages:</p>
-<table>
-<thead>
-<tr>
-<th>Stage</th>
-<th>What you do</th>
-<th>Entry point</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>HSS</td>
-<td>feature / state encoding</td>
-<td><code>Tensor</code> ops, <code>Linear</code></td>
-</tr>
-<tr>
-<td>SER</td>
-<td>MoE routing / mixing</td>
-<td><code>MixtureOfExperts</code>, <code>Transformer</code></td>
-</tr>
-<tr>
-<td>ARC</td>
-<td>adversarial guard, safety</td>
-<td><code>sneppx-analyze</code> CLI</td>
-</tr>
-<tr>
-<td>NPE</td>
-<td>neural VM / bytecode</td>
-<td><code>sneppx-train --arch npe*</code></td>
-</tr>
-<tr>
-<td>FM</td>
-<td>memory / serving</td>
-<td><code>sneppx-serve</code></td>
-</tr>
-</tbody>
-</table>
-<h2 id="5-serve-a-quantized-model">5. Serve a quantized model<a class="headerlink" href="#5-serve-a-quantized-model" title="Permanent link">&para;</a></h2>
-<div class="highlight"><pre><span></span><code>sneppx-quantize<span class="w">  </span>--model<span class="w"> </span>llama-3-8b<span class="w"> </span><span class="se">\</span>
-<span class="w">                 </span>--mode<span class="w"> </span>int4_awq<span class="w">   </span><span class="se">\</span>
-<span class="w">                 </span>--out<span class="w"> </span>model.int4.safetensors
+<p>This example uses the Python tensor/autograd path. Other repository components
+have different maturity levels; see the
+<a href="../../why-sneppx-alg/">project scope and limitations</a>.</p>
+<h2 id="5-serve-a-model-reference-api">5. Serve a model (reference API)<a class="headerlink" href="#5-serve-a-model-reference-api" title="Permanent link">&para;</a></h2>
+<div class="highlight"><pre><span></span><code>sneppx-serve<span class="w"> </span>--host<span class="w"> </span><span class="m">127</span>.0.0.1<span class="w"> </span>--port<span class="w"> </span><span class="m">8000</span><span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--model-config<span class="w"> </span>model_config.json<span class="w"> </span>--model-id<span class="w"> </span>demo
+</code></pre></div>
+<div class="highlight"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">SneppX_ALG.interface_bindings.serving_client</span><span class="w"> </span><span class="kn">import</span> <span class="n">ServingClient</span>
 
-sneppx-serve<span class="w">     </span>--model<span class="w"> </span>model.int4.safetensors<span class="w"> </span><span class="se">\</span>
-<span class="w">                 </span>--port<span class="w"> </span><span class="m">8000</span><span class="w"> </span><span class="se">\</span>
-<span class="w">                 </span>--api-key<span class="w"> </span><span class="s2">"</span><span class="k">$(</span>pass<span class="w"> </span>show<span class="w"> </span>sneppx-serve-key<span class="k">)</span><span class="s2">"</span>
+<span class="n">client</span> <span class="o">=</span> <span class="n">ServingClient</span><span class="p">(</span><span class="s2">"http://127.0.0.1:8000"</span><span class="p">,</span> <span class="n">api_key</span><span class="o">=</span><span class="s2">"your-api-key"</span><span class="p">)</span>
+<span class="n">version</span><span class="p">,</span> <span class="n">output</span> <span class="o">=</span> <span class="n">client</span><span class="o">.</span><span class="n">generate</span><span class="p">(</span><span class="n">model</span><span class="o">=</span><span class="s2">"demo"</span><span class="p">,</span> <span class="n">inputs</span><span class="o">=</span><span class="p">{</span><span class="s2">"prompt"</span><span class="p">:</span> <span class="s2">"Hello"</span><span class="p">})</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">version</span><span class="p">,</span> <span class="n">output</span><span class="p">)</span>
 </code></pre></div>
-<div class="highlight"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">SneppX_ALG.interface_bindings.serving_client</span><span class="w"> </span><span class="kn">import</span> <span class="n">SNEPPXClient</span>
-<span class="n">c</span> <span class="o">=</span> <span class="n">SNEPPXClient</span><span class="p">(</span><span class="s2">"http://127.0.0.1:8000"</span><span class="p">,</span> <span class="n">api_key</span><span class="o">=</span><span class="s2">"..."</span><span class="p">)</span>
-<span class="n">c</span><span class="o">.</span><span class="n">generate</span><span class="p">(</span><span class="s2">"Explain the S0-S9 security stack in two sentences."</span><span class="p">,</span> <span class="n">max_tokens</span><span class="o">=</span><span class="mi">64</span><span class="p">)</span>
-</code></pre></div>
+<p>The Python server requires explicit authentication configuration for
+non-loopback binds; see the <a href="../serving/">serving guide</a> for the full CLI
+and security notes. The native C HTTP endpoints are a reference scaffold and do
+not load model weights.</p>
 <h2 id="6-distributed-support-status">6. Distributed support status<a class="headerlink" href="#6-distributed-support-status" title="Permanent link">&para;</a></h2>
 <p>The current Python backend does not provide validated multi-rank training.
 Multi-rank process groups, collectives, DDP synchronization, FSDP/ZeRO training,
 and multi-node execution fail closed. The <code>DistributedSampler</code> can partition
 dataset indices locally, but it does not communicate between processes.</p>
-<p>See the <a href="../../distributed-guide/">distributed support matrix</a> before using
-any distributed API. Written tutorials and notebooks are available under
+<p>See the <a href="../../distributed-guide/">distributed support matrix</a> before using any
+distributed API. Written tutorials and notebooks are available under
 <code>docs/tutorials/</code>; each page describes its current prerequisites and limits.</p>
 
 
