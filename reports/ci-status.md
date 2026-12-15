@@ -3,16 +3,17 @@
 - Commit: `74d86edc9eb053267cb3de95f058380591250dcf`
 - Message: fix(ci): retry code size report push on concurrent bot commits
 - Overall: failing
-- Failing: 1
+- Failing: 2
 - Passing: 4
-- Still running: 6
-- Updated: 2026-12-15 21:03:16 UTC
+- Still running: 5
+- Updated: 2026-12-15 21:03:57 UTC
 
 ## Failing workflows
 
 | Workflow | Result | Failed jobs | Failed steps | Run | Log |
 | --- | --- | --- | --- | --- | --- |
 | Code Formatting Check | cancelled | Verify repository formatting | Verify repository formatting: Verify all configured formatters and linters | [run](https://github.com/SneppX/sneppx-alg/actions/runs/49646362157) | [log](ci-logs/code-formatting-check.txt) |
+| Repository-wide formatting verification | failure | Verify all configured formatters and linters | Verify all configured formatters and linters: Verify tracked source files without modifying the worktree | [run](https://github.com/SneppX/sneppx-alg/actions/runs/49646362222) | [log](ci-logs/repository-wide-formatting-verification.txt) |
 
 ## Passing workflows
 
@@ -25,4 +26,4 @@
 
 ## Still running
 
-CI, CUDA software fallback compile, Dependency SBOM and license inventory, Publish documentation to GitHub Pages, Repository-wide formatting verification, Secret scan
+CI, CUDA software fallback compile, Dependency SBOM and license inventory, Publish documentation to GitHub Pages, Secret scan
