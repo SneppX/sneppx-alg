@@ -4,9 +4,9 @@
 - Message: security: fix URL open vulnerability in test_vizmon.py
 - Overall: failing
 - Failing: 2
-- Passing: 6
-- Still running: 3
-- Updated: 2026-12-15 13:47:07 UTC
+- Passing: 7
+- Still running: 2
+- Updated: 2026-12-15 13:47:44 UTC
 
 ## Failing workflows
 
@@ -25,7 +25,8 @@
 | Code size report | success | 1 | [run](https://github.com/SneppX/sneppx-alg/actions/runs/49554045334) | [log](ci-logs/code-size-report.txt) |
 | Lint & Docs Checks | success | 1 | [run](https://github.com/SneppX/sneppx-alg/actions/runs/49554045467) | [log](ci-logs/lint-docs-checks.txt) |
 | Python package artifact validation | success | 3 | [run](https://github.com/SneppX/sneppx-alg/actions/runs/49554045371) | [log](ci-logs/python-package-artifact-validation.txt) |
+| Secret scan | success | 1 | [run](https://github.com/SneppX/sneppx-alg/actions/runs/49554045504) | [log](ci-logs/secret-scan.txt) |
 
 ## Still running
 
-Dependency SBOM and license inventory, Publish documentation to GitHub Pages, Secret scan
+Dependency SBOM and license inventory, Publish documentation to GitHub Pages
