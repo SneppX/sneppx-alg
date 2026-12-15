@@ -149,7 +149,7 @@ if(TARGET neural_security_c)
         test_firewall_engine_native
         ../tests/security/test_firewall_engine.c
     )
-sneppx_enable_test_assertions(test_firewall_engine_native)
+    sneppx_enable_test_assertions(test_firewall_engine_native)
     target_link_libraries(test_firewall_engine_native PRIVATE neural_security_c)
     target_include_directories(
         test_firewall_engine_native
@@ -164,7 +164,7 @@ if(TARGET neural_security_c)
         test_entropy_pool_native
         ../tests/native/test_entropy_pool_native.c
     )
-sneppx_enable_test_assertions(test_entropy_pool_native)
+    sneppx_enable_test_assertions(test_entropy_pool_native)
     target_link_libraries(test_entropy_pool_native PRIVATE neural_security_c)
     target_include_directories(
         test_entropy_pool_native
