@@ -38,76 +38,72 @@ pip install -e bindings/python
 python -c "from SneppX_ALG import Tensor, Linear, AdamW, Trainer; print('ok')"
 ```
 
-The bindings fall back to a pure-NumPy engine when no native `_SNEPPX_c`/`_SNEPPX_c`
-extension is present, so imports succeed on any Python 3.11+ machine.
+The bindings fall back to a pure-NumPy engine when no native `_SNEPPX_c`
+extension is present, so imports succeed on any Python 3.9+ machine.
 
 ## 3. Run your first tensor op
 
 ```python
-from SneppX_ALG import Tensor, SNEPPXDtype
+import numpy as np
+from SneppX_ALG import Tensor
 
-a = Tensor([[1, 2, 3],
-            [4, 5, 6]], dtype=SNEPPXDtype.FLOAT32)
-b = Tensor([[0.1, 0.2],
-            [0.3, 0.4],
-            [0.5, 0.6]], dtype=SNEPPXDtype.FLOAT32)
+a = Tensor(np.array([[1, 2, 3], [4, 5, 6]], dtype=np.float32))
+b = Tensor(np.array([[0.1, 0.2], [0.3, 0.4], [0.5, 0.6]], dtype=np.float32))
 
-# HSS (state space) projection: y = a @ b  +  gelu(b @ a.T)
-y = a.matmul(b).add(b.matmul(a).transpose(0,1).gelu())
-print(y.shape)      # (2, 2)
-print(y.to_numpy())
+# Matrix multiply + activation: (2, 3) @ (3, 2) -> (2, 2)
+y = (a @ b) + (a @ b).gelu()
+print(y.shape)   # (2, 2)
+print(y.numpy())
 ```
 
 ## 4. Train a tiny classifier end-to-end
 
 ```python
-from SneppX_ALG import Tensor, Linear, AdamW, Trainer, SNEPPXDtype
 import numpy as np
+from SneppX_ALG import F, Tensor, Linear, AdamW
+
+np.random.seed(0)
 
 # 2-class synthetic batch
-X = Tensor(np.random.randn(64, 16).astype('float32'))
-y = Tensor(np.random.randint(0, 2, size=(64,)).astype('int64'))
+X = Tensor(np.random.randn(64, 16).astype(np.float32))
+y = Tensor(np.random.randint(0, 2, size=(64,)).astype(np.int64))
 
-model = Linear(16, 2, dtype=SNEPPXDtype.FLOAT32)
-opt   = AdamW(model.parameters(), lr=1e-2, weight_decay=1e-2)
+model = Linear(16, 2)
+opt = AdamW(model.parameters(), lr=1e-2, weight_decay=1e-2)
 
 for step in range(200):
-    logits = model(X)                      # HSS -> SER logits
-    loss   = logits.sparse_softmax_cross_entropy(y)
+    logits = model(X)
+    loss = F.cross_entropy(logits, y)
     loss.backward()
     opt.step()
     opt.zero_grad()
     if step % 50 == 0:
-        print(f"step {step:3d}  loss={loss.item():.4f}")
+        print(f"step {step:3d}  loss={float(np.asarray(loss.data).reshape(-1)[0]):.4f}")
 ```
 
-The same pipeline applies to the other four stages:
+This example uses the Python tensor/autograd path. Other repository components
+have different maturity levels; see the
+[project scope and limitations](../why-sneppx-alg.md).
 
-| Stage | What you do | Entry point |
-|-------|-------------|-------------|
-| HSS   | feature / state encoding | `Tensor` ops, `Linear` |
-| SER   | MoE routing / mixing | `MixtureOfExperts`, `Transformer` |
-| ARC   | adversarial guard, safety | `sneppx-analyze` CLI |
-| NPE   | neural VM / bytecode | `sneppx-train --arch npe*` |
-| FM    | memory / serving | `sneppx-serve` |
-
-## 5. Serve a quantized model
+## 5. Serve a model (reference API)
 
 ```bash
-sneppx-quantize  --model llama-3-8b \
-                 --mode int4_awq   \
-                 --out model.int4.safetensors
-
-sneppx-serve     --model model.int4.safetensors \
-                 --port 8000 \
-                 --api-key "$(pass show sneppx-serve-key)"
+sneppx-serve --host 127.0.0.1 --port 8000 \
+    --model-config model_config.json --model-id demo
 ```
 
 ```python
-from SneppX_ALG.interface_bindings.serving_client import SNEPPXClient
-c = SNEPPXClient("http://127.0.0.1:8000", api_key="...")
-c.generate("Explain the S0-S9 security stack in two sentences.", max_tokens=64)
+from SneppX_ALG.interface_bindings.serving_client import ServingClient
+
+client = ServingClient("http://127.0.0.1:8000", api_key="your-api-key")
+version, output = client.generate(model="demo", inputs={"prompt": "Hello"})
+print(version, output)
 ```
+
+The Python server requires explicit authentication configuration for
+non-loopback binds; see the [serving guide](serving.md) for the full CLI
+and security notes. The native C HTTP endpoints are a reference scaffold and do
+not load model weights.
 
 ## 6. Distributed support status
 
@@ -116,6 +112,6 @@ Multi-rank process groups, collectives, DDP synchronization, FSDP/ZeRO training,
 and multi-node execution fail closed. The `DistributedSampler` can partition
 dataset indices locally, but it does not communicate between processes.
 
-See the [distributed support matrix](../distributed-guide.md) before using
-any distributed API. Written tutorials and notebooks are available under
+See the [distributed support matrix](../distributed-guide.md) before using any
+distributed API. Written tutorials and notebooks are available under
 `docs/tutorials/`; each page describes its current prerequisites and limits.
