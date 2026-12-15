@@ -1,3 +1,8 @@
+<p align="center">
+  <img src="https://raw.githubusercontent.com/SneppX/Brandings/main/assets/logos/raster/sneppx-black-transparent.png#gh-light-mode-only" alt="SneppX logo" width="112">
+  <img src="https://raw.githubusercontent.com/SneppX/Brandings/main/assets/logos/raster/sneppx-white-transparent.png#gh-dark-mode-only" alt="SneppX logo" width="112">
+</p>
+
 # SneppX-ALG
 
 [![PyPI version](https://img.shields.io/pypi/v/sneppx-alg)](https://pypi.org/project/sneppx-alg/)
