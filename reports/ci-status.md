@@ -3,16 +3,18 @@
 - Commit: `3e34494b3d361f3325eddf1134e2e4279129f0a9`
 - Message: test(docs): guard mkdocs nav and add nav/packaging checks to CI
 - Overall: failing
-- Failing: 1
+- Failing: 3
 - Passing: 4
-- Still running: 6
-- Updated: 2026-12-15 20:59:24 UTC
+- Still running: 4
+- Updated: 2026-12-15 21:00:03 UTC
 
 ## Failing workflows
 
 | Workflow | Result | Failed jobs | Failed steps | Run | Log |
 | --- | --- | --- | --- | --- | --- |
+| Code Formatting Check | failure | Verify repository formatting | Verify repository formatting: Verify all configured formatters and linters | [run](https://github.com/SneppX/sneppx-alg/actions/runs/49645561165) | [log](ci-logs/code-formatting-check.txt) |
 | Code size report | failure | loc | loc: Commit report to main | [run](https://github.com/SneppX/sneppx-alg/actions/runs/49645560478) | [log](ci-logs/code-size-report.txt) |
+| Repository-wide formatting verification | failure | Verify all configured formatters and linters | Verify all configured formatters and linters: Verify tracked source files without modifying the worktree | [run](https://github.com/SneppX/sneppx-alg/actions/runs/49645560329) | [log](ci-logs/repository-wide-formatting-verification.txt) |
 
 ## Passing workflows
 
@@ -25,4 +27,4 @@
 
 ## Still running
 
-CI, Code Formatting Check, Dependency SBOM and license inventory, Publish documentation to GitHub Pages, Repository-wide formatting verification, Secret scan
+CI, Dependency SBOM and license inventory, Publish documentation to GitHub Pages, Secret scan
