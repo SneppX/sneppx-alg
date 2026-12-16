@@ -20,6 +20,7 @@ jobs:
     steps:
       - name: Create a least-privilege SneppX-bot token
         id: app-token
+        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
         uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v3.4.0
         with:
           app-id: ${{ vars.SNEPPX_BOT_APP_ID }}
@@ -29,7 +30,7 @@ jobs:
 
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
-          token: ${{ steps.app-token.outputs.token }}
+          token: ${{ steps.app-token.outputs.token || github.token }}
 
       - name: Count files and lines of code
         shell: python
