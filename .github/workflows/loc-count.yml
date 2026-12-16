@@ -18,7 +18,18 @@ jobs:
   loc:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - name: Create a least-privilege SneppX-bot token
+        id: app-token
+        uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v3.4.0
+        with:
+          app-id: ${{ vars.SNEPPX_BOT_APP_ID }}
+          private-key: ${{ secrets.SNEPPX_BOT_PRIVATE_KEY }}
+          owner: SneppX
+          permission-contents: write
+
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          token: ${{ steps.app-token.outputs.token }}
 
       - name: Count files and lines of code
         shell: python
@@ -107,11 +118,11 @@ jobs:
           name: loc-report
           path: loc-report.json
 
-      - name: Commit report to main
+      - name: Commit report to main as SneppX-bot
         if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
         run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git config user.name "SneppX-bot[bot]"
+          git config user.email "sneppx-bot[bot]@users.noreply.github.com"
           git add reports/loc-report.md
           if git diff --cached --quiet; then
             echo "No report change"
