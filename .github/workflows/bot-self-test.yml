@@ -1,4 +1,4 @@
-name: Bot self test
+name: SneppX-bot self-test
 
 on:
   workflow_dispatch:
@@ -11,43 +11,65 @@ permissions:
 
 jobs:
   self-test:
-    name: Check that SneppX-bot can act
+    name: Verify SneppX-bot installation access
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
-      - name: Check bot configuration
-        id: cfg
+      - name: Validate organization credentials are available
         env:
           APP_ID: ${{ vars.SNEPPX_BOT_APP_ID }}
           APP_KEY: ${{ secrets.SNEPPX_BOT_PRIVATE_KEY }}
         run: |
           set -euo pipefail
           if [ -z "$APP_ID" ] || [ -z "$APP_KEY" ]; then
-            echo "configured=false" >> "$GITHUB_OUTPUT"
-            echo "SneppX-bot is not configured for this repository (missing SNEPPX_BOT_APP_ID variable or SNEPPX_BOT_PRIVATE_KEY secret). Skipping."
-            exit 0
+            echo "::error::Organization variable SNEPPX_BOT_APP_ID or organization secret SNEPPX_BOT_PRIVATE_KEY is unavailable to this repository."
+            exit 1
           fi
-          echo "configured=true" >> "$GITHUB_OUTPUT"
+          echo "Organization-level app credentials are available."
 
-      - name: Create a SneppX-bot token
+      - name: Create an installation token
         id: app
-        if: steps.cfg.outputs.configured == 'true'
         uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v3.4.0
         with:
           app-id: ${{ vars.SNEPPX_BOT_APP_ID }}
           private-key: ${{ secrets.SNEPPX_BOT_PRIVATE_KEY }}
-          owner: ${{ github.repository_owner }}
+          owner: SneppX
 
-      - name: Show what the app can reach and comment on the status issue
-        if: steps.cfg.outputs.configured == 'true'
+      - name: Verify installation repository coverage
         env:
           GH_TOKEN: ${{ steps.app.outputs.token }}
-          APP_SLUG: ${{ steps.app.outputs.app-slug }}
-          REPO: ${{ github.repository }}
         run: |
           set -euo pipefail
-          echo "Token created for app: $APP_SLUG"
-          echo "Repositories this installation can reach:"
-          gh api /installation/repositories --jq '.repositories[].full_name'
-          gh api "repos/$REPO/issues/74/comments" -f body="SneppX-bot ($APP_SLUG) is connected. Self-test ran for commit $GITHUB_SHA." > /dev/null
-          echo "Posted a comment on issue 74."
+
+          expected_repositories=(
+            "SneppX/sneppx-alg"
+            "SneppX/.github"
+            "SneppX/sneppxov"
+            "SneppX/vstodo"
+            "SneppX/Brandings"
+            "SneppX/SFAA"
+            "SneppX/BashLit"
+          )
+
+          mapfile -t installed_repositories < <(
+            gh api /installation/repositories --paginate --jq '.repositories[].full_name' | sort
+          )
+
+          printf 'Repositories visible to SneppX-bot installation:\n'
+          printf '  %s\n' "${installed_repositories[@]}"
+
+          for repository in "${expected_repositories[@]}"; do
+            if ! printf '%s\n' "${installed_repositories[@]}" | grep -Fxq "$repository"; then
+              echo "::error::SneppX-bot installation cannot access $repository."
+              exit 1
+            fi
+
+            actual="$(gh api "repos/$repository" --jq '.full_name')"
+            if [ "$actual" != "$repository" ]; then
+              echo "::error::Unexpected repository identity returned for $repository."
+              exit 1
+            fi
+            echo "Verified read access: $repository"
+          done
+
+          echo "All seven SneppX repositories are accessible to SneppX-bot."
