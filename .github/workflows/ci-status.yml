@@ -37,6 +37,7 @@ jobs:
           app-id: ${{ vars.SNEPPX_BOT_APP_ID }}
           private-key: ${{ secrets.SNEPPX_BOT_PRIVATE_KEY }}
           owner: SneppX
+          repositories: sneppx-alg
           permission-actions: read
           permission-contents: write
           permission-issues: write
