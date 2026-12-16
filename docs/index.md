@@ -2,6 +2,8 @@
 description: "Experimental native C/C++ machine-learning framework with Python tensor, autograd, and neural-network APIs, including installation guides and implementation limits."
 ---
 
+<p align="center"><img src="logo.jpeg" alt="SneppX-ALG logo" width="168"></p>
+
 # SneppX-ALG — Native C/C++ Machine-Learning Framework
 
 SneppX-ALG is an open-source AI and machine-learning project with a native C/C++ codebase and Python bindings. This documentation explains how to install and build the available components, use the documented APIs, understand the repository, and verify implementation status.
