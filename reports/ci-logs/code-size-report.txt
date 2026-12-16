@@ -1,337 +1,337 @@
-loc    Set up job    ﻿2026-12-15T22:42:46.6767320Z Current runner version: '2.338.2'
-loc    Set up job    2026-12-15T22:42:46.6806501Z ##[group]Runner Image Provisioner
-loc    Set up job    2026-12-15T22:42:46.6807739Z Hosted Compute Agent
-loc    Set up job    2026-12-15T22:42:46.6808622Z Version: 20261111.635
-loc    Set up job    2026-12-15T22:42:46.6809580Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
-loc    Set up job    2026-12-15T22:42:46.6810803Z Build Date: 2026-11-11T01:49:01Z
-loc    Set up job    2026-12-15T22:42:46.6812309Z Worker ID: {8553b218-5e3b-4a24-ba2e-612a68d2301a}
-loc    Set up job    2026-12-15T22:42:46.6813863Z Region: eastus
-loc    Set up job    2026-12-15T22:42:46.6814571Z Cloud: Azure
-loc    Set up job    2026-12-15T22:42:46.6815147Z ##[endgroup]
-loc    Set up job    2026-12-15T22:42:46.6817110Z ##[group]Operating System
-loc    Set up job    2026-12-15T22:42:46.6817921Z Ubuntu
-loc    Set up job    2026-12-15T22:42:46.6818491Z 26.04.1
-loc    Set up job    2026-12-15T22:42:46.6819525Z LTS
-loc    Set up job    2026-12-15T22:42:46.6820068Z ##[endgroup]
-loc    Set up job    2026-12-15T22:42:46.6820618Z ##[group]Runner Image
-loc    Set up job    2026-12-15T22:42:46.6821308Z Image: ubuntu-26.04
-loc    Set up job    2026-12-15T22:42:46.6821976Z Version: 20261129.15.1
-loc    Set up job    2026-12-15T22:42:46.6823121Z Included Software: https://github.com/actions/runner-images/blob/ubuntu26/20261129.15/images/ubuntu/Ubuntu2604-Readme.md
-loc    Set up job    2026-12-15T22:42:46.6825973Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu26%2F20261129.15
-loc    Set up job    2026-12-15T22:42:46.6826974Z ##[endgroup]
-loc    Set up job    2026-12-15T22:42:46.6828377Z ##[group]GITHUB_TOKEN Permissions
-loc    Set up job    2026-12-15T22:42:46.6831071Z Contents: write
-loc    Set up job    2026-12-15T22:42:46.6831764Z Metadata: read
-loc    Set up job    2026-12-15T22:42:46.6832353Z ##[endgroup]
-loc    Set up job    2026-12-15T22:42:46.6834985Z Secret source: Actions
-loc    Set up job    2026-12-15T22:42:46.6835994Z Cache mode: write
-loc    Set up job    2026-12-15T22:42:46.6836955Z Prepare workflow directory
-loc    Set up job    2026-12-15T22:42:46.7202410Z Prepare all required actions
-loc    Set up job    2026-12-15T22:42:46.7289135Z Getting action download info
-loc    Set up job    2026-12-15T22:42:47.0170369Z Download action repository 'actions/checkout@v4' (SHA:11d5960a326750d5838078e36cf38b85af677262)
-loc    Set up job    2026-12-15T22:42:47.1205960Z Download action repository 'actions/upload-artifact@v4' (SHA:ea165f8d65b6e75b540449e92b4886f43607fa02)
-loc    Set up job    2026-12-15T22:42:47.3254324Z Complete job name: loc
-loc    Run actions/checkout@v4    ﻿2026-12-15T22:42:47.4239155Z ##[group]Run actions/checkout@v4
-loc    Run actions/checkout@v4    2026-12-15T22:42:47.4240789Z with:
-loc    Run actions/checkout@v4    2026-12-15T22:42:47.4241701Z   repository: SneppX/sneppx-alg
-loc    Run actions/checkout@v4    2026-12-15T22:42:47.4249913Z   token: ***
-loc    Run actions/checkout@v4    2026-12-15T22:42:47.4250902Z   ssh-strict: true
-loc    Run actions/checkout@v4    2026-12-15T22:42:47.4251868Z   ssh-user: git
-loc    Run actions/checkout@v4    2026-12-15T22:42:47.4252945Z   persist-credentials: true
-loc    Run actions/checkout@v4    2026-12-15T22:42:47.4254235Z   clean: true
-loc    Run actions/checkout@v4    2026-12-15T22:42:47.4255190Z   sparse-checkout-cone-mode: true
-loc    Run actions/checkout@v4    2026-12-15T22:42:47.4256305Z   fetch-depth: 1
-loc    Run actions/checkout@v4    2026-12-15T22:42:47.4257310Z   fetch-tags: false
-loc    Run actions/checkout@v4    2026-12-15T22:42:47.4258237Z   show-progress: true
-loc    Run actions/checkout@v4    2026-12-15T22:42:47.4259282Z   lfs: false
-loc    Run actions/checkout@v4    2026-12-15T22:42:47.4260172Z   submodules: false
-loc    Run actions/checkout@v4    2026-12-15T22:42:47.4261166Z   set-safe-directory: true
-loc    Run actions/checkout@v4    2026-12-15T22:42:47.4262289Z   allow-unsafe-pr-checkout: false
-loc    Run actions/checkout@v4    2026-12-15T22:42:47.4264061Z ##[endgroup]
-loc    Run actions/checkout@v4    2026-12-15T22:42:47.7545149Z Syncing repository: SneppX/sneppx-alg
-loc    Run actions/checkout@v4    2026-12-15T22:42:47.7548387Z ##[group]Getting Git version info
-loc    Run actions/checkout@v4    2026-12-15T22:42:47.7550782Z Working directory is '/home/runner/work/sneppx-alg/sneppx-alg'
-loc    Run actions/checkout@v4    2026-12-15T22:42:47.7553492Z [command]/usr/bin/git version
-loc    Run actions/checkout@v4    2026-12-15T22:42:47.7591721Z git version 2.56.1
-loc    Run actions/checkout@v4    2026-12-15T22:42:47.7617510Z ##[endgroup]
-loc    Run actions/checkout@v4    2026-12-15T22:42:47.7640028Z Temporarily overriding HOME='/home/runner/work/_temp/1bd07cfa-4dd7-49af-8745-519b44348998' before making global git config changes
-loc    Run actions/checkout@v4    2026-12-15T22:42:47.7645896Z Adding repository directory to the temporary git global config as a safe directory
-loc    Run actions/checkout@v4    2026-12-15T22:42:47.7650592Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/sneppx-alg/sneppx-alg
-loc    Run actions/checkout@v4    2026-12-15T22:42:47.7736613Z Deleting the contents of '/home/runner/work/sneppx-alg/sneppx-alg'
-loc    Run actions/checkout@v4    2026-12-15T22:42:47.7742338Z ##[group]Initializing the repository
-loc    Run actions/checkout@v4    2026-12-15T22:42:47.7748715Z [command]/usr/bin/git init /home/runner/work/sneppx-alg/sneppx-alg
-loc    Run actions/checkout@v4    2026-12-15T22:42:47.7910568Z hint: Using 'master' as the name for the initial branch. This default branch name
-loc    Run actions/checkout@v4    2026-12-15T22:42:47.7928866Z hint: will change to "main" in Git 3.0. To configure the initial branch name
-loc    Run actions/checkout@v4    2026-12-15T22:42:47.7934054Z hint: to use in all of your new repositories, which will suppress this warning,
-loc    Run actions/checkout@v4    2026-12-15T22:42:47.7937652Z hint: call:
-loc    Run actions/checkout@v4    2026-12-15T22:42:47.7939836Z hint:
-loc    Run actions/checkout@v4    2026-12-15T22:42:47.7942452Z hint:     git config --global init.defaultBranch <name>
-loc    Run actions/checkout@v4    2026-12-15T22:42:47.7945445Z hint:
-loc    Run actions/checkout@v4    2026-12-15T22:42:47.7947960Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
-loc    Run actions/checkout@v4    2026-12-15T22:42:47.7951898Z hint: 'development'. The just-created branch can be renamed via this command:
-loc    Run actions/checkout@v4    2026-12-15T22:42:47.7954745Z hint:
-loc    Run actions/checkout@v4    2026-12-15T22:42:47.7956405Z hint:     git branch -m <name>
-loc    Run actions/checkout@v4    2026-12-15T22:42:47.7958203Z hint:
-loc    Run actions/checkout@v4    2026-12-15T22:42:47.7960560Z hint: Disable this message with "git config set advice.defaultBranchName false"
-loc    Run actions/checkout@v4    2026-12-15T22:42:47.7964596Z Initialized empty Git repository in /home/runner/work/sneppx-alg/sneppx-alg/.git/
-loc    Run actions/checkout@v4    2026-12-15T22:42:47.7970162Z [command]/usr/bin/git remote add origin https://github.com/SneppX/sneppx-alg
-loc    Run actions/checkout@v4    2026-12-15T22:42:47.8048436Z ##[endgroup]
-loc    Run actions/checkout@v4    2026-12-15T22:42:47.8051014Z ##[group]Disabling automatic garbage collection
-loc    Run actions/checkout@v4    2026-12-15T22:42:47.8053731Z [command]/usr/bin/git config --local gc.auto 0
-loc    Run actions/checkout@v4    2026-12-15T22:42:47.8086768Z ##[endgroup]
-loc    Run actions/checkout@v4    2026-12-15T22:42:47.8089524Z ##[group]Setting up auth
-loc    Run actions/checkout@v4    2026-12-15T22:42:47.8095872Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
-loc    Run actions/checkout@v4    2026-12-15T22:42:47.8147151Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
-loc    Run actions/checkout@v4    2026-12-15T22:42:47.8718258Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
-loc    Run actions/checkout@v4    2026-12-15T22:42:47.8762790Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
-loc    Run actions/checkout@v4    2026-12-15T22:42:47.9070386Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
-loc    Run actions/checkout@v4    2026-12-15T22:42:47.9119996Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
-loc    Run actions/checkout@v4    2026-12-15T22:42:47.9423457Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
-loc    Run actions/checkout@v4    2026-12-15T22:42:47.9471334Z ##[endgroup]
-loc    Run actions/checkout@v4    2026-12-15T22:42:47.9474804Z ##[group]Fetching the repository
-loc    Run actions/checkout@v4    2026-12-15T22:42:47.9486092Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +a7ec5c4d5c2f471215a5cd49e6d052480b8091fe:refs/remotes/origin/main
-loc    Run actions/checkout@v4    2026-12-15T22:42:48.3968530Z From https://github.com/SneppX/sneppx-alg
-loc    Run actions/checkout@v4    2026-12-15T22:42:48.3972440Z  * [new ref]         a7ec5c4d5c2f471215a5cd49e6d052480b8091fe -> origin/main
-loc    Run actions/checkout@v4    2026-12-15T22:42:48.3979768Z ##[endgroup]
-loc    Run actions/checkout@v4    2026-12-15T22:42:48.3982434Z ##[group]Determining the checkout info
-loc    Run actions/checkout@v4    2026-12-15T22:42:48.3985317Z ##[endgroup]
-loc    Run actions/checkout@v4    2026-12-15T22:42:48.3986620Z [command]/usr/bin/git sparse-checkout disable
-loc    Run actions/checkout@v4    2026-12-15T22:42:48.4055276Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
-loc    Run actions/checkout@v4    2026-12-15T22:42:48.4096267Z ##[group]Checking out the ref
-loc    Run actions/checkout@v4    2026-12-15T22:42:48.4100361Z [command]/usr/bin/git checkout --progress --force -B main refs/remotes/origin/main
-loc    Run actions/checkout@v4    2026-12-15T22:42:48.5476107Z Switched to a new branch 'main'
-loc    Run actions/checkout@v4    2026-12-15T22:42:48.5487599Z branch 'main' set up to track 'origin/main'.
-loc    Run actions/checkout@v4    2026-12-15T22:42:48.5495672Z ##[endgroup]
-loc    Run actions/checkout@v4    2026-12-15T22:42:48.5560155Z [command]/usr/bin/git log -1 --format=%H
-loc    Run actions/checkout@v4    2026-12-15T22:42:48.5594944Z a7ec5c4d5c2f471215a5cd49e6d052480b8091fe
-loc    Count files and lines of code    ﻿2026-12-15T22:42:48.5915291Z ##[group]Run import collections, json, os, subprocess
-loc    Count files and lines of code    2026-12-15T22:42:48.5917179Z ^[[36;1mimport collections, json, os, subprocess^[[0m
-loc    Count files and lines of code    2026-12-15T22:42:48.5918553Z ^[[36;1m^[[0m
-loc    Count files and lines of code    2026-12-15T22:42:48.5920128Z ^[[36;1mout = subprocess.check_output(["git", "ls-files", "-z"]).decode("utf-8", "replace")^[[0m
-loc    Count files and lines of code    2026-12-15T22:42:48.5922566Z ^[[36;1mpaths = [p for p in out.split("\0") if p and not p.startswith("reports/")]^[[0m
-loc    Count files and lines of code    2026-12-15T22:42:48.5925071Z ^[[36;1m^[[0m
-loc    Count files and lines of code    2026-12-15T22:42:48.5926198Z ^[[36;1mby_ext = collections.defaultdict(lambda: [0, 0])^[[0m
-loc    Count files and lines of code    2026-12-15T22:42:48.5927856Z ^[[36;1mby_dir = collections.defaultdict(lambda: [0, 0])^[[0m
-loc    Count files and lines of code    2026-12-15T22:42:48.5929298Z ^[[36;1mskipped = 0^[[0m
-loc    Count files and lines of code    2026-12-15T22:42:48.5930257Z ^[[36;1m^[[0m
-loc    Count files and lines of code    2026-12-15T22:42:48.5931149Z ^[[36;1mfor p in paths:^[[0m
-loc    Count files and lines of code    2026-12-15T22:42:48.5932256Z ^[[36;1m    if not os.path.isfile(p):^[[0m
-loc    Count files and lines of code    2026-12-15T22:42:48.5933707Z ^[[36;1m        continue^[[0m
-loc    Count files and lines of code    2026-12-15T22:42:48.5934754Z ^[[36;1m    try:^[[0m
-loc    Count files and lines of code    2026-12-15T22:42:48.5935739Z ^[[36;1m        with open(p, "rb") as f:^[[0m
-loc    Count files and lines of code    2026-12-15T22:42:48.5937062Z ^[[36;1m            data = f.read()^[[0m
-loc    Count files and lines of code    2026-12-15T22:42:48.5938256Z ^[[36;1m    except OSError:^[[0m
-loc    Count files and lines of code    2026-12-15T22:42:48.5939340Z ^[[36;1m        skipped += 1^[[0m
-loc    Count files and lines of code    2026-12-15T22:42:48.5940415Z ^[[36;1m        continue^[[0m
-loc    Count files and lines of code    2026-12-15T22:42:48.5941466Z ^[[36;1m    if b"\0" in data[:8192]:^[[0m
-loc    Count files and lines of code    2026-12-15T22:42:48.5942654Z ^[[36;1m        skipped += 1^[[0m
-loc    Count files and lines of code    2026-12-15T22:42:48.5943850Z ^[[36;1m        continue^[[0m
-loc    Count files and lines of code    2026-12-15T22:42:48.5945338Z ^[[36;1m    n = data.count(b"\n") + (1 if data and not data.endswith(b"\n") else 0)^[[0m
-loc    Count files and lines of code    2026-12-15T22:42:48.5947421Z ^[[36;1m    ext = os.path.splitext(p)[1].lower() or os.path.basename(p)^[[0m
-loc    Count files and lines of code    2026-12-15T22:42:48.5949250Z ^[[36;1m    top = p.split("/", 1)[0] if "/" in p else "(root)"^[[0m
-loc    Count files and lines of code    2026-12-15T22:42:48.5950704Z ^[[36;1m    by_ext[ext][0] += 1^[[0m
-loc    Count files and lines of code    2026-12-15T22:42:48.5951840Z ^[[36;1m    by_ext[ext][1] += n^[[0m
-loc    Count files and lines of code    2026-12-15T22:42:48.5952965Z ^[[36;1m    by_dir[top][0] += 1^[[0m
-loc    Count files and lines of code    2026-12-15T22:42:48.5954189Z ^[[36;1m    by_dir[top][1] += n^[[0m
-loc    Count files and lines of code    2026-12-15T22:42:48.5955286Z ^[[36;1m^[[0m
-loc    Count files and lines of code    2026-12-15T22:42:48.5956359Z ^[[36;1mtotal_files = sum(v[0] for v in by_ext.values())^[[0m
-loc    Count files and lines of code    2026-12-15T22:42:48.5957994Z ^[[36;1mtotal_lines = sum(v[1] for v in by_ext.values())^[[0m
-loc    Count files and lines of code    2026-12-15T22:42:48.5959378Z ^[[36;1m^[[0m
-loc    Count files and lines of code    2026-12-15T22:42:48.5960271Z ^[[36;1mdef table(title, d, limit):^[[0m
-loc    Count files and lines of code    2026-12-15T22:42:48.5961910Z ^[[36;1m    rows = sorted(d.items(), key=lambda kv: kv[1][1], reverse=True)[:limit]^[[0m
-loc    Count files and lines of code    2026-12-15T22:42:48.5964123Z ^[[36;1m    lines = ["### " + title, "", "| Name | Files | Lines |", "|---|---:|---:|"]^[[0m
-loc    Count files and lines of code    2026-12-15T22:42:48.5965782Z ^[[36;1m    for k, (fc, lc) in rows:^[[0m
-loc    Count files and lines of code    2026-12-15T22:42:48.5967129Z ^[[36;1m        lines.append(f"| `{k}` | {fc:,} | {lc:,} |")^[[0m
-loc    Count files and lines of code    2026-12-15T22:42:48.5968528Z ^[[36;1m    return "\n".join(lines)^[[0m
-loc    Count files and lines of code    2026-12-15T22:42:48.5969648Z ^[[36;1m^[[0m
-loc    Count files and lines of code    2026-12-15T22:42:48.5970473Z ^[[36;1mreport = [^[[0m
-loc    Count files and lines of code    2026-12-15T22:42:48.5971436Z ^[[36;1m    "## Code size report",^[[0m
-loc    Count files and lines of code    2026-12-15T22:42:48.5972550Z ^[[36;1m    "",^[[0m
-loc    Count files and lines of code    2026-12-15T22:42:48.5973761Z ^[[36;1m    f"**Commit:** {os.environ.get('GITHUB_SHA', '')}",^[[0m
-loc    Count files and lines of code    2026-12-15T22:42:48.5975230Z ^[[36;1m    "",^[[0m
-loc    Count files and lines of code    2026-12-15T22:42:48.5976291Z ^[[36;1m    f"**Tracked text files:** {total_files:,}",^[[0m
-loc    Count files and lines of code    2026-12-15T22:42:48.5977613Z ^[[36;1m    "",^[[0m
-loc    Count files and lines of code    2026-12-15T22:42:48.5978600Z ^[[36;1m    f"**Total lines:** {total_lines:,}",^[[0m
-loc    Count files and lines of code    2026-12-15T22:42:48.5979854Z ^[[36;1m    "",^[[0m
-loc    Count files and lines of code    2026-12-15T22:42:48.5981063Z ^[[36;1m    f"**Binary or unreadable files skipped:** {skipped:,}",^[[0m
-loc    Count files and lines of code    2026-12-15T22:42:48.5982569Z ^[[36;1m    "",^[[0m
-loc    Count files and lines of code    2026-12-15T22:42:48.5984074Z ^[[36;1m    table("By extension (top 25)", by_ext, 25),^[[0m
-loc    Count files and lines of code    2026-12-15T22:42:48.5985443Z ^[[36;1m    "",^[[0m
-loc    Count files and lines of code    2026-12-15T22:42:48.5986488Z ^[[36;1m    table("By top-level folder", by_dir, 40),^[[0m
-loc    Count files and lines of code    2026-12-15T22:42:48.5987789Z ^[[36;1m]^[[0m
-loc    Count files and lines of code    2026-12-15T22:42:48.5988663Z ^[[36;1mtext = "\n".join(report)^[[0m
-loc    Count files and lines of code    2026-12-15T22:42:48.5989763Z ^[[36;1mprint(text)^[[0m
-loc    Count files and lines of code    2026-12-15T22:42:48.5990672Z ^[[36;1m^[[0m
-loc    Count files and lines of code    2026-12-15T22:42:48.5992041Z ^[[36;1mwith open(os.environ["GITHUB_STEP_SUMMARY"], "a", encoding="utf-8") as f:^[[0m
-loc    Count files and lines of code    2026-12-15T22:42:48.5994227Z ^[[36;1m    f.write(text + "\n")^[[0m
-loc    Count files and lines of code    2026-12-15T22:42:48.5995298Z ^[[36;1m^[[0m
-loc    Count files and lines of code    2026-12-15T22:42:48.5996236Z ^[[36;1mos.makedirs("reports", exist_ok=True)^[[0m
-loc    Count files and lines of code    2026-12-15T22:42:48.5997921Z ^[[36;1mwith open("reports/loc-report.md", "w", encoding="utf-8") as f:^[[0m
-loc    Count files and lines of code    2026-12-15T22:42:48.5999582Z ^[[36;1m    f.write(text + "\n")^[[0m
-loc    Count files and lines of code    2026-12-15T22:42:48.6000806Z ^[[36;1m^[[0m
-loc    Count files and lines of code    2026-12-15T22:42:48.6001979Z ^[[36;1mwith open("loc-report.json", "w", encoding="utf-8") as f:^[[0m
-loc    Count files and lines of code    2026-12-15T22:42:48.6003603Z ^[[36;1m    json.dump(^[[0m
-loc    Count files and lines of code    2026-12-15T22:42:48.6004561Z ^[[36;1m        {^[[0m
-loc    Count files and lines of code    2026-12-15T22:42:48.6005645Z ^[[36;1m            "commit": os.environ.get("GITHUB_SHA"),^[[0m
-loc    Count files and lines of code    2026-12-15T22:42:48.6007093Z ^[[36;1m            "total_files": total_files,^[[0m
-loc    Count files and lines of code    2026-12-15T22:42:48.6008434Z ^[[36;1m            "total_lines": total_lines,^[[0m
-loc    Count files and lines of code    2026-12-15T22:42:48.6009714Z ^[[36;1m            "skipped": skipped,^[[0m
-loc    Count files and lines of code    2026-12-15T22:42:48.6011458Z ^[[36;1m            "by_extension": {k: {"files": v[0], "lines": v[1]} for k, v in by_ext.items()},^[[0m
-loc    Count files and lines of code    2026-12-15T22:42:48.6013852Z ^[[36;1m            "by_folder": {k: {"files": v[0], "lines": v[1]} for k, v in by_dir.items()},^[[0m
-loc    Count files and lines of code    2026-12-15T22:42:48.6015554Z ^[[36;1m        },^[[0m
-loc    Count files and lines of code    2026-12-15T22:42:48.6016445Z ^[[36;1m        f,^[[0m
-loc    Count files and lines of code    2026-12-15T22:42:48.6017363Z ^[[36;1m        indent=2,^[[0m
-loc    Count files and lines of code    2026-12-15T22:42:48.6018344Z ^[[36;1m    )^[[0m
-loc    Count files and lines of code    2026-12-15T22:42:48.6072958Z shell: /usr/bin/python {0}
-loc    Count files and lines of code    2026-12-15T22:42:48.6074218Z ##[endgroup]
-loc    Count files and lines of code    2026-12-15T22:42:48.6796792Z ## Code size report
-loc    Count files and lines of code    2026-12-15T22:42:48.6797970Z
-loc    Count files and lines of code    2026-12-15T22:42:48.6798879Z **Commit:** a7ec5c4d5c2f471215a5cd49e6d052480b8091fe
-loc    Count files and lines of code    2026-12-15T22:42:48.6800499Z
-loc    Count files and lines of code    2026-12-15T22:42:48.6801182Z **Tracked text files:** 1,730
-loc    Count files and lines of code    2026-12-15T22:42:48.6802336Z
-loc    Count files and lines of code    2026-12-15T22:42:48.6802985Z **Total lines:** 365,996
-loc    Count files and lines of code    2026-12-15T22:42:48.6804248Z
-loc    Count files and lines of code    2026-12-15T22:42:48.6804934Z **Binary or unreadable files skipped:** 4
-loc    Count files and lines of code    2026-12-15T22:42:48.6806220Z
-loc    Count files and lines of code    2026-12-15T22:42:48.6806886Z ### By extension (top 25)
-loc    Count files and lines of code    2026-12-15T22:42:48.6808012Z
-loc    Count files and lines of code    2026-12-15T22:42:48.6808690Z | Name | Files | Lines |
-loc    Count files and lines of code    2026-12-15T22:42:48.6810381Z |---|---:|---:|
-loc    Count files and lines of code    2026-12-15T22:42:48.6811890Z | `.c` | 421 | 135,173 |
-loc    Count files and lines of code    2026-12-15T22:42:48.6813620Z | `.py` | 608 | 130,799 |
-loc    Count files and lines of code    2026-12-15T22:42:48.6815199Z | `.h` | 233 | 34,905 |
-loc    Count files and lines of code    2026-12-15T22:42:48.6816701Z | `.md` | 186 | 23,863 |
-loc    Count files and lines of code    2026-12-15T22:42:48.6818230Z | `.cpp` | 25 | 8,374 |
-loc    Count files and lines of code    2026-12-15T22:42:48.6819767Z | `.cu` | 14 | 7,492 |
-loc    Count files and lines of code    2026-12-15T22:42:48.6821241Z | `.js` | 18 | 4,818 |
-loc    Count files and lines of code    2026-12-15T22:42:48.6822728Z | `.asm` | 20 | 4,302 |
-loc    Count files and lines of code    2026-12-15T22:42:48.6824398Z | `.yml` | 27 | 2,747 |
-loc    Count files and lines of code    2026-12-15T22:42:48.6825904Z | `.css` | 7 | 1,687 |
-loc    Count files and lines of code    2026-12-15T22:42:48.6827673Z | `.txt` | 23 | 1,478 |
-loc    Count files and lines of code    2026-12-15T22:42:48.6829244Z | `.rs` | 6 | 1,474 |
-loc    Count files and lines of code    2026-12-15T22:42:48.6830767Z | `.ipynb` | 10 | 1,358 |
-loc    Count files and lines of code    2026-12-15T22:42:48.6832330Z | `.json` | 22 | 1,232 |
-loc    Count files and lines of code    2026-12-15T22:42:48.6834334Z | `.sh` | 21 | 1,135 |
-loc    Count files and lines of code    2026-12-15T22:42:48.6835880Z | `.cuh` | 7 | 1,023 |
-loc    Count files and lines of code    2026-12-15T22:42:48.6837414Z | `.ps1` | 9 | 564 |
-loc    Count files and lines of code    2026-12-15T22:42:48.6838951Z | `.yaml` | 7 | 435 |
-loc    Count files and lines of code    2026-12-15T22:42:48.6840632Z | `.toml` | 8 | 384 |
-loc    Count files and lines of code    2026-12-15T22:42:48.6842043Z | `.cmake` | 7 | 308 |
-loc    Count files and lines of code    2026-12-15T22:42:48.6843821Z | `LICENSE-APACHE` | 5 | 285 |
-loc    Count files and lines of code    2026-12-15T22:42:48.6845492Z | `.tex` | 1 | 263 |
-loc    Count files and lines of code    2026-12-15T22:42:48.6846895Z | `.hpp` | 1 | 226 |
-loc    Count files and lines of code    2026-12-15T22:42:48.6848296Z | `.html` | 2 | 187 |
-loc    Count files and lines of code    2026-12-15T22:42:48.6849761Z | `Dockerfile` | 1 | 169 |
-loc    Count files and lines of code    2026-12-15T22:42:48.6850779Z
-loc    Count files and lines of code    2026-12-15T22:42:48.6851430Z ### By top-level folder
-loc    Count files and lines of code    2026-12-15T22:42:48.6852395Z
-loc    Count files and lines of code    2026-12-15T22:42:48.6852961Z | Name | Files | Lines |
-loc    Count files and lines of code    2026-12-15T22:42:48.6855066Z |---|---:|---:|
-loc    Count files and lines of code    2026-12-15T22:42:48.6856511Z | `bindings` | 252 | 78,896 |
-loc    Count files and lines of code    2026-12-15T22:42:48.6857691Z | `tests` | 442 | 65,403 |
-loc    Count files and lines of code    2026-12-15T22:42:48.6858714Z | `security` | 133 | 55,922 |
-loc    Count files and lines of code    2026-12-15T22:42:48.6859762Z | `kernel` | 87 | 37,065 |
-loc    Count files and lines of code    2026-12-15T22:42:48.6860786Z | `docs` | 178 | 26,210 |
-loc    Count files and lines of code    2026-12-15T22:42:48.6937511Z | `include` | 134 | 20,897 |
-loc    Count files and lines of code    2026-12-15T22:42:48.6938825Z | `algorithms` | 75 | 15,997 |
-loc    Count files and lines of code    2026-12-15T22:42:48.6940409Z | `net` | 37 | 12,221 |
-loc    Count files and lines of code    2026-12-15T22:42:48.6941375Z | `fs` | 22 | 8,138 |
-loc    Count files and lines of code    2026-12-15T22:42:48.6942325Z | `drivers` | 29 | 7,742 |
-loc    Count files and lines of code    2026-12-15T22:42:48.6943627Z | `model_hub` | 33 | 6,171 |
-loc    Count files and lines of code    2026-12-15T22:42:48.6944687Z | `(root)` | 60 | 4,675 |
-loc    Count files and lines of code    2026-12-15T22:42:48.6945698Z | `ctm_tools` | 41 | 4,126 |
-loc    Count files and lines of code    2026-12-15T22:42:48.6946734Z | `onnx` | 16 | 3,902 |
-loc    Count files and lines of code    2026-12-15T22:42:48.6947914Z | `scripts` | 42 | 3,852 |
-loc    Count files and lines of code    2026-12-15T22:42:48.6948926Z | `lib` | 23 | 3,415 |
-loc    Count files and lines of code    2026-12-15T22:42:48.6949855Z | `mm` | 14 | 2,457 |
-loc    Count files and lines of code    2026-12-15T22:42:48.6950830Z | `.github` | 24 | 2,173 |
-loc    Count files and lines of code    2026-12-15T22:42:48.6951882Z | `examples` | 21 | 1,859 |
-loc    Count files and lines of code    2026-12-15T22:42:48.6952893Z | `specs` | 2 | 1,245 |
-loc    Count files and lines of code    2026-12-15T22:42:48.6954075Z | `integrations` | 8 | 676 |
-loc    Count files and lines of code    2026-12-15T22:42:48.6955123Z | `archive` | 2 | 634 |
-loc    Count files and lines of code    2026-12-15T22:42:48.6956077Z | `tools` | 12 | 628 |
-loc    Count files and lines of code    2026-12-15T22:42:48.6957050Z | `papers` | 4 | 358 |
-loc    Count files and lines of code    2026-12-15T22:42:48.6957995Z | `cmake` | 5 | 269 |
-loc    Count files and lines of code    2026-12-15T22:42:48.6958946Z | `benchmarks` | 7 | 268 |
-loc    Count files and lines of code    2026-12-15T22:42:48.6959963Z | `config` | 9 | 201 |
-loc    Count files and lines of code    2026-12-15T22:42:48.6960915Z | `overrides` | 2 | 187 |
-loc    Count files and lines of code    2026-12-15T22:42:48.6961896Z | `edge` | 5 | 127 |
-loc    Count files and lines of code    2026-12-15T22:42:48.6962885Z | `conda-forge-recipe` | 2 | 107 |
-loc    Count files and lines of code    2026-12-15T22:42:48.6964234Z | `profiles` | 5 | 88 |
-loc    Count files and lines of code    2026-12-15T22:42:48.6965204Z | `samples` | 2 | 44 |
-loc    Count files and lines of code    2026-12-15T22:42:48.6966183Z | `.devcontainer` | 1 | 35 |
-loc    Count files and lines of code    2026-12-15T22:42:48.6967248Z | `.well-known` | 1 | 8 |
-loc    Upload report    ﻿2026-12-15T22:42:48.7162835Z ##[group]Run actions/upload-artifact@v4
-loc    Upload report    2026-12-15T22:42:48.7164333Z with:
-loc    Upload report    2026-12-15T22:42:48.7165190Z   name: loc-report
-loc    Upload report    2026-12-15T22:42:48.7166127Z   path: loc-report.json
-loc    Upload report    2026-12-15T22:42:48.7167140Z   if-no-files-found: warn
-loc    Upload report    2026-12-15T22:42:48.7168171Z   compression-level: 6
-loc    Upload report    2026-12-15T22:42:48.7169143Z   overwrite: false
-loc    Upload report    2026-12-15T22:42:48.7170109Z   include-hidden-files: false
-loc    Upload report    2026-12-15T22:42:48.7171168Z ##[endgroup]
-loc    Upload report    2026-12-15T22:42:48.8997488Z (node:2297) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
-loc    Upload report    2026-12-15T22:42:48.9000190Z (Use `node --trace-deprecation ...` to show where the warning was created)
-loc    Upload report    2026-12-15T22:42:48.9048820Z With the provided path, there will be 1 file uploaded
-loc    Upload report    2026-12-15T22:42:48.9066554Z Artifact name is valid!
-loc    Upload report    2026-12-15T22:42:48.9080768Z Root directory input is valid!
-loc    Upload report    2026-12-15T22:42:49.1294224Z Beginning upload of artifact content to blob storage
-loc    Upload report    2026-12-15T22:42:49.1559028Z (node:2297) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
-loc    Upload report    2026-12-15T22:42:49.1822687Z Uploaded bytes 1264
-loc    Upload report    2026-12-15T22:42:49.1982965Z Finished uploading artifact content to blob storage!
-loc    Upload report    2026-12-15T22:42:49.1987948Z SHA256 digest of uploaded artifact zip is adeface0f83862df20a27cd4bc3e5ad6d1393782535b5767ddadf74fe386f76f
-loc    Upload report    2026-12-15T22:42:49.1992009Z Finalizing artifact upload
-loc    Upload report    2026-12-15T22:42:49.5108159Z Artifact loc-report.zip successfully finalized. Artifact ID 16938093974
-loc    Upload report    2026-12-15T22:42:49.5111743Z Artifact loc-report has been successfully uploaded! Final size is 1264 bytes. Artifact ID is 16938093974
-loc    Upload report    2026-12-15T22:42:49.5118180Z Artifact download URL: https://github.com/SneppX/sneppx-alg/actions/runs/49666062413/artifacts/16938093974
-loc    Commit report to main    ﻿2026-12-15T22:42:49.5344278Z ##[group]Run git config user.name "github-actions[bot]"
-loc    Commit report to main    2026-12-15T22:42:49.5345944Z ^[[36;1mgit config user.name "github-actions[bot]"^[[0m
-loc    Commit report to main    2026-12-15T22:42:49.5347771Z ^[[36;1mgit config user.email "41898282+github-actions[bot]@users.noreply.github.com"^[[0m
-loc    Commit report to main    2026-12-15T22:42:49.5349553Z ^[[36;1mgit add reports/loc-report.md^[[0m
-loc    Commit report to main    2026-12-15T22:42:49.5350800Z ^[[36;1mif git diff --cached --quiet; then^[[0m
-loc    Commit report to main    2026-12-15T22:42:49.5352052Z ^[[36;1m  echo "No report change"^[[0m
-loc    Commit report to main    2026-12-15T22:42:49.5353142Z ^[[36;1m  exit 0^[[0m
-loc    Commit report to main    2026-12-15T22:42:49.5354162Z ^[[36;1mfi^[[0m
-loc    Commit report to main    2026-12-15T22:42:49.5355297Z ^[[36;1mgit commit -m "ci: update code size report [skip ci]"^[[0m
-loc    Commit report to main    2026-12-15T22:42:49.5357154Z ^[[36;1m# Other automation workflows also commit to main. A plain push can^[[0m
-loc    Commit report to main    2026-12-15T22:42:49.5359134Z ^[[36;1m# be rejected as non-fast-forward; rebase and retry so a concurrent^[[0m
-loc    Commit report to main    2026-12-15T22:42:49.5360848Z ^[[36;1m# bot commit does not fail Code size report.^[[0m
-loc    Commit report to main    2026-12-15T22:42:49.5362123Z ^[[36;1mpushed=0^[[0m
-loc    Commit report to main    2026-12-15T22:42:49.5363118Z ^[[36;1mfor attempt in 1 2 3; do^[[0m
-loc    Commit report to main    2026-12-15T22:42:49.5364951Z ^[[36;1m  if git pull --rebase origin main && git push origin HEAD:main; then^[[0m
-loc    Commit report to main    2026-12-15T22:42:49.5366517Z ^[[36;1m    pushed=1^[[0m
-loc    Commit report to main    2026-12-15T22:42:49.5367467Z ^[[36;1m    break^[[0m
-loc    Commit report to main    2026-12-15T22:42:49.5368374Z ^[[36;1m  fi^[[0m
-loc    Commit report to main    2026-12-15T22:42:49.5369446Z ^[[36;1m  echo "Push attempt $attempt failed; retrying."^[[0m
-loc    Commit report to main    2026-12-15T22:42:49.5370767Z ^[[36;1m  sleep 5^[[0m
-loc    Commit report to main    2026-12-15T22:42:49.5371670Z ^[[36;1mdone^[[0m
-loc    Commit report to main    2026-12-15T22:42:49.5372592Z ^[[36;1mif [ "$pushed" -ne 1 ]; then^[[0m
-loc    Commit report to main    2026-12-15T22:42:49.5374233Z ^[[36;1m  echo "Failed to push the code size report after 3 attempts."^[[0m
-loc    Commit report to main    2026-12-15T22:42:49.5375731Z ^[[36;1m  exit 1^[[0m
-loc    Commit report to main    2026-12-15T22:42:49.5376667Z ^[[36;1mfi^[[0m
-loc    Commit report to main    2026-12-15T22:42:49.5414397Z shell: /usr/bin/bash -e {0}
-loc    Commit report to main    2026-12-15T22:42:49.5415447Z ##[endgroup]
-loc    Commit report to main    2026-12-15T22:42:49.6395892Z [main d9c5378] ci: update code size report [skip ci]
-loc    Commit report to main    2026-12-15T22:42:49.6398741Z  1 file changed, 6 insertions(+), 6 deletions(-)
-loc    Commit report to main    2026-12-15T22:42:49.8126517Z From https://github.com/SneppX/sneppx-alg
-loc    Commit report to main    2026-12-15T22:42:49.8128441Z  * branch            main       -> FETCH_HEAD
-loc    Commit report to main    2026-12-15T22:42:49.8250043Z Current branch main is up to date.
-loc    Commit report to main    2026-12-15T22:42:51.3949269Z To https://github.com/SneppX/sneppx-alg
-loc    Commit report to main    2026-12-15T22:42:51.3949859Z    a7ec5c4..d9c5378  HEAD -> main
-loc    Post Run actions/checkout@v4    ﻿2026-12-15T22:42:51.4137484Z Post job cleanup.
-loc    Post Run actions/checkout@v4    2026-12-15T22:42:51.5070348Z [command]/usr/bin/git version
-loc    Post Run actions/checkout@v4    2026-12-15T22:42:51.5119485Z git version 2.56.1
-loc    Post Run actions/checkout@v4    2026-12-15T22:42:51.5165365Z Temporarily overriding HOME='/home/runner/work/_temp/5ef45c25-128c-4374-984f-fc209c5bc7be' before making global git config changes
-loc    Post Run actions/checkout@v4    2026-12-15T22:42:51.5166909Z Adding repository directory to the temporary git global config as a safe directory
-loc    Post Run actions/checkout@v4    2026-12-15T22:42:51.5171985Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/sneppx-alg/sneppx-alg
-loc    Post Run actions/checkout@v4    2026-12-15T22:42:51.5225840Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
-loc    Post Run actions/checkout@v4    2026-12-15T22:42:51.5272742Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
-loc    Post Run actions/checkout@v4    2026-12-15T22:42:51.5650237Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
-loc    Post Run actions/checkout@v4    2026-12-15T22:42:51.5688285Z http.https://github.com/.extraheader
-loc    Post Run actions/checkout@v4    2026-12-15T22:42:51.5702487Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
-loc    Post Run actions/checkout@v4    2026-12-15T22:42:51.5757811Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
-loc    Post Run actions/checkout@v4    2026-12-15T22:42:51.6124596Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
-loc    Post Run actions/checkout@v4    2026-12-15T22:42:51.6185255Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
-loc    Complete job    ﻿2026-12-15T22:42:51.6639803Z Cleaning up orphan processes
-loc    Complete job    2026-12-15T22:42:51.7067492Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@v4, actions/upload-artifact@v4. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/
+loc    Set up job    ﻿2026-12-16T00:57:56.5151277Z Current runner version: '2.338.2'
+loc    Set up job    2026-12-16T00:57:56.5178874Z ##[group]Runner Image Provisioner
+loc    Set up job    2026-12-16T00:57:56.5179765Z Hosted Compute Agent
+loc    Set up job    2026-12-16T00:57:56.5180366Z Version: 20261111.635
+loc    Set up job    2026-12-16T00:57:56.5181019Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+loc    Set up job    2026-12-16T00:57:56.5181763Z Build Date: 2026-11-11T01:49:01Z
+loc    Set up job    2026-12-16T00:57:56.5182478Z Worker ID: {423517d8-61c7-452d-88cc-44189a526a1c}
+loc    Set up job    2026-12-16T00:57:56.5183186Z Region: us-east-1
+loc    Set up job    2026-12-16T00:57:56.5184020Z Cloud: AWS
+loc    Set up job    2026-12-16T00:57:56.5184580Z ##[endgroup]
+loc    Set up job    2026-12-16T00:57:56.5186524Z ##[group]Operating System
+loc    Set up job    2026-12-16T00:57:56.5187157Z Ubuntu
+loc    Set up job    2026-12-16T00:57:56.5187690Z 26.04.1
+loc    Set up job    2026-12-16T00:57:56.5188215Z LTS
+loc    Set up job    2026-12-16T00:57:56.5188721Z ##[endgroup]
+loc    Set up job    2026-12-16T00:57:56.5189329Z ##[group]Runner Image
+loc    Set up job    2026-12-16T00:57:56.5189928Z Image: ubuntu-26.04
+loc    Set up job    2026-12-16T00:57:56.5190523Z Version: 20261129.15.1
+loc    Set up job    2026-12-16T00:57:56.5191616Z Included Software: https://github.com/actions/runner-images/blob/ubuntu26/20261129.15/images/ubuntu/Ubuntu2604-Readme.md
+loc    Set up job    2026-12-16T00:57:56.5193703Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu26%2F20261129.15
+loc    Set up job    2026-12-16T00:57:56.5194804Z ##[endgroup]
+loc    Set up job    2026-12-16T00:57:56.5196036Z ##[group]GITHUB_TOKEN Permissions
+loc    Set up job    2026-12-16T00:57:56.5198544Z Contents: write
+loc    Set up job    2026-12-16T00:57:56.5199190Z Metadata: read
+loc    Set up job    2026-12-16T00:57:56.5199792Z ##[endgroup]
+loc    Set up job    2026-12-16T00:57:56.5201936Z Secret source: Actions
+loc    Set up job    2026-12-16T00:57:56.5202883Z Cache mode: write
+loc    Set up job    2026-12-16T00:57:56.5204030Z Prepare workflow directory
+loc    Set up job    2026-12-16T00:57:56.5546842Z Prepare all required actions
+loc    Set up job    2026-12-16T00:57:56.5613555Z Getting action download info
+loc    Set up job    2026-12-16T00:57:56.8145208Z Download action repository 'actions/checkout@v4' (SHA:11d5960a326750d5838078e36cf38b85af677262)
+loc    Set up job    2026-12-16T00:57:58.9776554Z Download action repository 'actions/upload-artifact@v4' (SHA:ea165f8d65b6e75b540449e92b4886f43607fa02)
+loc    Set up job    2026-12-16T00:57:59.3157419Z Complete job name: loc
+loc    Run actions/checkout@v4    ﻿2026-12-16T00:57:59.3800880Z ##[group]Run actions/checkout@v4
+loc    Run actions/checkout@v4    2026-12-16T00:57:59.3801623Z with:
+loc    Run actions/checkout@v4    2026-12-16T00:57:59.3802064Z   repository: SneppX/sneppx-alg
+loc    Run actions/checkout@v4    2026-12-16T00:57:59.3805540Z   token: ***
+loc    Run actions/checkout@v4    2026-12-16T00:57:59.3806004Z   ssh-strict: true
+loc    Run actions/checkout@v4    2026-12-16T00:57:59.3806453Z   ssh-user: git
+loc    Run actions/checkout@v4    2026-12-16T00:57:59.3806873Z   persist-credentials: true
+loc    Run actions/checkout@v4    2026-12-16T00:57:59.3807326Z   clean: true
+loc    Run actions/checkout@v4    2026-12-16T00:57:59.3807751Z   sparse-checkout-cone-mode: true
+loc    Run actions/checkout@v4    2026-12-16T00:57:59.3808254Z   fetch-depth: 1
+loc    Run actions/checkout@v4    2026-12-16T00:57:59.3808663Z   fetch-tags: false
+loc    Run actions/checkout@v4    2026-12-16T00:57:59.3809073Z   show-progress: true
+loc    Run actions/checkout@v4    2026-12-16T00:57:59.3809484Z   lfs: false
+loc    Run actions/checkout@v4    2026-12-16T00:57:59.3809918Z   submodules: false
+loc    Run actions/checkout@v4    2026-12-16T00:57:59.3810374Z   set-safe-directory: true
+loc    Run actions/checkout@v4    2026-12-16T00:57:59.3810855Z   allow-unsafe-pr-checkout: false
+loc    Run actions/checkout@v4    2026-12-16T00:57:59.3811485Z ##[endgroup]
+loc    Run actions/checkout@v4    2026-12-16T00:58:02.2239700Z Syncing repository: SneppX/sneppx-alg
+loc    Run actions/checkout@v4    2026-12-16T00:58:02.2244615Z ##[group]Getting Git version info
+loc    Run actions/checkout@v4    2026-12-16T00:58:02.2245831Z Working directory is '/home/runner/work/sneppx-alg/sneppx-alg'
+loc    Run actions/checkout@v4    2026-12-16T00:58:02.2247957Z [command]/usr/bin/git version
+loc    Run actions/checkout@v4    2026-12-16T00:58:02.2248819Z git version 2.56.1
+loc    Run actions/checkout@v4    2026-12-16T00:58:02.2251822Z ##[endgroup]
+loc    Run actions/checkout@v4    2026-12-16T00:58:02.2258869Z Temporarily overriding HOME='/home/runner/work/_temp/98e5d4ec-1f2e-4378-907f-ce93cc7ef650' before making global git config changes
+loc    Run actions/checkout@v4    2026-12-16T00:58:02.2261199Z Adding repository directory to the temporary git global config as a safe directory
+loc    Run actions/checkout@v4    2026-12-16T00:58:02.2263633Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/sneppx-alg/sneppx-alg
+loc    Run actions/checkout@v4    2026-12-16T00:58:02.2671222Z Deleting the contents of '/home/runner/work/sneppx-alg/sneppx-alg'
+loc    Run actions/checkout@v4    2026-12-16T00:58:02.2673895Z ##[group]Initializing the repository
+loc    Run actions/checkout@v4    2026-12-16T00:58:02.2678626Z [command]/usr/bin/git init /home/runner/work/sneppx-alg/sneppx-alg
+loc    Run actions/checkout@v4    2026-12-16T00:58:02.3831120Z hint: Using 'master' as the name for the initial branch. This default branch name
+loc    Run actions/checkout@v4    2026-12-16T00:58:02.3833549Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+loc    Run actions/checkout@v4    2026-12-16T00:58:02.3836093Z hint: to use in all of your new repositories, which will suppress this warning,
+loc    Run actions/checkout@v4    2026-12-16T00:58:02.3837606Z hint: call:
+loc    Run actions/checkout@v4    2026-12-16T00:58:02.3838549Z hint:
+loc    Run actions/checkout@v4    2026-12-16T00:58:02.3839627Z hint:     git config --global init.defaultBranch <name>
+loc    Run actions/checkout@v4    2026-12-16T00:58:02.3840876Z hint:
+loc    Run actions/checkout@v4    2026-12-16T00:58:02.3842201Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+loc    Run actions/checkout@v4    2026-12-16T00:58:02.3844734Z hint: 'development'. The just-created branch can be renamed via this command:
+loc    Run actions/checkout@v4    2026-12-16T00:58:02.3846772Z hint:
+loc    Run actions/checkout@v4    2026-12-16T00:58:02.3847908Z hint:     git branch -m <name>
+loc    Run actions/checkout@v4    2026-12-16T00:58:02.3849226Z hint:
+loc    Run actions/checkout@v4    2026-12-16T00:58:02.3850870Z hint: Disable this message with "git config set advice.defaultBranchName false"
+loc    Run actions/checkout@v4    2026-12-16T00:58:02.3853791Z Initialized empty Git repository in /home/runner/work/sneppx-alg/sneppx-alg/.git/
+loc    Run actions/checkout@v4    2026-12-16T00:58:02.3858374Z [command]/usr/bin/git remote add origin https://github.com/SneppX/sneppx-alg
+loc    Run actions/checkout@v4    2026-12-16T00:58:02.3910862Z ##[endgroup]
+loc    Run actions/checkout@v4    2026-12-16T00:58:02.3913134Z ##[group]Disabling automatic garbage collection
+loc    Run actions/checkout@v4    2026-12-16T00:58:02.3915209Z [command]/usr/bin/git config --local gc.auto 0
+loc    Run actions/checkout@v4    2026-12-16T00:58:02.3937394Z ##[endgroup]
+loc    Run actions/checkout@v4    2026-12-16T00:58:02.3939256Z ##[group]Setting up auth
+loc    Run actions/checkout@v4    2026-12-16T00:58:02.3942395Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+loc    Run actions/checkout@v4    2026-12-16T00:58:02.3965417Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+loc    Run actions/checkout@v4    2026-12-16T00:58:02.8352730Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+loc    Run actions/checkout@v4    2026-12-16T00:58:02.8378756Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+loc    Run actions/checkout@v4    2026-12-16T00:58:02.8564685Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+loc    Run actions/checkout@v4    2026-12-16T00:58:02.8588303Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+loc    Run actions/checkout@v4    2026-12-16T00:58:02.8767188Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+loc    Run actions/checkout@v4    2026-12-16T00:58:02.8794129Z ##[endgroup]
+loc    Run actions/checkout@v4    2026-12-16T00:58:02.8794658Z ##[group]Fetching the repository
+loc    Run actions/checkout@v4    2026-12-16T00:58:02.8800009Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +53cc86b24ca9dae284c689cddc96b974dd7d3c14:refs/remotes/origin/main
+loc    Run actions/checkout@v4    2026-12-16T00:58:03.2768489Z From https://github.com/SneppX/sneppx-alg
+loc    Run actions/checkout@v4    2026-12-16T00:58:03.2769008Z  * [new ref]         53cc86b24ca9dae284c689cddc96b974dd7d3c14 -> origin/main
+loc    Run actions/checkout@v4    2026-12-16T00:58:03.2775399Z ##[endgroup]
+loc    Run actions/checkout@v4    2026-12-16T00:58:03.2776219Z ##[group]Determining the checkout info
+loc    Run actions/checkout@v4    2026-12-16T00:58:03.2776780Z ##[endgroup]
+loc    Run actions/checkout@v4    2026-12-16T00:58:03.2780884Z [command]/usr/bin/git sparse-checkout disable
+loc    Run actions/checkout@v4    2026-12-16T00:58:03.2874585Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+loc    Run actions/checkout@v4    2026-12-16T00:58:03.2876108Z ##[group]Checking out the ref
+loc    Run actions/checkout@v4    2026-12-16T00:58:03.2884538Z [command]/usr/bin/git checkout --progress --force -B main refs/remotes/origin/main
+loc    Run actions/checkout@v4    2026-12-16T00:58:03.3662335Z Switched to a new branch 'main'
+loc    Run actions/checkout@v4    2026-12-16T00:58:03.3668548Z branch 'main' set up to track 'origin/main'.
+loc    Run actions/checkout@v4    2026-12-16T00:58:03.3678209Z ##[endgroup]
+loc    Run actions/checkout@v4    2026-12-16T00:58:03.3720314Z [command]/usr/bin/git log -1 --format=%H
+loc    Run actions/checkout@v4    2026-12-16T00:58:03.3740128Z 53cc86b24ca9dae284c689cddc96b974dd7d3c14
+loc    Count files and lines of code    ﻿2026-12-16T00:58:03.3916204Z ##[group]Run import collections, json, os, subprocess
+loc    Count files and lines of code    2026-12-16T00:58:03.3916799Z ^[[36;1mimport collections, json, os, subprocess^[[0m
+loc    Count files and lines of code    2026-12-16T00:58:03.3917088Z ^[[36;1m^[[0m
+loc    Count files and lines of code    2026-12-16T00:58:03.3917470Z ^[[36;1mout = subprocess.check_output(["git", "ls-files", "-z"]).decode("utf-8", "replace")^[[0m
+loc    Count files and lines of code    2026-12-16T00:58:03.3917923Z ^[[36;1mpaths = [p for p in out.split("\0") if p and not p.startswith("reports/")]^[[0m
+loc    Count files and lines of code    2026-12-16T00:58:03.3918402Z ^[[36;1m^[[0m
+loc    Count files and lines of code    2026-12-16T00:58:03.3918680Z ^[[36;1mby_ext = collections.defaultdict(lambda: [0, 0])^[[0m
+loc    Count files and lines of code    2026-12-16T00:58:03.3919040Z ^[[36;1mby_dir = collections.defaultdict(lambda: [0, 0])^[[0m
+loc    Count files and lines of code    2026-12-16T00:58:03.3919357Z ^[[36;1mskipped = 0^[[0m
+loc    Count files and lines of code    2026-12-16T00:58:03.3919590Z ^[[36;1m^[[0m
+loc    Count files and lines of code    2026-12-16T00:58:03.3919822Z ^[[36;1mfor p in paths:^[[0m
+loc    Count files and lines of code    2026-12-16T00:58:03.3920113Z ^[[36;1m    if not os.path.isfile(p):^[[0m
+loc    Count files and lines of code    2026-12-16T00:58:03.3920376Z ^[[36;1m        continue^[[0m
+loc    Count files and lines of code    2026-12-16T00:58:03.3920602Z ^[[36;1m    try:^[[0m
+loc    Count files and lines of code    2026-12-16T00:58:03.3920843Z ^[[36;1m        with open(p, "rb") as f:^[[0m
+loc    Count files and lines of code    2026-12-16T00:58:03.3921209Z ^[[36;1m            data = f.read()^[[0m
+loc    Count files and lines of code    2026-12-16T00:58:03.3921471Z ^[[36;1m    except OSError:^[[0m
+loc    Count files and lines of code    2026-12-16T00:58:03.3921721Z ^[[36;1m        skipped += 1^[[0m
+loc    Count files and lines of code    2026-12-16T00:58:03.3921968Z ^[[36;1m        continue^[[0m
+loc    Count files and lines of code    2026-12-16T00:58:03.3922293Z ^[[36;1m    if b"\0" in data[:8192]:^[[0m
+loc    Count files and lines of code    2026-12-16T00:58:03.3922603Z ^[[36;1m        skipped += 1^[[0m
+loc    Count files and lines of code    2026-12-16T00:58:03.3922899Z ^[[36;1m        continue^[[0m
+loc    Count files and lines of code    2026-12-16T00:58:03.3923211Z ^[[36;1m    n = data.count(b"\n") + (1 if data and not data.endswith(b"\n") else 0)^[[0m
+loc    Count files and lines of code    2026-12-16T00:58:03.3923829Z ^[[36;1m    ext = os.path.splitext(p)[1].lower() or os.path.basename(p)^[[0m
+loc    Count files and lines of code    2026-12-16T00:58:03.3924206Z ^[[36;1m    top = p.split("/", 1)[0] if "/" in p else "(root)"^[[0m
+loc    Count files and lines of code    2026-12-16T00:58:03.3924511Z ^[[36;1m    by_ext[ext][0] += 1^[[0m
+loc    Count files and lines of code    2026-12-16T00:58:03.3924787Z ^[[36;1m    by_ext[ext][1] += n^[[0m
+loc    Count files and lines of code    2026-12-16T00:58:03.3925036Z ^[[36;1m    by_dir[top][0] += 1^[[0m
+loc    Count files and lines of code    2026-12-16T00:58:03.3925277Z ^[[36;1m    by_dir[top][1] += n^[[0m
+loc    Count files and lines of code    2026-12-16T00:58:03.3925573Z ^[[36;1m^[[0m
+loc    Count files and lines of code    2026-12-16T00:58:03.3925808Z ^[[36;1mtotal_files = sum(v[0] for v in by_ext.values())^[[0m
+loc    Count files and lines of code    2026-12-16T00:58:03.3926153Z ^[[36;1mtotal_lines = sum(v[1] for v in by_ext.values())^[[0m
+loc    Count files and lines of code    2026-12-16T00:58:03.3926473Z ^[[36;1m^[[0m
+loc    Count files and lines of code    2026-12-16T00:58:03.3926693Z ^[[36;1mdef table(title, d, limit):^[[0m
+loc    Count files and lines of code    2026-12-16T00:58:03.3927043Z ^[[36;1m    rows = sorted(d.items(), key=lambda kv: kv[1][1], reverse=True)[:limit]^[[0m
+loc    Count files and lines of code    2026-12-16T00:58:03.3927469Z ^[[36;1m    lines = ["### " + title, "", "| Name | Files | Lines |", "|---|---:|---:|"]^[[0m
+loc    Count files and lines of code    2026-12-16T00:58:03.3927834Z ^[[36;1m    for k, (fc, lc) in rows:^[[0m
+loc    Count files and lines of code    2026-12-16T00:58:03.3928124Z ^[[36;1m        lines.append(f"| `{k}` | {fc:,} | {lc:,} |")^[[0m
+loc    Count files and lines of code    2026-12-16T00:58:03.3928422Z ^[[36;1m    return "\n".join(lines)^[[0m
+loc    Count files and lines of code    2026-12-16T00:58:03.3928685Z ^[[36;1m^[[0m
+loc    Count files and lines of code    2026-12-16T00:58:03.3928889Z ^[[36;1mreport = [^[[0m
+loc    Count files and lines of code    2026-12-16T00:58:03.3929136Z ^[[36;1m    "## Code size report",^[[0m
+loc    Count files and lines of code    2026-12-16T00:58:03.3929377Z ^[[36;1m    "",^[[0m
+loc    Count files and lines of code    2026-12-16T00:58:03.3929621Z ^[[36;1m    f"**Commit:** {os.environ.get('GITHUB_SHA', '')}",^[[0m
+loc    Count files and lines of code    2026-12-16T00:58:03.3929940Z ^[[36;1m    "",^[[0m
+loc    Count files and lines of code    2026-12-16T00:58:03.3930225Z ^[[36;1m    f"**Tracked text files:** {total_files:,}",^[[0m
+loc    Count files and lines of code    2026-12-16T00:58:03.3930507Z ^[[36;1m    "",^[[0m
+loc    Count files and lines of code    2026-12-16T00:58:03.3930738Z ^[[36;1m    f"**Total lines:** {total_lines:,}",^[[0m
+loc    Count files and lines of code    2026-12-16T00:58:03.3930988Z ^[[36;1m    "",^[[0m
+loc    Count files and lines of code    2026-12-16T00:58:03.3931285Z ^[[36;1m    f"**Binary or unreadable files skipped:** {skipped:,}",^[[0m
+loc    Count files and lines of code    2026-12-16T00:58:03.3931583Z ^[[36;1m    "",^[[0m
+loc    Count files and lines of code    2026-12-16T00:58:03.3931821Z ^[[36;1m    table("By extension (top 25)", by_ext, 25),^[[0m
+loc    Count files and lines of code    2026-12-16T00:58:03.3932100Z ^[[36;1m    "",^[[0m
+loc    Count files and lines of code    2026-12-16T00:58:03.3932358Z ^[[36;1m    table("By top-level folder", by_dir, 40),^[[0m
+loc    Count files and lines of code    2026-12-16T00:58:03.3932667Z ^[[36;1m]^[[0m
+loc    Count files and lines of code    2026-12-16T00:58:03.3932880Z ^[[36;1mtext = "\n".join(report)^[[0m
+loc    Count files and lines of code    2026-12-16T00:58:03.3933130Z ^[[36;1mprint(text)^[[0m
+loc    Count files and lines of code    2026-12-16T00:58:03.3933513Z ^[[36;1m^[[0m
+loc    Count files and lines of code    2026-12-16T00:58:03.3933818Z ^[[36;1mwith open(os.environ["GITHUB_STEP_SUMMARY"], "a", encoding="utf-8") as f:^[[0m
+loc    Count files and lines of code    2026-12-16T00:58:03.3934333Z ^[[36;1m    f.write(text + "\n")^[[0m
+loc    Count files and lines of code    2026-12-16T00:58:03.3934576Z ^[[36;1m^[[0m
+loc    Count files and lines of code    2026-12-16T00:58:03.3934809Z ^[[36;1mos.makedirs("reports", exist_ok=True)^[[0m
+loc    Count files and lines of code    2026-12-16T00:58:03.3935203Z ^[[36;1mwith open("reports/loc-report.md", "w", encoding="utf-8") as f:^[[0m
+loc    Count files and lines of code    2026-12-16T00:58:03.3935531Z ^[[36;1m    f.write(text + "\n")^[[0m
+loc    Count files and lines of code    2026-12-16T00:58:03.3935853Z ^[[36;1m^[[0m
+loc    Count files and lines of code    2026-12-16T00:58:03.3936113Z ^[[36;1mwith open("loc-report.json", "w", encoding="utf-8") as f:^[[0m
+loc    Count files and lines of code    2026-12-16T00:58:03.3936419Z ^[[36;1m    json.dump(^[[0m
+loc    Count files and lines of code    2026-12-16T00:58:03.3936664Z ^[[36;1m        {^[[0m
+loc    Count files and lines of code    2026-12-16T00:58:03.3936920Z ^[[36;1m            "commit": os.environ.get("GITHUB_SHA"),^[[0m
+loc    Count files and lines of code    2026-12-16T00:58:03.3937283Z ^[[36;1m            "total_files": total_files,^[[0m
+loc    Count files and lines of code    2026-12-16T00:58:03.3937599Z ^[[36;1m            "total_lines": total_lines,^[[0m
+loc    Count files and lines of code    2026-12-16T00:58:03.3937868Z ^[[36;1m            "skipped": skipped,^[[0m
+loc    Count files and lines of code    2026-12-16T00:58:03.3938247Z ^[[36;1m            "by_extension": {k: {"files": v[0], "lines": v[1]} for k, v in by_ext.items()},^[[0m
+loc    Count files and lines of code    2026-12-16T00:58:03.3938676Z ^[[36;1m            "by_folder": {k: {"files": v[0], "lines": v[1]} for k, v in by_dir.items()},^[[0m
+loc    Count files and lines of code    2026-12-16T00:58:03.3939029Z ^[[36;1m        },^[[0m
+loc    Count files and lines of code    2026-12-16T00:58:03.3939256Z ^[[36;1m        f,^[[0m
+loc    Count files and lines of code    2026-12-16T00:58:03.3939481Z ^[[36;1m        indent=2,^[[0m
+loc    Count files and lines of code    2026-12-16T00:58:03.3939722Z ^[[36;1m    )^[[0m
+loc    Count files and lines of code    2026-12-16T00:58:03.3970746Z shell: /usr/bin/python {0}
+loc    Count files and lines of code    2026-12-16T00:58:03.3971046Z ##[endgroup]
+loc    Count files and lines of code    2026-12-16T00:58:03.4376130Z ## Code size report
+loc    Count files and lines of code    2026-12-16T00:58:03.4376390Z
+loc    Count files and lines of code    2026-12-16T00:58:03.4376553Z **Commit:** 53cc86b24ca9dae284c689cddc96b974dd7d3c14
+loc    Count files and lines of code    2026-12-16T00:58:03.4376893Z
+loc    Count files and lines of code    2026-12-16T00:58:03.4376999Z **Tracked text files:** 1,730
+loc    Count files and lines of code    2026-12-16T00:58:03.4377209Z
+loc    Count files and lines of code    2026-12-16T00:58:03.4377349Z **Total lines:** 365,998
+loc    Count files and lines of code    2026-12-16T00:58:03.4377511Z
+loc    Count files and lines of code    2026-12-16T00:58:03.4377710Z **Binary or unreadable files skipped:** 4
+loc    Count files and lines of code    2026-12-16T00:58:03.4377918Z
+loc    Count files and lines of code    2026-12-16T00:58:03.4378078Z ### By extension (top 25)
+loc    Count files and lines of code    2026-12-16T00:58:03.4378323Z
+loc    Count files and lines of code    2026-12-16T00:58:03.4378478Z | Name | Files | Lines |
+loc    Count files and lines of code    2026-12-16T00:58:03.4378865Z |---|---:|---:|
+loc    Count files and lines of code    2026-12-16T00:58:03.4379157Z | `.c` | 421 | 135,173 |
+loc    Count files and lines of code    2026-12-16T00:58:03.4379500Z | `.py` | 608 | 130,799 |
+loc    Count files and lines of code    2026-12-16T00:58:03.4379813Z | `.h` | 233 | 34,905 |
+loc    Count files and lines of code    2026-12-16T00:58:03.4380100Z | `.md` | 186 | 23,865 |
+loc    Count files and lines of code    2026-12-16T00:58:03.4380399Z | `.cpp` | 25 | 8,374 |
+loc    Count files and lines of code    2026-12-16T00:58:03.4380661Z | `.cu` | 14 | 7,492 |
+loc    Count files and lines of code    2026-12-16T00:58:03.4380930Z | `.js` | 18 | 4,818 |
+loc    Count files and lines of code    2026-12-16T00:58:03.4381155Z | `.asm` | 20 | 4,302 |
+loc    Count files and lines of code    2026-12-16T00:58:03.4381384Z | `.yml` | 27 | 2,747 |
+loc    Count files and lines of code    2026-12-16T00:58:03.4381677Z | `.css` | 7 | 1,687 |
+loc    Count files and lines of code    2026-12-16T00:58:03.4381899Z | `.txt` | 23 | 1,478 |
+loc    Count files and lines of code    2026-12-16T00:58:03.4382151Z | `.rs` | 6 | 1,474 |
+loc    Count files and lines of code    2026-12-16T00:58:03.4382371Z | `.ipynb` | 10 | 1,358 |
+loc    Count files and lines of code    2026-12-16T00:58:03.4382607Z | `.json` | 22 | 1,232 |
+loc    Count files and lines of code    2026-12-16T00:58:03.4382859Z | `.sh` | 21 | 1,135 |
+loc    Count files and lines of code    2026-12-16T00:58:03.4383078Z | `.cuh` | 7 | 1,023 |
+loc    Count files and lines of code    2026-12-16T00:58:03.4383504Z | `.ps1` | 9 | 564 |
+loc    Count files and lines of code    2026-12-16T00:58:03.4383772Z | `.yaml` | 7 | 435 |
+loc    Count files and lines of code    2026-12-16T00:58:03.4383983Z | `.toml` | 8 | 384 |
+loc    Count files and lines of code    2026-12-16T00:58:03.4384254Z | `.cmake` | 7 | 308 |
+loc    Count files and lines of code    2026-12-16T00:58:03.4384500Z | `LICENSE-APACHE` | 5 | 285 |
+loc    Count files and lines of code    2026-12-16T00:58:03.4384786Z | `.tex` | 1 | 263 |
+loc    Count files and lines of code    2026-12-16T00:58:03.4385010Z | `.hpp` | 1 | 226 |
+loc    Count files and lines of code    2026-12-16T00:58:03.4385216Z | `.html` | 2 | 187 |
+loc    Count files and lines of code    2026-12-16T00:58:03.4385479Z | `Dockerfile` | 1 | 169 |
+loc    Count files and lines of code    2026-12-16T00:58:03.4385615Z
+loc    Count files and lines of code    2026-12-16T00:58:03.4385734Z ### By top-level folder
+loc    Count files and lines of code    2026-12-16T00:58:03.4385873Z
+loc    Count files and lines of code    2026-12-16T00:58:03.4385973Z | Name | Files | Lines |
+loc    Count files and lines of code    2026-12-16T00:58:03.4386210Z |---|---:|---:|
+loc    Count files and lines of code    2026-12-16T00:58:03.4386436Z | `bindings` | 252 | 78,896 |
+loc    Count files and lines of code    2026-12-16T00:58:03.4386702Z | `tests` | 442 | 65,403 |
+loc    Count files and lines of code    2026-12-16T00:58:03.4386937Z | `security` | 133 | 55,922 |
+loc    Count files and lines of code    2026-12-16T00:58:03.4387209Z | `kernel` | 87 | 37,065 |
+loc    Count files and lines of code    2026-12-16T00:58:03.4387455Z | `docs` | 178 | 26,212 |
+loc    Count files and lines of code    2026-12-16T00:58:03.4387696Z | `include` | 134 | 20,897 |
+loc    Count files and lines of code    2026-12-16T00:58:03.4387969Z | `algorithms` | 75 | 15,997 |
+loc    Count files and lines of code    2026-12-16T00:58:03.4388400Z | `net` | 37 | 12,221 |
+loc    Count files and lines of code    2026-12-16T00:58:03.4388932Z | `fs` | 22 | 8,138 |
+loc    Count files and lines of code    2026-12-16T00:58:03.4389195Z | `drivers` | 29 | 7,742 |
+loc    Count files and lines of code    2026-12-16T00:58:03.4389464Z | `model_hub` | 33 | 6,171 |
+loc    Count files and lines of code    2026-12-16T00:58:03.4389706Z | `(root)` | 60 | 4,675 |
+loc    Count files and lines of code    2026-12-16T00:58:03.4389968Z | `ctm_tools` | 41 | 4,126 |
+loc    Count files and lines of code    2026-12-16T00:58:03.4390193Z | `onnx` | 16 | 3,902 |
+loc    Count files and lines of code    2026-12-16T00:58:03.4390500Z | `scripts` | 42 | 3,852 |
+loc    Count files and lines of code    2026-12-16T00:58:03.4390748Z | `lib` | 23 | 3,415 |
+loc    Count files and lines of code    2026-12-16T00:58:03.4390963Z | `mm` | 14 | 2,457 |
+loc    Count files and lines of code    2026-12-16T00:58:03.4391197Z | `.github` | 24 | 2,173 |
+loc    Count files and lines of code    2026-12-16T00:58:03.4391441Z | `examples` | 21 | 1,859 |
+loc    Count files and lines of code    2026-12-16T00:58:03.4391690Z | `specs` | 2 | 1,245 |
+loc    Count files and lines of code    2026-12-16T00:58:03.4391986Z | `integrations` | 8 | 676 |
+loc    Count files and lines of code    2026-12-16T00:58:03.4392212Z | `archive` | 2 | 634 |
+loc    Count files and lines of code    2026-12-16T00:58:03.4392483Z | `tools` | 12 | 628 |
+loc    Count files and lines of code    2026-12-16T00:58:03.4392712Z | `papers` | 4 | 358 |
+loc    Count files and lines of code    2026-12-16T00:58:03.4392944Z | `cmake` | 5 | 269 |
+loc    Count files and lines of code    2026-12-16T00:58:03.4393180Z | `benchmarks` | 7 | 268 |
+loc    Count files and lines of code    2026-12-16T00:58:03.4393571Z | `config` | 9 | 201 |
+loc    Count files and lines of code    2026-12-16T00:58:03.4393830Z | `overrides` | 2 | 187 |
+loc    Count files and lines of code    2026-12-16T00:58:03.4394147Z | `edge` | 5 | 127 |
+loc    Count files and lines of code    2026-12-16T00:58:03.4394396Z | `conda-forge-recipe` | 2 | 107 |
+loc    Count files and lines of code    2026-12-16T00:58:03.4394677Z | `profiles` | 5 | 88 |
+loc    Count files and lines of code    2026-12-16T00:58:03.4394902Z | `samples` | 2 | 44 |
+loc    Count files and lines of code    2026-12-16T00:58:03.4395161Z | `.devcontainer` | 1 | 35 |
+loc    Count files and lines of code    2026-12-16T00:58:03.4395405Z | `.well-known` | 1 | 8 |
+loc    Upload report    ﻿2026-12-16T00:58:03.4486061Z ##[group]Run actions/upload-artifact@v4
+loc    Upload report    2026-12-16T00:58:03.4486384Z with:
+loc    Upload report    2026-12-16T00:58:03.4486597Z   name: loc-report
+loc    Upload report    2026-12-16T00:58:03.4486855Z   path: loc-report.json
+loc    Upload report    2026-12-16T00:58:03.4487133Z   if-no-files-found: warn
+loc    Upload report    2026-12-16T00:58:03.4487408Z   compression-level: 6
+loc    Upload report    2026-12-16T00:58:03.4487649Z   overwrite: false
+loc    Upload report    2026-12-16T00:58:03.4487883Z   include-hidden-files: false
+loc    Upload report    2026-12-16T00:58:03.4488167Z ##[endgroup]
+loc    Upload report    2026-12-16T00:58:03.6128013Z (node:2286) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+loc    Upload report    2026-12-16T00:58:03.6128711Z (Use `node --trace-deprecation ...` to show where the warning was created)
+loc    Upload report    2026-12-16T00:58:03.6192765Z With the provided path, there will be 1 file uploaded
+loc    Upload report    2026-12-16T00:58:03.6193734Z Artifact name is valid!
+loc    Upload report    2026-12-16T00:58:03.6195583Z Root directory input is valid!
+loc    Upload report    2026-12-16T00:58:03.8701610Z Beginning upload of artifact content to blob storage
+loc    Upload report    2026-12-16T00:58:03.9601936Z (node:2286) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+loc    Upload report    2026-12-16T00:58:03.9908328Z Uploaded bytes 1263
+loc    Upload report    2026-12-16T00:58:04.0064765Z Finished uploading artifact content to blob storage!
+loc    Upload report    2026-12-16T00:58:04.0065623Z SHA256 digest of uploaded artifact zip is 92adc1f4d91b5a31800c0c765ddfd26b26079bfe41af7228b726ab25868ee736
+loc    Upload report    2026-12-16T00:58:04.0066309Z Finalizing artifact upload
+loc    Upload report    2026-12-16T00:58:04.3461557Z Artifact loc-report.zip successfully finalized. Artifact ID 16950170135
+loc    Upload report    2026-12-16T00:58:04.3462311Z Artifact loc-report has been successfully uploaded! Final size is 1263 bytes. Artifact ID is 16950170135
+loc    Upload report    2026-12-16T00:58:04.3462910Z Artifact download URL: https://github.com/SneppX/sneppx-alg/actions/runs/49688343910/artifacts/16950170135
+loc    Commit report to main    ﻿2026-12-16T00:58:04.3595826Z ##[group]Run git config user.name "github-actions[bot]"
+loc    Commit report to main    2026-12-16T00:58:04.3596256Z ^[[36;1mgit config user.name "github-actions[bot]"^[[0m
+loc    Commit report to main    2026-12-16T00:58:04.3596752Z ^[[36;1mgit config user.email "41898282+github-actions[bot]@users.noreply.github.com"^[[0m
+loc    Commit report to main    2026-12-16T00:58:04.3597158Z ^[[36;1mgit add reports/loc-report.md^[[0m
+loc    Commit report to main    2026-12-16T00:58:04.3597460Z ^[[36;1mif git diff --cached --quiet; then^[[0m
+loc    Commit report to main    2026-12-16T00:58:04.3597762Z ^[[36;1m  echo "No report change"^[[0m
+loc    Commit report to main    2026-12-16T00:58:04.3598061Z ^[[36;1m  exit 0^[[0m
+loc    Commit report to main    2026-12-16T00:58:04.3598278Z ^[[36;1mfi^[[0m
+loc    Commit report to main    2026-12-16T00:58:04.3598560Z ^[[36;1mgit commit -m "ci: update code size report [skip ci]"^[[0m
+loc    Commit report to main    2026-12-16T00:58:04.3598961Z ^[[36;1m# Other automation workflows also commit to main. A plain push can^[[0m
+loc    Commit report to main    2026-12-16T00:58:04.3599422Z ^[[36;1m# be rejected as non-fast-forward; rebase and retry so a concurrent^[[0m
+loc    Commit report to main    2026-12-16T00:58:04.3599805Z ^[[36;1m# bot commit does not fail Code size report.^[[0m
+loc    Commit report to main    2026-12-16T00:58:04.3600100Z ^[[36;1mpushed=0^[[0m
+loc    Commit report to main    2026-12-16T00:58:04.3600431Z ^[[36;1mfor attempt in 1 2 3; do^[[0m
+loc    Commit report to main    2026-12-16T00:58:04.3600900Z ^[[36;1m  if git pull --rebase origin main && git push origin HEAD:main; then^[[0m
+loc    Commit report to main    2026-12-16T00:58:04.3601253Z ^[[36;1m    pushed=1^[[0m
+loc    Commit report to main    2026-12-16T00:58:04.3601472Z ^[[36;1m    break^[[0m
+loc    Commit report to main    2026-12-16T00:58:04.3601712Z ^[[36;1m  fi^[[0m
+loc    Commit report to main    2026-12-16T00:58:04.3602002Z ^[[36;1m  echo "Push attempt $attempt failed; retrying."^[[0m
+loc    Commit report to main    2026-12-16T00:58:04.3602306Z ^[[36;1m  sleep 5^[[0m
+loc    Commit report to main    2026-12-16T00:58:04.3602542Z ^[[36;1mdone^[[0m
+loc    Commit report to main    2026-12-16T00:58:04.3602759Z ^[[36;1mif [ "$pushed" -ne 1 ]; then^[[0m
+loc    Commit report to main    2026-12-16T00:58:04.3603138Z ^[[36;1m  echo "Failed to push the code size report after 3 attempts."^[[0m
+loc    Commit report to main    2026-12-16T00:58:04.3603667Z ^[[36;1m  exit 1^[[0m
+loc    Commit report to main    2026-12-16T00:58:04.3603919Z ^[[36;1mfi^[[0m
+loc    Commit report to main    2026-12-16T00:58:04.3621316Z shell: /usr/bin/bash -e {0}
+loc    Commit report to main    2026-12-16T00:58:04.3621638Z ##[endgroup]
+loc    Commit report to main    2026-12-16T00:58:04.4289712Z [main 5a8e748] ci: update code size report [skip ci]
+loc    Commit report to main    2026-12-16T00:58:04.4290185Z  1 file changed, 4 insertions(+), 4 deletions(-)
+loc    Commit report to main    2026-12-16T00:58:04.5693581Z From https://github.com/SneppX/sneppx-alg
+loc    Commit report to main    2026-12-16T00:58:04.5694210Z  * branch            main       -> FETCH_HEAD
+loc    Commit report to main    2026-12-16T00:58:04.5781807Z Current branch main is up to date.
+loc    Commit report to main    2026-12-16T00:58:05.9121653Z To https://github.com/SneppX/sneppx-alg
+loc    Commit report to main    2026-12-16T00:58:05.9122352Z    53cc86b..5a8e748  HEAD -> main
+loc    Post Run actions/checkout@v4    ﻿2026-12-16T00:58:05.9259482Z Post job cleanup.
+loc    Post Run actions/checkout@v4    2026-12-16T00:58:05.9918287Z [command]/usr/bin/git version
+loc    Post Run actions/checkout@v4    2026-12-16T00:58:05.9952553Z git version 2.56.1
+loc    Post Run actions/checkout@v4    2026-12-16T00:58:05.9983261Z Temporarily overriding HOME='/home/runner/work/_temp/e9d00904-1312-4ff4-8a26-cfe047847795' before making global git config changes
+loc    Post Run actions/checkout@v4    2026-12-16T00:58:05.9984463Z Adding repository directory to the temporary git global config as a safe directory
+loc    Post Run actions/checkout@v4    2026-12-16T00:58:05.9988283Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/sneppx-alg/sneppx-alg
+loc    Post Run actions/checkout@v4    2026-12-16T00:58:06.0020857Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+loc    Post Run actions/checkout@v4    2026-12-16T00:58:06.0047587Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+loc    Post Run actions/checkout@v4    2026-12-16T00:58:06.0252721Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+loc    Post Run actions/checkout@v4    2026-12-16T00:58:06.0276395Z http.https://github.com/.extraheader
+loc    Post Run actions/checkout@v4    2026-12-16T00:58:06.0284945Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+loc    Post Run actions/checkout@v4    2026-12-16T00:58:06.0314584Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+loc    Post Run actions/checkout@v4    2026-12-16T00:58:06.0519339Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+loc    Post Run actions/checkout@v4    2026-12-16T00:58:06.0544159Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+loc    Complete job    ﻿2026-12-16T00:58:06.0851728Z Cleaning up orphan processes
+loc    Complete job    2026-12-16T00:58:06.1124615Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@v4, actions/upload-artifact@v4. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/
