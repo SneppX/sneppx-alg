@@ -30,10 +30,22 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
+      - name: Create a least-privilege SneppX-bot token
+        id: app-token
+        uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v3.4.0
+        with:
+          app-id: ${{ vars.SNEPPX_BOT_APP_ID }}
+          private-key: ${{ secrets.SNEPPX_BOT_PRIVATE_KEY }}
+          owner: SneppX
+          permission-actions: read
+          permission-contents: write
+          permission-issues: write
+
       - name: Check out main
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           ref: main
+          token: ${{ steps.app-token.outputs.token }}
 
       - name: Set up Python
         uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
@@ -42,14 +54,14 @@ jobs:
 
       - name: Build the CI status report and logs
         env:
-          GH_TOKEN: ${{ github.token }}
+          GH_TOKEN: ${{ steps.app-token.outputs.token }}
           REPO: ${{ github.repository }}
           RUN_SHA: ${{ github.event.workflow_run.head_sha }}
         run: python scripts/ci_status_report.py
 
       - name: Update the status comment
         env:
-          GH_TOKEN: ${{ github.token }}
+          GH_TOKEN: ${{ steps.app-token.outputs.token }}
           REPO: ${{ github.repository }}
         run: |
           set -euo pipefail
@@ -69,15 +81,15 @@ jobs:
             gh api -X POST "repos/$REPO/issues/$number/comments" -F body=@ci-status-comment.md > /dev/null
           fi
 
-      - name: Commit the report to main
+      - name: Commit the report to main as SneppX-bot
         run: |
           set -euo pipefail
           if [ ! -f ci-status-comment.md ]; then
             echo "No new report was written."
             exit 0
           fi
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git config user.name "SneppX-bot[bot]"
+          git config user.email "sneppx-bot[bot]@users.noreply.github.com"
           git add -A reports/ci-status.md reports/ci-logs
           if git diff --cached --quiet; then
             echo "No report change"
