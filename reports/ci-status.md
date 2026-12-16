@@ -4,9 +4,9 @@
 - Message: docs: add SneppX-ALG logo to documentation homepage
 - Overall: pending
 - Failing: 0
-- Passing: 8
-- Still running: 4
-- Updated: 2026-12-16 01:01:12 UTC
+- Passing: 9
+- Still running: 3
+- Updated: 2026-12-16 01:02:41 UTC
 
 ## Failing workflows
 
@@ -16,6 +16,7 @@ None.
 
 | Workflow | Result | Jobs | Run | Log |
 | --- | --- | --- | --- | --- |
+| CI | success | 2 | [run](https://github.com/SneppX/sneppx-alg/actions/runs/49688343854) | [log](ci-logs/ci.txt) |
 | CUDA software fallback compile | success | 1 | [run](https://github.com/SneppX/sneppx-alg/actions/runs/49688343957) | [log](ci-logs/cuda-software-fallback-compile.txt) |
 | Cleanup merged automation branches | success | 1 | [run](https://github.com/SneppX/sneppx-alg/actions/runs/49688343925) | [log](ci-logs/cleanup-merged-automation-branches.txt) |
 | Code Formatting Check | success | 1 | [run](https://github.com/SneppX/sneppx-alg/actions/runs/49688343977) | [log](ci-logs/code-formatting-check.txt) |
@@ -27,4 +28,4 @@ None.
 
 ## Still running
 
-CI, CodeQL, Dependency SBOM and license inventory, Publish documentation to GitHub Pages
+CodeQL, Dependency SBOM and license inventory, Publish documentation to GitHub Pages
