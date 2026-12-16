@@ -26,6 +26,7 @@ jobs:
           app-id: ${{ vars.SNEPPX_BOT_APP_ID }}
           private-key: ${{ secrets.SNEPPX_BOT_PRIVATE_KEY }}
           owner: SneppX
+          repositories: sneppx-alg
           permission-contents: write
 
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
