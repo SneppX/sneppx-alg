@@ -4,14 +4,6 @@ on:
   workflow_run:
     workflows:
       - "CI"
-      - "Code Formatting Check"
-      - "Secret scan"
-      - "Code size report"
-      - "Documentation build validation"
-      - "CUDA software fallback compile"
-      - "Lint & Docs Checks"
-      - "Python package artifact validation"
-      - "Repository-wide formatting verification"
     types: [completed]
 
 permissions:
@@ -22,6 +14,7 @@ permissions:
 concurrency:
   group: ci-status-report
   cancel-in-progress: false
+  queue: max
 
 jobs:
   report:

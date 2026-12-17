@@ -2,6 +2,7 @@ name: Code size report
 
 on:
   push:
+    branches: [main]
     paths-ignore:
       - "reports/**"
   pull_request:

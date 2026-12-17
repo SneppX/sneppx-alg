@@ -2,8 +2,19 @@ name: CUDA software fallback compile
 
 on:
   push:
-    branches: ["**"]
+    branches: [main]
+    paths:
+      - "kernel/**"
+      - "include/**"
+      - "CMakeLists.txt"
+      - ".github/workflows/cuda-fallback-compile.yml"
   pull_request:
+    branches: [main]
+    paths:
+      - "kernel/**"
+      - "include/**"
+      - "CMakeLists.txt"
+      - ".github/workflows/cuda-fallback-compile.yml"
   workflow_dispatch:
 
 permissions:

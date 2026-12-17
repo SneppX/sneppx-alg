@@ -1,8 +1,6 @@
 name: Cleanup merged automation branches
 
 on:
-  push:
-    branches: [main]
   schedule:
     - cron: "41 4 * * *"
   workflow_dispatch:

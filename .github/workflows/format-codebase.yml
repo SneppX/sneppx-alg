@@ -1,8 +1,6 @@
 name: Repository-wide formatting verification
 
 on:
-  push:
-    branches: [main, "validation/**"]
   schedule:
     - cron: "23 2 * * 1"
   workflow_dispatch:

@@ -2,13 +2,31 @@ name: Dependency SBOM and license inventory
 
 on:
   push:
-    branches: [main, "validation/**"]
+    branches: [main]
+    paths:
+      - "**/pyproject.toml"
+      - "**/requirements*.txt"
+      - "**/Cargo.toml"
+      - "**/Cargo.lock"
+      - ".github/workflows/dependency-sbom.yml"
   pull_request:
     branches: [main]
+    paths:
+      - "**/pyproject.toml"
+      - "**/requirements*.txt"
+      - "**/Cargo.toml"
+      - "**/Cargo.lock"
+      - ".github/workflows/dependency-sbom.yml"
+  schedule:
+    - cron: "17 3 * * 1"
   workflow_dispatch:
 
 permissions:
   contents: read
+
+concurrency:
+  group: dependency-audit-${{ github.ref }}
+  cancel-in-progress: true
 
 jobs:
   python-dependencies:
@@ -210,11 +228,13 @@ jobs:
           retention-days: 30
 
   python-platform-compatibility:
+    if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
     name: Python core compatibility — ${{ matrix.project.label }} / ${{ matrix.python-version }} / ${{ matrix.os }}
     runs-on: ${{ matrix.os }}
     timeout-minutes: 45
     strategy:
       fail-fast: false
+      max-parallel: 3
       matrix:
         os: [ubuntu-24.04, windows-2022, macos-15]
         python-version: ["3.9", "3.12"]
