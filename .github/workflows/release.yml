@@ -166,11 +166,21 @@ jobs:
     if: github.event_name == 'release' && needs.build.outputs.prerelease == 'true'
     runs-on: ubuntu-latest
     permissions:
-      contents: write
+      contents: read
     steps:
+      - name: Create a least-privilege SneppX-bot token
+        id: app-token
+        uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v3.4.0
+        with:
+          app-id: ${{ vars.SNEPPX_BOT_APP_ID }}
+          private-key: ${{ secrets.SNEPPX_BOT_PRIVATE_KEY }}
+          owner: SneppX
+          repositories: sneppx-alg
+          permission-contents: write
+
       - name: Flag the release as a pre-release
         env:
-          GH_TOKEN: ${{ github.token }}
+          GH_TOKEN: ${{ steps.app-token.outputs.token }}
           TAG: ${{ github.event.release.tag_name }}
           REPO: ${{ github.repository }}
         run: gh release edit "$TAG" --repo "$REPO" --prerelease
