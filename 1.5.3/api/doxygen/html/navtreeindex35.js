@@ -1,8 +1,5 @@
 var NAVTREEINDEX35 =
 {
-"structSNEPPXHSSLayer.html":[1,0,261],
-"structSNEPPXHSSLayer.html#a0d6b24ce1938a4a52f256f2b9732e82e":[1,0,261,6],
-"structSNEPPXHSSLayer.html#a1513a2c1f92a73864c88ff8be7a508c7":[1,0,261,1],
 "structSNEPPXHSSLayer.html#a2ae6534e239996d579ca5eea308e0839":[1,0,261,4],
 "structSNEPPXHSSLayer.html#a3f53717f7b944b5e1ccaa0ab7560843e":[1,0,261,5],
 "structSNEPPXHSSLayer.html#a469ac3ee9ff5cad6ce823acea65a515e":[1,0,261,0],
@@ -249,5 +246,8 @@ var NAVTREEINDEX35 =
 "structSNEPPXIdsSignature.html#a582df2ea0732fb9380df76f4ab0c055c":[1,0,267,10],
 "structSNEPPXIdsSignature.html#a77a955305feb630baa82f59235118f61":[1,0,267,4],
 "structSNEPPXIdsSignature.html#aade17462432d5f1aafac355a93084f78":[1,0,267,3],
-"structSNEPPXIdsSignature.html#aba49cb3bec656eec91a020dc8660e9ae":[1,0,267,6]
+"structSNEPPXIdsSignature.html#aba49cb3bec656eec91a020dc8660e9ae":[1,0,267,6],
+"structSNEPPXIdsSignature.html#aca150e6a0b0344177848835d6feee918":[1,0,267,9],
+"structSNEPPXIdsSignature.html#aea007d6c12b78492f9c0fee65f534c1e":[1,0,267,5],
+"structSNEPPXIdsSignature.html#afc0f6d3601e0538ba4300ae09e0fdca9":[1,0,267,8]
 };

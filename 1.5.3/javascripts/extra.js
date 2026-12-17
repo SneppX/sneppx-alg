@@ -30,13 +30,7 @@
     }
   })();
 
-  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-    // Reduced motion: show everything immediately, skip animations.
-    document.querySelectorAll(".reveal").forEach(function (el) {
-      el.classList.add("reveal-visible");
-    });
-    return;
-  }
+  var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   /* ---- Scroll reveal ---------------------------------------------------- */
   var revealTargets = document.querySelectorAll(
@@ -44,24 +38,32 @@
       ".md-typeset .admonition, .md-typeset blockquote, " +
       ".md-typeset .sx-card, .md-typeset .sx-stat",
   );
-  revealTargets.forEach(function (el) {
-    el.classList.add("reveal");
-  });
 
-  var revealObserver = new IntersectionObserver(
-    function (entries, observer) {
-      entries.forEach(function (entry) {
-        if (entry.isIntersecting) {
-          entry.target.classList.add("reveal-visible");
-          observer.unobserve(entry.target);
-        }
-      });
-    },
-    { threshold: 0.1 },
-  );
-  revealTargets.forEach(function (el) {
-    revealObserver.observe(el);
-  });
+  if (reduceMotion || typeof IntersectionObserver !== "function") {
+    // Keep content visible without requiring animation or observer support.
+    revealTargets.forEach(function (el) {
+      el.classList.add("reveal-visible");
+    });
+  } else {
+    revealTargets.forEach(function (el) {
+      el.classList.add("reveal");
+    });
+
+    var revealObserver = new IntersectionObserver(
+      function (entries, observer) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("reveal-visible");
+            observer.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.1 },
+    );
+    revealTargets.forEach(function (el) {
+      revealObserver.observe(el);
+    });
+  }
 
   /* ---- Word-by-word heading reveal -------------------------------------- */
   function splitWords(el) {
@@ -92,7 +94,9 @@
     });
   }
   var headings = document.querySelectorAll(".md-content h1, .md-content h2, .md-content h3");
-  headings.forEach(splitWords);
+  if (!reduceMotion) {
+    headings.forEach(splitWords);
+  }
 
   /* ---- Version selector pill -------------------------------------------- */
   (function () {
@@ -229,7 +233,7 @@
     var target = document.getElementById(id);
     if (target) {
       e.preventDefault();
-      target.scrollIntoView({ behavior: "smooth", block: "start" });
+      target.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "start" });
       history.replaceState(null, "", "#" + id);
     }
   });
@@ -278,7 +282,7 @@
     window.addEventListener("scroll", update, { passive: true });
     update();
     btn.addEventListener("click", function () {
-      window.scrollTo({ top: 0, behavior: "smooth" });
+      window.scrollTo({ top: 0, behavior: reduceMotion ? "auto" : "smooth" });
     });
   })();
 
@@ -302,19 +306,29 @@
   }
   var counters = document.querySelectorAll("[data-count]");
   if (counters.length) {
-    var countObserver = new IntersectionObserver(
-      function (entries, observer) {
-        entries.forEach(function (entry) {
-          if (entry.isIntersecting) {
-            animateCount(entry.target);
-            observer.unobserve(entry.target);
-          }
-        });
-      },
-      { threshold: 0.4 },
-    );
-    counters.forEach(function (el) {
-      countObserver.observe(el);
-    });
+    if (reduceMotion || typeof IntersectionObserver !== "function") {
+      counters.forEach(function (el) {
+        var target = parseInt(el.getAttribute("data-count"), 10);
+        var suffix = el.getAttribute("data-suffix") || "";
+        if (Number.isFinite(target)) {
+          el.textContent = target.toLocaleString() + suffix;
+        }
+      });
+    } else {
+      var countObserver = new IntersectionObserver(
+        function (entries, observer) {
+          entries.forEach(function (entry) {
+            if (entry.isIntersecting) {
+              animateCount(entry.target);
+              observer.unobserve(entry.target);
+            }
+          });
+        },
+        { threshold: 0.4 },
+      );
+      counters.forEach(function (el) {
+        countObserver.observe(el);
+      });
+    }
   }
 })();

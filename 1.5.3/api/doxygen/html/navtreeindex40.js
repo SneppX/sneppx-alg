@@ -1,8 +1,5 @@
 var NAVTREEINDEX40 =
 {
-"structSNEPPXSevSnpAttestation.html#a8297878b29400742591233b884f9f831":[1,0,382,6],
-"structSNEPPXSevSnpAttestation.html#ab337fdb7bbeaf7621ea99491c29203f8":[1,0,382,5],
-"structSNEPPXSevSnpAttestation.html#ac0e33147810974a25c8e010e2aa205e2":[1,0,382,1],
 "structSNEPPXSevSnpAttestation.html#ac5a22960b561fded5fe8af55a6254b18":[1,0,382,2],
 "structSNEPPXSevSnpAttestation.html#af2fd4f75d3e6349ec8d313618ad7bf2b":[1,0,382,3],
 "structSNEPPXShadowStack.html":[1,0,387],
@@ -249,5 +246,8 @@ var NAVTREEINDEX40 =
 "structSNEPPXTask.html#a35ba79977c32b581efcdafb72efdf569":[1,0,404,2],
 "structSNEPPXTask.html#a8ca605d2632a38b5b9f244a35ffdf0b2":[1,0,404,1],
 "structSNEPPXTask.html#aeca315e9a9d9e71c4cf09d1c4f758d47":[1,0,404,3],
-"structSNEPPXTask.html#afc6751c11925e3458b88c72ba047bc91":[1,0,404,4]
+"structSNEPPXTask.html#afc6751c11925e3458b88c72ba047bc91":[1,0,404,4],
+"structSNEPPXTaskGroup.html":[1,0,405],
+"structSNEPPXTaskGroup.html#a89a29586474ead4312f4a1917988e4c0":[1,0,405,0],
+"structSNEPPXTeeSession.html":[1,0,406]
 };
