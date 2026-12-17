@@ -92,10 +92,25 @@ def test_pages_workflow_does_not_promote_unreleased_source_to_latest():
         DEPLOY,
         'mike deploy --message "$commit_subject" --push dev',
         'mike deploy --message "$commit_subject" --push "$VERSION"',
-        'mike alias --message "$commit_subject" --push --update-aliases "$LATEST_PYPI_VERSION" latest',
+        'git branch --force gh-pages refs/remotes/origin/gh-pages',
+        'current_latest="$(git show gh-pages:latest 2>/dev/null || true)"',
+        'mike alias --message "$commit_subject" --update-aliases "$LATEST_PYPI_VERSION" latest',
         'if [ "$EVENT_NAME" = "release" ]; then',
         "No published documentation exists for PyPI",
     )
+
+
+def test_pages_workflow_batches_alias_update_with_dev_deployment():
+    assert_contains(
+        DEPLOY,
+        'git branch --force gh-pages refs/remotes/origin/gh-pages',
+        'current_latest="$(git show gh-pages:latest 2>/dev/null || true)"',
+        'mike alias --message "$commit_subject" --update-aliases "$LATEST_PYPI_VERSION" latest',
+    )
+    assert (
+        'mike alias --message "$commit_subject" --push --update-aliases '
+        '"$LATEST_PYPI_VERSION" latest'
+    ) not in DEPLOY
 
 
 def test_pages_workflow_requires_release_tag_to_match_project_version():
