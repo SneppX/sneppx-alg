@@ -41,8 +41,10 @@ validator is covered by
 [`tests/python/test_bot_commit_message.py`](https://github.com/SneppX/sneppx-alg/blob/main/tests/python/test_bot_commit_message.py).
 
 CI-report automation excludes its own SneppX-bot-authored report commits from
-report generation to prevent a report/CI feedback loop. Those commits still
-trigger the normal CI workflows.
+report generation to prevent a report/CI feedback loop. Report-only commits are
+excluded from source build, documentation, formatting, and package-validation
+push triggers. Secret scanning and CodeQL analysis remain enabled for report
+changes.
 
 This is workflow-side enforcement for commits created by the configured bot jobs.
 GitHub does not provide a custom pre-receive commit-message hook for direct

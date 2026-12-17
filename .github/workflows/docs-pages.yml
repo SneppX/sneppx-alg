@@ -174,11 +174,15 @@ jobs:
 
       - name: Align latest with the latest stable PyPI release
         run: |
-          git fetch origin gh-pages:gh-pages
-          if git cat-file -e "gh-pages:$LATEST_PYPI_VERSION/index.html" 2>/dev/null; then
+          git branch --force gh-pages refs/remotes/origin/gh-pages
+          current_latest="$(git show gh-pages:latest 2>/dev/null || true)"
+          if [ "$current_latest" = "$LATEST_PYPI_VERSION" ]; then
+            echo "The latest documentation alias already matches PyPI $LATEST_PYPI_VERSION."
+          elif git cat-file -e "gh-pages:$LATEST_PYPI_VERSION/index.html" 2>/dev/null; then
             commit_subject="docs(alias): point latest documentation at ${LATEST_PYPI_VERSION}"
             python "$RUNNER_TEMP/validate_bot_commit_message.py" "$commit_subject"
-            mike alias --message "$commit_subject" --push --update-aliases "$LATEST_PYPI_VERSION" latest
+            # Keep this commit local; the dev deployment below pushes both changes together.
+            mike alias --message "$commit_subject" --update-aliases "$LATEST_PYPI_VERSION" latest
           else
             echo "::warning::No published documentation exists for PyPI $LATEST_PYPI_VERSION; leaving the current latest alias unchanged."
           fi
@@ -209,7 +213,6 @@ jobs:
         run: |
           cp scripts/dedupe_social_metadata.py "$RUNNER_TEMP/dedupe_social_metadata.py"
           cp scripts/validate_docs_seo.py "$RUNNER_TEMP/validate_docs_seo.py"
-          git fetch origin gh-pages:gh-pages
           git switch gh-pages
           test -L latest
           LATEST_DOCS_VERSION="$(readlink latest)"
