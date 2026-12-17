@@ -92,7 +92,7 @@ def test_pages_workflow_does_not_promote_unreleased_source_to_latest():
         DEPLOY,
         'mike deploy --message "$commit_subject" --push dev',
         'mike deploy --message "$commit_subject" --push "$VERSION"',
-        'git branch --force gh-pages refs/remotes/origin/gh-pages',
+        "git branch --force gh-pages refs/remotes/origin/gh-pages",
         'current_latest="$(git show gh-pages:latest 2>/dev/null || true)"',
         'mike alias --message "$commit_subject" --update-aliases "$LATEST_PYPI_VERSION" latest',
         'if [ "$EVENT_NAME" = "release" ]; then',
@@ -103,7 +103,7 @@ def test_pages_workflow_does_not_promote_unreleased_source_to_latest():
 def test_pages_workflow_batches_alias_update_with_dev_deployment():
     assert_contains(
         DEPLOY,
-        'git branch --force gh-pages refs/remotes/origin/gh-pages',
+        "git branch --force gh-pages refs/remotes/origin/gh-pages",
         'current_latest="$(git show gh-pages:latest 2>/dev/null || true)"',
         'mike alias --message "$commit_subject" --update-aliases "$LATEST_PYPI_VERSION" latest',
     )
