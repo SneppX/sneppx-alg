@@ -699,7 +699,7 @@ h3 .word {
   to { transform: rotate(360deg); }
 }
 @keyframes sx-bot-pulse {
-  50% { opacity: 0.45; transform: scale(1.045); }
+  50% { opacity: 0.45; }
 }
 @keyframes sx-bot-float {
   50% { transform: translateY(-4px); }
