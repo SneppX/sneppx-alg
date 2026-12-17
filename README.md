@@ -144,7 +144,17 @@ private disclosure.
 
 ## Repository automation identity
 
-Repository automation commits are authored by [SneppX-bot](https://github.com/apps/sneppx-bot), the SneppX GitHub App. See the [SneppX-bot profile](docs/automation/sneppx-bot.md) for its responsibilities, permissions model, and activity links.
+<p>
+  <a href="https://github.com/apps/sneppx-bot">
+    <img src="https://avatars.githubusercontent.com/u/326074188?v=4" alt="SneppX-bot avatar" width="72" align="left">
+  </a>
+  <strong><a href="https://github.com/apps/sneppx-bot">SneppX-bot</a></strong><br>
+  Official SneppX GitHub App · Repository automation identity<br>
+  Formatting, documentation publishing, CI reporting, and repository maintenance.
+  <br clear="left">
+</p>
+
+Read the [SneppX-bot profile](docs/automation/sneppx-bot.md) for its responsibilities, permissions model, and activity links.
 
 ## Contributing
 
