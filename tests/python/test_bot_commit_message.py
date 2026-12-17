@@ -6,7 +6,9 @@ import subprocess
 import sys
 from pathlib import Path
 
-VALIDATOR = Path(__file__).resolve().parents[2] / "scripts" / "validate_bot_commit_message.py"
+VALIDATOR = (
+    Path(__file__).resolve().parents[2] / "scripts" / "validate_bot_commit_message.py"
+)
 
 
 def validate(subject: str) -> subprocess.CompletedProcess[str]:
