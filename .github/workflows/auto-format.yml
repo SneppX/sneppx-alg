@@ -77,7 +77,9 @@ jobs:
           git config user.name "SneppX-bot[bot]"
           git config user.email "sneppx-bot[bot]@users.noreply.github.com"
           git add -u
-          git commit -m "style: apply automated formatting [skip ci]"
+          commit_subject="style(format): apply repository formatters"
+          python scripts/validate_bot_commit_message.py "$commit_subject"
+          git commit -m "$commit_subject"
           pushed=0
           for attempt in 1 2 3; do
             if git pull --rebase origin main && git push origin HEAD:main; then
