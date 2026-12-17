@@ -34,11 +34,11 @@ Examples:
 - `docs(site): synchronize root metadata for <version>`
 
 The shared validator at
-[`scripts/validate_bot_commit_message.py`](../../scripts/validate_bot_commit_message.py)
+[`scripts/validate_bot_commit_message.py`](https://github.com/SneppX/sneppx-alg/blob/main/scripts/validate_bot_commit_message.py)
 rejects malformed or underspecified subjects and rejects `[skip ci]` / `[no ci]`
 directives. Workflow jobs must validate the subject before committing. The
 validator is covered by
-[`tests/python/test_bot_commit_message.py`](../../tests/python/test_bot_commit_message.py).
+[`tests/python/test_bot_commit_message.py`](https://github.com/SneppX/sneppx-alg/blob/main/tests/python/test_bot_commit_message.py).
 
 CI-report automation excludes its own SneppX-bot-authored report commits from
 report generation to prevent a report/CI feedback loop. Those commits still
@@ -63,7 +63,7 @@ app commits. Historical commits are preserved; their messages are not rewritten.
 
 ## Activity
 
-- [SneppX-ALG automation workflows](../../.github/workflows/)
+- [SneppX-ALG automation workflows](https://github.com/SneppX/sneppx-alg/tree/main/.github/workflows)
 - [SneppX-bot application page](https://github.com/apps/sneppx-bot)
 - [Repository Actions history](https://github.com/SneppX/sneppx-alg/actions)
 

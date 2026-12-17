@@ -39,7 +39,7 @@ regexes = ['''mlkem_keygen", "kyber768_cpa_self_parity''']
 # (SneppX/Brandings) in a captured, token-redacted Actions log. This exact
 # historical finding is a false positive; no credential value is present.
 [[allowlists]]
-description = "False positive: SneppX/Brandings repository name in Actions log"
-fingerprints = [
-  "1d66fae1a8eea56b7c19d8c31574aacb94bf6ac9:reports/ci-logs/sneppx-bot-self-test.txt:generic-api-key:107",
-]
+description = "False positive: repository name in the token-redacted self-test log"
+paths = ['''^reports/ci-logs/sneppx-bot-self-test\.txt
+'']
+regexes = ['''SneppX/Brandings''']

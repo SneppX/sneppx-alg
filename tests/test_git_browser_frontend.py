@@ -90,9 +90,9 @@ def test_root_fallback_uses_root_browser_assets_not_versioned_paths():
 def test_pages_workflow_does_not_promote_unreleased_source_to_latest():
     assert_contains(
         DEPLOY,
-        "mike deploy --push dev",
-        'mike deploy --push "$VERSION"',
-        'mike alias --push --update-aliases "$LATEST_PYPI_VERSION" latest',
+        'mike deploy --message "$commit_subject" --push dev',
+        'mike deploy --message "$commit_subject" --push "$VERSION"',
+        'mike alias --message "$commit_subject" --push --update-aliases "$LATEST_PYPI_VERSION" latest',
         'if [ "$EVENT_NAME" = "release" ]; then',
         "No published documentation exists for PyPI",
     )
