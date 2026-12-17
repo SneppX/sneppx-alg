@@ -1,10 +1,10 @@
 ## Code size report
 
-**Commit:** 2045e6839757a86e1be7d7281f32f34f32413bbd
+**Commit:** 31e81d49055a9b91dff6600c100443f859df7522
 
 **Tracked text files:** 1,734
 
-**Total lines:** 366,505
+**Total lines:** 366,513
 
 **Binary or unreadable files skipped:** 4
 
@@ -20,7 +20,7 @@
 | `.cu` | 14 | 7,492 |
 | `.js` | 18 | 4,818 |
 | `.asm` | 20 | 4,302 |
-| `.yml` | 27 | 2,903 |
+| `.yml` | 27 | 2,913 |
 | `.css` | 7 | 1,831 |
 | `.txt` | 23 | 1,478 |
 | `.rs` | 6 | 1,474 |
@@ -30,7 +30,7 @@
 | `.cuh` | 7 | 1,023 |
 | `.ps1` | 9 | 564 |
 | `.yaml` | 7 | 435 |
-| `.toml` | 8 | 393 |
+| `.toml` | 8 | 391 |
 | `.cmake` | 7 | 308 |
 | `LICENSE-APACHE` | 5 | 285 |
 | `.tex` | 1 | 263 |
@@ -53,13 +53,13 @@
 | `fs` | 22 | 8,138 |
 | `drivers` | 29 | 7,742 |
 | `model_hub` | 33 | 6,171 |
-| `(root)` | 60 | 4,700 |
+| `(root)` | 60 | 4,698 |
 | `ctm_tools` | 41 | 4,126 |
 | `onnx` | 16 | 3,902 |
 | `scripts` | 43 | 3,889 |
 | `lib` | 23 | 3,415 |
 | `mm` | 14 | 2,457 |
-| `.github` | 24 | 2,328 |
+| `.github` | 24 | 2,338 |
 | `examples` | 21 | 1,859 |
 | `specs` | 2 | 1,245 |
 | `integrations` | 8 | 676 |
