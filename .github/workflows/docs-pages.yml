@@ -11,7 +11,8 @@ permissions:
   contents: write
 
 concurrency:
-  group: github-pages-${{ github.ref }}
+  # Every publisher writes the same gh-pages branch; serialize across all refs.
+  group: github-pages
   cancel-in-progress: false
 
 jobs:
