@@ -174,7 +174,9 @@ jobs:
         run: |
           git fetch origin gh-pages:gh-pages
           if git cat-file -e "gh-pages:$LATEST_PYPI_VERSION/index.html" 2>/dev/null; then
-            mike alias --push --update-aliases "$LATEST_PYPI_VERSION" latest
+            commit_subject="docs(alias): point latest documentation at ${LATEST_PYPI_VERSION}"
+            python "$RUNNER_TEMP/validate_bot_commit_message.py" "$commit_subject"
+            mike alias --message "$commit_subject" --push --update-aliases "$LATEST_PYPI_VERSION" latest
           else
             echo "::warning::No published documentation exists for PyPI $LATEST_PYPI_VERSION; leaving the current latest alias unchanged."
           fi
@@ -190,10 +192,14 @@ jobs:
               echo "::error::Release tag $RELEASE_TAG does not match project version $VERSION"
               exit 1
             fi
-            mike deploy --push "$VERSION"
+            commit_subject="docs(site): publish documentation version ${VERSION}"
+            python "$RUNNER_TEMP/validate_bot_commit_message.py" "$commit_subject"
+            mike deploy --message "$commit_subject" --push "$VERSION"
             echo "DEPLOYED_DOCS_VERSION=$VERSION" >> "$GITHUB_ENV"
           else
-            mike deploy --push dev
+            commit_subject="docs(site): publish development documentation"
+            python "$RUNNER_TEMP/validate_bot_commit_message.py" "$commit_subject"
+            mike deploy --message "$commit_subject" --push dev
             echo "DEPLOYED_DOCS_VERSION=dev" >> "$GITHUB_ENV"
           fi
 
