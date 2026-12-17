@@ -148,13 +148,14 @@ private disclosure.
   <a href="https://github.com/apps/sneppx-bot">
     <img src="https://avatars.githubusercontent.com/u/326074188?v=4" alt="SneppX-bot avatar" width="72" align="left">
   </a>
-  <strong><a href="https://github.com/apps/sneppx-bot">SneppX-bot</a></strong><br>
-  Official SneppX GitHub App · Repository automation identity<br>
-  Formatting, documentation publishing, CI reporting, and repository maintenance.
+  <strong><a href="https://sneppx.github.io/sneppx-alg/latest/automation/sneppx-bot-profile/">SneppX-bot</a></strong><br>
+  Official SneppX GitHub App · SneppX organization identity<br>
+  Formatting, documentation publishing, CI reporting, and repository maintenance.<br>
+  <a href="https://github.com/apps/sneppx-bot">Open GitHub App</a> · <a href="https://sneppx.github.io/sneppx-alg/latest/automation/sneppx-bot-profile/">Animated profile card</a>
   <br clear="left">
 </p>
 
-Read the [SneppX-bot profile](docs/automation/sneppx-bot.md) for its responsibilities, permissions model, and activity links.
+View the [animated SneppX-bot profile card](https://sneppx.github.io/sneppx-alg/latest/automation/sneppx-bot-profile/) or read the [automation policy](docs/automation/sneppx-bot.md) for responsibilities, permissions, and enforcement boundaries.
 
 ## Contributing
 
