@@ -167,6 +167,9 @@ jobs:
           git config user.name "SneppX-bot[bot]"
           git config user.email "sneppx-bot[bot]@users.noreply.github.com"
 
+      - name: Preserve bot commit policy validator
+        run: cp scripts/validate_bot_commit_message.py "$RUNNER_TEMP/validate_bot_commit_message.py"
+
       - name: Align latest with the latest stable PyPI release
         run: |
           git fetch origin gh-pages:gh-pages
@@ -319,6 +322,8 @@ jobs:
           git add "$LATEST_DOCS_VERSION"
           git add robots.txt sitemap.xml 404.html javascripts/git-browser-highlighter.js javascripts/git-browser.js stylesheets/git-browser.css git-browser-data index.html llms.txt
           if ! git diff --cached --quiet; then
-            git commit -m "docs: sync root metadata with stable documentation"
+            commit_subject="docs(site): synchronize root metadata for ${LATEST_DOCS_VERSION}"
+            python "$RUNNER_TEMP/validate_bot_commit_message.py" "$commit_subject"
+            git commit -m "$commit_subject"
             git push origin gh-pages
           fi
