@@ -142,6 +142,10 @@ using these components.
 To report a suspected vulnerability, follow [SECURITY.md](https://github.com/SneppX/sneppx-alg/blob/main/SECURITY.md) and use
 private disclosure.
 
+## Repository automation identity
+
+Repository automation commits are authored by [SneppX-bot](https://github.com/apps/sneppx-bot), the SneppX GitHub App. See the [SneppX-bot profile](docs/automation/sneppx-bot.md) for its responsibilities, permissions model, and activity links.
+
 ## Contributing
 
 Bug reports, feature requests, and contributions are welcome. Read
