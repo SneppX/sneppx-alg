@@ -188,7 +188,7 @@ jobs:
             git merge-base --is-ancestor v1.5.3 HEAD
             while IFS= read -r changed_path; do
               case "$changed_path" in
-                .github/workflows/docs-pages.yml|mkdocs.yml|docs/index.md|docs/stylesheets/extra.css|docs/assets/branding/sneppx-black-transparent.svg|docs/assets/branding/sneppx-white-transparent.svg|docs/assets/branding/sneppx-white-on-black.svg) ;;
+                .github/workflows/docs-pages.yml|mkdocs.yml|docs/index.md|docs/stylesheets/extra.css|docs/assets/branding/sneppx-black-transparent.svg|docs/assets/branding/sneppx-white-transparent.svg|docs/assets/branding/sneppx-white-on-black.svg|docs/assets/branding/sneppx-black-on-white.svg|.github/workflows/package-validation.yml) ;;
                 *) echo "::error::Unexpected file in docs-only refresh: $changed_path"; exit 1 ;;
               esac
             done < <(git diff --name-only v1.5.3...HEAD)
