@@ -44,6 +44,11 @@ CI-report automation excludes its own SneppX-bot-authored report commits from
 report generation to prevent a report/CI feedback loop. Those commits still
 trigger the normal CI workflows.
 
+This is workflow-side enforcement for commits created by the configured bot jobs.
+GitHub does not provide a custom pre-receive commit-message hook for direct
+pushes, so this does not impose the same rule on arbitrary human or external
+app commits. Historical commits are preserved; their messages are not rewritten.
+
 ## Security model
 
 - Workflows request short-lived GitHub App installation tokens.
