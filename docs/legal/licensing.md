@@ -15,8 +15,8 @@ Project-authored software is offered under **MIT OR Apache-2.0**. A recipient
 may choose either license independently; the licenses are alternatives, not
 cumulative conditions.
 
-- [MIT License](../../LICENSE)
-- [Apache License 2.0](../../LICENSE-APACHE)
+- [MIT License](https://github.com/SneppX/sneppx-alg/blob/main/LICENSE)
+- [Apache License 2.0](https://github.com/SneppX/sneppx-alg/blob/main/LICENSE-APACHE)
 
 The MIT option preserves the permissions already granted under the MIT License.
 The Apache-2.0 option includes an express contributor patent grant and carries
@@ -38,7 +38,7 @@ Only eligible project-authored Markdown and reStructuredText documentation
 pages under docs/ (excluding docs/legal/, policy files, and any page or passage
 identified as third-party or otherwise excluded below), together with original
 diagrams that are individually identified as project-authored, are covered by
-[Creative Commons Attribution 4.0 International](../../LICENSE-DOCS).
+[Creative Commons Attribution 4.0 International](https://github.com/SneppX/sneppx-alg/blob/main/LICENSE-DOCS).
 
 When sharing covered material, provide appropriate credit, link to the license,
 and indicate whether changes were made. The license grants only rights the

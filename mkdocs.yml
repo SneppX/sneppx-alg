@@ -247,6 +247,7 @@ nav:
   - Community:
       - Community hub: community/index.md
       - SneppX-bot profile: automation/sneppx-bot-profile.md
+      - SneppX-bot automation: automation/sneppx-bot.md
       - Contributing: contributing.md
       - Licensing and copyright: legal/licensing.md
       - License migration record: legal/migration-record.md
