@@ -35,7 +35,7 @@ Examples:
 
 The shared validator at
 [`scripts/validate_bot_commit_message.py`](../../scripts/validate_bot_commit_message.py)
-rejects malformed or generic subjects and rejects `[skip ci]` / `[no ci]`
+rejects malformed or underspecified subjects and rejects `[skip ci]` / `[no ci]`
 directives. Workflow jobs must validate the subject before committing. The
 validator is covered by
 [`tests/python/test_bot_commit_message.py`](../../tests/python/test_bot_commit_message.py).
