@@ -36,11 +36,12 @@ extra:
 
 theme:
   name: material
+  favicon: assets/branding/sneppx-white-on-black.svg
   icon:
     repo: fontawesome/brands/github
     menu: material/menu
     close: material/close
-  logo: logo.jpeg
+  logo: assets/branding/sneppx-white-on-black.svg
   features:
     - navigation.expand
     - navigation.sections
@@ -56,6 +57,9 @@ theme:
     - back-to-top
   readme_file: false
   exclude_docs: README.md
+extra_css:
+  - stylesheets/extra.css
+
 plugins:
   - search
   - mkdocstrings:

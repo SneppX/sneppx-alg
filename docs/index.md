@@ -2,7 +2,10 @@
 description: "Experimental native C/C++ machine-learning framework with Python tensor, autograd, and neural-network APIs, including installation guides and implementation limits."
 ---
 
-<p align="center"><img src="logo.jpeg" alt="SneppX-ALG logo" width="168"></p>
+<div class="sx-home-logo-wrap" aria-label="SneppX logo">
+  <img class="sx-home-logo sx-home-logo--light" src="assets/branding/sneppx-black-transparent.svg" alt="SneppX logo" width="168" height="168">
+  <img class="sx-home-logo sx-home-logo--dark" src="assets/branding/sneppx-white-transparent.svg" alt="SneppX logo" width="168" height="168">
+</div>
 
 # SneppX-ALG — Native C/C++ Machine-Learning Framework
 

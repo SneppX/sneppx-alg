@@ -25,12 +25,12 @@ validation:
 theme:
   name: material
   custom_dir: overrides
-  favicon: logo.jpeg
+  favicon: assets/branding/sneppx-white-on-black.svg
   icon:
     repo: fontawesome/brands/github
     menu: material/menu
     close: material/close
-  logo: logo.jpeg
+  logo: assets/branding/sneppx-white-on-black.svg
   palette:
     - scheme: slate
       primary: indigo
