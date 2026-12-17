@@ -28,7 +28,7 @@
         <link rel="alternate" type="application/rss+xml" title="RSS feed" href="../../feed_rss_created.xml">
         <link rel="alternate" type="application/rss+xml" title="RSS feed of updated content" href="../../feed_rss_updated.xml">
       
-      <link rel="icon" href="../../logo.jpeg">
+      <link rel="icon" href="../../assets/branding/sneppx-white-on-black.svg">
       <meta name="generator" content="mkdocs-ProperDocs 1.6.7, mkdocs-material-9.7.7">
     
     
@@ -194,7 +194,7 @@
   <nav class="md-header__inner md-grid" aria-label="Header">
     <a href="../.." title="SneppX-ALG" class="md-header__button md-logo" aria-label="SneppX-ALG" data-md-component="logo">
       
-  <img src="../../logo.jpeg" alt="logo">
+  <img src="../../assets/branding/sneppx-white-on-black.svg" alt="logo">
 
     </a>
     <label class="md-header__button md-icon" for="__drawer">
@@ -336,7 +336,7 @@
   <label class="md-nav__title" for="__drawer">
     <a href="../.." title="SneppX-ALG" class="md-nav__button md-logo" aria-label="SneppX-ALG" data-md-component="logo">
       
-  <img src="../../logo.jpeg" alt="logo">
+  <img src="../../assets/branding/sneppx-white-on-black.svg" alt="logo">
 
     </a>
     SneppX-ALG
@@ -5520,8 +5520,10 @@ directives. Workflow jobs must validate the subject before committing. The
 validator is covered by
 <a href="https://github.com/SneppX/sneppx-alg/blob/main/tests/python/test_bot_commit_message.py"><code>tests/python/test_bot_commit_message.py</code></a>.</p>
 <p>CI-report automation excludes its own SneppX-bot-authored report commits from
-report generation to prevent a report/CI feedback loop. Those commits still
-trigger the normal CI workflows.</p>
+report generation to prevent a report/CI feedback loop. Report-only commits are
+excluded from source build, documentation, formatting, and package-validation
+push triggers. Secret scanning and CodeQL analysis remain enabled for report
+changes.</p>
 <p>This is workflow-side enforcement for commits created by the configured bot jobs.
 GitHub does not provide a custom pre-receive commit-message hook for direct
 pushes, so this does not impose the same rule on arbitrary human or external
