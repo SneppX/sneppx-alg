@@ -138,7 +138,9 @@ jobs:
             echo "No report change"
             exit 0
           fi
-          git commit -m "ci: update code size report [skip ci]"
+          commit_subject="ci(metrics): refresh tracked code-size report for ${GITHUB_SHA:0:12}"
+          python scripts/validate_bot_commit_message.py "$commit_subject"
+          git commit -m "$commit_subject"
           # Other automation workflows also commit to main. A plain push can
           # be rejected as non-fast-forward; rebase and retry so a concurrent
           # bot commit does not fail Code size report.
