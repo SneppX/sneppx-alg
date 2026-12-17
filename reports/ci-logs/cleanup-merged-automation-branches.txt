@@ -1,425 +1,450 @@
-Remove obsolete merged validation and formatter branches    Set up job    ﻿2026-12-16T19:26:20.8619862Z Current runner version: '2.338.2'
-Remove obsolete merged validation and formatter branches    Set up job    2026-12-16T19:26:20.8646136Z ##[group]Runner Image Provisioner
-Remove obsolete merged validation and formatter branches    Set up job    2026-12-16T19:26:20.8647018Z Hosted Compute Agent
-Remove obsolete merged validation and formatter branches    Set up job    2026-12-16T19:26:20.8647728Z Version: 20261111.635
-Remove obsolete merged validation and formatter branches    Set up job    2026-12-16T19:26:20.8648387Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
-Remove obsolete merged validation and formatter branches    Set up job    2026-12-16T19:26:20.8649150Z Build Date: 2026-11-11T01:49:01Z
-Remove obsolete merged validation and formatter branches    Set up job    2026-12-16T19:26:20.8649895Z Worker ID: {717c5f58-1f3a-46f4-87ce-d02c640f6620}
-Remove obsolete merged validation and formatter branches    Set up job    2026-12-16T19:26:20.8650927Z Region: westus2
-Remove obsolete merged validation and formatter branches    Set up job    2026-12-16T19:26:20.8651473Z Cloud: Azure
-Remove obsolete merged validation and formatter branches    Set up job    2026-12-16T19:26:20.8652096Z ##[endgroup]
-Remove obsolete merged validation and formatter branches    Set up job    2026-12-16T19:26:20.8653608Z ##[group]Operating System
-Remove obsolete merged validation and formatter branches    Set up job    2026-12-16T19:26:20.8654327Z Ubuntu
-Remove obsolete merged validation and formatter branches    Set up job    2026-12-16T19:26:20.8654867Z 26.04.1
-Remove obsolete merged validation and formatter branches    Set up job    2026-12-16T19:26:20.8655375Z LTS
-Remove obsolete merged validation and formatter branches    Set up job    2026-12-16T19:26:20.8656010Z ##[endgroup]
-Remove obsolete merged validation and formatter branches    Set up job    2026-12-16T19:26:20.8656589Z ##[group]Runner Image
-Remove obsolete merged validation and formatter branches    Set up job    2026-12-16T19:26:20.8657209Z Image: ubuntu-26.04
-Remove obsolete merged validation and formatter branches    Set up job    2026-12-16T19:26:20.8657787Z Version: 20261129.15.1
-Remove obsolete merged validation and formatter branches    Set up job    2026-12-16T19:26:20.8658827Z Included Software: https://github.com/actions/runner-images/blob/ubuntu26/20261129.15/images/ubuntu/Ubuntu2604-Readme.md
-Remove obsolete merged validation and formatter branches    Set up job    2026-12-16T19:26:20.8661481Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu26%2F20261129.15
-Remove obsolete merged validation and formatter branches    Set up job    2026-12-16T19:26:20.8662555Z ##[endgroup]
-Remove obsolete merged validation and formatter branches    Set up job    2026-12-16T19:26:20.8663647Z ##[group]GITHUB_TOKEN Permissions
-Remove obsolete merged validation and formatter branches    Set up job    2026-12-16T19:26:20.8665719Z Contents: write
-Remove obsolete merged validation and formatter branches    Set up job    2026-12-16T19:26:20.8666391Z Metadata: read
-Remove obsolete merged validation and formatter branches    Set up job    2026-12-16T19:26:20.8666936Z ##[endgroup]
-Remove obsolete merged validation and formatter branches    Set up job    2026-12-16T19:26:20.8669488Z Secret source: Actions
-Remove obsolete merged validation and formatter branches    Set up job    2026-12-16T19:26:20.8670688Z Cache mode: write
-Remove obsolete merged validation and formatter branches    Set up job    2026-12-16T19:26:20.8671784Z Prepare workflow directory
-Remove obsolete merged validation and formatter branches    Set up job    2026-12-16T19:26:20.9023042Z Prepare all required actions
-Remove obsolete merged validation and formatter branches    Set up job    2026-12-16T19:26:20.9094903Z Getting action download info
-Remove obsolete merged validation and formatter branches    Set up job    2026-12-16T19:26:21.3247150Z Download action repository 'actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1' (SHA:3d3c42e5aac5ba805825da76410c181273ba90b1)
-Remove obsolete merged validation and formatter branches    Set up job    2026-12-16T19:26:21.4979882Z Complete job name: Remove obsolete merged validation and formatter branches
-Remove obsolete merged validation and formatter branches    Check out repository history    ﻿2026-12-16T19:26:21.6002734Z ##[group]Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
-Remove obsolete merged validation and formatter branches    Check out repository history    2026-12-16T19:26:21.6003863Z with:
-Remove obsolete merged validation and formatter branches    Check out repository history    2026-12-16T19:26:21.6004306Z   fetch-depth: 0
-Remove obsolete merged validation and formatter branches    Check out repository history    2026-12-16T19:26:21.6004783Z   persist-credentials: false
-Remove obsolete merged validation and formatter branches    Check out repository history    2026-12-16T19:26:21.6005329Z   repository: SneppX/sneppx-alg
-Remove obsolete merged validation and formatter branches    Check out repository history    2026-12-16T19:26:21.6009383Z   token: ***
-Remove obsolete merged validation and formatter branches    Check out repository history    2026-12-16T19:26:21.6009820Z   ssh-strict: true
-Remove obsolete merged validation and formatter branches    Check out repository history    2026-12-16T19:26:21.6010418Z   ssh-user: git
-Remove obsolete merged validation and formatter branches    Check out repository history    2026-12-16T19:26:21.6010865Z   clean: true
-Remove obsolete merged validation and formatter branches    Check out repository history    2026-12-16T19:26:21.6011317Z   sparse-checkout-cone-mode: true
-Remove obsolete merged validation and formatter branches    Check out repository history    2026-12-16T19:26:21.6011849Z   fetch-tags: false
-Remove obsolete merged validation and formatter branches    Check out repository history    2026-12-16T19:26:21.6012294Z   show-progress: true
-Remove obsolete merged validation and formatter branches    Check out repository history    2026-12-16T19:26:21.6012735Z   lfs: false
-Remove obsolete merged validation and formatter branches    Check out repository history    2026-12-16T19:26:21.6013155Z   submodules: false
-Remove obsolete merged validation and formatter branches    Check out repository history    2026-12-16T19:26:21.6013605Z   set-safe-directory: true
-Remove obsolete merged validation and formatter branches    Check out repository history    2026-12-16T19:26:21.6014113Z   allow-unsafe-pr-checkout: false
-Remove obsolete merged validation and formatter branches    Check out repository history    2026-12-16T19:26:21.6014908Z ##[endgroup]
-Remove obsolete merged validation and formatter branches    Check out repository history    2026-12-16T19:26:21.8659785Z Syncing repository: SneppX/sneppx-alg
-Remove obsolete merged validation and formatter branches    Check out repository history    2026-12-16T19:26:21.8662811Z ##[group]Getting Git version info
-Remove obsolete merged validation and formatter branches    Check out repository history    2026-12-16T19:26:21.8663692Z Working directory is '/home/runner/work/sneppx-alg/sneppx-alg'
-Remove obsolete merged validation and formatter branches    Check out repository history    2026-12-16T19:26:21.8665655Z [command]/usr/bin/git version
-Remove obsolete merged validation and formatter branches    Check out repository history    2026-12-16T19:26:21.8683981Z git version 2.56.1
-Remove obsolete merged validation and formatter branches    Check out repository history    2026-12-16T19:26:21.8711205Z ##[endgroup]
-Remove obsolete merged validation and formatter branches    Check out repository history    2026-12-16T19:26:21.8729043Z Temporarily overriding HOME='/home/runner/work/_temp/d6f44242-5cfa-4d62-978f-47bd228ce23d' before making global git config changes
-Remove obsolete merged validation and formatter branches    Check out repository history    2026-12-16T19:26:21.8731967Z Adding repository directory to the temporary git global config as a safe directory
-Remove obsolete merged validation and formatter branches    Check out repository history    2026-12-16T19:26:21.8735251Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/sneppx-alg/sneppx-alg
-Remove obsolete merged validation and formatter branches    Check out repository history    2026-12-16T19:26:21.8801935Z Deleting the contents of '/home/runner/work/sneppx-alg/sneppx-alg'
-Remove obsolete merged validation and formatter branches    Check out repository history    2026-12-16T19:26:21.8805289Z ##[group]Determining repository object format
-Remove obsolete merged validation and formatter branches    Check out repository history    2026-12-16T19:26:21.8806917Z ##[endgroup]
-Remove obsolete merged validation and formatter branches    Check out repository history    2026-12-16T19:26:21.8808203Z ##[group]Initializing the repository
-Remove obsolete merged validation and formatter branches    Check out repository history    2026-12-16T19:26:21.8813235Z [command]/usr/bin/git init /home/runner/work/sneppx-alg/sneppx-alg
-Remove obsolete merged validation and formatter branches    Check out repository history    2026-12-16T19:26:21.8907167Z hint: Using 'master' as the name for the initial branch. This default branch name
-Remove obsolete merged validation and formatter branches    Check out repository history    2026-12-16T19:26:21.8909921Z hint: will change to "main" in Git 3.0. To configure the initial branch name
-Remove obsolete merged validation and formatter branches    Check out repository history    2026-12-16T19:26:21.8912122Z hint: to use in all of your new repositories, which will suppress this warning,
-Remove obsolete merged validation and formatter branches    Check out repository history    2026-12-16T19:26:21.8913730Z hint: call:
-Remove obsolete merged validation and formatter branches    Check out repository history    2026-12-16T19:26:21.8914691Z hint:
-Remove obsolete merged validation and formatter branches    Check out repository history    2026-12-16T19:26:21.8915797Z hint:     git config --global init.defaultBranch <name>
-Remove obsolete merged validation and formatter branches    Check out repository history    2026-12-16T19:26:21.8917101Z hint:
-Remove obsolete merged validation and formatter branches    Check out repository history    2026-12-16T19:26:21.8918345Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
-Remove obsolete merged validation and formatter branches    Check out repository history    2026-12-16T19:26:21.8920396Z hint: 'development'. The just-created branch can be renamed via this command:
-Remove obsolete merged validation and formatter branches    Check out repository history    2026-12-16T19:26:21.8923141Z hint:
-Remove obsolete merged validation and formatter branches    Check out repository history    2026-12-16T19:26:21.8924199Z hint:     git branch -m <name>
-Remove obsolete merged validation and formatter branches    Check out repository history    2026-12-16T19:26:21.8925286Z hint:
-Remove obsolete merged validation and formatter branches    Check out repository history    2026-12-16T19:26:21.8926618Z hint: Disable this message with "git config set advice.defaultBranchName false"
-Remove obsolete merged validation and formatter branches    Check out repository history    2026-12-16T19:26:21.8929756Z Initialized empty Git repository in /home/runner/work/sneppx-alg/sneppx-alg/.git/
-Remove obsolete merged validation and formatter branches    Check out repository history    2026-12-16T19:26:21.8933879Z [command]/usr/bin/git remote add origin https://github.com/SneppX/sneppx-alg
-Remove obsolete merged validation and formatter branches    Check out repository history    2026-12-16T19:26:21.8984781Z ##[endgroup]
-Remove obsolete merged validation and formatter branches    Check out repository history    2026-12-16T19:26:21.8986485Z ##[group]Disabling automatic garbage collection
-Remove obsolete merged validation and formatter branches    Check out repository history    2026-12-16T19:26:21.8988379Z [command]/usr/bin/git config --local gc.auto 0
-Remove obsolete merged validation and formatter branches    Check out repository history    2026-12-16T19:26:21.9042806Z ##[endgroup]
-Remove obsolete merged validation and formatter branches    Check out repository history    2026-12-16T19:26:21.9044538Z ##[group]Setting up auth
-Remove obsolete merged validation and formatter branches    Check out repository history    2026-12-16T19:26:21.9045520Z Removing SSH command configuration
-Remove obsolete merged validation and formatter branches    Check out repository history    2026-12-16T19:26:21.9047067Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
-Remove obsolete merged validation and formatter branches    Check out repository history    2026-12-16T19:26:21.9074663Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
-Remove obsolete merged validation and formatter branches    Check out repository history    2026-12-16T19:26:21.9685356Z Removing HTTP extra header
-Remove obsolete merged validation and formatter branches    Check out repository history    2026-12-16T19:26:21.9692894Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
-Remove obsolete merged validation and formatter branches    Check out repository history    2026-12-16T19:26:21.9732157Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
-Remove obsolete merged validation and formatter branches    Check out repository history    2026-12-16T19:26:22.0021446Z Removing includeIf entries pointing to credentials config files
-Remove obsolete merged validation and formatter branches    Check out repository history    2026-12-16T19:26:22.0027055Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
-Remove obsolete merged validation and formatter branches    Check out repository history    2026-12-16T19:26:22.0070674Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
-Remove obsolete merged validation and formatter branches    Check out repository history    2026-12-16T19:26:22.0353228Z [command]/usr/bin/git config --file /home/runner/work/_temp/git-credentials-556893b7-0965-43e1-9e1b-20b15ae05188.config http.https://github.com/.extraheader AUTHORIZATION: basic ***
-Remove obsolete merged validation and formatter branches    Check out repository history    2026-12-16T19:26:22.0394778Z [command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/sneppx-alg/sneppx-alg/.git.path /home/runner/work/_temp/git-credentials-556893b7-0965-43e1-9e1b-20b15ae05188.config
-Remove obsolete merged validation and formatter branches    Check out repository history    2026-12-16T19:26:22.0429154Z [command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/sneppx-alg/sneppx-alg/.git/worktrees/*.path /home/runner/work/_temp/git-credentials-556893b7-0965-43e1-9e1b-20b15ae05188.config
-Remove obsolete merged validation and formatter branches    Check out repository history    2026-12-16T19:26:22.0466837Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git.path /github/runner_temp/git-credentials-556893b7-0965-43e1-9e1b-20b15ae05188.config
-Remove obsolete merged validation and formatter branches    Check out repository history    2026-12-16T19:26:22.0501550Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git/worktrees/*.path /github/runner_temp/git-credentials-556893b7-0965-43e1-9e1b-20b15ae05188.config
-Remove obsolete merged validation and formatter branches    Check out repository history    2026-12-16T19:26:22.0534820Z ##[endgroup]
-Remove obsolete merged validation and formatter branches    Check out repository history    2026-12-16T19:26:22.0535663Z ##[group]Fetching the repository
-Remove obsolete merged validation and formatter branches    Check out repository history    2026-12-16T19:26:22.0541970Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules origin +refs/heads/*:refs/remotes/origin/* +refs/tags/*:refs/tags/*
-Remove obsolete merged validation and formatter branches    Check out repository history    2026-12-16T19:26:43.7149871Z From https://github.com/SneppX/sneppx-alg
-Remove obsolete merged validation and formatter branches    Check out repository history    2026-12-16T19:26:43.7152001Z  * [new branch]          automation/format-45061834339 -> origin/automation/format-45061834339
-Remove obsolete merged validation and formatter branches    Check out repository history    2026-12-16T19:26:43.7154972Z  * [new branch]          automation/format-45061966007 -> origin/automation/format-45061966007
-Remove obsolete merged validation and formatter branches    Check out repository history    2026-12-16T19:26:43.7156752Z  * [new branch]          automation/format-45063166117 -> origin/automation/format-45063166117
-Remove obsolete merged validation and formatter branches    Check out repository history    2026-12-16T19:26:43.7158658Z  * [new branch]          automation/format-45063786802 -> origin/automation/format-45063786802
-Remove obsolete merged validation and formatter branches    Check out repository history    2026-12-16T19:26:43.7159833Z  * [new branch]          automation/format-45064091705 -> origin/automation/format-45064091705
-Remove obsolete merged validation and formatter branches    Check out repository history    2026-12-16T19:26:43.7161271Z  * [new branch]          automation/format-45066722740 -> origin/automation/format-45066722740
-Remove obsolete merged validation and formatter branches    Check out repository history    2026-12-16T19:26:43.7162418Z  * [new branch]          automation/format-45066960836 -> origin/automation/format-45066960836
-Remove obsolete merged validation and formatter branches    Check out repository history    2026-12-16T19:26:43.7163404Z  * [new branch]          automation/format-45115402439 -> origin/automation/format-45115402439
-Remove obsolete merged validation and formatter branches    Check out repository history    2026-12-16T19:26:43.7164670Z  * [new branch]          automation/format-45133259151 -> origin/automation/format-45133259151
-Remove obsolete merged validation and formatter branches    Check out repository history    2026-12-16T19:26:43.7166047Z  * [new branch]          automation/format-45133681615 -> origin/automation/format-45133681615
-Remove obsolete merged validation and formatter branches    Check out repository history    2026-12-16T19:26:43.7167413Z  * [new branch]          automation/format-45134337954 -> origin/automation/format-45134337954
-Remove obsolete merged validation and formatter branches    Check out repository history    2026-12-16T19:26:43.7168703Z  * [new branch]          automation/format-45134862633 -> origin/automation/format-45134862633
-Remove obsolete merged validation and formatter branches    Check out repository history    2026-12-16T19:26:43.7169750Z  * [new branch]          automation/format-45135497139 -> origin/automation/format-45135497139
-Remove obsolete merged validation and formatter branches    Check out repository history    2026-12-16T19:26:43.7170882Z  * [new branch]          automation/format-45135964319 -> origin/automation/format-45135964319
-Remove obsolete merged validation and formatter branches    Check out repository history    2026-12-16T19:26:43.7171587Z  * [new branch]          automation/format-45136201267 -> origin/automation/format-45136201267
-Remove obsolete merged validation and formatter branches    Check out repository history    2026-12-16T19:26:43.7172245Z  * [new branch]          automation/format-45136796255 -> origin/automation/format-45136796255
-Remove obsolete merged validation and formatter branches    Check out repository history    2026-12-16T19:26:43.7172895Z  * [new branch]          automation/format-45138010105 -> origin/automation/format-45138010105
-Remove obsolete merged validation and formatter branches    Check out repository history    2026-12-16T19:26:43.7173970Z  * [new branch]          automation/format-45138207480 -> origin/automation/format-45138207480
-Remove obsolete merged validation and formatter branches    Check out repository history    2026-12-16T19:26:43.7174637Z  * [new branch]          automation/format-45139199699 -> origin/automation/format-45139199699
-Remove obsolete merged validation and formatter branches    Check out repository history    2026-12-16T19:26:43.7175280Z  * [new branch]          automation/format-45139925558 -> origin/automation/format-45139925558
-Remove obsolete merged validation and formatter branches    Check out repository history    2026-12-16T19:26:43.7175913Z  * [new branch]          automation/format-45277614798 -> origin/automation/format-45277614798
-Remove obsolete merged validation and formatter branches    Check out repository history    2026-12-16T19:26:43.7176765Z  * [new branch]          automation/format-45284119099 -> origin/automation/format-45284119099
-Remove obsolete merged validation and formatter branches    Check out repository history    2026-12-16T19:26:43.7177454Z  * [new branch]          automation/format-45284521622 -> origin/automation/format-45284521622
-Remove obsolete merged validation and formatter branches    Check out repository history    2026-12-16T19:26:43.7178150Z  * [new branch]          automation/format-45290260502 -> origin/automation/format-45290260502
-Remove obsolete merged validation and formatter branches    Check out repository history    2026-12-16T19:26:43.7178779Z  * [new branch]          automation/format-45290311694 -> origin/automation/format-45290311694
-Remove obsolete merged validation and formatter branches    Check out repository history    2026-12-16T19:26:43.7179412Z  * [new branch]          automation/format-45291502152 -> origin/automation/format-45291502152
-Remove obsolete merged validation and formatter branches    Check out repository history    2026-12-16T19:26:43.7180090Z  * [new branch]          automation/format-45292079414 -> origin/automation/format-45292079414
-Remove obsolete merged validation and formatter branches    Check out repository history    2026-12-16T19:26:43.7180991Z  * [new branch]          automation/format-45340968345 -> origin/automation/format-45340968345
-Remove obsolete merged validation and formatter branches    Check out repository history    2026-12-16T19:26:43.7181726Z  * [new branch]          automation/format-45341182944 -> origin/automation/format-45341182944
-Remove obsolete merged validation and formatter branches    Check out repository history    2026-12-16T19:26:43.7182397Z  * [new branch]          automation/format-45413144504 -> origin/automation/format-45413144504
-Remove obsolete merged validation and formatter branches    Check out repository history    2026-12-16T19:26:43.7183099Z  * [new branch]          automation/format-45417068816 -> origin/automation/format-45417068816
-Remove obsolete merged validation and formatter branches    Check out repository history    2026-12-16T19:26:43.7183726Z  * [new branch]          automation/format-45442812801 -> origin/automation/format-45442812801
-Remove obsolete merged validation and formatter branches    Check out repository history    2026-12-16T19:26:43.7184350Z  * [new branch]          automation/format-45855147909 -> origin/automation/format-45855147909
-Remove obsolete merged validation and formatter branches    Check out repository history    2026-12-16T19:26:43.7185078Z  * [new branch]          ci-gated/episodic-consolidate-linkage -> origin/ci-gated/episodic-consolidate-linkage
-Remove obsolete merged validation and formatter branches    Check out repository history    2026-12-16T19:26:43.7186126Z  * [new branch]          ci-gated/self-audit-export-hardening -> origin/ci-gated/self-audit-export-hardening
-Remove obsolete merged validation and formatter branches    Check out repository history    2026-12-16T19:26:43.7186881Z  * [new branch]          ci-gated/self-audit-integrity -> origin/ci-gated/self-audit-integrity
-Remove obsolete merged validation and formatter branches    Check out repository history    2026-12-16T19:26:43.7187629Z  * [new branch]          ci-gated/self-audit-integrity-mainline -> origin/ci-gated/self-audit-integrity-mainline
-Remove obsolete merged validation and formatter branches    Check out repository history    2026-12-16T19:26:43.7188317Z  * [new branch]          ci/phase1-sneppx-only -> origin/ci/phase1-sneppx-only
-Remove obsolete merged validation and formatter branches    Check out repository history    2026-12-16T19:26:43.7189137Z  * [new branch]          dependabot/docker/nvidia/cuda-13.5.1-runtime-ubuntu22.04 -> origin/dependabot/docker/nvidia/cuda-13.5.1-runtime-ubuntu22.04
-Remove obsolete merged validation and formatter branches    Check out repository history    2026-12-16T19:26:43.7190080Z  * [new branch]          dependabot/docker/python-3.13-slim -> origin/dependabot/docker/python-3.13-slim
-Remove obsolete merged validation and formatter branches    Check out repository history    2026-12-16T19:26:43.7191039Z  * [new branch]          dependabot/docker/ubuntu-25.10 -> origin/dependabot/docker/ubuntu-25.10
-Remove obsolete merged validation and formatter branches    Check out repository history    2026-12-16T19:26:43.7191925Z  * [new branch]          dependabot/github_actions/actions/download-artifact-8 -> origin/dependabot/github_actions/actions/download-artifact-8
-Remove obsolete merged validation and formatter branches    Check out repository history    2026-12-16T19:26:43.7192943Z  * [new branch]          dependabot/github_actions/actions/setup-go-7.1.0 -> origin/dependabot/github_actions/actions/setup-go-7.1.0
-Remove obsolete merged validation and formatter branches    Check out repository history    2026-12-16T19:26:43.7193920Z  * [new branch]          dependabot/github_actions/actions/setup-python-7 -> origin/dependabot/github_actions/actions/setup-python-7
-Remove obsolete merged validation and formatter branches    Check out repository history    2026-12-16T19:26:43.7194929Z  * [new branch]          dependabot/github_actions/actions/upload-artifact-7 -> origin/dependabot/github_actions/actions/upload-artifact-7
-Remove obsolete merged validation and formatter branches    Check out repository history    2026-12-16T19:26:43.7195989Z  * [new branch]          dependabot/github_actions/actions/upload-artifact-7.0.2 -> origin/dependabot/github_actions/actions/upload-artifact-7.0.2
-Remove obsolete merged validation and formatter branches    Check out repository history    2026-12-16T19:26:43.7197383Z  * [new branch]          dependabot/github_actions/dtolnay/rust-toolchain-d915a31d3cb64096b97269d1c7dd6373c82e7d31 -> origin/dependabot/github_actions/dtolnay/rust-toolchain-d915a31d3cb64096b97269d1c7dd6373c82e7d31
-Remove obsolete merged validation and formatter branches    Check out repository history    2026-12-16T19:26:43.7198932Z  * [new branch]          dependabot/pip/bindings/python/cryptography-gte-50.0.2 -> origin/dependabot/pip/bindings/python/cryptography-gte-50.0.2
-Remove obsolete merged validation and formatter branches    Check out repository history    2026-12-16T19:26:43.7200046Z  * [new branch]          dependabot/pip/bindings/python/huggingface-hub-gte-2.4.0 -> origin/dependabot/pip/bindings/python/huggingface-hub-gte-2.4.0
-Remove obsolete merged validation and formatter branches    Check out repository history    2026-12-16T19:26:43.7201425Z  * [new branch]          dependabot/pip/bindings/python/numpy-gte-2.2.6 -> origin/dependabot/pip/bindings/python/numpy-gte-2.2.6
-Remove obsolete merged validation and formatter branches    Check out repository history    2026-12-16T19:26:43.7202393Z  * [new branch]          dependabot/pip/bindings/python/scipy-gte-1.15.3 -> origin/dependabot/pip/bindings/python/scipy-gte-1.15.3
-Remove obsolete merged validation and formatter branches    Check out repository history    2026-12-16T19:26:43.7203088Z  * [new branch]          dev                   -> origin/dev
-Remove obsolete merged validation and formatter branches    Check out repository history    2026-12-16T19:26:43.7203695Z  * [new branch]          diagnostics/ruff-format-20261129 -> origin/diagnostics/ruff-format-20261129
-Remove obsolete merged validation and formatter branches    Check out repository history    2026-12-16T19:26:43.7204430Z  * [new branch]          distributed-comm-improvement -> origin/distributed-comm-improvement
-Remove obsolete merged validation and formatter branches    Check out repository history    2026-12-16T19:26:43.7205079Z  * [new branch]          docs/quickstart       -> origin/docs/quickstart
-Remove obsolete merged validation and formatter branches    Check out repository history    2026-12-16T19:26:43.7205744Z  * [new branch]          feature/native-tensor-ops-phase2 -> origin/feature/native-tensor-ops-phase2
-Remove obsolete merged validation and formatter branches    Check out repository history    2026-12-16T19:26:43.7206505Z  * [new branch]          feature/native-tensor-reductions -> origin/feature/native-tensor-reductions
-Remove obsolete merged validation and formatter branches    Check out repository history    2026-12-16T19:26:43.7207225Z  * [new branch]          fix/model-config-c-roundtrip -> origin/fix/model-config-c-roundtrip
-Remove obsolete merged validation and formatter branches    Check out repository history    2026-12-16T19:26:43.7208054Z  * [new branch]          fix/security-ci-and-native-test-reliability -> origin/fix/security-ci-and-native-test-reliability
-Remove obsolete merged validation and formatter branches    Check out repository history    2026-12-16T19:26:43.7208777Z  * [new branch]          gh-pages              -> origin/gh-pages
-Remove obsolete merged validation and formatter branches    Check out repository history    2026-12-16T19:26:43.7209245Z  * [new branch]          main                  -> origin/main
-Remove obsolete merged validation and formatter branches    Check out repository history    2026-12-16T19:26:43.7209847Z  * [new branch]          maintenance/repo-wide-formatting -> origin/maintenance/repo-wide-formatting
-Remove obsolete merged validation and formatter branches    Check out repository history    2026-12-16T19:26:43.7210906Z  * [new branch]          maintenance/untrack-kilo-local-data -> origin/maintenance/untrack-kilo-local-data
-Remove obsolete merged validation and formatter branches    Check out repository history    2026-12-16T19:26:43.7211915Z  * [new branch]          native/all-dtype-public-tensor-bridge -> origin/native/all-dtype-public-tensor-bridge
-Remove obsolete merged validation and formatter branches    Check out repository history    2026-12-16T19:26:43.7213304Z  * [new branch]          native/public-tensor-conversion -> origin/native/public-tensor-conversion
-Remove obsolete merged validation and formatter branches    Check out repository history    2026-12-16T19:26:43.7214393Z  * [new branch]          perf/static-source-cache-dark-browser -> origin/perf/static-source-cache-dark-browser
-Remove obsolete merged validation and formatter branches    Check out repository history    2026-12-16T19:26:43.7215221Z  * [new branch]          preflight/tensor-framework-parity -> origin/preflight/tensor-framework-parity
-Remove obsolete merged validation and formatter branches    Check out repository history    2026-12-16T19:26:43.7216017Z  * [new branch]          security/disable-legacy-signed-diff -> origin/security/disable-legacy-signed-diff
-Remove obsolete merged validation and formatter branches    Check out repository history    2026-12-16T19:26:43.7217227Z  * [new branch]          security/disable-legacy-signed-diff-clean -> origin/security/disable-legacy-signed-diff-clean
-Remove obsolete merged validation and formatter branches    Check out repository history    2026-12-16T19:26:43.7218155Z  * [new branch]          security/disable-legacy-tuf-scaffolding -> origin/security/disable-legacy-tuf-scaffolding
-Remove obsolete merged validation and formatter branches    Check out repository history    2026-12-16T19:26:43.7219118Z  * [new branch]          security/disable-offline-bundle-state-claims -> origin/security/disable-offline-bundle-state-claims
-Remove obsolete merged validation and formatter branches    Check out repository history    2026-12-16T19:26:43.7220073Z  * [new branch]          security/disable-simulated-ab-operations -> origin/security/disable-simulated-ab-operations
-Remove obsolete merged validation and formatter branches    Check out repository history    2026-12-16T19:26:43.7221430Z  * [new branch]          security/disable-simulated-tpm -> origin/security/disable-simulated-tpm
-Remove obsolete merged validation and formatter branches    Check out repository history    2026-12-16T19:26:43.7222528Z  * [new branch]          security/disable-weak-manifest-builder -> origin/security/disable-weak-manifest-builder
-Remove obsolete merged validation and formatter branches    Check out repository history    2026-12-16T19:26:43.7223467Z  * [new branch]          security/disable-weak-manifest-builder-clean -> origin/security/disable-weak-manifest-builder-clean
-Remove obsolete merged validation and formatter branches    Check out repository history    2026-12-16T19:26:43.7224325Z  * [new branch]          security/ed25519-canonical-inputs -> origin/security/ed25519-canonical-inputs
-Remove obsolete merged validation and formatter branches    Check out repository history    2026-12-16T19:26:43.7225124Z  * [new branch]          security/ed25519-subgroup-validation -> origin/security/ed25519-subgroup-validation
-Remove obsolete merged validation and formatter branches    Check out repository history    2026-12-16T19:26:43.7226275Z  * [new branch]          security/fix-s7-dependency-removal-and-patch-size -> origin/security/fix-s7-dependency-removal-and-patch-size
-Remove obsolete merged validation and formatter branches    Check out repository history    2026-12-16T19:26:43.7227379Z  * [new branch]          security/fix-s7-dependency-removal-and-patch-size-v2 -> origin/security/fix-s7-dependency-removal-and-patch-size-v2
-Remove obsolete merged validation and formatter branches    Check out repository history    2026-12-16T19:26:43.7228342Z  * [new branch]          security/fix-winhttp-header-trimming -> origin/security/fix-winhttp-header-trimming
-Remove obsolete merged validation and formatter branches    Check out repository history    2026-12-16T19:26:43.7229410Z  * [new branch]          security/fix-winhttp-header-trimming-clean -> origin/security/fix-winhttp-header-trimming-clean
-Remove obsolete merged validation and formatter branches    Check out repository history    2026-12-16T19:26:43.7230566Z  * [new branch]          security/harden-s7-rollout-resolver -> origin/security/harden-s7-rollout-resolver
-Remove obsolete merged validation and formatter branches    Check out repository history    2026-12-16T19:26:43.7231419Z  * [new branch]          security/model-hub-credential-transport -> origin/security/model-hub-credential-transport
-Remove obsolete merged validation and formatter branches    Check out repository history    2026-12-16T19:26:43.7232350Z  * [new branch]          security/model-hub-credential-transport-clean -> origin/security/model-hub-credential-transport-clean
-Remove obsolete merged validation and formatter branches    Check out repository history    2026-12-16T19:26:43.7233271Z  * [new branch]          security/reject-signed-update-replay -> origin/security/reject-signed-update-replay
-Remove obsolete merged validation and formatter branches    Check out repository history    2026-12-16T19:26:43.7234077Z  * [new branch]          security/s7-fail-closed-crypto-stubs -> origin/security/s7-fail-closed-crypto-stubs
-Remove obsolete merged validation and formatter branches    Check out repository history    2026-12-16T19:26:43.7234971Z  * [new branch]          security/serving-client-credential-transport -> origin/security/serving-client-credential-transport
-Remove obsolete merged validation and formatter branches    Check out repository history    2026-12-16T19:26:43.7235853Z  * [new branch]          security/signed-update-api-hardening -> origin/security/signed-update-api-hardening
-Remove obsolete merged validation and formatter branches    Check out repository history    2026-12-16T19:26:43.7236721Z  * [new branch]          security/signed-update-api-hardening-clean -> origin/security/signed-update-api-hardening-clean
-Remove obsolete merged validation and formatter branches    Check out repository history    2026-12-16T19:26:43.7237598Z  * [new branch]          validation/alg-ci-remediation-20261129 -> origin/validation/alg-ci-remediation-20261129
-Remove obsolete merged validation and formatter branches    Check out repository history    2026-12-16T19:26:43.7238436Z  * [new branch]          validation/alg-fp8-correctness-20261129 -> origin/validation/alg-fp8-correctness-20261129
-Remove obsolete merged validation and formatter branches    Check out repository history    2026-12-16T19:26:43.7239276Z  * [new branch]          validation/dependabot-green-updates -> origin/validation/dependabot-green-updates
-Remove obsolete merged validation and formatter branches    Check out repository history    2026-12-16T19:26:43.7240535Z  * [new branch]          validation/distribution-and-trust-audit-2026-11 -> origin/validation/distribution-and-trust-audit-2026-11
-Remove obsolete merged validation and formatter branches    Check out repository history    2026-12-16T19:26:43.7241453Z  * [new branch]          validation/docs-correctness-20261204 -> origin/validation/docs-correctness-20261204
-Remove obsolete merged validation and formatter branches    Check out repository history    2026-12-16T19:26:43.7242297Z  * [new branch]          validation/docs-deployment-fixes-20261204 -> origin/validation/docs-deployment-fixes-20261204
-Remove obsolete merged validation and formatter branches    Check out repository history    2026-12-16T19:26:43.7243148Z  * [new branch]          validation/http-static-root-hardening -> origin/validation/http-static-root-hardening
-Remove obsolete merged validation and formatter branches    Check out repository history    2026-12-16T19:26:43.7243982Z  * [new branch]          validation/license-inventory-isolation -> origin/validation/license-inventory-isolation
-Remove obsolete merged validation and formatter branches    Check out repository history    2026-12-16T19:26:43.7244854Z  * [new branch]          validation/native-tensor-safety-20261204 -> origin/validation/native-tensor-safety-20261204
-Remove obsolete merged validation and formatter branches    Check out repository history    2026-12-16T19:26:43.7245668Z  * [new branch]          validation/phase1-legal-followup -> origin/validation/phase1-legal-followup
-Remove obsolete merged validation and formatter branches    Check out repository history    2026-12-16T19:26:43.7246410Z  * [new branch]          validation/phase1-legal-mainline -> origin/validation/phase1-legal-mainline
-Remove obsolete merged validation and formatter branches    Check out repository history    2026-12-16T19:26:43.7247144Z  * [new branch]          validation/phase1-platform-audit -> origin/validation/phase1-platform-audit
-Remove obsolete merged validation and formatter branches    Check out repository history    2026-12-16T19:26:43.7247904Z  * [new branch]          validation/ruff-format-fix-20261205 -> origin/validation/ruff-format-fix-20261205
-Remove obsolete merged validation and formatter branches    Check out repository history    2026-12-16T19:26:43.7248944Z  * [new branch]          validation/security-hardening-ci-20261204 -> origin/validation/security-hardening-ci-20261204
-Remove obsolete merged validation and formatter branches    Check out repository history    2026-12-16T19:26:43.7250584Z  * [new branch]          validation/security-hardening-ci-final-20261204 -> origin/validation/security-hardening-ci-final-20261204
-Remove obsolete merged validation and formatter branches    Check out repository history    2026-12-16T19:26:43.7251463Z  * [new branch]          validation/seo-trust-hardening -> origin/validation/seo-trust-hardening
-Remove obsolete merged validation and formatter branches    Check out repository history    2026-12-16T19:26:43.7252672Z  * [new branch]          validation/single-license-file-20261204 -> origin/validation/single-license-file-20261204
-Remove obsolete merged validation and formatter branches    Check out repository history    2026-12-16T19:26:43.7254677Z  * [new branch]          validation/single-license-file-mainline-20261204 -> origin/validation/single-license-file-mainline-20261204
-Remove obsolete merged validation and formatter branches    Check out repository history    2026-12-16T19:26:43.7256012Z  * [new branch]          validation/single-license-file-mainline-push-20261204 -> origin/validation/single-license-file-mainline-push-20261204
-Remove obsolete merged validation and formatter branches    Check out repository history    2026-12-16T19:26:43.7257253Z  * [new branch]          validation/site-accessibility-20261204 -> origin/validation/site-accessibility-20261204
-Remove obsolete merged validation and formatter branches    Check out repository history    2026-12-16T19:26:43.7258149Z  * [new branch]          validation/tensor-baseline-ci-20261204 -> origin/validation/tensor-baseline-ci-20261204
-Remove obsolete merged validation and formatter branches    Check out repository history    2026-12-16T19:26:43.7258858Z  * [new tag]             algo0.5               -> algo0.5
-Remove obsolete merged validation and formatter branches    Check out repository history    2026-12-16T19:26:43.7259492Z  * [new tag]             algo0.5.4             -> algo0.5.4
-Remove obsolete merged validation and formatter branches    Check out repository history    2026-12-16T19:26:43.7260102Z  * [new tag]             algo0.7               -> algo0.7
-Remove obsolete merged validation and formatter branches    Check out repository history    2026-12-16T19:26:43.7260779Z  * [new tag]             algo0.7.5             -> algo0.7.5
-Remove obsolete merged validation and formatter branches    Check out repository history    2026-12-16T19:26:43.7261248Z  * [new tag]             algo0.7.8             -> algo0.7.8
-Remove obsolete merged validation and formatter branches    Check out repository history    2026-12-16T19:26:43.7261717Z  * [new tag]             algo0.8.0             -> algo0.8.0
-Remove obsolete merged validation and formatter branches    Check out repository history    2026-12-16T19:26:43.7262209Z  * [new tag]             algo0.8.1             -> algo0.8.1
-Remove obsolete merged validation and formatter branches    Check out repository history    2026-12-16T19:26:43.7262660Z  * [new tag]             algo0.8.2             -> algo0.8.2
-Remove obsolete merged validation and formatter branches    Check out repository history    2026-12-16T19:26:43.7263098Z  * [new tag]             algo0.8.5             -> algo0.8.5
-Remove obsolete merged validation and formatter branches    Check out repository history    2026-12-16T19:26:43.7263500Z  * [new tag]             algo0.8.6             -> algo0.8.6
-Remove obsolete merged validation and formatter branches    Check out repository history    2026-12-16T19:26:43.7263928Z  * [new tag]             algo0.8.6b            -> algo0.8.6b
-Remove obsolete merged validation and formatter branches    Check out repository history    2026-12-16T19:26:43.7264343Z  * [new tag]             algo0.9.0             -> algo0.9.0
-Remove obsolete merged validation and formatter branches    Check out repository history    2026-12-16T19:26:43.7264770Z  * [new tag]             algo0.9.2.094         -> algo0.9.2.094
-Remove obsolete merged validation and formatter branches    Check out repository history    2026-12-16T19:26:43.7265206Z  * [new tag]             algo0.9.4.467         -> algo0.9.4.467
-Remove obsolete merged validation and formatter branches    Check out repository history    2026-12-16T19:26:43.7265619Z  * [new tag]             v0.1.0                -> v0.1.0
-Remove obsolete merged validation and formatter branches    Check out repository history    2026-12-16T19:26:43.7266022Z  * [new tag]             v0.9.0                -> v0.9.0
-Remove obsolete merged validation and formatter branches    Check out repository history    2026-12-16T19:26:43.7266620Z  * [new tag]             v0.9.0-fix1           -> v0.9.0-fix1
-Remove obsolete merged validation and formatter branches    Check out repository history    2026-12-16T19:26:43.7267045Z  * [new tag]             v0.9.0-fix2           -> v0.9.0-fix2
-Remove obsolete merged validation and formatter branches    Check out repository history    2026-12-16T19:26:43.7267469Z  * [new tag]             v0.9.0-fix3           -> v0.9.0-fix3
-Remove obsolete merged validation and formatter branches    Check out repository history    2026-12-16T19:26:43.7267878Z  * [new tag]             v0.9.0-fix4           -> v0.9.0-fix4
-Remove obsolete merged validation and formatter branches    Check out repository history    2026-12-16T19:26:43.7268350Z  * [new tag]             v0.9.5.748            -> v0.9.5.748
-Remove obsolete merged validation and formatter branches    Check out repository history    2026-12-16T19:26:43.7268876Z  * [new tag]             v0.9.7.890            -> v0.9.7.890
-Remove obsolete merged validation and formatter branches    Check out repository history    2026-12-16T19:26:43.7269320Z  * [new tag]             v0.9.7.890a           -> v0.9.7.890a
-Remove obsolete merged validation and formatter branches    Check out repository history    2026-12-16T19:26:43.7269732Z  * [new tag]             v0.9.7.890b           -> v0.9.7.890b
-Remove obsolete merged validation and formatter branches    Check out repository history    2026-12-16T19:26:43.7270139Z  * [new tag]             v0.9.7.890e           -> v0.9.7.890e
-Remove obsolete merged validation and formatter branches    Check out repository history    2026-12-16T19:26:43.7270793Z  * [new tag]             v1.0.0                -> v1.0.0
-Remove obsolete merged validation and formatter branches    Check out repository history    2026-12-16T19:26:43.7271207Z  * [new tag]             v1.1.0                -> v1.1.0
-Remove obsolete merged validation and formatter branches    Check out repository history    2026-12-16T19:26:43.7271613Z  * [new tag]             v1.1.1                -> v1.1.1
-Remove obsolete merged validation and formatter branches    Check out repository history    2026-12-16T19:26:43.7272004Z  * [new tag]             v1.2.0                -> v1.2.0
-Remove obsolete merged validation and formatter branches    Check out repository history    2026-12-16T19:26:43.7272396Z  * [new tag]             v1.2.1                -> v1.2.1
-Remove obsolete merged validation and formatter branches    Check out repository history    2026-12-16T19:26:43.7272785Z  * [new tag]             v1.5.0                -> v1.5.0
-Remove obsolete merged validation and formatter branches    Check out repository history    2026-12-16T19:26:43.7273178Z  * [new tag]             v1.5.1                -> v1.5.1
-Remove obsolete merged validation and formatter branches    Check out repository history    2026-12-16T19:26:43.7273564Z  * [new tag]             v1.5.3                -> v1.5.3
-Remove obsolete merged validation and formatter branches    Check out repository history    2026-12-16T19:26:43.7274905Z [command]/usr/bin/git branch --list --remote origin/main
-Remove obsolete merged validation and formatter branches    Check out repository history    2026-12-16T19:26:43.7275370Z   origin/main
-Remove obsolete merged validation and formatter branches    Check out repository history    2026-12-16T19:26:43.7276070Z [command]/usr/bin/git rev-parse refs/remotes/origin/main
-Remove obsolete merged validation and formatter branches    Check out repository history    2026-12-16T19:26:43.7276483Z d6d772a55daad1a6fe7a7b7ef1c917a3ea1d7557
-Remove obsolete merged validation and formatter branches    Check out repository history    2026-12-16T19:26:43.7277395Z ##[endgroup]
-Remove obsolete merged validation and formatter branches    Check out repository history    2026-12-16T19:26:43.7277845Z ##[group]Determining the checkout info
-Remove obsolete merged validation and formatter branches    Check out repository history    2026-12-16T19:26:43.7278457Z ##[endgroup]
-Remove obsolete merged validation and formatter branches    Check out repository history    2026-12-16T19:26:43.7279291Z [command]/usr/bin/git sparse-checkout disable
-Remove obsolete merged validation and formatter branches    Check out repository history    2026-12-16T19:26:43.7317634Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
-Remove obsolete merged validation and formatter branches    Check out repository history    2026-12-16T19:26:43.7351719Z ##[group]Checking out the ref
-Remove obsolete merged validation and formatter branches    Check out repository history    2026-12-16T19:26:43.7356502Z [command]/usr/bin/git checkout --progress --force -B main refs/remotes/origin/main
-Remove obsolete merged validation and formatter branches    Check out repository history    2026-12-16T19:26:43.8771874Z Switched to a new branch 'main'
-Remove obsolete merged validation and formatter branches    Check out repository history    2026-12-16T19:26:43.8781326Z branch 'main' set up to track 'origin/main'.
-Remove obsolete merged validation and formatter branches    Check out repository history    2026-12-16T19:26:43.8792446Z ##[endgroup]
-Remove obsolete merged validation and formatter branches    Check out repository history    2026-12-16T19:26:43.8849093Z [command]/usr/bin/git log -1 --format=%H
-Remove obsolete merged validation and formatter branches    Check out repository history    2026-12-16T19:26:43.8883622Z d6d772a55daad1a6fe7a7b7ef1c917a3ea1d7557
-Remove obsolete merged validation and formatter branches    Check out repository history    2026-12-16T19:26:43.8894192Z ##[group]Removing auth
-Remove obsolete merged validation and formatter branches    Check out repository history    2026-12-16T19:26:43.8894846Z Removing SSH command configuration
-Remove obsolete merged validation and formatter branches    Check out repository history    2026-12-16T19:26:43.8898142Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
-Remove obsolete merged validation and formatter branches    Check out repository history    2026-12-16T19:26:43.8934125Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
-Remove obsolete merged validation and formatter branches    Check out repository history    2026-12-16T19:26:43.9227516Z Removing HTTP extra header
-Remove obsolete merged validation and formatter branches    Check out repository history    2026-12-16T19:26:43.9233840Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
-Remove obsolete merged validation and formatter branches    Check out repository history    2026-12-16T19:26:43.9274749Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
-Remove obsolete merged validation and formatter branches    Check out repository history    2026-12-16T19:26:43.9585410Z Removing includeIf entries pointing to credentials config files
-Remove obsolete merged validation and formatter branches    Check out repository history    2026-12-16T19:26:43.9592798Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
-Remove obsolete merged validation and formatter branches    Check out repository history    2026-12-16T19:26:43.9621276Z includeif.gitdir:/home/runner/work/sneppx-alg/sneppx-alg/.git.path
-Remove obsolete merged validation and formatter branches    Check out repository history    2026-12-16T19:26:43.9622471Z includeif.gitdir:/home/runner/work/sneppx-alg/sneppx-alg/.git/worktrees/*.path
-Remove obsolete merged validation and formatter branches    Check out repository history    2026-12-16T19:26:43.9623453Z includeif.gitdir:/github/workspace/.git.path
-Remove obsolete merged validation and formatter branches    Check out repository history    2026-12-16T19:26:43.9624298Z includeif.gitdir:/github/workspace/.git/worktrees/*.path
-Remove obsolete merged validation and formatter branches    Check out repository history    2026-12-16T19:26:43.9632432Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/sneppx-alg/sneppx-alg/.git.path
-Remove obsolete merged validation and formatter branches    Check out repository history    2026-12-16T19:26:43.9660121Z /home/runner/work/_temp/git-credentials-556893b7-0965-43e1-9e1b-20b15ae05188.config
-Remove obsolete merged validation and formatter branches    Check out repository history    2026-12-16T19:26:43.9681518Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/sneppx-alg/sneppx-alg/.git.path \/home\/runner\/work\/_temp\/git\-credentials\-556893b7\-0965\-43e1\-9e1b\-20b15ae05188\.config
-Remove obsolete merged validation and formatter branches    Check out repository history    2026-12-16T19:26:43.9731034Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/sneppx-alg/sneppx-alg/.git/worktrees/*.path
-Remove obsolete merged validation and formatter branches    Check out repository history    2026-12-16T19:26:43.9756416Z /home/runner/work/_temp/git-credentials-556893b7-0965-43e1-9e1b-20b15ae05188.config
-Remove obsolete merged validation and formatter branches    Check out repository history    2026-12-16T19:26:43.9769360Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/sneppx-alg/sneppx-alg/.git/worktrees/*.path \/home\/runner\/work\/_temp\/git\-credentials\-556893b7\-0965\-43e1\-9e1b\-20b15ae05188\.config
-Remove obsolete merged validation and formatter branches    Check out repository history    2026-12-16T19:26:43.9817015Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git.path
-Remove obsolete merged validation and formatter branches    Check out repository history    2026-12-16T19:26:43.9855774Z /github/runner_temp/git-credentials-556893b7-0965-43e1-9e1b-20b15ae05188.config
-Remove obsolete merged validation and formatter branches    Check out repository history    2026-12-16T19:26:43.9866942Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git.path \/github\/runner_temp\/git\-credentials\-556893b7\-0965\-43e1\-9e1b\-20b15ae05188\.config
-Remove obsolete merged validation and formatter branches    Check out repository history    2026-12-16T19:26:43.9909174Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git/worktrees/*.path
-Remove obsolete merged validation and formatter branches    Check out repository history    2026-12-16T19:26:43.9937600Z /github/runner_temp/git-credentials-556893b7-0965-43e1-9e1b-20b15ae05188.config
-Remove obsolete merged validation and formatter branches    Check out repository history    2026-12-16T19:26:43.9947084Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git/worktrees/*.path \/github\/runner_temp\/git\-credentials\-556893b7\-0965\-43e1\-9e1b\-20b15ae05188\.config
-Remove obsolete merged validation and formatter branches    Check out repository history    2026-12-16T19:26:43.9988086Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
-Remove obsolete merged validation and formatter branches    Check out repository history    2026-12-16T19:26:44.0285563Z Removing credentials config '/home/runner/work/_temp/git-credentials-556893b7-0965-43e1-9e1b-20b15ae05188.config'
-Remove obsolete merged validation and formatter branches    Check out repository history    2026-12-16T19:26:44.0292451Z ##[endgroup]
-Remove obsolete merged validation and formatter branches    Delete only merged, disposable automation branches    ﻿2026-12-16T19:26:44.0522058Z ##[group]Run set -euo pipefail
-Remove obsolete merged validation and formatter branches    Delete only merged, disposable automation branches    2026-12-16T19:26:44.0522521Z ^[[36;1mset -euo pipefail^[[0m
-Remove obsolete merged validation and formatter branches    Delete only merged, disposable automation branches    2026-12-16T19:26:44.0522785Z ^[[36;1mgit fetch origin main^[[0m
-Remove obsolete merged validation and formatter branches    Delete only merged, disposable automation branches    2026-12-16T19:26:44.0523041Z ^[[36;1mmain_ref="origin/main"^[[0m
-Remove obsolete merged validation and formatter branches    Delete only merged, disposable automation branches    2026-12-16T19:26:44.0523290Z ^[[36;1mnow="$(date +%s)"^[[0m
-Remove obsolete merged validation and formatter branches    Delete only merged, disposable automation branches    2026-12-16T19:26:44.0523509Z ^[[36;1m^[[0m
-Remove obsolete merged validation and formatter branches    Delete only merged, disposable automation branches    2026-12-16T19:26:44.0523747Z ^[[36;1mwhile IFS=$'\t' read -r branch sha; do^[[0m
-Remove obsolete merged validation and formatter branches    Delete only merged, disposable automation branches    2026-12-16T19:26:44.0524066Z ^[[36;1m  [ -n "$branch" ] || continue^[[0m
-Remove obsolete merged validation and formatter branches    Delete only merged, disposable automation branches    2026-12-16T19:26:44.0524337Z ^[[36;1m  case "$branch" in^[[0m
-Remove obsolete merged validation and formatter branches    Delete only merged, disposable automation branches    2026-12-16T19:26:44.0524578Z ^[[36;1m    validation/*)^[[0m
-Remove obsolete merged validation and formatter branches    Delete only merged, disposable automation branches    2026-12-16T19:26:44.0524828Z ^[[36;1m      delete_when_merged=true^[[0m
-Remove obsolete merged validation and formatter branches    Delete only merged, disposable automation branches    2026-12-16T19:26:44.0525083Z ^[[36;1m      ;;^[[0m
-Remove obsolete merged validation and formatter branches    Delete only merged, disposable automation branches    2026-12-16T19:26:44.0525296Z ^[[36;1m    automation/format-*)^[[0m
-Remove obsolete merged validation and formatter branches    Delete only merged, disposable automation branches    2026-12-16T19:26:44.0525570Z ^[[36;1m      delete_when_merged=false^[[0m
-Remove obsolete merged validation and formatter branches    Delete only merged, disposable automation branches    2026-12-16T19:26:44.0605820Z ^[[36;1m      ;;^[[0m
-Remove obsolete merged validation and formatter branches    Delete only merged, disposable automation branches    2026-12-16T19:26:44.0606264Z ^[[36;1m    *)^[[0m
-Remove obsolete merged validation and formatter branches    Delete only merged, disposable automation branches    2026-12-16T19:26:44.0606513Z ^[[36;1m      continue^[[0m
-Remove obsolete merged validation and formatter branches    Delete only merged, disposable automation branches    2026-12-16T19:26:44.0606765Z ^[[36;1m      ;;^[[0m
-Remove obsolete merged validation and formatter branches    Delete only merged, disposable automation branches    2026-12-16T19:26:44.0607023Z ^[[36;1m  esac^[[0m
-Remove obsolete merged validation and formatter branches    Delete only merged, disposable automation branches    2026-12-16T19:26:44.0607219Z ^[[36;1m^[[0m
-Remove obsolete merged validation and formatter branches    Delete only merged, disposable automation branches    2026-12-16T19:26:44.0607502Z ^[[36;1m  remote_ref="refs/remotes/origin/$branch"^[[0m
-Remove obsolete merged validation and formatter branches    Delete only merged, disposable automation branches    2026-12-16T19:26:44.0608123Z ^[[36;1m  if ! fetch_output="$(git fetch --no-tags origin "+refs/heads/$branch:$remote_ref" 2>&1)"; then^[[0m
-Remove obsolete merged validation and formatter branches    Delete only merged, disposable automation branches    2026-12-16T19:26:44.0608916Z ^[[36;1m    if grep -qiE "couldn.t find remote ref|not our ref|does not exist" <<< "$fetch_output"; then^[[0m
-Remove obsolete merged validation and formatter branches    Delete only merged, disposable automation branches    2026-12-16T19:26:44.0609529Z ^[[36;1m      echo "Skipping $branch: it disappeared during cleanup scan."^[[0m
-Remove obsolete merged validation and formatter branches    Delete only merged, disposable automation branches    2026-12-16T19:26:44.0609910Z ^[[36;1m      continue^[[0m
-Remove obsolete merged validation and formatter branches    Delete only merged, disposable automation branches    2026-12-16T19:26:44.0610128Z ^[[36;1m    fi^[[0m
-Remove obsolete merged validation and formatter branches    Delete only merged, disposable automation branches    2026-12-16T19:26:44.0610535Z ^[[36;1m    printf '%s\n' "$fetch_output" >&2^[[0m
-Remove obsolete merged validation and formatter branches    Delete only merged, disposable automation branches    2026-12-16T19:26:44.0610836Z ^[[36;1m    exit 1^[[0m
-Remove obsolete merged validation and formatter branches    Delete only merged, disposable automation branches    2026-12-16T19:26:44.0611294Z ^[[36;1m  fi^[[0m
-Remove obsolete merged validation and formatter branches    Delete only merged, disposable automation branches    2026-12-16T19:26:44.0611517Z ^[[36;1m^[[0m
-Remove obsolete merged validation and formatter branches    Delete only merged, disposable automation branches    2026-12-16T19:26:44.0611818Z ^[[36;1m  branch_tip="$(git rev-parse --verify "$remote_ref^{commit}")"^[[0m
-Remove obsolete merged validation and formatter branches    Delete only merged, disposable automation branches    2026-12-16T19:26:44.0612219Z ^[[36;1m  if [ "$branch_tip" != "$sha" ]; then^[[0m
-Remove obsolete merged validation and formatter branches    Delete only merged, disposable automation branches    2026-12-16T19:26:44.0612614Z ^[[36;1m    echo "Keeping $branch: its tip changed during cleanup scan."^[[0m
-Remove obsolete merged validation and formatter branches    Delete only merged, disposable automation branches    2026-12-16T19:26:44.0612974Z ^[[36;1m    continue^[[0m
-Remove obsolete merged validation and formatter branches    Delete only merged, disposable automation branches    2026-12-16T19:26:44.0613183Z ^[[36;1m  fi^[[0m
-Remove obsolete merged validation and formatter branches    Delete only merged, disposable automation branches    2026-12-16T19:26:44.0613388Z ^[[36;1m^[[0m
-Remove obsolete merged validation and formatter branches    Delete only merged, disposable automation branches    2026-12-16T19:26:44.0613693Z ^[[36;1m  if ! git merge-base --is-ancestor "$branch_tip" "$main_ref"; then^[[0m
-Remove obsolete merged validation and formatter branches    Delete only merged, disposable automation branches    2026-12-16T19:26:44.0614158Z ^[[36;1m    echo "Keeping $branch: its tip is not contained in main."^[[0m
-Remove obsolete merged validation and formatter branches    Delete only merged, disposable automation branches    2026-12-16T19:26:44.0614509Z ^[[36;1m    continue^[[0m
-Remove obsolete merged validation and formatter branches    Delete only merged, disposable automation branches    2026-12-16T19:26:44.0614718Z ^[[36;1m  fi^[[0m
-Remove obsolete merged validation and formatter branches    Delete only merged, disposable automation branches    2026-12-16T19:26:44.0614905Z ^[[36;1m^[[0m
-Remove obsolete merged validation and formatter branches    Delete only merged, disposable automation branches    2026-12-16T19:26:44.0615127Z ^[[36;1m  if [ "$delete_when_merged" = false ]; then^[[0m
-Remove obsolete merged validation and formatter branches    Delete only merged, disposable automation branches    2026-12-16T19:26:44.0615516Z ^[[36;1m    committed_at="$(git show -s --format=%ct "$branch_tip")"^[[0m
-Remove obsolete merged validation and formatter branches    Delete only merged, disposable automation branches    2026-12-16T19:26:44.0615915Z ^[[36;1m    age_seconds=$((now - committed_at))^[[0m
-Remove obsolete merged validation and formatter branches    Delete only merged, disposable automation branches    2026-12-16T19:26:44.0616242Z ^[[36;1m    if [ "$age_seconds" -lt 604800 ]; then^[[0m
-Remove obsolete merged validation and formatter branches    Delete only merged, disposable automation branches    2026-12-16T19:26:44.0616650Z ^[[36;1m      echo "Keeping $branch: formatter branch is less than seven days old."^[[0m
-Remove obsolete merged validation and formatter branches    Delete only merged, disposable automation branches    2026-12-16T19:26:44.0617057Z ^[[36;1m      continue^[[0m
-Remove obsolete merged validation and formatter branches    Delete only merged, disposable automation branches    2026-12-16T19:26:44.0617273Z ^[[36;1m    fi^[[0m
-Remove obsolete merged validation and formatter branches    Delete only merged, disposable automation branches    2026-12-16T19:26:44.0617473Z ^[[36;1m  fi^[[0m
-Remove obsolete merged validation and formatter branches    Delete only merged, disposable automation branches    2026-12-16T19:26:44.0617659Z ^[[36;1m^[[0m
-Remove obsolete merged validation and formatter branches    Delete only merged, disposable automation branches    2026-12-16T19:26:44.0617865Z ^[[36;1m  encoded_branch="${branch//\//%2F}"^[[0m
-Remove obsolete merged validation and formatter branches    Delete only merged, disposable automation branches    2026-12-16T19:26:44.0618417Z ^[[36;1m  if ! delete_output="$(gh api --method DELETE "repos/$GITHUB_REPOSITORY/git/refs/heads/$encoded_branch" 2>&1)"; then^[[0m
-Remove obsolete merged validation and formatter branches    Delete only merged, disposable automation branches    2026-12-16T19:26:44.0619183Z ^[[36;1m    if grep -qiE "HTTP 404|Reference does not exist|Not Found" <<< "$delete_output"; then^[[0m
-Remove obsolete merged validation and formatter branches    Delete only merged, disposable automation branches    2026-12-16T19:26:44.0619690Z ^[[36;1m      echo "Skipping $branch: it was already deleted."^[[0m
-Remove obsolete merged validation and formatter branches    Delete only merged, disposable automation branches    2026-12-16T19:26:44.0620011Z ^[[36;1m      continue^[[0m
-Remove obsolete merged validation and formatter branches    Delete only merged, disposable automation branches    2026-12-16T19:26:44.0620330Z ^[[36;1m    fi^[[0m
-Remove obsolete merged validation and formatter branches    Delete only merged, disposable automation branches    2026-12-16T19:26:44.0620551Z ^[[36;1m    printf '%s\n' "$delete_output" >&2^[[0m
-Remove obsolete merged validation and formatter branches    Delete only merged, disposable automation branches    2026-12-16T19:26:44.0620834Z ^[[36;1m    exit 1^[[0m
-Remove obsolete merged validation and formatter branches    Delete only merged, disposable automation branches    2026-12-16T19:26:44.0621032Z ^[[36;1m  fi^[[0m
-Remove obsolete merged validation and formatter branches    Delete only merged, disposable automation branches    2026-12-16T19:26:44.0621535Z ^[[36;1m  echo "Deleted merged automation branch: $branch"^[[0m
-Remove obsolete merged validation and formatter branches    Delete only merged, disposable automation branches    2026-12-16T19:26:44.0622405Z ^[[36;1mdone < <(gh api --paginate "repos/$GITHUB_REPOSITORY/branches?per_page=100" --jq '.[] | select((.name | startswith("validation/")) or (.name | startswith("automation/format-"))) | [.name, .commit.sha] | @tsv')^[[0m
-Remove obsolete merged validation and formatter branches    Delete only merged, disposable automation branches    2026-12-16T19:26:44.0662157Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
-Remove obsolete merged validation and formatter branches    Delete only merged, disposable automation branches    2026-12-16T19:26:44.0662533Z env:
-Remove obsolete merged validation and formatter branches    Delete only merged, disposable automation branches    2026-12-16T19:26:44.0665501Z   GH_TOKEN: ***
-Remove obsolete merged validation and formatter branches    Delete only merged, disposable automation branches    2026-12-16T19:26:44.0665720Z ##[endgroup]
-Remove obsolete merged validation and formatter branches    Delete only merged, disposable automation branches    2026-12-16T19:26:44.2715549Z From https://github.com/SneppX/sneppx-alg
-Remove obsolete merged validation and formatter branches    Delete only merged, disposable automation branches    2026-12-16T19:26:44.2716220Z  * branch                main       -> FETCH_HEAD
-Remove obsolete merged validation and formatter branches    Delete only merged, disposable automation branches    2026-12-16T19:26:45.0705841Z Keeping automation/format-45061834339: its tip is not contained in main.
-Remove obsolete merged validation and formatter branches    Delete only merged, disposable automation branches    2026-12-16T19:26:45.2789590Z Keeping automation/format-45061966007: its tip is not contained in main.
-Remove obsolete merged validation and formatter branches    Delete only merged, disposable automation branches    2026-12-16T19:26:45.4878898Z Keeping automation/format-45063166117: its tip is not contained in main.
-Remove obsolete merged validation and formatter branches    Delete only merged, disposable automation branches    2026-12-16T19:26:45.7035506Z Keeping automation/format-45063786802: its tip is not contained in main.
-Remove obsolete merged validation and formatter branches    Delete only merged, disposable automation branches    2026-12-16T19:26:45.9034651Z Keeping automation/format-45064091705: its tip is not contained in main.
-Remove obsolete merged validation and formatter branches    Delete only merged, disposable automation branches    2026-12-16T19:26:46.1441402Z Keeping automation/format-45066722740: its tip is not contained in main.
-Remove obsolete merged validation and formatter branches    Delete only merged, disposable automation branches    2026-12-16T19:26:46.4630994Z Keeping automation/format-45066960836: its tip is not contained in main.
-Remove obsolete merged validation and formatter branches    Delete only merged, disposable automation branches    2026-12-16T19:26:46.7133495Z Keeping automation/format-45115402439: its tip is not contained in main.
-Remove obsolete merged validation and formatter branches    Delete only merged, disposable automation branches    2026-12-16T19:26:46.9237672Z Keeping automation/format-45133259151: its tip is not contained in main.
-Remove obsolete merged validation and formatter branches    Delete only merged, disposable automation branches    2026-12-16T19:26:47.1538411Z Keeping automation/format-45133681615: its tip is not contained in main.
-Remove obsolete merged validation and formatter branches    Delete only merged, disposable automation branches    2026-12-16T19:26:47.3615436Z Keeping automation/format-45134337954: its tip is not contained in main.
-Remove obsolete merged validation and formatter branches    Delete only merged, disposable automation branches    2026-12-16T19:26:47.5908753Z Keeping automation/format-45134862633: its tip is not contained in main.
-Remove obsolete merged validation and formatter branches    Delete only merged, disposable automation branches    2026-12-16T19:26:47.7837251Z Keeping automation/format-45135497139: its tip is not contained in main.
-Remove obsolete merged validation and formatter branches    Delete only merged, disposable automation branches    2026-12-16T19:26:47.9754346Z Keeping automation/format-45135964319: its tip is not contained in main.
-Remove obsolete merged validation and formatter branches    Delete only merged, disposable automation branches    2026-12-16T19:26:48.1975113Z Keeping automation/format-45136201267: its tip is not contained in main.
-Remove obsolete merged validation and formatter branches    Delete only merged, disposable automation branches    2026-12-16T19:26:48.4095195Z Keeping automation/format-45136796255: its tip is not contained in main.
-Remove obsolete merged validation and formatter branches    Delete only merged, disposable automation branches    2026-12-16T19:26:48.5998428Z Keeping automation/format-45138010105: its tip is not contained in main.
-Remove obsolete merged validation and formatter branches    Delete only merged, disposable automation branches    2026-12-16T19:26:48.7856091Z Keeping automation/format-45138207480: its tip is not contained in main.
-Remove obsolete merged validation and formatter branches    Delete only merged, disposable automation branches    2026-12-16T19:26:49.0084154Z Keeping automation/format-45139199699: its tip is not contained in main.
-Remove obsolete merged validation and formatter branches    Delete only merged, disposable automation branches    2026-12-16T19:26:49.2057305Z Keeping automation/format-45139925558: its tip is not contained in main.
-Remove obsolete merged validation and formatter branches    Delete only merged, disposable automation branches    2026-12-16T19:26:49.4052601Z Keeping automation/format-45277614798: its tip is not contained in main.
-Remove obsolete merged validation and formatter branches    Delete only merged, disposable automation branches    2026-12-16T19:26:49.6171206Z Keeping automation/format-45284119099: its tip is not contained in main.
-Remove obsolete merged validation and formatter branches    Delete only merged, disposable automation branches    2026-12-16T19:26:49.8248213Z Keeping automation/format-45284521622: its tip is not contained in main.
-Remove obsolete merged validation and formatter branches    Delete only merged, disposable automation branches    2026-12-16T19:26:50.0216946Z Keeping automation/format-45290260502: its tip is not contained in main.
-Remove obsolete merged validation and formatter branches    Delete only merged, disposable automation branches    2026-12-16T19:26:50.2004797Z Keeping automation/format-45290311694: its tip is not contained in main.
-Remove obsolete merged validation and formatter branches    Delete only merged, disposable automation branches    2026-12-16T19:26:50.3829874Z Keeping automation/format-45291502152: its tip is not contained in main.
-Remove obsolete merged validation and formatter branches    Delete only merged, disposable automation branches    2026-12-16T19:26:50.5715855Z Keeping automation/format-45292079414: its tip is not contained in main.
-Remove obsolete merged validation and formatter branches    Delete only merged, disposable automation branches    2026-12-16T19:26:50.7920442Z Keeping automation/format-45340968345: its tip is not contained in main.
-Remove obsolete merged validation and formatter branches    Delete only merged, disposable automation branches    2026-12-16T19:26:50.9934335Z Keeping automation/format-45341182944: its tip is not contained in main.
-Remove obsolete merged validation and formatter branches    Delete only merged, disposable automation branches    2026-12-16T19:26:51.1981094Z Keeping automation/format-45413144504: its tip is not contained in main.
-Remove obsolete merged validation and formatter branches    Delete only merged, disposable automation branches    2026-12-16T19:26:51.4088563Z Keeping automation/format-45417068816: its tip is not contained in main.
-Remove obsolete merged validation and formatter branches    Delete only merged, disposable automation branches    2026-12-16T19:26:51.6108940Z Keeping automation/format-45442812801: its tip is not contained in main.
-Remove obsolete merged validation and formatter branches    Delete only merged, disposable automation branches    2026-12-16T19:26:51.8130492Z Keeping automation/format-45855147909: its tip is not contained in main.
-Remove obsolete merged validation and formatter branches    Delete only merged, disposable automation branches    2026-12-16T19:26:52.0324992Z Keeping validation/alg-ci-remediation-20261129: its tip is not contained in main.
-Remove obsolete merged validation and formatter branches    Delete only merged, disposable automation branches    2026-12-16T19:26:52.2213086Z Keeping validation/alg-fp8-correctness-20261129: its tip is not contained in main.
-Remove obsolete merged validation and formatter branches    Delete only merged, disposable automation branches    2026-12-16T19:26:52.4113515Z Keeping validation/dependabot-green-updates: its tip is not contained in main.
-Remove obsolete merged validation and formatter branches    Delete only merged, disposable automation branches    2026-12-16T19:26:52.5965753Z Keeping validation/distribution-and-trust-audit-2026-11: its tip is not contained in main.
-Remove obsolete merged validation and formatter branches    Delete only merged, disposable automation branches    2026-12-16T19:26:52.7829791Z Keeping validation/docs-correctness-20261204: its tip is not contained in main.
-Remove obsolete merged validation and formatter branches    Delete only merged, disposable automation branches    2026-12-16T19:26:53.0098046Z Keeping validation/docs-deployment-fixes-20261204: its tip is not contained in main.
-Remove obsolete merged validation and formatter branches    Delete only merged, disposable automation branches    2026-12-16T19:26:53.2028088Z Keeping validation/http-static-root-hardening: its tip is not contained in main.
-Remove obsolete merged validation and formatter branches    Delete only merged, disposable automation branches    2026-12-16T19:26:53.3951014Z Keeping validation/license-inventory-isolation: its tip is not contained in main.
-Remove obsolete merged validation and formatter branches    Delete only merged, disposable automation branches    2026-12-16T19:26:53.5962003Z Keeping validation/native-tensor-safety-20261204: its tip is not contained in main.
-Remove obsolete merged validation and formatter branches    Delete only merged, disposable automation branches    2026-12-16T19:26:53.9187618Z Keeping validation/phase1-legal-followup: its tip is not contained in main.
-Remove obsolete merged validation and formatter branches    Delete only merged, disposable automation branches    2026-12-16T19:26:54.1446137Z Keeping validation/phase1-legal-mainline: its tip is not contained in main.
-Remove obsolete merged validation and formatter branches    Delete only merged, disposable automation branches    2026-12-16T19:26:54.3920665Z Keeping validation/phase1-platform-audit: its tip is not contained in main.
-Remove obsolete merged validation and formatter branches    Delete only merged, disposable automation branches    2026-12-16T19:26:54.5823257Z Keeping validation/ruff-format-fix-20261205: its tip is not contained in main.
-Remove obsolete merged validation and formatter branches    Delete only merged, disposable automation branches    2026-12-16T19:26:54.7895247Z Keeping validation/security-hardening-ci-20261204: its tip is not contained in main.
-Remove obsolete merged validation and formatter branches    Delete only merged, disposable automation branches    2026-12-16T19:26:54.9792154Z Keeping validation/security-hardening-ci-final-20261204: its tip is not contained in main.
-Remove obsolete merged validation and formatter branches    Delete only merged, disposable automation branches    2026-12-16T19:26:55.2174054Z Keeping validation/seo-trust-hardening: its tip is not contained in main.
-Remove obsolete merged validation and formatter branches    Delete only merged, disposable automation branches    2026-12-16T19:26:55.4125100Z Keeping validation/single-license-file-20261204: its tip is not contained in main.
-Remove obsolete merged validation and formatter branches    Delete only merged, disposable automation branches    2026-12-16T19:26:55.7476024Z Keeping validation/single-license-file-mainline-20261204: its tip is not contained in main.
-Remove obsolete merged validation and formatter branches    Delete only merged, disposable automation branches    2026-12-16T19:26:55.9457251Z Keeping validation/single-license-file-mainline-push-20261204: its tip is not contained in main.
-Remove obsolete merged validation and formatter branches    Delete only merged, disposable automation branches    2026-12-16T19:26:56.6124018Z Keeping validation/site-accessibility-20261204: its tip is not contained in main.
-Remove obsolete merged validation and formatter branches    Delete only merged, disposable automation branches    2026-12-16T19:26:56.9057108Z Keeping validation/tensor-baseline-ci-20261204: its tip is not contained in main.
-Remove obsolete merged validation and formatter branches    Post Check out repository history    ﻿2026-12-16T19:26:56.9185752Z Post job cleanup.
-Remove obsolete merged validation and formatter branches    Post Check out repository history    2026-12-16T19:26:57.0065402Z [command]/usr/bin/git version
-Remove obsolete merged validation and formatter branches    Post Check out repository history    2026-12-16T19:26:57.0145383Z git version 2.56.1
-Remove obsolete merged validation and formatter branches    Post Check out repository history    2026-12-16T19:26:57.0186291Z Temporarily overriding HOME='/home/runner/work/_temp/328c73f5-4a66-4040-8d6e-447f3e0c060f' before making global git config changes
-Remove obsolete merged validation and formatter branches    Post Check out repository history    2026-12-16T19:26:57.0187603Z Adding repository directory to the temporary git global config as a safe directory
-Remove obsolete merged validation and formatter branches    Post Check out repository history    2026-12-16T19:26:57.0193124Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/sneppx-alg/sneppx-alg
-Remove obsolete merged validation and formatter branches    Post Check out repository history    2026-12-16T19:26:57.0235850Z Removing SSH command configuration
-Remove obsolete merged validation and formatter branches    Post Check out repository history    2026-12-16T19:26:57.0244265Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
-Remove obsolete merged validation and formatter branches    Post Check out repository history    2026-12-16T19:26:57.0292326Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
-Remove obsolete merged validation and formatter branches    Post Check out repository history    2026-12-16T19:26:57.0637057Z Removing HTTP extra header
-Remove obsolete merged validation and formatter branches    Post Check out repository history    2026-12-16T19:26:57.0643039Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
-Remove obsolete merged validation and formatter branches    Post Check out repository history    2026-12-16T19:26:57.0689632Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
-Remove obsolete merged validation and formatter branches    Post Check out repository history    2026-12-16T19:26:57.1019638Z Removing includeIf entries pointing to credentials config files
-Remove obsolete merged validation and formatter branches    Post Check out repository history    2026-12-16T19:26:57.1031022Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
-Remove obsolete merged validation and formatter branches    Post Check out repository history    2026-12-16T19:26:57.1062873Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
-Remove obsolete merged validation and formatter branches    Complete job    ﻿2026-12-16T19:26:57.1490905Z Cleaning up orphan processes
+Remove obsolete merged validation and formatter branches    Set up job    ﻿2026-12-17T18:15:55.7888014Z Current runner version: '2.338.2'
+Remove obsolete merged validation and formatter branches    Set up job    2026-12-17T18:15:55.7905721Z ##[group]Runner Image Provisioner
+Remove obsolete merged validation and formatter branches    Set up job    2026-12-17T18:15:55.7906718Z Hosted Compute Agent
+Remove obsolete merged validation and formatter branches    Set up job    2026-12-17T18:15:55.7907379Z Version: 20261207.648
+Remove obsolete merged validation and formatter branches    Set up job    2026-12-17T18:15:55.7908080Z Commit: 28fb6ac5947595b6550f32bd231881ac121b6eb5
+Remove obsolete merged validation and formatter branches    Set up job    2026-12-17T18:15:55.7908813Z Build Date: 2026-12-07T12:11:09Z
+Remove obsolete merged validation and formatter branches    Set up job    2026-12-17T18:15:55.7909540Z Worker ID: {8c61fbfe-066f-4247-bdb1-ecdf9c101a56}
+Remove obsolete merged validation and formatter branches    Set up job    2026-12-17T18:15:55.7910228Z Region: us-west-2
+Remove obsolete merged validation and formatter branches    Set up job    2026-12-17T18:15:55.7910797Z Cloud: AWS
+Remove obsolete merged validation and formatter branches    Set up job    2026-12-17T18:15:55.7911368Z ##[endgroup]
+Remove obsolete merged validation and formatter branches    Set up job    2026-12-17T18:15:55.7912596Z ##[group]Operating System
+Remove obsolete merged validation and formatter branches    Set up job    2026-12-17T18:15:55.7913528Z Ubuntu
+Remove obsolete merged validation and formatter branches    Set up job    2026-12-17T18:15:55.7914097Z 26.04.1
+Remove obsolete merged validation and formatter branches    Set up job    2026-12-17T18:15:55.7914631Z LTS
+Remove obsolete merged validation and formatter branches    Set up job    2026-12-17T18:15:55.7915167Z ##[endgroup]
+Remove obsolete merged validation and formatter branches    Set up job    2026-12-17T18:15:55.7915784Z ##[group]Runner Image
+Remove obsolete merged validation and formatter branches    Set up job    2026-12-17T18:15:55.7916366Z Image: ubuntu-26.04
+Remove obsolete merged validation and formatter branches    Set up job    2026-12-17T18:15:55.7916943Z Version: 20261214.36.1
+Remove obsolete merged validation and formatter branches    Set up job    2026-12-17T18:15:55.7917962Z Included Software: https://github.com/actions/runner-images/blob/ubuntu26/20261214.36/images/ubuntu/Ubuntu2604-Readme.md
+Remove obsolete merged validation and formatter branches    Set up job    2026-12-17T18:15:55.7919450Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu26%2F20261214.36
+Remove obsolete merged validation and formatter branches    Set up job    2026-12-17T18:15:55.7920333Z ##[endgroup]
+Remove obsolete merged validation and formatter branches    Set up job    2026-12-17T18:15:55.7921408Z ##[group]GITHUB_TOKEN Permissions
+Remove obsolete merged validation and formatter branches    Set up job    2026-12-17T18:15:55.7923590Z Contents: read
+Remove obsolete merged validation and formatter branches    Set up job    2026-12-17T18:15:55.7924216Z Metadata: read
+Remove obsolete merged validation and formatter branches    Set up job    2026-12-17T18:15:55.7924791Z ##[endgroup]
+Remove obsolete merged validation and formatter branches    Set up job    2026-12-17T18:15:55.7926502Z Secret source: Actions
+Remove obsolete merged validation and formatter branches    Set up job    2026-12-17T18:15:55.7927434Z Cache mode: write
+Remove obsolete merged validation and formatter branches    Set up job    2026-12-17T18:15:55.7928077Z Prepare workflow directory
+Remove obsolete merged validation and formatter branches    Set up job    2026-12-17T18:15:55.8152388Z Prepare all required actions
+Remove obsolete merged validation and formatter branches    Set up job    2026-12-17T18:15:55.8202480Z Getting action download info
+Remove obsolete merged validation and formatter branches    Set up job    2026-12-17T18:15:56.2397487Z Download action repository 'actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc' (SHA:f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc)
+Remove obsolete merged validation and formatter branches    Set up job    2026-12-17T18:15:57.7339451Z Download action repository 'actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1' (SHA:3d3c42e5aac5ba805825da76410c181273ba90b1)
+Remove obsolete merged validation and formatter branches    Set up job    2026-12-17T18:15:57.9598001Z Complete job name: Remove obsolete merged validation and formatter branches
+Remove obsolete merged validation and formatter branches    Create a least-privilege SneppX-bot token    ﻿2026-12-17T18:15:58.0335905Z ##[warning]Input 'app-id' has been deprecated with message: Use 'client-id' instead.
+Remove obsolete merged validation and formatter branches    Create a least-privilege SneppX-bot token    2026-12-17T18:15:58.0521400Z ##[group]Run actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc
+Remove obsolete merged validation and formatter branches    Create a least-privilege SneppX-bot token    2026-12-17T18:15:58.0523924Z with:
+Remove obsolete merged validation and formatter branches    Create a least-privilege SneppX-bot token    2026-12-17T18:15:58.0525084Z   app-id: Iv23liJ87XeQ0RKnSC5A
+Remove obsolete merged validation and formatter branches    Create a least-privilege SneppX-bot token    2026-12-17T18:15:58.0547473Z   private-key: ***
+Remove obsolete merged validation and formatter branches    Create a least-privilege SneppX-bot token    2026-12-17T18:15:58.0549690Z   owner: SneppX
+Remove obsolete merged validation and formatter branches    Create a least-privilege SneppX-bot token    2026-12-17T18:15:58.0550866Z   repositories: sneppx-alg
+Remove obsolete merged validation and formatter branches    Create a least-privilege SneppX-bot token    2026-12-17T18:15:58.0552099Z   permission-contents: write
+Remove obsolete merged validation and formatter branches    Create a least-privilege SneppX-bot token    2026-12-17T18:15:58.0553606Z   skip-token-revoke: false
+Remove obsolete merged validation and formatter branches    Create a least-privilege SneppX-bot token    2026-12-17T18:15:58.0555886Z   github-api-url: https://api.github.com
+Remove obsolete merged validation and formatter branches    Create a least-privilege SneppX-bot token    2026-12-17T18:15:58.0557555Z ##[endgroup]
+Remove obsolete merged validation and formatter branches    Create a least-privilege SneppX-bot token    2026-12-17T18:15:58.1234728Z Inputs 'owner' and 'repositories' are set. Creating token for the following repositories:
+Remove obsolete merged validation and formatter branches    Create a least-privilege SneppX-bot token    2026-12-17T18:15:58.1236680Z - SneppX/sneppx-alg
+Remove obsolete merged validation and formatter branches    Check out repository history    ﻿2026-12-17T18:15:58.6138028Z ##[group]Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+Remove obsolete merged validation and formatter branches    Check out repository history    2026-12-17T18:15:58.6138612Z with:
+Remove obsolete merged validation and formatter branches    Check out repository history    2026-12-17T18:15:58.6139033Z   fetch-depth: 0
+Remove obsolete merged validation and formatter branches    Check out repository history    2026-12-17T18:15:58.6139477Z   persist-credentials: false
+Remove obsolete merged validation and formatter branches    Check out repository history    2026-12-17T18:15:58.6139899Z   repository: SneppX/sneppx-alg
+Remove obsolete merged validation and formatter branches    Check out repository history    2026-12-17T18:15:58.6142066Z   token: ***
+Remove obsolete merged validation and formatter branches    Check out repository history    2026-12-17T18:15:58.6142449Z   ssh-strict: true
+Remove obsolete merged validation and formatter branches    Check out repository history    2026-12-17T18:15:58.6143058Z   ssh-user: git
+Remove obsolete merged validation and formatter branches    Check out repository history    2026-12-17T18:15:58.6143437Z   clean: true
+Remove obsolete merged validation and formatter branches    Check out repository history    2026-12-17T18:15:58.6143872Z   sparse-checkout-cone-mode: true
+Remove obsolete merged validation and formatter branches    Check out repository history    2026-12-17T18:15:58.6144307Z   fetch-tags: false
+Remove obsolete merged validation and formatter branches    Check out repository history    2026-12-17T18:15:58.6144671Z   show-progress: true
+Remove obsolete merged validation and formatter branches    Check out repository history    2026-12-17T18:15:58.6145058Z   lfs: false
+Remove obsolete merged validation and formatter branches    Check out repository history    2026-12-17T18:15:58.6145480Z   submodules: false
+Remove obsolete merged validation and formatter branches    Check out repository history    2026-12-17T18:15:58.6145863Z   set-safe-directory: true
+Remove obsolete merged validation and formatter branches    Check out repository history    2026-12-17T18:15:58.6146296Z   allow-unsafe-pr-checkout: false
+Remove obsolete merged validation and formatter branches    Check out repository history    2026-12-17T18:15:58.6146767Z ##[endgroup]
+Remove obsolete merged validation and formatter branches    Check out repository history    2026-12-17T18:15:58.6846708Z Syncing repository: SneppX/sneppx-alg
+Remove obsolete merged validation and formatter branches    Check out repository history    2026-12-17T18:15:58.6848381Z ##[group]Getting Git version info
+Remove obsolete merged validation and formatter branches    Check out repository history    2026-12-17T18:15:58.6849090Z Working directory is '/home/runner/work/sneppx-alg/sneppx-alg'
+Remove obsolete merged validation and formatter branches    Check out repository history    2026-12-17T18:15:58.6850286Z [command]/usr/bin/git version
+Remove obsolete merged validation and formatter branches    Check out repository history    2026-12-17T18:15:58.6850726Z git version 2.56.1
+Remove obsolete merged validation and formatter branches    Check out repository history    2026-12-17T18:15:58.6852260Z ##[endgroup]
+Remove obsolete merged validation and formatter branches    Check out repository history    2026-12-17T18:15:58.6854246Z Temporarily overriding HOME='/home/runner/work/_temp/fa62b3d4-bd2b-4796-b15c-150164aa2d42' before making global git config changes
+Remove obsolete merged validation and formatter branches    Check out repository history    2026-12-17T18:15:58.6855163Z Adding repository directory to the temporary git global config as a safe directory
+Remove obsolete merged validation and formatter branches    Check out repository history    2026-12-17T18:15:58.6866828Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/sneppx-alg/sneppx-alg
+Remove obsolete merged validation and formatter branches    Check out repository history    2026-12-17T18:15:58.7338905Z Deleting the contents of '/home/runner/work/sneppx-alg/sneppx-alg'
+Remove obsolete merged validation and formatter branches    Check out repository history    2026-12-17T18:15:58.7342224Z ##[group]Determining repository object format
+Remove obsolete merged validation and formatter branches    Check out repository history    2026-12-17T18:15:58.7343771Z ##[endgroup]
+Remove obsolete merged validation and formatter branches    Check out repository history    2026-12-17T18:15:58.7347841Z ##[group]Initializing the repository
+Remove obsolete merged validation and formatter branches    Check out repository history    2026-12-17T18:15:58.7348577Z [command]/usr/bin/git init /home/runner/work/sneppx-alg/sneppx-alg
+Remove obsolete merged validation and formatter branches    Check out repository history    2026-12-17T18:15:58.7805296Z hint: Using 'master' as the name for the initial branch. This default branch name
+Remove obsolete merged validation and formatter branches    Check out repository history    2026-12-17T18:15:58.7806237Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+Remove obsolete merged validation and formatter branches    Check out repository history    2026-12-17T18:15:58.7807050Z hint: to use in all of your new repositories, which will suppress this warning,
+Remove obsolete merged validation and formatter branches    Check out repository history    2026-12-17T18:15:58.7807697Z hint: call:
+Remove obsolete merged validation and formatter branches    Check out repository history    2026-12-17T18:15:58.7808192Z hint:
+Remove obsolete merged validation and formatter branches    Check out repository history    2026-12-17T18:15:58.7808944Z hint:     git config --global init.defaultBranch <name>
+Remove obsolete merged validation and formatter branches    Check out repository history    2026-12-17T18:15:58.7809452Z hint:
+Remove obsolete merged validation and formatter branches    Check out repository history    2026-12-17T18:15:58.7810027Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+Remove obsolete merged validation and formatter branches    Check out repository history    2026-12-17T18:15:58.7810789Z hint: 'development'. The just-created branch can be renamed via this command:
+Remove obsolete merged validation and formatter branches    Check out repository history    2026-12-17T18:15:58.7811357Z hint:
+Remove obsolete merged validation and formatter branches    Check out repository history    2026-12-17T18:15:58.7811899Z hint:     git branch -m <name>
+Remove obsolete merged validation and formatter branches    Check out repository history    2026-12-17T18:15:58.7812407Z hint:
+Remove obsolete merged validation and formatter branches    Check out repository history    2026-12-17T18:15:58.7813155Z hint: Disable this message with "git config set advice.defaultBranchName false"
+Remove obsolete merged validation and formatter branches    Check out repository history    2026-12-17T18:15:58.7828799Z Initialized empty Git repository in /home/runner/work/sneppx-alg/sneppx-alg/.git/
+Remove obsolete merged validation and formatter branches    Check out repository history    2026-12-17T18:15:58.7835980Z [command]/usr/bin/git remote add origin https://github.com/SneppX/sneppx-alg
+Remove obsolete merged validation and formatter branches    Check out repository history    2026-12-17T18:15:58.7896938Z ##[endgroup]
+Remove obsolete merged validation and formatter branches    Check out repository history    2026-12-17T18:15:58.7899220Z ##[group]Disabling automatic garbage collection
+Remove obsolete merged validation and formatter branches    Check out repository history    2026-12-17T18:15:58.7899764Z [command]/usr/bin/git config --local gc.auto 0
+Remove obsolete merged validation and formatter branches    Check out repository history    2026-12-17T18:15:58.7919246Z ##[endgroup]
+Remove obsolete merged validation and formatter branches    Check out repository history    2026-12-17T18:15:58.7920119Z ##[group]Setting up auth
+Remove obsolete merged validation and formatter branches    Check out repository history    2026-12-17T18:15:58.7920590Z Removing SSH command configuration
+Remove obsolete merged validation and formatter branches    Check out repository history    2026-12-17T18:15:58.7922858Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+Remove obsolete merged validation and formatter branches    Check out repository history    2026-12-17T18:15:58.7943636Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+Remove obsolete merged validation and formatter branches    Check out repository history    2026-12-17T18:15:59.1179692Z Removing HTTP extra header
+Remove obsolete merged validation and formatter branches    Check out repository history    2026-12-17T18:15:59.1184102Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+Remove obsolete merged validation and formatter branches    Check out repository history    2026-12-17T18:15:59.1206673Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+Remove obsolete merged validation and formatter branches    Check out repository history    2026-12-17T18:15:59.1380420Z Removing includeIf entries pointing to credentials config files
+Remove obsolete merged validation and formatter branches    Check out repository history    2026-12-17T18:15:59.1383742Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+Remove obsolete merged validation and formatter branches    Check out repository history    2026-12-17T18:15:59.1408091Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+Remove obsolete merged validation and formatter branches    Check out repository history    2026-12-17T18:15:59.1581368Z [command]/usr/bin/git config --file /home/runner/work/_temp/git-credentials-55580429-465f-41d5-bf06-6eb2ae70e38c.config http.https://github.com/.extraheader AUTHORIZATION: basic ***
+Remove obsolete merged validation and formatter branches    Check out repository history    2026-12-17T18:15:59.1606576Z [command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/sneppx-alg/sneppx-alg/.git.path /home/runner/work/_temp/git-credentials-55580429-465f-41d5-bf06-6eb2ae70e38c.config
+Remove obsolete merged validation and formatter branches    Check out repository history    2026-12-17T18:15:59.1625536Z [command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/sneppx-alg/sneppx-alg/.git/worktrees/*.path /home/runner/work/_temp/git-credentials-55580429-465f-41d5-bf06-6eb2ae70e38c.config
+Remove obsolete merged validation and formatter branches    Check out repository history    2026-12-17T18:15:59.1650009Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git.path /github/runner_temp/git-credentials-55580429-465f-41d5-bf06-6eb2ae70e38c.config
+Remove obsolete merged validation and formatter branches    Check out repository history    2026-12-17T18:15:59.1670529Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git/worktrees/*.path /github/runner_temp/git-credentials-55580429-465f-41d5-bf06-6eb2ae70e38c.config
+Remove obsolete merged validation and formatter branches    Check out repository history    2026-12-17T18:15:59.1688862Z ##[endgroup]
+Remove obsolete merged validation and formatter branches    Check out repository history    2026-12-17T18:15:59.1689829Z ##[group]Fetching the repository
+Remove obsolete merged validation and formatter branches    Check out repository history    2026-12-17T18:15:59.1693837Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules origin +refs/heads/*:refs/remotes/origin/* +refs/tags/*:refs/tags/*
+Remove obsolete merged validation and formatter branches    Check out repository history    2026-12-17T18:16:16.7529241Z From https://github.com/SneppX/sneppx-alg
+Remove obsolete merged validation and formatter branches    Check out repository history    2026-12-17T18:16:16.7530227Z  * [new branch]          automation/format-45061834339 -> origin/automation/format-45061834339
+Remove obsolete merged validation and formatter branches    Check out repository history    2026-12-17T18:16:16.7531432Z  * [new branch]          automation/format-45061966007 -> origin/automation/format-45061966007
+Remove obsolete merged validation and formatter branches    Check out repository history    2026-12-17T18:16:16.7532207Z  * [new branch]          automation/format-45063166117 -> origin/automation/format-45063166117
+Remove obsolete merged validation and formatter branches    Check out repository history    2026-12-17T18:16:16.7533189Z  * [new branch]          automation/format-45063786802 -> origin/automation/format-45063786802
+Remove obsolete merged validation and formatter branches    Check out repository history    2026-12-17T18:16:16.7533915Z  * [new branch]          automation/format-45064091705 -> origin/automation/format-45064091705
+Remove obsolete merged validation and formatter branches    Check out repository history    2026-12-17T18:16:16.7534930Z  * [new branch]          automation/format-45066722740 -> origin/automation/format-45066722740
+Remove obsolete merged validation and formatter branches    Check out repository history    2026-12-17T18:16:16.7535737Z  * [new branch]          automation/format-45066960836 -> origin/automation/format-45066960836
+Remove obsolete merged validation and formatter branches    Check out repository history    2026-12-17T18:16:16.7536513Z  * [new branch]          automation/format-45115402439 -> origin/automation/format-45115402439
+Remove obsolete merged validation and formatter branches    Check out repository history    2026-12-17T18:16:16.7537280Z  * [new branch]          automation/format-45133259151 -> origin/automation/format-45133259151
+Remove obsolete merged validation and formatter branches    Check out repository history    2026-12-17T18:16:16.7537997Z  * [new branch]          automation/format-45133681615 -> origin/automation/format-45133681615
+Remove obsolete merged validation and formatter branches    Check out repository history    2026-12-17T18:16:16.7538705Z  * [new branch]          automation/format-45134337954 -> origin/automation/format-45134337954
+Remove obsolete merged validation and formatter branches    Check out repository history    2026-12-17T18:16:16.7539467Z  * [new branch]          automation/format-45134862633 -> origin/automation/format-45134862633
+Remove obsolete merged validation and formatter branches    Check out repository history    2026-12-17T18:16:16.7540168Z  * [new branch]          automation/format-45135497139 -> origin/automation/format-45135497139
+Remove obsolete merged validation and formatter branches    Check out repository history    2026-12-17T18:16:16.7540883Z  * [new branch]          automation/format-45135964319 -> origin/automation/format-45135964319
+Remove obsolete merged validation and formatter branches    Check out repository history    2026-12-17T18:16:16.7541662Z  * [new branch]          automation/format-45136201267 -> origin/automation/format-45136201267
+Remove obsolete merged validation and formatter branches    Check out repository history    2026-12-17T18:16:16.7542259Z  * [new branch]          automation/format-45136796255 -> origin/automation/format-45136796255
+Remove obsolete merged validation and formatter branches    Check out repository history    2026-12-17T18:16:16.7543080Z  * [new branch]          automation/format-45138010105 -> origin/automation/format-45138010105
+Remove obsolete merged validation and formatter branches    Check out repository history    2026-12-17T18:16:16.7543865Z  * [new branch]          automation/format-45138207480 -> origin/automation/format-45138207480
+Remove obsolete merged validation and formatter branches    Check out repository history    2026-12-17T18:16:16.7544413Z  * [new branch]          automation/format-45139199699 -> origin/automation/format-45139199699
+Remove obsolete merged validation and formatter branches    Check out repository history    2026-12-17T18:16:16.7544964Z  * [new branch]          automation/format-45139925558 -> origin/automation/format-45139925558
+Remove obsolete merged validation and formatter branches    Check out repository history    2026-12-17T18:16:16.7545528Z  * [new branch]          automation/format-45277614798 -> origin/automation/format-45277614798
+Remove obsolete merged validation and formatter branches    Check out repository history    2026-12-17T18:16:16.7546065Z  * [new branch]          automation/format-45284119099 -> origin/automation/format-45284119099
+Remove obsolete merged validation and formatter branches    Check out repository history    2026-12-17T18:16:16.7547180Z  * [new branch]          automation/format-45284521622 -> origin/automation/format-45284521622
+Remove obsolete merged validation and formatter branches    Check out repository history    2026-12-17T18:16:16.7547918Z  * [new branch]          automation/format-45290260502 -> origin/automation/format-45290260502
+Remove obsolete merged validation and formatter branches    Check out repository history    2026-12-17T18:16:16.7548619Z  * [new branch]          automation/format-45290311694 -> origin/automation/format-45290311694
+Remove obsolete merged validation and formatter branches    Check out repository history    2026-12-17T18:16:16.7549309Z  * [new branch]          automation/format-45291502152 -> origin/automation/format-45291502152
+Remove obsolete merged validation and formatter branches    Check out repository history    2026-12-17T18:16:16.7550103Z  * [new branch]          automation/format-45292079414 -> origin/automation/format-45292079414
+Remove obsolete merged validation and formatter branches    Check out repository history    2026-12-17T18:16:16.7550831Z  * [new branch]          automation/format-45340968345 -> origin/automation/format-45340968345
+Remove obsolete merged validation and formatter branches    Check out repository history    2026-12-17T18:16:16.7551755Z  * [new branch]          automation/format-45341182944 -> origin/automation/format-45341182944
+Remove obsolete merged validation and formatter branches    Check out repository history    2026-12-17T18:16:16.7552537Z  * [new branch]          automation/format-45413144504 -> origin/automation/format-45413144504
+Remove obsolete merged validation and formatter branches    Check out repository history    2026-12-17T18:16:16.7553520Z  * [new branch]          automation/format-45417068816 -> origin/automation/format-45417068816
+Remove obsolete merged validation and formatter branches    Check out repository history    2026-12-17T18:16:16.7554306Z  * [new branch]          automation/format-45442812801 -> origin/automation/format-45442812801
+Remove obsolete merged validation and formatter branches    Check out repository history    2026-12-17T18:16:16.7555041Z  * [new branch]          automation/format-45855147909 -> origin/automation/format-45855147909
+Remove obsolete merged validation and formatter branches    Check out repository history    2026-12-17T18:16:16.7555843Z  * [new branch]          ci-gated/episodic-consolidate-linkage -> origin/ci-gated/episodic-consolidate-linkage
+Remove obsolete merged validation and formatter branches    Check out repository history    2026-12-17T18:16:16.7556872Z  * [new branch]          ci-gated/self-audit-export-hardening -> origin/ci-gated/self-audit-export-hardening
+Remove obsolete merged validation and formatter branches    Check out repository history    2026-12-17T18:16:16.7557729Z  * [new branch]          ci-gated/self-audit-integrity -> origin/ci-gated/self-audit-integrity
+Remove obsolete merged validation and formatter branches    Check out repository history    2026-12-17T18:16:16.7558664Z  * [new branch]          ci-gated/self-audit-integrity-mainline -> origin/ci-gated/self-audit-integrity-mainline
+Remove obsolete merged validation and formatter branches    Check out repository history    2026-12-17T18:16:16.7559507Z  * [new branch]          ci/phase1-sneppx-only -> origin/ci/phase1-sneppx-only
+Remove obsolete merged validation and formatter branches    Check out repository history    2026-12-17T18:16:16.7560449Z  * [new branch]          dependabot/docker/nvidia/cuda-13.5.1-runtime-ubuntu22.04 -> origin/dependabot/docker/nvidia/cuda-13.5.1-runtime-ubuntu22.04
+Remove obsolete merged validation and formatter branches    Check out repository history    2026-12-17T18:16:16.7561460Z  * [new branch]          dependabot/docker/python-3.13-slim -> origin/dependabot/docker/python-3.13-slim
+Remove obsolete merged validation and formatter branches    Check out repository history    2026-12-17T18:16:16.7562447Z  * [new branch]          dependabot/docker/ubuntu-25.10 -> origin/dependabot/docker/ubuntu-25.10
+Remove obsolete merged validation and formatter branches    Check out repository history    2026-12-17T18:16:16.7563679Z  * [new branch]          dependabot/github_actions/actions/download-artifact-8 -> origin/dependabot/github_actions/actions/download-artifact-8
+Remove obsolete merged validation and formatter branches    Check out repository history    2026-12-17T18:16:16.7564783Z  * [new branch]          dependabot/github_actions/actions/setup-go-7.1.0 -> origin/dependabot/github_actions/actions/setup-go-7.1.0
+Remove obsolete merged validation and formatter branches    Check out repository history    2026-12-17T18:16:16.7565863Z  * [new branch]          dependabot/github_actions/actions/setup-python-7 -> origin/dependabot/github_actions/actions/setup-python-7
+Remove obsolete merged validation and formatter branches    Check out repository history    2026-12-17T18:16:16.7567047Z  * [new branch]          dependabot/github_actions/actions/upload-artifact-7 -> origin/dependabot/github_actions/actions/upload-artifact-7
+Remove obsolete merged validation and formatter branches    Check out repository history    2026-12-17T18:16:16.7568251Z  * [new branch]          dependabot/github_actions/actions/upload-artifact-7.0.2 -> origin/dependabot/github_actions/actions/upload-artifact-7.0.2
+Remove obsolete merged validation and formatter branches    Check out repository history    2026-12-17T18:16:16.7569732Z  * [new branch]          dependabot/github_actions/dtolnay/rust-toolchain-d915a31d3cb64096b97269d1c7dd6373c82e7d31 -> origin/dependabot/github_actions/dtolnay/rust-toolchain-d915a31d3cb64096b97269d1c7dd6373c82e7d31
+Remove obsolete merged validation and formatter branches    Check out repository history    2026-12-17T18:16:16.7571358Z  * [new branch]          dependabot/pip/bindings/python/cryptography-gte-50.0.2 -> origin/dependabot/pip/bindings/python/cryptography-gte-50.0.2
+Remove obsolete merged validation and formatter branches    Check out repository history    2026-12-17T18:16:16.7572448Z  * [new branch]          dependabot/pip/bindings/python/huggingface-hub-gte-2.4.0 -> origin/dependabot/pip/bindings/python/huggingface-hub-gte-2.4.0
+Remove obsolete merged validation and formatter branches    Check out repository history    2026-12-17T18:16:16.7574923Z  * [new branch]          dependabot/pip/bindings/python/numpy-gte-2.2.6 -> origin/dependabot/pip/bindings/python/numpy-gte-2.2.6
+Remove obsolete merged validation and formatter branches    Check out repository history    2026-12-17T18:16:16.7575762Z  * [new branch]          dependabot/pip/bindings/python/scipy-gte-1.15.3 -> origin/dependabot/pip/bindings/python/scipy-gte-1.15.3
+Remove obsolete merged validation and formatter branches    Check out repository history    2026-12-17T18:16:16.7576526Z  * [new branch]          dev                   -> origin/dev
+Remove obsolete merged validation and formatter branches    Check out repository history    2026-12-17T18:16:16.7577224Z  * [new branch]          diagnostics/ruff-format-20261129 -> origin/diagnostics/ruff-format-20261129
+Remove obsolete merged validation and formatter branches    Check out repository history    2026-12-17T18:16:16.7577905Z  * [new branch]          distributed-comm-improvement -> origin/distributed-comm-improvement
+Remove obsolete merged validation and formatter branches    Check out repository history    2026-12-17T18:16:16.7578609Z  * [new branch]          docs/quickstart       -> origin/docs/quickstart
+Remove obsolete merged validation and formatter branches    Check out repository history    2026-12-17T18:16:16.7579212Z  * [new branch]          feature/native-tensor-ops-phase2 -> origin/feature/native-tensor-ops-phase2
+Remove obsolete merged validation and formatter branches    Check out repository history    2026-12-17T18:16:16.7579993Z  * [new branch]          feature/native-tensor-reductions -> origin/feature/native-tensor-reductions
+Remove obsolete merged validation and formatter branches    Check out repository history    2026-12-17T18:16:16.7580772Z  * [new branch]          fix/model-config-c-roundtrip -> origin/fix/model-config-c-roundtrip
+Remove obsolete merged validation and formatter branches    Check out repository history    2026-12-17T18:16:16.7581630Z  * [new branch]          fix/security-ci-and-native-test-reliability -> origin/fix/security-ci-and-native-test-reliability
+Remove obsolete merged validation and formatter branches    Check out repository history    2026-12-17T18:16:16.7582323Z  * [new branch]          gh-pages              -> origin/gh-pages
+Remove obsolete merged validation and formatter branches    Check out repository history    2026-12-17T18:16:16.7582952Z  * [new branch]          main                  -> origin/main
+Remove obsolete merged validation and formatter branches    Check out repository history    2026-12-17T18:16:16.7583546Z  * [new branch]          maintenance/repo-wide-formatting -> origin/maintenance/repo-wide-formatting
+Remove obsolete merged validation and formatter branches    Check out repository history    2026-12-17T18:16:16.7584255Z  * [new branch]          maintenance/untrack-kilo-local-data -> origin/maintenance/untrack-kilo-local-data
+Remove obsolete merged validation and formatter branches    Check out repository history    2026-12-17T18:16:16.7584954Z  * [new branch]          native/all-dtype-public-tensor-bridge -> origin/native/all-dtype-public-tensor-bridge
+Remove obsolete merged validation and formatter branches    Check out repository history    2026-12-17T18:16:16.7585751Z  * [new branch]          native/public-tensor-conversion -> origin/native/public-tensor-conversion
+Remove obsolete merged validation and formatter branches    Check out repository history    2026-12-17T18:16:16.7586692Z  * [new branch]          perf/static-source-cache-dark-browser -> origin/perf/static-source-cache-dark-browser
+Remove obsolete merged validation and formatter branches    Check out repository history    2026-12-17T18:16:16.7587555Z  * [new branch]          preflight/tensor-framework-parity -> origin/preflight/tensor-framework-parity
+Remove obsolete merged validation and formatter branches    Check out repository history    2026-12-17T18:16:16.7588281Z  * [new branch]          security/disable-legacy-signed-diff -> origin/security/disable-legacy-signed-diff
+Remove obsolete merged validation and formatter branches    Check out repository history    2026-12-17T18:16:16.7589032Z  * [new branch]          security/disable-legacy-signed-diff-clean -> origin/security/disable-legacy-signed-diff-clean
+Remove obsolete merged validation and formatter branches    Check out repository history    2026-12-17T18:16:16.7589756Z  * [new branch]          security/disable-legacy-tuf-scaffolding -> origin/security/disable-legacy-tuf-scaffolding
+Remove obsolete merged validation and formatter branches    Check out repository history    2026-12-17T18:16:16.7590575Z  * [new branch]          security/disable-offline-bundle-state-claims -> origin/security/disable-offline-bundle-state-claims
+Remove obsolete merged validation and formatter branches    Check out repository history    2026-12-17T18:16:16.7591363Z  * [new branch]          security/disable-simulated-ab-operations -> origin/security/disable-simulated-ab-operations
+Remove obsolete merged validation and formatter branches    Check out repository history    2026-12-17T18:16:16.7592022Z  * [new branch]          security/disable-simulated-tpm -> origin/security/disable-simulated-tpm
+Remove obsolete merged validation and formatter branches    Check out repository history    2026-12-17T18:16:16.7592919Z  * [new branch]          security/disable-weak-manifest-builder -> origin/security/disable-weak-manifest-builder
+Remove obsolete merged validation and formatter branches    Check out repository history    2026-12-17T18:16:16.7593718Z  * [new branch]          security/disable-weak-manifest-builder-clean -> origin/security/disable-weak-manifest-builder-clean
+Remove obsolete merged validation and formatter branches    Check out repository history    2026-12-17T18:16:16.7594500Z  * [new branch]          security/ed25519-canonical-inputs -> origin/security/ed25519-canonical-inputs
+Remove obsolete merged validation and formatter branches    Check out repository history    2026-12-17T18:16:16.7595272Z  * [new branch]          security/ed25519-subgroup-validation -> origin/security/ed25519-subgroup-validation
+Remove obsolete merged validation and formatter branches    Check out repository history    2026-12-17T18:16:16.7596159Z  * [new branch]          security/fix-s7-dependency-removal-and-patch-size -> origin/security/fix-s7-dependency-removal-and-patch-size
+Remove obsolete merged validation and formatter branches    Check out repository history    2026-12-17T18:16:16.7597006Z  * [new branch]          security/fix-s7-dependency-removal-and-patch-size-v2 -> origin/security/fix-s7-dependency-removal-and-patch-size-v2
+Remove obsolete merged validation and formatter branches    Check out repository history    2026-12-17T18:16:16.7597860Z  * [new branch]          security/fix-winhttp-header-trimming -> origin/security/fix-winhttp-header-trimming
+Remove obsolete merged validation and formatter branches    Check out repository history    2026-12-17T18:16:16.7598605Z  * [new branch]          security/fix-winhttp-header-trimming-clean -> origin/security/fix-winhttp-header-trimming-clean
+Remove obsolete merged validation and formatter branches    Check out repository history    2026-12-17T18:16:16.7599311Z  * [new branch]          security/harden-s7-rollout-resolver -> origin/security/harden-s7-rollout-resolver
+Remove obsolete merged validation and formatter branches    Check out repository history    2026-12-17T18:16:16.7600058Z  * [new branch]          security/model-hub-credential-transport -> origin/security/model-hub-credential-transport
+Remove obsolete merged validation and formatter branches    Check out repository history    2026-12-17T18:16:16.7600851Z  * [new branch]          security/model-hub-credential-transport-clean -> origin/security/model-hub-credential-transport-clean
+Remove obsolete merged validation and formatter branches    Check out repository history    2026-12-17T18:16:16.7601659Z  * [new branch]          security/reject-signed-update-replay -> origin/security/reject-signed-update-replay
+Remove obsolete merged validation and formatter branches    Check out repository history    2026-12-17T18:16:16.7602506Z  * [new branch]          security/s7-fail-closed-crypto-stubs -> origin/security/s7-fail-closed-crypto-stubs
+Remove obsolete merged validation and formatter branches    Check out repository history    2026-12-17T18:16:16.7603632Z  * [new branch]          security/serving-client-credential-transport -> origin/security/serving-client-credential-transport
+Remove obsolete merged validation and formatter branches    Check out repository history    2026-12-17T18:16:16.7604696Z  * [new branch]          security/signed-update-api-hardening -> origin/security/signed-update-api-hardening
+Remove obsolete merged validation and formatter branches    Check out repository history    2026-12-17T18:16:16.7605687Z  * [new branch]          security/signed-update-api-hardening-clean -> origin/security/signed-update-api-hardening-clean
+Remove obsolete merged validation and formatter branches    Check out repository history    2026-12-17T18:16:16.7606705Z  * [new branch]          validation/alg-ci-remediation-20261129 -> origin/validation/alg-ci-remediation-20261129
+Remove obsolete merged validation and formatter branches    Check out repository history    2026-12-17T18:16:16.7607683Z  * [new branch]          validation/alg-fp8-correctness-20261129 -> origin/validation/alg-fp8-correctness-20261129
+Remove obsolete merged validation and formatter branches    Check out repository history    2026-12-17T18:16:16.7608591Z  * [new branch]          validation/dependabot-green-updates -> origin/validation/dependabot-green-updates
+Remove obsolete merged validation and formatter branches    Check out repository history    2026-12-17T18:16:16.7609538Z  * [new branch]          validation/distribution-and-trust-audit-2026-11 -> origin/validation/distribution-and-trust-audit-2026-11
+Remove obsolete merged validation and formatter branches    Check out repository history    2026-12-17T18:16:16.7610610Z  * [new branch]          validation/docs-correctness-20261204 -> origin/validation/docs-correctness-20261204
+Remove obsolete merged validation and formatter branches    Check out repository history    2026-12-17T18:16:16.7611572Z  * [new branch]          validation/docs-deployment-fixes-20261204 -> origin/validation/docs-deployment-fixes-20261204
+Remove obsolete merged validation and formatter branches    Check out repository history    2026-12-17T18:16:16.7612501Z  * [new branch]          validation/http-static-root-hardening -> origin/validation/http-static-root-hardening
+Remove obsolete merged validation and formatter branches    Check out repository history    2026-12-17T18:16:16.7613805Z  * [new branch]          validation/license-inventory-isolation -> origin/validation/license-inventory-isolation
+Remove obsolete merged validation and formatter branches    Check out repository history    2026-12-17T18:16:16.7614774Z  * [new branch]          validation/native-tensor-safety-20261204 -> origin/validation/native-tensor-safety-20261204
+Remove obsolete merged validation and formatter branches    Check out repository history    2026-12-17T18:16:16.7615741Z  * [new branch]          validation/phase1-legal-followup -> origin/validation/phase1-legal-followup
+Remove obsolete merged validation and formatter branches    Check out repository history    2026-12-17T18:16:16.7616626Z  * [new branch]          validation/phase1-legal-mainline -> origin/validation/phase1-legal-mainline
+Remove obsolete merged validation and formatter branches    Check out repository history    2026-12-17T18:16:16.7617466Z  * [new branch]          validation/phase1-platform-audit -> origin/validation/phase1-platform-audit
+Remove obsolete merged validation and formatter branches    Check out repository history    2026-12-17T18:16:16.7618232Z  * [new branch]          validation/ruff-format-fix-20261205 -> origin/validation/ruff-format-fix-20261205
+Remove obsolete merged validation and formatter branches    Check out repository history    2026-12-17T18:16:16.7618920Z  * [new branch]          validation/security-hardening-ci-20261204 -> origin/validation/security-hardening-ci-20261204
+Remove obsolete merged validation and formatter branches    Check out repository history    2026-12-17T18:16:16.7619701Z  * [new branch]          validation/security-hardening-ci-final-20261204 -> origin/validation/security-hardening-ci-final-20261204
+Remove obsolete merged validation and formatter branches    Check out repository history    2026-12-17T18:16:16.7620366Z  * [new branch]          validation/seo-trust-hardening -> origin/validation/seo-trust-hardening
+Remove obsolete merged validation and formatter branches    Check out repository history    2026-12-17T18:16:16.7621012Z  * [new branch]          validation/single-license-file-20261204 -> origin/validation/single-license-file-20261204
+Remove obsolete merged validation and formatter branches    Check out repository history    2026-12-17T18:16:16.7621877Z  * [new branch]          validation/single-license-file-mainline-20261204 -> origin/validation/single-license-file-mainline-20261204
+Remove obsolete merged validation and formatter branches    Check out repository history    2026-12-17T18:16:16.7622911Z  * [new branch]          validation/single-license-file-mainline-push-20261204 -> origin/validation/single-license-file-mainline-push-20261204
+Remove obsolete merged validation and formatter branches    Check out repository history    2026-12-17T18:16:16.7623888Z  * [new branch]          validation/site-accessibility-20261204 -> origin/validation/site-accessibility-20261204
+Remove obsolete merged validation and formatter branches    Check out repository history    2026-12-17T18:16:16.7624754Z  * [new branch]          validation/tensor-baseline-ci-20261204 -> origin/validation/tensor-baseline-ci-20261204
+Remove obsolete merged validation and formatter branches    Check out repository history    2026-12-17T18:16:16.7625481Z  * [new tag]             algo0.5               -> algo0.5
+Remove obsolete merged validation and formatter branches    Check out repository history    2026-12-17T18:16:16.7626005Z  * [new tag]             algo0.5.4             -> algo0.5.4
+Remove obsolete merged validation and formatter branches    Check out repository history    2026-12-17T18:16:16.7626474Z  * [new tag]             algo0.7               -> algo0.7
+Remove obsolete merged validation and formatter branches    Check out repository history    2026-12-17T18:16:16.7626969Z  * [new tag]             algo0.7.5             -> algo0.7.5
+Remove obsolete merged validation and formatter branches    Check out repository history    2026-12-17T18:16:16.7627604Z  * [new tag]             algo0.7.8             -> algo0.7.8
+Remove obsolete merged validation and formatter branches    Check out repository history    2026-12-17T18:16:16.7628062Z  * [new tag]             algo0.8.0             -> algo0.8.0
+Remove obsolete merged validation and formatter branches    Check out repository history    2026-12-17T18:16:16.7628544Z  * [new tag]             algo0.8.1             -> algo0.8.1
+Remove obsolete merged validation and formatter branches    Check out repository history    2026-12-17T18:16:16.7629272Z  * [new tag]             algo0.8.2             -> algo0.8.2
+Remove obsolete merged validation and formatter branches    Check out repository history    2026-12-17T18:16:16.7629669Z  * [new tag]             algo0.8.5             -> algo0.8.5
+Remove obsolete merged validation and formatter branches    Check out repository history    2026-12-17T18:16:16.7630110Z  * [new tag]             algo0.8.6             -> algo0.8.6
+Remove obsolete merged validation and formatter branches    Check out repository history    2026-12-17T18:16:16.7630552Z  * [new tag]             algo0.8.6b            -> algo0.8.6b
+Remove obsolete merged validation and formatter branches    Check out repository history    2026-12-17T18:16:16.7630962Z  * [new tag]             algo0.9.0             -> algo0.9.0
+Remove obsolete merged validation and formatter branches    Check out repository history    2026-12-17T18:16:16.7631368Z  * [new tag]             algo0.9.2.094         -> algo0.9.2.094
+Remove obsolete merged validation and formatter branches    Check out repository history    2026-12-17T18:16:16.7631830Z  * [new tag]             algo0.9.4.467         -> algo0.9.4.467
+Remove obsolete merged validation and formatter branches    Check out repository history    2026-12-17T18:16:16.7632231Z  * [new tag]             v0.1.0                -> v0.1.0
+Remove obsolete merged validation and formatter branches    Check out repository history    2026-12-17T18:16:16.7632928Z  * [new tag]             v0.9.0                -> v0.9.0
+Remove obsolete merged validation and formatter branches    Check out repository history    2026-12-17T18:16:16.7633409Z  * [new tag]             v0.9.0-fix1           -> v0.9.0-fix1
+Remove obsolete merged validation and formatter branches    Check out repository history    2026-12-17T18:16:16.7633866Z  * [new tag]             v0.9.0-fix2           -> v0.9.0-fix2
+Remove obsolete merged validation and formatter branches    Check out repository history    2026-12-17T18:16:16.7634286Z  * [new tag]             v0.9.0-fix3           -> v0.9.0-fix3
+Remove obsolete merged validation and formatter branches    Check out repository history    2026-12-17T18:16:16.7634705Z  * [new tag]             v0.9.0-fix4           -> v0.9.0-fix4
+Remove obsolete merged validation and formatter branches    Check out repository history    2026-12-17T18:16:16.7635144Z  * [new tag]             v0.9.5.748            -> v0.9.5.748
+Remove obsolete merged validation and formatter branches    Check out repository history    2026-12-17T18:16:16.7635559Z  * [new tag]             v0.9.7.890            -> v0.9.7.890
+Remove obsolete merged validation and formatter branches    Check out repository history    2026-12-17T18:16:16.7635993Z  * [new tag]             v0.9.7.890a           -> v0.9.7.890a
+Remove obsolete merged validation and formatter branches    Check out repository history    2026-12-17T18:16:16.7636407Z  * [new tag]             v0.9.7.890b           -> v0.9.7.890b
+Remove obsolete merged validation and formatter branches    Check out repository history    2026-12-17T18:16:16.7636835Z  * [new tag]             v0.9.7.890e           -> v0.9.7.890e
+Remove obsolete merged validation and formatter branches    Check out repository history    2026-12-17T18:16:16.7637240Z  * [new tag]             v1.0.0                -> v1.0.0
+Remove obsolete merged validation and formatter branches    Check out repository history    2026-12-17T18:16:16.7637651Z  * [new tag]             v1.1.0                -> v1.1.0
+Remove obsolete merged validation and formatter branches    Check out repository history    2026-12-17T18:16:16.7638097Z  * [new tag]             v1.1.1                -> v1.1.1
+Remove obsolete merged validation and formatter branches    Check out repository history    2026-12-17T18:16:16.7638497Z  * [new tag]             v1.2.0                -> v1.2.0
+Remove obsolete merged validation and formatter branches    Check out repository history    2026-12-17T18:16:16.7638894Z  * [new tag]             v1.2.1                -> v1.2.1
+Remove obsolete merged validation and formatter branches    Check out repository history    2026-12-17T18:16:16.7639333Z  * [new tag]             v1.5.0                -> v1.5.0
+Remove obsolete merged validation and formatter branches    Check out repository history    2026-12-17T18:16:16.7639726Z  * [new tag]             v1.5.1                -> v1.5.1
+Remove obsolete merged validation and formatter branches    Check out repository history    2026-12-17T18:16:16.7640124Z  * [new tag]             v1.5.3                -> v1.5.3
+Remove obsolete merged validation and formatter branches    Check out repository history    2026-12-17T18:16:16.7641410Z [command]/usr/bin/git branch --list --remote origin/main
+Remove obsolete merged validation and formatter branches    Check out repository history    2026-12-17T18:16:16.7641820Z   origin/main
+Remove obsolete merged validation and formatter branches    Check out repository history    2026-12-17T18:16:16.7643006Z [command]/usr/bin/git rev-parse refs/remotes/origin/main
+Remove obsolete merged validation and formatter branches    Check out repository history    2026-12-17T18:16:16.7643449Z 00b719429414175c150d827321383c656671e504
+Remove obsolete merged validation and formatter branches    Check out repository history    2026-12-17T18:16:16.7644738Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules origin +a31f4be647c6873c419b1bbea2113c2ad785e131:refs/remotes/origin/main
+Remove obsolete merged validation and formatter branches    Check out repository history    2026-12-17T18:16:16.7704358Z From https://github.com/SneppX/sneppx-alg
+Remove obsolete merged validation and formatter branches    Check out repository history    2026-12-17T18:16:16.7705424Z  + 00b719429...a31f4be64 a31f4be647c6873c419b1bbea2113c2ad785e131 -> origin/main  (forced update)
+Remove obsolete merged validation and formatter branches    Check out repository history    2026-12-17T18:16:16.7710699Z [command]/usr/bin/git branch --list --remote origin/main
+Remove obsolete merged validation and formatter branches    Check out repository history    2026-12-17T18:16:16.7732237Z   origin/main
+Remove obsolete merged validation and formatter branches    Check out repository history    2026-12-17T18:16:16.7738027Z [command]/usr/bin/git rev-parse refs/remotes/origin/main
+Remove obsolete merged validation and formatter branches    Check out repository history    2026-12-17T18:16:16.7753271Z a31f4be647c6873c419b1bbea2113c2ad785e131
+Remove obsolete merged validation and formatter branches    Check out repository history    2026-12-17T18:16:16.7755373Z ##[endgroup]
+Remove obsolete merged validation and formatter branches    Check out repository history    2026-12-17T18:16:16.7756012Z ##[group]Determining the checkout info
+Remove obsolete merged validation and formatter branches    Check out repository history    2026-12-17T18:16:16.7756666Z ##[endgroup]
+Remove obsolete merged validation and formatter branches    Check out repository history    2026-12-17T18:16:16.7759874Z [command]/usr/bin/git sparse-checkout disable
+Remove obsolete merged validation and formatter branches    Check out repository history    2026-12-17T18:16:16.7798181Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+Remove obsolete merged validation and formatter branches    Check out repository history    2026-12-17T18:16:16.7817276Z ##[group]Checking out the ref
+Remove obsolete merged validation and formatter branches    Check out repository history    2026-12-17T18:16:16.7819485Z [command]/usr/bin/git checkout --progress --force -B main refs/remotes/origin/main
+Remove obsolete merged validation and formatter branches    Check out repository history    2026-12-17T18:16:16.8664777Z Switched to a new branch 'main'
+Remove obsolete merged validation and formatter branches    Check out repository history    2026-12-17T18:16:16.8674767Z branch 'main' set up to track 'origin/main'.
+Remove obsolete merged validation and formatter branches    Check out repository history    2026-12-17T18:16:16.8681696Z ##[endgroup]
+Remove obsolete merged validation and formatter branches    Check out repository history    2026-12-17T18:16:16.8723481Z [command]/usr/bin/git log -1 --format=%H
+Remove obsolete merged validation and formatter branches    Check out repository history    2026-12-17T18:16:16.8740053Z a31f4be647c6873c419b1bbea2113c2ad785e131
+Remove obsolete merged validation and formatter branches    Check out repository history    2026-12-17T18:16:16.8746104Z ##[group]Removing auth
+Remove obsolete merged validation and formatter branches    Check out repository history    2026-12-17T18:16:16.8746684Z Removing SSH command configuration
+Remove obsolete merged validation and formatter branches    Check out repository history    2026-12-17T18:16:16.8749074Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+Remove obsolete merged validation and formatter branches    Check out repository history    2026-12-17T18:16:16.8770539Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+Remove obsolete merged validation and formatter branches    Check out repository history    2026-12-17T18:16:16.8948028Z Removing HTTP extra header
+Remove obsolete merged validation and formatter branches    Check out repository history    2026-12-17T18:16:16.8950495Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+Remove obsolete merged validation and formatter branches    Check out repository history    2026-12-17T18:16:16.8970557Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+Remove obsolete merged validation and formatter branches    Check out repository history    2026-12-17T18:16:16.9137998Z Removing includeIf entries pointing to credentials config files
+Remove obsolete merged validation and formatter branches    Check out repository history    2026-12-17T18:16:16.9139788Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+Remove obsolete merged validation and formatter branches    Check out repository history    2026-12-17T18:16:16.9156411Z includeif.gitdir:/home/runner/work/sneppx-alg/sneppx-alg/.git.path
+Remove obsolete merged validation and formatter branches    Check out repository history    2026-12-17T18:16:16.9157209Z includeif.gitdir:/home/runner/work/sneppx-alg/sneppx-alg/.git/worktrees/*.path
+Remove obsolete merged validation and formatter branches    Check out repository history    2026-12-17T18:16:16.9157847Z includeif.gitdir:/github/workspace/.git.path
+Remove obsolete merged validation and formatter branches    Check out repository history    2026-12-17T18:16:16.9158385Z includeif.gitdir:/github/workspace/.git/worktrees/*.path
+Remove obsolete merged validation and formatter branches    Check out repository history    2026-12-17T18:16:16.9161915Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/sneppx-alg/sneppx-alg/.git.path
+Remove obsolete merged validation and formatter branches    Check out repository history    2026-12-17T18:16:16.9182528Z /home/runner/work/_temp/git-credentials-55580429-465f-41d5-bf06-6eb2ae70e38c.config
+Remove obsolete merged validation and formatter branches    Check out repository history    2026-12-17T18:16:16.9185418Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/sneppx-alg/sneppx-alg/.git.path \/home\/runner\/work\/_temp\/git\-credentials\-55580429\-465f\-41d5\-bf06\-6eb2ae70e38c\.config
+Remove obsolete merged validation and formatter branches    Check out repository history    2026-12-17T18:16:16.9207061Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/sneppx-alg/sneppx-alg/.git/worktrees/*.path
+Remove obsolete merged validation and formatter branches    Check out repository history    2026-12-17T18:16:16.9221904Z /home/runner/work/_temp/git-credentials-55580429-465f-41d5-bf06-6eb2ae70e38c.config
+Remove obsolete merged validation and formatter branches    Check out repository history    2026-12-17T18:16:16.9227359Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/sneppx-alg/sneppx-alg/.git/worktrees/*.path \/home\/runner\/work\/_temp\/git\-credentials\-55580429\-465f\-41d5\-bf06\-6eb2ae70e38c\.config
+Remove obsolete merged validation and formatter branches    Check out repository history    2026-12-17T18:16:16.9247759Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git.path
+Remove obsolete merged validation and formatter branches    Check out repository history    2026-12-17T18:16:16.9262172Z /github/runner_temp/git-credentials-55580429-465f-41d5-bf06-6eb2ae70e38c.config
+Remove obsolete merged validation and formatter branches    Check out repository history    2026-12-17T18:16:16.9267049Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git.path \/github\/runner_temp\/git\-credentials\-55580429\-465f\-41d5\-bf06\-6eb2ae70e38c\.config
+Remove obsolete merged validation and formatter branches    Check out repository history    2026-12-17T18:16:16.9289424Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git/worktrees/*.path
+Remove obsolete merged validation and formatter branches    Check out repository history    2026-12-17T18:16:16.9304049Z /github/runner_temp/git-credentials-55580429-465f-41d5-bf06-6eb2ae70e38c.config
+Remove obsolete merged validation and formatter branches    Check out repository history    2026-12-17T18:16:16.9315011Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git/worktrees/*.path \/github\/runner_temp\/git\-credentials\-55580429\-465f\-41d5\-bf06\-6eb2ae70e38c\.config
+Remove obsolete merged validation and formatter branches    Check out repository history    2026-12-17T18:16:16.9339878Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+Remove obsolete merged validation and formatter branches    Check out repository history    2026-12-17T18:16:16.9505450Z Removing credentials config '/home/runner/work/_temp/git-credentials-55580429-465f-41d5-bf06-6eb2ae70e38c.config'
+Remove obsolete merged validation and formatter branches    Check out repository history    2026-12-17T18:16:16.9510641Z ##[endgroup]
+Remove obsolete merged validation and formatter branches    Delete only merged, disposable automation branches    ﻿2026-12-17T18:16:16.9609323Z ##[group]Run set -euo pipefail
+Remove obsolete merged validation and formatter branches    Delete only merged, disposable automation branches    2026-12-17T18:16:16.9609866Z ^[[36;1mset -euo pipefail^[[0m
+Remove obsolete merged validation and formatter branches    Delete only merged, disposable automation branches    2026-12-17T18:16:16.9610330Z ^[[36;1mgit fetch origin main^[[0m
+Remove obsolete merged validation and formatter branches    Delete only merged, disposable automation branches    2026-12-17T18:16:16.9610728Z ^[[36;1mmain_ref="origin/main"^[[0m
+Remove obsolete merged validation and formatter branches    Delete only merged, disposable automation branches    2026-12-17T18:16:16.9611077Z ^[[36;1mnow="$(date +%s)"^[[0m
+Remove obsolete merged validation and formatter branches    Delete only merged, disposable automation branches    2026-12-17T18:16:16.9611408Z ^[[36;1m^[[0m
+Remove obsolete merged validation and formatter branches    Delete only merged, disposable automation branches    2026-12-17T18:16:16.9611795Z ^[[36;1mwhile IFS=$'\t' read -r branch sha; do^[[0m
+Remove obsolete merged validation and formatter branches    Delete only merged, disposable automation branches    2026-12-17T18:16:16.9612196Z ^[[36;1m  [ -n "$branch" ] || continue^[[0m
+Remove obsolete merged validation and formatter branches    Delete only merged, disposable automation branches    2026-12-17T18:16:16.9612563Z ^[[36;1m  case "$branch" in^[[0m
+Remove obsolete merged validation and formatter branches    Delete only merged, disposable automation branches    2026-12-17T18:16:16.9613211Z ^[[36;1m    validation/*)^[[0m
+Remove obsolete merged validation and formatter branches    Delete only merged, disposable automation branches    2026-12-17T18:16:16.9613589Z ^[[36;1m      delete_when_merged=true^[[0m
+Remove obsolete merged validation and formatter branches    Delete only merged, disposable automation branches    2026-12-17T18:16:16.9613939Z ^[[36;1m      ;;^[[0m
+Remove obsolete merged validation and formatter branches    Delete only merged, disposable automation branches    2026-12-17T18:16:16.9614282Z ^[[36;1m    automation/format-*)^[[0m
+Remove obsolete merged validation and formatter branches    Delete only merged, disposable automation branches    2026-12-17T18:16:16.9614680Z ^[[36;1m      delete_when_merged=false^[[0m
+Remove obsolete merged validation and formatter branches    Delete only merged, disposable automation branches    2026-12-17T18:16:16.9615033Z ^[[36;1m      ;;^[[0m
+Remove obsolete merged validation and formatter branches    Delete only merged, disposable automation branches    2026-12-17T18:16:16.9615354Z ^[[36;1m    *)^[[0m
+Remove obsolete merged validation and formatter branches    Delete only merged, disposable automation branches    2026-12-17T18:16:16.9615671Z ^[[36;1m      continue^[[0m
+Remove obsolete merged validation and formatter branches    Delete only merged, disposable automation branches    2026-12-17T18:16:16.9616023Z ^[[36;1m      ;;^[[0m
+Remove obsolete merged validation and formatter branches    Delete only merged, disposable automation branches    2026-12-17T18:16:16.9616436Z ^[[36;1m  esac^[[0m
+Remove obsolete merged validation and formatter branches    Delete only merged, disposable automation branches    2026-12-17T18:16:16.9616760Z ^[[36;1m^[[0m
+Remove obsolete merged validation and formatter branches    Delete only merged, disposable automation branches    2026-12-17T18:16:16.9617113Z ^[[36;1m  remote_ref="refs/remotes/origin/$branch"^[[0m
+Remove obsolete merged validation and formatter branches    Delete only merged, disposable automation branches    2026-12-17T18:16:16.9617684Z ^[[36;1m  if ! fetch_output="$(git fetch --no-tags origin "+refs/heads/$branch:$remote_ref" 2>&1)"; then^[[0m
+Remove obsolete merged validation and formatter branches    Delete only merged, disposable automation branches    2026-12-17T18:16:16.9618334Z ^[[36;1m    if grep -qiE "couldn.t find remote ref|not our ref|does not exist" <<< "$fetch_output"; then^[[0m
+Remove obsolete merged validation and formatter branches    Delete only merged, disposable automation branches    2026-12-17T18:16:16.9618897Z ^[[36;1m      echo "Skipping $branch: it disappeared during cleanup scan."^[[0m
+Remove obsolete merged validation and formatter branches    Delete only merged, disposable automation branches    2026-12-17T18:16:16.9619355Z ^[[36;1m      continue^[[0m
+Remove obsolete merged validation and formatter branches    Delete only merged, disposable automation branches    2026-12-17T18:16:16.9619695Z ^[[36;1m    fi^[[0m
+Remove obsolete merged validation and formatter branches    Delete only merged, disposable automation branches    2026-12-17T18:16:16.9620023Z ^[[36;1m    printf '%s\n' "$fetch_output" >&2^[[0m
+Remove obsolete merged validation and formatter branches    Delete only merged, disposable automation branches    2026-12-17T18:16:16.9620450Z ^[[36;1m    exit 1^[[0m
+Remove obsolete merged validation and formatter branches    Delete only merged, disposable automation branches    2026-12-17T18:16:16.9620787Z ^[[36;1m  fi^[[0m
+Remove obsolete merged validation and formatter branches    Delete only merged, disposable automation branches    2026-12-17T18:16:16.9621085Z ^[[36;1m^[[0m
+Remove obsolete merged validation and formatter branches    Delete only merged, disposable automation branches    2026-12-17T18:16:16.9621477Z ^[[36;1m  branch_tip="$(git rev-parse --verify "$remote_ref^{commit}")"^[[0m
+Remove obsolete merged validation and formatter branches    Delete only merged, disposable automation branches    2026-12-17T18:16:16.9621955Z ^[[36;1m  if [ "$branch_tip" != "$sha" ]; then^[[0m
+Remove obsolete merged validation and formatter branches    Delete only merged, disposable automation branches    2026-12-17T18:16:16.9622393Z ^[[36;1m    echo "Keeping $branch: its tip changed during cleanup scan."^[[0m
+Remove obsolete merged validation and formatter branches    Delete only merged, disposable automation branches    2026-12-17T18:16:16.9622974Z ^[[36;1m    continue^[[0m
+Remove obsolete merged validation and formatter branches    Delete only merged, disposable automation branches    2026-12-17T18:16:16.9623346Z ^[[36;1m  fi^[[0m
+Remove obsolete merged validation and formatter branches    Delete only merged, disposable automation branches    2026-12-17T18:16:16.9623639Z ^[[36;1m^[[0m
+Remove obsolete merged validation and formatter branches    Delete only merged, disposable automation branches    2026-12-17T18:16:16.9624018Z ^[[36;1m  if ! git merge-base --is-ancestor "$branch_tip" "$main_ref"; then^[[0m
+Remove obsolete merged validation and formatter branches    Delete only merged, disposable automation branches    2026-12-17T18:16:16.9624551Z ^[[36;1m    echo "Keeping $branch: its tip is not contained in main."^[[0m
+Remove obsolete merged validation and formatter branches    Delete only merged, disposable automation branches    2026-12-17T18:16:16.9624954Z ^[[36;1m    continue^[[0m
+Remove obsolete merged validation and formatter branches    Delete only merged, disposable automation branches    2026-12-17T18:16:16.9625270Z ^[[36;1m  fi^[[0m
+Remove obsolete merged validation and formatter branches    Delete only merged, disposable automation branches    2026-12-17T18:16:16.9625594Z ^[[36;1m^[[0m
+Remove obsolete merged validation and formatter branches    Delete only merged, disposable automation branches    2026-12-17T18:16:16.9625951Z ^[[36;1m  if [ "$delete_when_merged" = false ]; then^[[0m
+Remove obsolete merged validation and formatter branches    Delete only merged, disposable automation branches    2026-12-17T18:16:16.9626415Z ^[[36;1m    committed_at="$(git show -s --format=%ct "$branch_tip")"^[[0m
+Remove obsolete merged validation and formatter branches    Delete only merged, disposable automation branches    2026-12-17T18:16:16.9627054Z ^[[36;1m    age_seconds=$((now - committed_at))^[[0m
+Remove obsolete merged validation and formatter branches    Delete only merged, disposable automation branches    2026-12-17T18:16:16.9627480Z ^[[36;1m    if [ "$age_seconds" -lt 604800 ]; then^[[0m
+Remove obsolete merged validation and formatter branches    Delete only merged, disposable automation branches    2026-12-17T18:16:16.9627963Z ^[[36;1m      echo "Keeping $branch: formatter branch is less than seven days old."^[[0m
+Remove obsolete merged validation and formatter branches    Delete only merged, disposable automation branches    2026-12-17T18:16:16.9628433Z ^[[36;1m      continue^[[0m
+Remove obsolete merged validation and formatter branches    Delete only merged, disposable automation branches    2026-12-17T18:16:16.9628767Z ^[[36;1m    fi^[[0m
+Remove obsolete merged validation and formatter branches    Delete only merged, disposable automation branches    2026-12-17T18:16:16.9629088Z ^[[36;1m  fi^[[0m
+Remove obsolete merged validation and formatter branches    Delete only merged, disposable automation branches    2026-12-17T18:16:16.9629386Z ^[[36;1m^[[0m
+Remove obsolete merged validation and formatter branches    Delete only merged, disposable automation branches    2026-12-17T18:16:16.9629689Z ^[[36;1m  encoded_branch="${branch//\//%2F}"^[[0m
+Remove obsolete merged validation and formatter branches    Delete only merged, disposable automation branches    2026-12-17T18:16:16.9630301Z ^[[36;1m  if ! delete_output="$(gh api --method DELETE "repos/$GITHUB_REPOSITORY/git/refs/heads/$encoded_branch" 2>&1)"; then^[[0m
+Remove obsolete merged validation and formatter branches    Delete only merged, disposable automation branches    2026-12-17T18:16:16.9630970Z ^[[36;1m    if grep -qiE "HTTP 404|Reference does not exist|Not Found" <<< "$delete_output"; then^[[0m
+Remove obsolete merged validation and formatter branches    Delete only merged, disposable automation branches    2026-12-17T18:16:16.9631516Z ^[[36;1m      echo "Skipping $branch: it was already deleted."^[[0m
+Remove obsolete merged validation and formatter branches    Delete only merged, disposable automation branches    2026-12-17T18:16:16.9631937Z ^[[36;1m      continue^[[0m
+Remove obsolete merged validation and formatter branches    Delete only merged, disposable automation branches    2026-12-17T18:16:16.9632257Z ^[[36;1m    fi^[[0m
+Remove obsolete merged validation and formatter branches    Delete only merged, disposable automation branches    2026-12-17T18:16:16.9632561Z ^[[36;1m    printf '%s\n' "$delete_output" >&2^[[0m
+Remove obsolete merged validation and formatter branches    Delete only merged, disposable automation branches    2026-12-17T18:16:16.9633142Z ^[[36;1m    exit 1^[[0m
+Remove obsolete merged validation and formatter branches    Delete only merged, disposable automation branches    2026-12-17T18:16:16.9633475Z ^[[36;1m  fi^[[0m
+Remove obsolete merged validation and formatter branches    Delete only merged, disposable automation branches    2026-12-17T18:16:16.9633942Z ^[[36;1m  echo "Deleted merged automation branch: $branch"^[[0m
+Remove obsolete merged validation and formatter branches    Delete only merged, disposable automation branches    2026-12-17T18:16:16.9634788Z ^[[36;1mdone < <(gh api --paginate "repos/$GITHUB_REPOSITORY/branches?per_page=100" --jq '.[] | select((.name | startswith("validation/")) or (.name | startswith("automation/format-"))) | [.name, .commit.sha] | @tsv')^[[0m
+Remove obsolete merged validation and formatter branches    Delete only merged, disposable automation branches    2026-12-17T18:16:17.4817892Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+Remove obsolete merged validation and formatter branches    Delete only merged, disposable automation branches    2026-12-17T18:16:17.4818397Z env:
+Remove obsolete merged validation and formatter branches    Delete only merged, disposable automation branches    2026-12-17T18:16:17.4820623Z   GH_TOKEN: ***
+Remove obsolete merged validation and formatter branches    Delete only merged, disposable automation branches    2026-12-17T18:16:17.4820982Z ##[endgroup]
+Remove obsolete merged validation and formatter branches    Delete only merged, disposable automation branches    2026-12-17T18:16:18.7133375Z From https://github.com/SneppX/sneppx-alg
+Remove obsolete merged validation and formatter branches    Delete only merged, disposable automation branches    2026-12-17T18:16:18.7134009Z  * branch                main       -> FETCH_HEAD
+Remove obsolete merged validation and formatter branches    Delete only merged, disposable automation branches    2026-12-17T18:16:18.7134481Z    a31f4be64..00b719429  main       -> origin/main
+Remove obsolete merged validation and formatter branches    Delete only merged, disposable automation branches    2026-12-17T18:16:21.9721854Z Keeping automation/format-45061834339: its tip is not contained in main.
+Remove obsolete merged validation and formatter branches    Delete only merged, disposable automation branches    2026-12-17T18:16:22.1909759Z Keeping automation/format-45061966007: its tip is not contained in main.
+Remove obsolete merged validation and formatter branches    Delete only merged, disposable automation branches    2026-12-17T18:16:22.4313486Z Keeping automation/format-45063166117: its tip is not contained in main.
+Remove obsolete merged validation and formatter branches    Delete only merged, disposable automation branches    2026-12-17T18:16:22.6667349Z Keeping automation/format-45063786802: its tip is not contained in main.
+Remove obsolete merged validation and formatter branches    Delete only merged, disposable automation branches    2026-12-17T18:16:22.9086212Z Keeping automation/format-45064091705: its tip is not contained in main.
+Remove obsolete merged validation and formatter branches    Delete only merged, disposable automation branches    2026-12-17T18:16:23.1117794Z Keeping automation/format-45066722740: its tip is not contained in main.
+Remove obsolete merged validation and formatter branches    Delete only merged, disposable automation branches    2026-12-17T18:16:23.3214399Z Keeping automation/format-45066960836: its tip is not contained in main.
+Remove obsolete merged validation and formatter branches    Delete only merged, disposable automation branches    2026-12-17T18:16:23.5276949Z Keeping automation/format-45115402439: its tip is not contained in main.
+Remove obsolete merged validation and formatter branches    Delete only merged, disposable automation branches    2026-12-17T18:16:23.7445463Z Keeping automation/format-45133259151: its tip is not contained in main.
+Remove obsolete merged validation and formatter branches    Delete only merged, disposable automation branches    2026-12-17T18:16:23.9564501Z Keeping automation/format-45133681615: its tip is not contained in main.
+Remove obsolete merged validation and formatter branches    Delete only merged, disposable automation branches    2026-12-17T18:16:24.2149503Z Keeping automation/format-45134337954: its tip is not contained in main.
+Remove obsolete merged validation and formatter branches    Delete only merged, disposable automation branches    2026-12-17T18:16:24.4269954Z Keeping automation/format-45134862633: its tip is not contained in main.
+Remove obsolete merged validation and formatter branches    Delete only merged, disposable automation branches    2026-12-17T18:16:24.6414557Z Keeping automation/format-45135497139: its tip is not contained in main.
+Remove obsolete merged validation and formatter branches    Delete only merged, disposable automation branches    2026-12-17T18:16:24.8680968Z Keeping automation/format-45135964319: its tip is not contained in main.
+Remove obsolete merged validation and formatter branches    Delete only merged, disposable automation branches    2026-12-17T18:16:25.0719036Z Keeping automation/format-45136201267: its tip is not contained in main.
+Remove obsolete merged validation and formatter branches    Delete only merged, disposable automation branches    2026-12-17T18:16:25.2862166Z Keeping automation/format-45136796255: its tip is not contained in main.
+Remove obsolete merged validation and formatter branches    Delete only merged, disposable automation branches    2026-12-17T18:16:25.5599202Z Keeping automation/format-45138010105: its tip is not contained in main.
+Remove obsolete merged validation and formatter branches    Delete only merged, disposable automation branches    2026-12-17T18:16:25.7963341Z Keeping automation/format-45138207480: its tip is not contained in main.
+Remove obsolete merged validation and formatter branches    Delete only merged, disposable automation branches    2026-12-17T18:16:26.0076644Z Keeping automation/format-45139199699: its tip is not contained in main.
+Remove obsolete merged validation and formatter branches    Delete only merged, disposable automation branches    2026-12-17T18:16:26.2403037Z Keeping automation/format-45139925558: its tip is not contained in main.
+Remove obsolete merged validation and formatter branches    Delete only merged, disposable automation branches    2026-12-17T18:16:26.4443942Z Keeping automation/format-45277614798: its tip is not contained in main.
+Remove obsolete merged validation and formatter branches    Delete only merged, disposable automation branches    2026-12-17T18:16:26.7102062Z Keeping automation/format-45284119099: its tip is not contained in main.
+Remove obsolete merged validation and formatter branches    Delete only merged, disposable automation branches    2026-12-17T18:16:26.9420011Z Keeping automation/format-45284521622: its tip is not contained in main.
+Remove obsolete merged validation and formatter branches    Delete only merged, disposable automation branches    2026-12-17T18:16:27.1490944Z Keeping automation/format-45290260502: its tip is not contained in main.
+Remove obsolete merged validation and formatter branches    Delete only merged, disposable automation branches    2026-12-17T18:16:27.3631452Z Keeping automation/format-45290311694: its tip is not contained in main.
+Remove obsolete merged validation and formatter branches    Delete only merged, disposable automation branches    2026-12-17T18:16:27.5848696Z Keeping automation/format-45291502152: its tip is not contained in main.
+Remove obsolete merged validation and formatter branches    Delete only merged, disposable automation branches    2026-12-17T18:16:27.8872573Z Keeping automation/format-45292079414: its tip is not contained in main.
+Remove obsolete merged validation and formatter branches    Delete only merged, disposable automation branches    2026-12-17T18:16:28.1447107Z Keeping automation/format-45340968345: its tip is not contained in main.
+Remove obsolete merged validation and formatter branches    Delete only merged, disposable automation branches    2026-12-17T18:16:28.3609093Z Keeping automation/format-45341182944: its tip is not contained in main.
+Remove obsolete merged validation and formatter branches    Delete only merged, disposable automation branches    2026-12-17T18:16:28.5891205Z Keeping automation/format-45413144504: its tip is not contained in main.
+Remove obsolete merged validation and formatter branches    Delete only merged, disposable automation branches    2026-12-17T18:16:28.8123739Z Keeping automation/format-45417068816: its tip is not contained in main.
+Remove obsolete merged validation and formatter branches    Delete only merged, disposable automation branches    2026-12-17T18:16:29.0470852Z Keeping automation/format-45442812801: its tip is not contained in main.
+Remove obsolete merged validation and formatter branches    Delete only merged, disposable automation branches    2026-12-17T18:16:29.2934380Z Keeping automation/format-45855147909: its tip is not contained in main.
+Remove obsolete merged validation and formatter branches    Delete only merged, disposable automation branches    2026-12-17T18:16:29.5088156Z Keeping validation/alg-ci-remediation-20261129: its tip is not contained in main.
+Remove obsolete merged validation and formatter branches    Delete only merged, disposable automation branches    2026-12-17T18:16:29.7594639Z Keeping validation/alg-fp8-correctness-20261129: its tip is not contained in main.
+Remove obsolete merged validation and formatter branches    Delete only merged, disposable automation branches    2026-12-17T18:16:29.9819227Z Keeping validation/dependabot-green-updates: its tip is not contained in main.
+Remove obsolete merged validation and formatter branches    Delete only merged, disposable automation branches    2026-12-17T18:16:30.2039595Z Keeping validation/distribution-and-trust-audit-2026-11: its tip is not contained in main.
+Remove obsolete merged validation and formatter branches    Delete only merged, disposable automation branches    2026-12-17T18:16:30.4306887Z Keeping validation/docs-correctness-20261204: its tip is not contained in main.
+Remove obsolete merged validation and formatter branches    Delete only merged, disposable automation branches    2026-12-17T18:16:30.6869245Z Keeping validation/docs-deployment-fixes-20261204: its tip is not contained in main.
+Remove obsolete merged validation and formatter branches    Delete only merged, disposable automation branches    2026-12-17T18:16:30.9461856Z Keeping validation/http-static-root-hardening: its tip is not contained in main.
+Remove obsolete merged validation and formatter branches    Delete only merged, disposable automation branches    2026-12-17T18:16:31.1875937Z Keeping validation/license-inventory-isolation: its tip is not contained in main.
+Remove obsolete merged validation and formatter branches    Delete only merged, disposable automation branches    2026-12-17T18:16:31.4393551Z Keeping validation/native-tensor-safety-20261204: its tip is not contained in main.
+Remove obsolete merged validation and formatter branches    Delete only merged, disposable automation branches    2026-12-17T18:16:31.6748771Z Keeping validation/phase1-legal-followup: its tip is not contained in main.
+Remove obsolete merged validation and formatter branches    Delete only merged, disposable automation branches    2026-12-17T18:16:31.8975695Z Keeping validation/phase1-legal-mainline: its tip is not contained in main.
+Remove obsolete merged validation and formatter branches    Delete only merged, disposable automation branches    2026-12-17T18:16:32.1342812Z Keeping validation/phase1-platform-audit: its tip is not contained in main.
+Remove obsolete merged validation and formatter branches    Delete only merged, disposable automation branches    2026-12-17T18:16:32.3709884Z Keeping validation/ruff-format-fix-20261205: its tip is not contained in main.
+Remove obsolete merged validation and formatter branches    Delete only merged, disposable automation branches    2026-12-17T18:16:32.5775207Z Keeping validation/security-hardening-ci-20261204: its tip is not contained in main.
+Remove obsolete merged validation and formatter branches    Delete only merged, disposable automation branches    2026-12-17T18:16:32.8191521Z Keeping validation/security-hardening-ci-final-20261204: its tip is not contained in main.
+Remove obsolete merged validation and formatter branches    Delete only merged, disposable automation branches    2026-12-17T18:16:33.0384607Z Keeping validation/seo-trust-hardening: its tip is not contained in main.
+Remove obsolete merged validation and formatter branches    Delete only merged, disposable automation branches    2026-12-17T18:16:33.2751637Z Keeping validation/single-license-file-20261204: its tip is not contained in main.
+Remove obsolete merged validation and formatter branches    Delete only merged, disposable automation branches    2026-12-17T18:16:33.5108508Z Keeping validation/single-license-file-mainline-20261204: its tip is not contained in main.
+Remove obsolete merged validation and formatter branches    Delete only merged, disposable automation branches    2026-12-17T18:16:33.7507203Z Keeping validation/single-license-file-mainline-push-20261204: its tip is not contained in main.
+Remove obsolete merged validation and formatter branches    Delete only merged, disposable automation branches    2026-12-17T18:16:34.0022108Z Keeping validation/site-accessibility-20261204: its tip is not contained in main.
+Remove obsolete merged validation and formatter branches    Delete only merged, disposable automation branches    2026-12-17T18:16:34.2224682Z Keeping validation/tensor-baseline-ci-20261204: its tip is not contained in main.
+Remove obsolete merged validation and formatter branches    Post Check out repository history    ﻿2026-12-17T18:16:34.2334505Z Post job cleanup.
+Remove obsolete merged validation and formatter branches    Post Check out repository history    2026-12-17T18:16:34.2945893Z [command]/usr/bin/git version
+Remove obsolete merged validation and formatter branches    Post Check out repository history    2026-12-17T18:16:34.3003366Z git version 2.56.1
+Remove obsolete merged validation and formatter branches    Post Check out repository history    2026-12-17T18:16:34.3014138Z Temporarily overriding HOME='/home/runner/work/_temp/5d9deb40-2198-46d4-a9b2-fc6266edb2ac' before making global git config changes
+Remove obsolete merged validation and formatter branches    Post Check out repository history    2026-12-17T18:16:34.3015447Z Adding repository directory to the temporary git global config as a safe directory
+Remove obsolete merged validation and formatter branches    Post Check out repository history    2026-12-17T18:16:34.3018581Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/sneppx-alg/sneppx-alg
+Remove obsolete merged validation and formatter branches    Post Check out repository history    2026-12-17T18:16:34.3037646Z Removing SSH command configuration
+Remove obsolete merged validation and formatter branches    Post Check out repository history    2026-12-17T18:16:34.3041508Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+Remove obsolete merged validation and formatter branches    Post Check out repository history    2026-12-17T18:16:34.3063287Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+Remove obsolete merged validation and formatter branches    Post Check out repository history    2026-12-17T18:16:34.3234490Z Removing HTTP extra header
+Remove obsolete merged validation and formatter branches    Post Check out repository history    2026-12-17T18:16:34.3238259Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+Remove obsolete merged validation and formatter branches    Post Check out repository history    2026-12-17T18:16:34.3263804Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+Remove obsolete merged validation and formatter branches    Post Check out repository history    2026-12-17T18:16:34.3455293Z Removing includeIf entries pointing to credentials config files
+Remove obsolete merged validation and formatter branches    Post Check out repository history    2026-12-17T18:16:34.3459289Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+Remove obsolete merged validation and formatter branches    Post Check out repository history    2026-12-17T18:16:34.3480286Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+Remove obsolete merged validation and formatter branches    Post Create a least-privilege SneppX-bot token    ﻿2026-12-17T18:16:34.3844269Z ##[warning]Input 'app-id' has been deprecated with message: Use 'client-id' instead.
+Remove obsolete merged validation and formatter branches    Post Create a least-privilege SneppX-bot token    2026-12-17T18:16:34.3881818Z Post job cleanup.
+Remove obsolete merged validation and formatter branches    Post Create a least-privilege SneppX-bot token    2026-12-17T18:16:34.7251078Z Token revoked
+Remove obsolete merged validation and formatter branches    Complete job    ﻿2026-12-17T18:16:34.7584935Z Cleaning up orphan processes
