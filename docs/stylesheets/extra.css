@@ -582,7 +582,6 @@ h3 .word {
   }
 }
 
-
 /* --- SneppX-bot profile card ---------------------------------------------- */
 .sx-bot-profile {
   --sx-bot-accent: var(--md-accent-fg-color);
@@ -599,7 +598,10 @@ h3 .word {
     radial-gradient(ellipse at 10% 0%, color-mix(in srgb, var(--sx-bot-accent) 16%, transparent), transparent 58%),
     var(--md-code-bg-color);
   box-shadow: 0 12px 32px rgba(0, 0, 0, 0.12);
-  transition: transform 240ms ease, border-color 240ms ease, box-shadow 240ms ease;
+  transition:
+    transform 240ms ease,
+    border-color 240ms ease,
+    box-shadow 240ms ease;
 }
 .sx-bot-profile:hover {
   transform: translateY(-4px);
@@ -623,7 +625,9 @@ h3 .word {
   border: 2px solid color-mix(in srgb, var(--sx-bot-accent) 75%, transparent);
   border-right-color: transparent;
   border-radius: 50%;
-  animation: sx-bot-orbit 8s linear infinite, sx-bot-pulse 3.2s ease-in-out infinite;
+  animation:
+    sx-bot-orbit 8s linear infinite,
+    sx-bot-pulse 3.2s ease-in-out infinite;
 }
 .sx-bot-profile__avatar {
   display: block;
@@ -688,7 +692,10 @@ h3 .word {
   font-size: 0.78rem;
   font-weight: 650;
   text-decoration: none;
-  transition: transform 180ms ease, border-color 180ms ease, background 180ms ease;
+  transition:
+    transform 180ms ease,
+    border-color 180ms ease,
+    background 180ms ease;
 }
 .sx-bot-profile__actions a:hover {
   transform: translateY(-2px);
@@ -696,13 +703,19 @@ h3 .word {
   background: color-mix(in srgb, var(--sx-bot-accent) 10%, transparent);
 }
 @keyframes sx-bot-orbit {
-  to { transform: rotate(360deg); }
+  to {
+    transform: rotate(360deg);
+  }
 }
 @keyframes sx-bot-pulse {
-  50% { opacity: 0.45; }
+  50% {
+    opacity: 0.45;
+  }
 }
 @keyframes sx-bot-float {
-  50% { transform: translateY(-4px); }
+  50% {
+    transform: translateY(-4px);
+  }
 }
 @media (max-width: 600px) {
   .sx-bot-profile {

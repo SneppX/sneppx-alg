@@ -7,9 +7,7 @@ import sys
 from pathlib import Path
 
 VALIDATOR = (
-    Path(__file__).resolve().parents[2]
-    / "scripts"
-    / "validate_bot_commit_message.py"
+    Path(__file__).resolve().parents[2] / "scripts" / "validate_bot_commit_message.py"
 )
 
 
