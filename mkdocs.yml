@@ -14,7 +14,7 @@ copyright: >
   Third-party material retains its own terms; see LICENSES.md.
 
 exclude_docs: |
-  README.md
+  /README.md
   /404.md
 
 validation:
@@ -255,6 +255,7 @@ nav:
   - Development:
       - Development workflow: DEVELOPMENT.md
       - Formatting guide: FORMATTING.md
+      - Site keyboard shortcuts: shortcutsforsite.md
       - Python packaging and release: dev/python-packaging.md
       - Testing: TESTING.md
       - Build system: build.md
