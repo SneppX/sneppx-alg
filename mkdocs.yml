@@ -246,6 +246,7 @@ nav:
           - Style guide: STYLE_GUIDE.md
   - Community:
       - Community hub: community/index.md
+      - SneppX-bot profile: automation/sneppx-bot-profile.md
       - Contributing: contributing.md
       - Licensing and copyright: legal/licensing.md
       - License migration record: legal/migration-record.md
