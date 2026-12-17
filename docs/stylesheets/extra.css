@@ -245,10 +245,34 @@ h3 .word {
   transition: width 0.1s linear;
 }
 
-/* --- Dark-mode aware logo ------------------------------------------------- */
-[data-md-color-scheme="slate"] .md-header__button.md-logo img,
-[data-md-color-scheme="slate"] .md-nav__button.md-logo img {
-  filter: brightness(1.15);
+/* --- SneppX homepage logo: transparent, theme-aware variants ------------ */
+.sx-home-logo-wrap {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin: 1.5rem auto;
+}
+
+.sx-home-logo {
+  display: block;
+  width: min(10.5rem, 60vw);
+  height: auto;
+}
+
+[data-md-color-scheme="slate"] .sx-home-logo--light {
+  display: none;
+}
+
+[data-md-color-scheme="slate"] .sx-home-logo--dark {
+  display: block;
+}
+
+[data-md-color-scheme="default"] .sx-home-logo--light {
+  display: block;
+}
+
+[data-md-color-scheme="default"] .sx-home-logo--dark {
+  display: none;
 }
 
 /* --- Mermaid diagram polish ----------------------------------------------- */
