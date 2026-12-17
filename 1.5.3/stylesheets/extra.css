@@ -245,6 +245,15 @@ h3 .word {
   transition: width 0.1s linear;
 }
 
+/* --- SneppX header logo: swap official transparent artwork by theme ------ */
+[data-md-color-scheme="slate"] .md-header__button.md-logo img {
+  content: url("../assets/branding/sneppx-white-transparent.svg");
+}
+
+[data-md-color-scheme="default"] .md-header__button.md-logo img {
+  content: url("../assets/branding/sneppx-black-transparent.svg");
+}
+
 /* --- SneppX homepage logo: transparent, theme-aware variants ------------ */
 .sx-home-logo-wrap {
   display: flex;
