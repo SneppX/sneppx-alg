@@ -19,6 +19,31 @@ The bot is an automation identity, not a human maintainer and not an autonomous
 code reviewer. Changes made by it remain subject to the repository's tests,
 workflow permissions, and maintainer review.
 
+## Commit-message policy
+
+Every SneppX-bot workflow that creates a Git commit must use a task-specific
+Conventional Commit subject in this form:
+
+`type(scope): descriptive summary`
+
+Examples:
+
+- `style(format): apply repository formatters`
+- `ci(report): publish CI health report for <commit>`
+- `ci(metrics): refresh tracked code-size report for <commit>`
+- `docs(site): synchronize root metadata for <version>`
+
+The shared validator at
+[`scripts/validate_bot_commit_message.py`](../../scripts/validate_bot_commit_message.py)
+rejects malformed or generic subjects and rejects `[skip ci]` / `[no ci]`
+directives. Workflow jobs must validate the subject before committing. The
+validator is covered by
+[`tests/python/test_bot_commit_message.py`](../../tests/python/test_bot_commit_message.py).
+
+CI-report automation excludes its own SneppX-bot-authored report commits from
+report generation to prevent a report/CI feedback loop. Those commits still
+trigger the normal CI workflows.
+
 ## Security model
 
 - Workflows request short-lived GitHub App installation tokens.
