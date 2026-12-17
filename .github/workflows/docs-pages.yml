@@ -2,7 +2,7 @@ name: Publish documentation to GitHub Pages
 
 on:
   push:
-    branches: ["main"]
+    branches: ["main", "docs/branding-v1.5.3"]
   release:
     types: [published]
   workflow_dispatch:
@@ -18,7 +18,8 @@ jobs:
   build-and-publish:
     if: >-
       (github.event_name == 'release' && github.event.release.prerelease == false) ||
-      (github.event_name != 'release' && github.ref == 'refs/heads/main')
+      (github.event_name != 'release' && github.ref == 'refs/heads/main') ||
+      (github.event_name == 'push' && github.ref == 'refs/heads/docs/branding-v1.5.3')
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
@@ -165,10 +166,11 @@ jobs:
             echo "::warning::No published documentation exists for PyPI $LATEST_PYPI_VERSION; leaving the current latest alias unchanged."
           fi
 
-      - name: Deploy development preview or published release version
+      - name: Deploy development preview, published release, or docs-only stable refresh
         env:
           EVENT_NAME: ${{ github.event_name }}
           RELEASE_TAG: ${{ github.event.release.tag_name }}
+          SOURCE_REF: ${{ github.ref }}
         run: |
           VERSION=$(python -c "import tomllib; print(tomllib.load(open('pyproject.toml', 'rb'))['project']['version'])")
           if [ "$EVENT_NAME" = "release" ]; then
@@ -176,6 +178,20 @@ jobs:
               echo "::error::Release tag $RELEASE_TAG does not match project version $VERSION"
               exit 1
             fi
+            mike deploy --push "$VERSION"
+            echo "DEPLOYED_DOCS_VERSION=$VERSION" >> "$GITHUB_ENV"
+          elif [ "$SOURCE_REF" = "refs/heads/docs/branding-v1.5.3" ]; then
+            if [ "$VERSION" != "1.5.3" ] || [ "$LATEST_PYPI_VERSION" != "$VERSION" ]; then
+              echo "::error::Stable documentation refresh must match the current stable PyPI version 1.5.3."
+              exit 1
+            fi
+            git merge-base --is-ancestor v1.5.3 HEAD
+            while IFS= read -r changed_path; do
+              case "$changed_path" in
+                .github/workflows/docs-pages.yml|mkdocs.yml|docs/index.md|docs/stylesheets/extra.css|docs/assets/branding/sneppx-black-transparent.svg|docs/assets/branding/sneppx-white-transparent.svg|docs/assets/branding/sneppx-white-on-black.svg) ;;
+                *) echo "::error::Unexpected file in docs-only refresh: $changed_path"; exit 1 ;;
+              esac
+            done < <(git diff --name-only v1.5.3...HEAD)
             mike deploy --push "$VERSION"
             echo "DEPLOYED_DOCS_VERSION=$VERSION" >> "$GITHUB_ENV"
           else
