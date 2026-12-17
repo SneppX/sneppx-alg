@@ -3,6 +3,8 @@ name: Code Formatting Check
 on:
   push:
     branches: [main, "validation/**", "automation/format-*"]
+    paths-ignore:
+      - "reports/**"
   pull_request:
   workflow_dispatch:
 

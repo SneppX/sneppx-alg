@@ -35,11 +35,9 @@ commits = ["aca42ccc7c42a812ec116a1ea1e2b6a5241e8931"]
 paths = ['''^bindings/python/SneppX_ALG/interface_bindings/acvp_kat\.py$''']
 regexes = ['''mlkem_keygen", "kyber768_cpa_self_parity''']
 
-# The generic-api-key rule misclassified the tail of a repository path
-# (SneppX/Brandings) in a captured, token-redacted Actions log. This exact
-# historical finding is a false positive; no credential value is present.
+# The generic-api-key rule misclassified the repository path in a
+# token-redacted self-test log. Scope the exception to that exact file and text.
 [[allowlists]]
 description = "False positive: repository name in the token-redacted self-test log"
-paths = ['''^reports/ci-logs/sneppx-bot-self-test\.txt
-'']
+paths = ['''^reports/ci-logs/sneppx-bot-self-test\.txt$''']
 regexes = ['''SneppX/Brandings''']
