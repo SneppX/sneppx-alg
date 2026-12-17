@@ -1,10 +1,10 @@
 ## Code size report
 
-**Commit:** af7c70b1cf149dada2b72a66b64336b7771915db
+**Commit:** adcddb386a3bd8a1f158f96133c76b75cae2fcdf
 
 **Tracked text files:** 1,734
 
-**Total lines:** 366,524
+**Total lines:** 366,522
 
 **Binary or unreadable files skipped:** 4
 
@@ -13,15 +13,15 @@
 | Name | Files | Lines |
 |---|---:|---:|
 | `.c` | 421 | 135,173 |
-| `.py` | 610 | 130,878 |
+| `.py` | 610 | 130,876 |
 | `.h` | 233 | 34,905 |
 | `.md` | 188 | 23,982 |
 | `.cpp` | 25 | 8,374 |
 | `.cu` | 14 | 7,492 |
 | `.js` | 18 | 4,818 |
 | `.asm` | 20 | 4,302 |
-| `.yml` | 27 | 2,913 |
-| `.css` | 7 | 1,844 |
+| `.yml` | 27 | 2,914 |
+| `.css` | 7 | 1,843 |
 | `.txt` | 23 | 1,478 |
 | `.rs` | 6 | 1,474 |
 | `.ipynb` | 10 | 1,358 |
@@ -43,17 +43,17 @@
 | Name | Files | Lines |
 |---|---:|---:|
 | `bindings` | 252 | 78,896 |
-| `tests` | 443 | 65,445 |
+| `tests` | 443 | 65,443 |
 | `security` | 133 | 55,922 |
 | `kernel` | 87 | 37,065 |
-| `docs` | 180 | 26,471 |
+| `docs` | 180 | 26,470 |
 | `include` | 134 | 20,897 |
 | `algorithms` | 75 | 15,997 |
 | `net` | 37 | 12,221 |
 | `fs` | 22 | 8,138 |
 | `drivers` | 29 | 7,742 |
 | `model_hub` | 33 | 6,171 |
-| `(root)` | 60 | 4,698 |
+| `(root)` | 60 | 4,699 |
 | `ctm_tools` | 41 | 4,126 |
 | `onnx` | 16 | 3,902 |
 | `scripts` | 43 | 3,889 |
