@@ -591,7 +591,6 @@ TEST(test_tensor_shape, copy_and_contiguous_non_contiguous_view_respect_strides)
     test_copy_and_contiguous_non_contiguous_view_respect_strides();
 }
 
-
 static void test_reshape_non_contiguous_view_preserves_logical_order(void)
 {
     size_t source_shape[] = {2, 3};
