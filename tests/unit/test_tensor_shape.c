@@ -551,3 +551,42 @@ TEST(test_tensor_shape, fill_non_contiguous_view_respects_strides)
 {
     test_fill_non_contiguous_view_respects_strides();
 }
+
+static void test_copy_and_contiguous_non_contiguous_view_respect_strides(void)
+{
+    size_t source_shape[] = {2, 3};
+    const float values[] = {0.0f, 1.0f, 2.0f, 3.0f, 4.0f, 5.0f};
+    SNEPPXTensor* source = SNEPPX_tensor_empty(source_shape, 2, SNEPPX_FLOAT32);
+    SX_ASSERT_NOT_NULL(source, "strided copy source");
+    memcpy(source->data, values, sizeof(values));
+
+    size_t view_shape[] = {2, 2};
+    size_t view_strides[] = {3, 1};
+    SNEPPXTensor* view = SNEPPX_tensor_as_strided(source, 0, view_shape, 2, view_strides);
+    SX_ASSERT_NOT_NULL(view, "strided copy view");
+
+    SNEPPXTensor* copied = SNEPPX_tensor_copy(view);
+    SNEPPXTensor* contiguous = SNEPPX_tensor_contiguous(view);
+    SX_ASSERT_NOT_NULL(copied, "strided tensor copy");
+    SX_ASSERT_NOT_NULL(contiguous, "strided tensor contiguous");
+
+    const float expected[] = {0.0f, 1.0f, 3.0f, 4.0f};
+    for (size_t i = 0; i < 4; ++i)
+    {
+        SX_ASSERT_NEAR(((float*) copied->data)[i], expected[i], 1e-6f, "copy logical element");
+        SX_ASSERT_NEAR(((float*) contiguous->data)[i], expected[i], 1e-6f, "contiguous logical element");
+    }
+
+    ((float*) source->data)[0] = 99.0f;
+    SX_ASSERT_NEAR(((float*) copied->data)[0], 0.0f, 1e-6f, "copy owns independent storage");
+
+    SNEPPX_tensor_destroy(contiguous);
+    SNEPPX_tensor_destroy(copied);
+    SNEPPX_tensor_destroy(view);
+    SNEPPX_tensor_destroy(source);
+}
+
+TEST(test_tensor_shape, copy_and_contiguous_non_contiguous_view_respect_strides)
+{
+    test_copy_and_contiguous_non_contiguous_view_respect_strides();
+}
