@@ -545,7 +545,9 @@ static void test_tape_backward_deep_reverse_record_order(void)
     SNEPPX_tape_backward(tape, chain[CHAIN_LENGTH]);
     SX_ASSERT_NOT_NULL(chain[0]->grad, "deep chain input gradient");
     if (chain[0]->grad)
+    {
         SX_ASSERT_NEAR(((float*) chain[0]->grad->data)[0], 1.0f, 1e-6f, "deep chain gradient");
+    }
     SNEPPX_tape_destroy(tape);
 }
 

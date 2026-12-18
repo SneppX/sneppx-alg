@@ -1,10 +1,10 @@
 ## Code size report
 
-**Commit:** a6ad4ae43ef02291ebd74df73ca4a66f7ec6d346
+**Commit:** 5348ecda6f8c519d0eefbf1df0b2a3bd78d5d99b
 
 **Tracked text files:** 1,737
 
-**Total lines:** 366,681
+**Total lines:** 366,724
 
 **Binary or unreadable files skipped:** 4
 
@@ -12,7 +12,7 @@
 
 | Name | Files | Lines |
 |---|---:|---:|
-| `.c` | 421 | 135,199 |
+| `.c` | 421 | 135,242 |
 | `.py` | 610 | 130,955 |
 | `.h` | 233 | 34,905 |
 | `.md` | 188 | 23,987 |
@@ -43,9 +43,9 @@
 | Name | Files | Lines |
 |---|---:|---:|
 | `bindings` | 252 | 78,896 |
-| `tests` | 443 | 65,522 |
+| `tests` | 443 | 65,561 |
 | `security` | 133 | 55,922 |
-| `kernel` | 87 | 37,091 |
+| `kernel` | 87 | 37,095 |
 | `docs` | 183 | 26,517 |
 | `include` | 134 | 20,897 |
 | `algorithms` | 75 | 15,997 |
