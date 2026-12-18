@@ -271,7 +271,10 @@ def test_factory_full():
     print("  test_factory_full PASS")
 
 
-def test_factory_randn():
+def test_factory_randn(monkeypatch):
+    rng = np.random.default_rng(0)
+    monkeypatch.setattr(np.random, "randn", lambda *shape: rng.standard_normal(shape))
+
     t = Tensor.randn((1000,))
     assert t.shape == (1000,)
     assert abs(t.data.mean()) < 0.1
