@@ -5,6 +5,7 @@
 #include "polymorphic_memory_allocator.h"
 #include <math.h>
 #include <stddef.h>
+#include <stdint.h>
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
@@ -61,98 +62,101 @@ static void set_parents(SNEPPXVariable* var, SNEPPXVariable** parents, size_t n)
     memcpy(var->parents, parents, n * sizeof(SNEPPXVariable*));
     var->num_parents = n;
 }
-static void reduce_grad_to_shape(SNEPPXTensor** grad_ptr, const SNEPPXTensor* target)
+static int reduce_grad_to_shape(SNEPPXTensor** grad_ptr, const SNEPPXTensor* target)
 {
-    SNEPPXTensor* g = *grad_ptr;
-    if (!g)
-        return;
-    if (g->ndim == target->ndim && g->size == target->size)
-        return;
-    size_t max_ndim = g->ndim > target->ndim ? g->ndim : target->ndim;
-    size_t* g_shape = (size_t*) calloc(max_ndim, sizeof(size_t));
-    size_t* t_shape = (size_t*) calloc(max_ndim, sizeof(size_t));
-    if (!g_shape || !t_shape)
+    if (!grad_ptr || !*grad_ptr || !target)
+        return 0;
+
+    SNEPPXTensor* grad = *grad_ptr;
+    if (grad->ndim < target->ndim || grad->dtype != SNEPPX_FLOAT32)
+        return 0;
+
+    int same_shape = grad->ndim == target->ndim;
+    if (same_shape)
     {
-        SNEPPX_free(g_shape, max_ndim * sizeof(size_t));
-        SNEPPX_free(t_shape, max_ndim * sizeof(size_t));
-        return;
-    }
-    for (size_t i = 0; i < g->ndim; i++)
-        g_shape[max_ndim - 1 - i] = g->shape[g->ndim - 1 - i];
-    for (size_t i = 0; i < target->ndim; i++)
-        t_shape[max_ndim - 1 - i] = target->shape[target->ndim - 1 - i];
-    int broadcast = 0;
-    for (size_t i = 0; i < max_ndim; i++)
-    {
-        if (g_shape[i] != t_shape[i])
+        for (size_t d = 0; d < target->ndim; ++d)
         {
-            broadcast = 1;
-            break;
+            if (grad->shape[d] != target->shape[d])
+            {
+                same_shape = 0;
+                break;
+            }
         }
     }
-    if (!broadcast)
+    if (same_shape)
+        return 1;
+
+    const size_t leading_dims = grad->ndim - target->ndim;
+    for (size_t d = 0; d < target->ndim; ++d)
     {
-        free(g_shape);
-        free(t_shape);
-        return;
+        const size_t output_dim = grad->shape[leading_dims + d];
+        if (target->shape[d] != 1 && target->shape[d] != output_dim)
+            return 0;
     }
-    size_t flat_size = 1;
-    for (size_t i = 0; i < target->ndim; i++)
-        flat_size *= target->shape[i];
-    float* reduced = (float*) calloc(flat_size, sizeof(float));
+
+    if (grad->ndim > SIZE_MAX / sizeof(size_t) || target->ndim > SIZE_MAX / sizeof(size_t))
+        return 0;
+
+    size_t* source_indices = grad->ndim ? (size_t*) SNEPPX_malloc(grad->ndim * sizeof(size_t), 64) : NULL;
+    size_t* target_indices = target->ndim ? (size_t*) SNEPPX_malloc(target->ndim * sizeof(size_t), 64) : NULL;
+    if ((grad->ndim && !source_indices) || (target->ndim && !target_indices))
+    {
+        SNEPPX_free(source_indices, grad->ndim * sizeof(size_t));
+        SNEPPX_free(target_indices, target->ndim * sizeof(size_t));
+        return 0;
+    }
+
+    SNEPPXTensor* reduced = SNEPPX_tensor_zeros(target->shape, target->ndim, SNEPPX_FLOAT32);
     if (!reduced)
     {
-        free(g_shape);
-        free(t_shape);
-        return;
+        SNEPPX_free(source_indices, grad->ndim * sizeof(size_t));
+        SNEPPX_free(target_indices, target->ndim * sizeof(size_t));
+        return 0;
     }
-    size_t* strides_g = (size_t*) calloc(max_ndim, sizeof(size_t));
-    size_t* strides_t = (size_t*) calloc(target->ndim, sizeof(size_t));
-    if (!strides_g || !strides_t)
+
+    for (size_t flat = 0; flat < grad->size; ++flat)
     {
-        free(g_shape);
-        free(t_shape);
-        free(reduced);
-        free(strides_g);
-        free(strides_t);
-        return;
-    }
-    strides_t[target->ndim - 1] = 1;
-    for (size_t i = target->ndim; i > 1; i--)
-        strides_t[i - 2] = strides_t[i - 1] * target->shape[i - 1];
-    strides_g[max_ndim - 1] = 1;
-    for (size_t i = max_ndim; i > 1; i--)
-        strides_g[i - 2] = strides_g[i - 1] * g_shape[i - 1];
-    for (size_t i = 0; i < flat_size; i++)
-    {
-        size_t g_idx = 0;
-        size_t tmp = i;
-        for (size_t d = 0; d < target->ndim; d++)
+        size_t remaining = flat;
+        for (size_t d = grad->ndim; d > 0; --d)
         {
-            size_t t_dim_idx = tmp / strides_t[d];
-            tmp %= strides_t[d];
-            size_t g_dim = max_ndim - target->ndim + d;
-            size_t g_dim_idx = g_shape[g_dim] == 1 ? 0 : t_dim_idx;
-            g_idx += g_dim_idx * strides_g[g_dim];
+            const size_t extent = grad->shape[d - 1];
+            if (extent == 0)
+            {
+                SNEPPX_tensor_destroy(reduced);
+                SNEPPX_free(source_indices, grad->ndim * sizeof(size_t));
+                SNEPPX_free(target_indices, target->ndim * sizeof(size_t));
+                return 0;
+            }
+            source_indices[d - 1] = remaining % extent;
+            remaining /= extent;
         }
-        reduced[i] = ((float*) g->data)[g_idx];
+
+        for (size_t d = 0; d < target->ndim; ++d)
+        {
+            const size_t source_dim = leading_dims + d;
+            target_indices[d] = target->shape[d] == 1 ? 0 : source_indices[source_dim];
+        }
+
+        const float value = SNEPPX_tensor_get_f32(grad, source_indices);
+        const float accumulated = SNEPPX_tensor_get_f32(reduced, target_indices);
+        SNEPPX_tensor_set_f32(reduced, target_indices, accumulated + value);
     }
-    memcpy(g->data, reduced, flat_size * sizeof(float));
-    g->size = flat_size;
-    size_t new_ndim = target->ndim;
-    size_t* new_shape = (size_t*) SNEPPX_malloc(new_ndim * sizeof(size_t), 64);
-    if (new_shape)
+
+    SNEPPX_free(source_indices, grad->ndim * sizeof(size_t));
+    SNEPPX_free(target_indices, target->ndim * sizeof(size_t));
+    SNEPPX_tensor_destroy(grad);
+    *grad_ptr = reduced;
+    return 1;
+}
+
+static void grad_accum_to_variable(SNEPPXVariable* variable, SNEPPXTensor* new_grad)
+{
+    if (!variable || !new_grad || !reduce_grad_to_shape(&new_grad, variable->data))
     {
-        memcpy(new_shape, target->shape, new_ndim * sizeof(size_t));
+        SNEPPX_tensor_destroy(new_grad);
+        return;
     }
-    SNEPPX_free(g->shape, g->ndim * sizeof(size_t));
-    g->shape = new_shape;
-    g->ndim = new_ndim;
-    free(g_shape);
-    free(t_shape);
-    free(reduced);
-    free(strides_g);
-    free(strides_t);
+    grad_accum(&variable->grad, new_grad);
 }
 
 typedef SNEPPXTensor* (*sneppx_tensor_bin_fn_t)(const SNEPPXTensor*, const SNEPPXTensor*);
@@ -597,14 +601,12 @@ static void backward_add(void* ctx, SNEPPXTensor* grad_output)
     if (c->a->requires_grad)
     {
         SNEPPXTensor* g = SNEPPX_tensor_copy(grad_output);
-        reduce_grad_to_shape(&g, c->a->data);
-        grad_accum(&c->a->grad, g);
+        grad_accum_to_variable(c->a, g);
     }
     if (c->b->requires_grad)
     {
         SNEPPXTensor* g = SNEPPX_tensor_copy(grad_output);
-        reduce_grad_to_shape(&g, c->b->data);
-        grad_accum(&c->b->grad, g);
+        grad_accum_to_variable(c->b, g);
     }
 }
 /**
@@ -680,14 +682,12 @@ static void backward_sub(void* ctx, SNEPPXTensor* grad_output)
     if (c->a->requires_grad)
     {
         SNEPPXTensor* g = SNEPPX_tensor_copy(grad_output);
-        reduce_grad_to_shape(&g, c->a->data);
-        grad_accum(&c->a->grad, g);
+        grad_accum_to_variable(c->a, g);
     }
     if (c->b->requires_grad)
     {
         SNEPPXTensor* g = SNEPPX_tensor_neg(grad_output);
-        reduce_grad_to_shape(&g, c->b->data);
-        grad_accum(&c->b->grad, g);
+        grad_accum_to_variable(c->b, g);
     }
 }
 /**
@@ -763,14 +763,12 @@ static void backward_mul(void* ctx, SNEPPXTensor* grad_output)
     if (c->a->requires_grad)
     {
         SNEPPXTensor* ga = SNEPPX_tensor_mul(c->b->data, grad_output);
-        reduce_grad_to_shape(&ga, c->a->data);
-        grad_accum(&c->a->grad, ga);
+        grad_accum_to_variable(c->a, ga);
     }
     if (c->b->requires_grad)
     {
         SNEPPXTensor* gb = SNEPPX_tensor_mul(c->a->data, grad_output);
-        reduce_grad_to_shape(&gb, c->b->data);
-        grad_accum(&c->b->grad, gb);
+        grad_accum_to_variable(c->b, gb);
     }
 }
 /**
@@ -846,8 +844,7 @@ static void backward_div(void* ctx, SNEPPXTensor* grad_output)
     if (c->a->requires_grad)
     {
         SNEPPXTensor* ga = SNEPPX_tensor_div(grad_output, c->b->data);
-        reduce_grad_to_shape(&ga, c->a->data);
-        grad_accum(&c->a->grad, ga);
+        grad_accum_to_variable(c->a, ga);
     }
     if (c->b->requires_grad)
     {
@@ -858,8 +855,7 @@ static void backward_div(void* ctx, SNEPPXTensor* grad_output)
         SNEPPX_tensor_destroy(b2);
         SNEPPX_tensor_destroy(a_neg);
         SNEPPX_tensor_destroy(num);
-        reduce_grad_to_shape(&gb, c->b->data);
-        grad_accum(&c->b->grad, gb);
+        grad_accum_to_variable(c->b, gb);
     }
 }
 /**
@@ -958,8 +954,7 @@ static void backward_pow(void* ctx, SNEPPXTensor* grad_output)
         SNEPPX_tensor_destroy(b_minus_1);
         SNEPPX_tensor_destroy(a_pow_bm1);
         SNEPPX_tensor_destroy(da);
-        reduce_grad_to_shape(&ga, c->a->data);
-        grad_accum(&c->a->grad, ga);
+        grad_accum_to_variable(c->a, ga);
     }
     if (c->b->requires_grad && c->result)
     {
@@ -968,8 +963,7 @@ static void backward_pow(void* ctx, SNEPPXTensor* grad_output)
         SNEPPXTensor* gb = SNEPPX_tensor_mul(grad_output, db);
         SNEPPX_tensor_destroy(log_a);
         SNEPPX_tensor_destroy(db);
-        reduce_grad_to_shape(&gb, c->b->data);
-        grad_accum(&c->b->grad, gb);
+        grad_accum_to_variable(c->b, gb);
     }
 }
 /**
