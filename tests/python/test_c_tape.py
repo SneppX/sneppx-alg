@@ -239,3 +239,45 @@ def test_tape_capacity_growth_preserves_all_recorded_variables():
 
     del result, tape
     gc.collect()
+
+
+def _var_with_dtype(arr, dtype):
+    tensor = T.create(np.array(arr.shape), dtype)
+    tensor.set_data(np.ascontiguousarray(arr))
+    return V.create(tensor, 1)
+
+
+@pytest.mark.parametrize(
+    "dtype,np_dtype",
+    [
+        (ext.SNEPPXDtype.FLOAT64, np.float64),
+        (ext.SNEPPXDtype.INT64, np.int64),
+    ],
+)
+def test_variable_copy_and_detach_preserve_dtype(dtype, np_dtype):
+    values = np.array([1.25, -3.5], dtype=np_dtype)
+    variable = _var_with_dtype(values, dtype)
+
+    copied = variable.copy()
+    detached = variable.detach()
+
+    assert copied.data.dtype == dtype
+    assert detached.data.dtype == dtype
+    assert copied.requires_grad
+    assert not detached.requires_grad
+    assert np.array_equal(np.asarray(copied.data.data()), values)
+    assert np.array_equal(np.asarray(detached.data.data()), values)
+
+
+def test_variable_copy_preserves_gradient_dtype_and_values():
+    tape, variable, _ = _tape_with(np.array([[1.0, 2.0]], dtype=np.float32))
+    result = tape.mul(variable, variable)
+    tape.backward(result)
+
+    copied = variable.copy()
+
+    assert copied.grad is not None
+    assert copied.grad.dtype == variable.grad.dtype
+    assert np.array_equal(
+        np.asarray(copied.grad.data()), np.asarray(variable.grad.data())
+    )
