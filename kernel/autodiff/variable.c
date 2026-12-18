@@ -84,12 +84,16 @@ SNEPPXVariable* SNEPPX_variable_detach(SNEPPXVariable* var)
 {
     if (!var || !var->data)
         return NULL;
-    SNEPPXVariable* out =
-        SNEPPX_variable_create(SNEPPX_tensor_create(var->data->shape, var->data->ndim, SNEPPX_FLOAT32), 0);
-    if (out && out->data)
-    {
-        memcpy(out->data->data, var->data->data, var->data->size * sizeof(float));
-    }
+
+    /* Clone through the tensor API so the source dtype and logical shape are
+     * retained instead of silently reinterpreting every value as float32. */
+    SNEPPXTensor* data = SNEPPX_tensor_clone(var->data);
+    if (!data)
+        return NULL;
+
+    SNEPPXVariable* out = SNEPPX_variable_create(data, 0);
+    if (!out)
+        SNEPPX_tensor_destroy(data);
     return out;
 }
 
@@ -102,18 +106,31 @@ SNEPPXVariable* SNEPPX_variable_copy(SNEPPXVariable* var)
 {
     if (!var || !var->data)
         return NULL;
-    SNEPPXVariable* out = SNEPPX_variable_create(
-        SNEPPX_tensor_create(var->data->shape, var->data->ndim, SNEPPX_FLOAT32), var->requires_grad);
-    if (out && out->data)
+
+    SNEPPXTensor* data = SNEPPX_tensor_clone(var->data);
+    if (!data)
+        return NULL;
+
+    SNEPPXTensor* grad = NULL;
+    if (var->grad)
     {
-        memcpy(out->data->data, var->data->data, var->data->size * sizeof(float));
-        if (var->grad)
+        grad = SNEPPX_tensor_clone(var->grad);
+        if (!grad)
         {
-            out->grad = SNEPPX_tensor_create(var->grad->shape, var->grad->ndim, SNEPPX_FLOAT32);
-            if (out->grad)
-                memcpy(out->grad->data, var->grad->data, var->grad->size * sizeof(float));
+            SNEPPX_tensor_destroy(data);
+            return NULL;
         }
     }
+
+    SNEPPXVariable* out = SNEPPX_variable_create(data, var->requires_grad);
+    if (!out)
+    {
+        SNEPPX_tensor_destroy(data);
+        SNEPPX_tensor_destroy(grad);
+        return NULL;
+    }
+
+    out->grad = grad;
     return out;
 }
 
