@@ -1,6 +1,7 @@
 #include "automatic_differentiation_framework.h"
 #include "polymorphic_memory_allocator.h"
 #include <math.h>
+#include <stdint.h>
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
@@ -79,13 +80,21 @@ void SNEPPX_tape_record(SNEPPXTape* tape, SNEPPXVariable* var)
     }
     if (tape->num_vars >= tape->capacity)
     {
-        tape->capacity *= 2;
-        SNEPPXVariable** new_vars = (SNEPPXVariable**) SNEPPX_malloc(tape->capacity * sizeof(SNEPPXVariable*), 64);
+        /* Keep the current allocation and its capacity consistent if growth
+         * fails. Update the capacity only after the replacement succeeds. */
+        if (tape->capacity > SIZE_MAX / sizeof(*tape->vars) / 2)
+            return;
+
+        const size_t old_capacity = tape->capacity;
+        const size_t new_capacity = old_capacity * 2;
+        SNEPPXVariable** new_vars = (SNEPPXVariable**) SNEPPX_malloc(new_capacity * sizeof(*tape->vars), 64);
         if (!new_vars)
             return;
-        memcpy(new_vars, tape->vars, tape->num_vars * sizeof(SNEPPXVariable*));
-        SNEPPX_free(tape->vars, tape->capacity / 2 * sizeof(SNEPPXVariable*));
+
+        memcpy(new_vars, tape->vars, tape->num_vars * sizeof(*tape->vars));
+        SNEPPX_free(tape->vars, old_capacity * sizeof(*tape->vars));
         tape->vars = new_vars;
+        tape->capacity = new_capacity;
     }
     tape->vars[tape->num_vars++] = var;
     if (tape->checkpointing && var->backward_ctx && var->recompute_ctx)

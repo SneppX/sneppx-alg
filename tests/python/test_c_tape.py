@@ -222,3 +222,20 @@ def test_tape_teardown_clean_exit_subprocess():
     )
     assert proc.returncode == 0, (proc.returncode, proc.stdout, proc.stderr)
     assert "tape-ok" in proc.stdout
+
+
+def test_tape_capacity_growth_preserves_all_recorded_variables():
+    """Recording beyond multiple capacity boundaries must remain safe."""
+    tape = ext._Tape.create()
+    variables = [_var(np.array([float(i)], dtype=np.float32)) for i in range(130)]
+
+    for variable in variables:
+        tape.record(variable)
+
+    # Exercise an operation using variables recorded on opposite sides of
+    # both growth boundaries (64 -> 128 -> 256).
+    result = tape.add(variables[0], variables[-1])
+    assert np.allclose(np.asarray(result.data.data()), [129.0])
+
+    del result, tape
+    gc.collect()
