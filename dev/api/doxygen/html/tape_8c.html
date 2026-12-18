@@ -95,6 +95,7 @@ $(function(){initNavTree('tape_8c.html','',''); });
 <div class="textblock"><code>#include &quot;<a class="el" href="automatic__differentiation__framework_8h_source.html">automatic_differentiation_framework.h</a>&quot;</code><br />
 <code>#include &quot;<a class="el" href="polymorphic__memory__allocator_8h_source.html">polymorphic_memory_allocator.h</a>&quot;</code><br />
 <code>#include &lt;math.h&gt;</code><br />
+<code>#include &lt;stdint.h&gt;</code><br />
 <code>#include &lt;stdio.h&gt;</code><br />
 <code>#include &lt;stdlib.h&gt;</code><br />
 <code>#include &lt;string.h&gt;</code><br />
@@ -103,28 +104,29 @@ Include dependency graph for tape.c:</div>
 <div class="dyncontent">
 <div class="center"><img src="tape_8c__incl.png" border="0" usemap="#akernel_2autodiff_2tape_8c" loading="lazy" alt=""/></div>
 <map name="akernel_2autodiff_2tape_8c" id="akernel_2autodiff_2tape_8c">
-<area shape="rect" title=" " alt="" coords="317,5,476,33"/>
+<area shape="rect" title=" " alt="" coords="425,5,584,33"/>
 <area shape="rect" href="automatic__differentiation__framework_8h.html" title=" " alt="" coords="23,81,210,126"/>
-<area shape="poly" title=" " alt="" coords="350,35,206,79,204,74,354,32"/>
+<area shape="poly" title=" " alt="" coords="441,36,226,82,224,77,444,32"/>
+<area shape="rect" title=" " alt="" coords="279,266,349,294"/>
+<area shape="poly" title=" " alt="" coords="495,32,462,82,447,120,440,153,432,185,411,220,386,243,359,261,357,256,383,239,407,217,427,183,435,151,441,119,457,80,491,35"/>
 <area shape="rect" href="polymorphic__memory__allocator_8h.html" title=" " alt="" coords="232,174,396,218"/>
-<area shape="poly" title=" " alt="" coords="360,35,333,55,319,67,308,82,302,100,300,120,304,160,299,157,294,120,297,99,304,80,315,64,329,51,364,32"/>
-<area shape="rect" title=" " alt="" coords="318,90,385,117"/>
-<area shape="poly" title=" " alt="" coords="391,32,368,78,364,74,387,35"/>
-<area shape="rect" title=" " alt="" coords="409,90,475,117"/>
-<area shape="poly" title=" " alt="" coords="405,31,430,76,425,75,403,36"/>
-<area shape="rect" title=" " alt="" coords="499,90,569,117"/>
-<area shape="poly" title=" " alt="" coords="419,31,502,81,496,81,418,36"/>
-<area shape="rect" title=" " alt="" coords="592,90,662,117"/>
-<area shape="poly" title=" " alt="" coords="441,31,582,78,588,83,583,83,580,84,441,36"/>
+<area shape="poly" title=" " alt="" coords="485,32,451,57,417,83,376,123,341,164,338,159,372,120,414,79,448,52,480,35"/>
+<area shape="rect" title=" " alt="" coords="471,90,538,117"/>
+<area shape="poly" title=" " alt="" coords="506,31,507,75,502,73,503,36"/>
+<area shape="rect" title=" " alt="" coords="563,90,628,117"/>
+<area shape="poly" title=" " alt="" coords="520,31,573,80,567,79,519,36"/>
+<area shape="rect" title=" " alt="" coords="653,90,722,117"/>
+<area shape="poly" title=" " alt="" coords="534,31,642,79,647,83,642,83,640,83,534,36"/>
+<area shape="rect" title=" " alt="" coords="745,90,816,117"/>
+<area shape="poly" title=" " alt="" coords="565,31,647,51,735,78,743,83,737,83,733,84,645,56,565,36"/>
 <area shape="rect" href="multidimensional__tensor__engine_8h.html" title=" " alt="" coords="25,174,208,218"/>
 <area shape="poly" title=" " alt="" coords="118,124,119,159,114,158,116,128"/>
 <area shape="rect" title=" " alt="" coords="80,266,153,294"/>
 <area shape="poly" title=" " alt="" coords="63,129,37,148,15,175,8,196,15,217,38,242,68,261,63,263,34,246,10,220,3,196,10,172,33,144,65,124"/>
 <area shape="poly" title=" " alt="" coords="118,217,119,252,114,250,115,221"/>
-<area shape="rect" title=" " alt="" coords="228,266,298,294"/>
-<area shape="poly" title=" " alt="" coords="156,216,229,258,224,259,155,222"/>
+<area shape="poly" title=" " alt="" coords="170,216,271,259,266,261,168,222"/>
 <area shape="poly" title=" " alt="" coords="264,219,163,262,161,257,259,219"/>
-<area shape="poly" title=" " alt="" coords="303,217,281,255,278,251,298,220"/>
+<area shape="poly" title=" " alt="" coords="316,217,316,252,312,249,312,221"/>
 </map>
 </div>
 </div>
@@ -180,7 +182,7 @@ Variables</h2></td></tr>
 
 <p>Perform No Grad Enter. </p>
 
-<p class="definition">Definition at line <a class="el" href="tape_8c_source.html#l00320">320</a> of file <a class="el" href="tape_8c_source.html">tape.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="tape_8c_source.html#l00329">329</a> of file <a class="el" href="tape_8c_source.html">tape.c</a>.</p>
 
 </div>
 </div>
@@ -201,7 +203,7 @@ Variables</h2></td></tr>
 
 <p>Perform No Grad Exit. </p>
 
-<p class="definition">Definition at line <a class="el" href="tape_8c_source.html#l00327">327</a> of file <a class="el" href="tape_8c_source.html">tape.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="tape_8c_source.html#l00336">336</a> of file <a class="el" href="tape_8c_source.html">tape.c</a>.</p>
 
 </div>
 </div>
@@ -223,7 +225,7 @@ Variables</h2></td></tr>
 <p>Perform No Grad Is Active. </p>
 <dl class="section return"><dt>Returns</dt><dd>0 on success, -1 on error. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="tape_8c_source.html#l00337">337</a> of file <a class="el" href="tape_8c_source.html">tape.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="tape_8c_source.html#l00346">346</a> of file <a class="el" href="tape_8c_source.html">tape.c</a>.</p>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
@@ -458,7 +460,7 @@ Here is the caller graph for this function:</div>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="tape_8c_source.html#l00224">224</a> of file <a class="el" href="tape_8c_source.html">tape.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="tape_8c_source.html#l00233">233</a> of file <a class="el" href="tape_8c_source.html">tape.c</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -534,7 +536,7 @@ Here is the caller graph for this function:</div>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="tape_8c_source.html#l00102">102</a> of file <a class="el" href="tape_8c_source.html">tape.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="tape_8c_source.html#l00111">111</a> of file <a class="el" href="tape_8c_source.html">tape.c</a>.</p>
 
 </div>
 </div>
@@ -561,7 +563,7 @@ Here is the caller graph for this function:</div>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="tape_8c_source.html#l00111">111</a> of file <a class="el" href="tape_8c_source.html">tape.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="tape_8c_source.html#l00120">120</a> of file <a class="el" href="tape_8c_source.html">tape.c</a>.</p>
 
 </div>
 </div>
@@ -592,7 +594,7 @@ Here is the caller graph for this function:</div>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="tape_8c_source.html#l00347">347</a> of file <a class="el" href="tape_8c_source.html">tape.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="tape_8c_source.html#l00356">356</a> of file <a class="el" href="tape_8c_source.html">tape.c</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -624,7 +626,7 @@ Here is the call graph for this function:</div>
 <p>Create Tape. </p>
 <dl class="section return"><dt>Returns</dt><dd>Pointer on success, NULL on error. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="tape_8c_source.html#l00028">28</a> of file <a class="el" href="tape_8c_source.html">tape.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="tape_8c_source.html#l00029">29</a> of file <a class="el" href="tape_8c_source.html">tape.c</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -675,7 +677,7 @@ Here is the caller graph for this function:</div>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="tape_8c_source.html#l00049">49</a> of file <a class="el" href="tape_8c_source.html">tape.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="tape_8c_source.html#l00050">50</a> of file <a class="el" href="tape_8c_source.html">tape.c</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -728,7 +730,7 @@ Here is the caller graph for this function:</div>
 <p>Perform Tape Global Norm. </p>
 <dl class="section return"><dt>Returns</dt><dd>The result value, or 0 on error. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="tape_8c_source.html#l00297">297</a> of file <a class="el" href="tape_8c_source.html">tape.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="tape_8c_source.html#l00306">306</a> of file <a class="el" href="tape_8c_source.html">tape.c</a>.</p>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
@@ -769,7 +771,7 @@ Here is the caller graph for this function:</div>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="tape_8c_source.html#l00068">68</a> of file <a class="el" href="tape_8c_source.html">tape.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="tape_8c_source.html#l00069">69</a> of file <a class="el" href="tape_8c_source.html">tape.c</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -957,7 +959,7 @@ Here is the caller graph for this function:</div>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="tape_8c_source.html#l00278">278</a> of file <a class="el" href="tape_8c_source.html">tape.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="tape_8c_source.html#l00287">287</a> of file <a class="el" href="tape_8c_source.html">tape.c</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -1010,7 +1012,7 @@ Here is the call graph for this function:</div>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="tape_8c_source.html#l00117">117</a> of file <a class="el" href="tape_8c_source.html">tape.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="tape_8c_source.html#l00126">126</a> of file <a class="el" href="tape_8c_source.html">tape.c</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -1061,7 +1063,7 @@ Here is the caller graph for this function:</div>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="tape_8c_source.html#l00316">316</a> of file <a class="el" href="tape_8c_source.html">tape.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="tape_8c_source.html#l00325">325</a> of file <a class="el" href="tape_8c_source.html">tape.c</a>.</p>
 
 </div>
 </div>
