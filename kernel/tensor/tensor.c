@@ -99,6 +99,26 @@ static int compute_offset_flat_checked(const SNEPPXTensor* tensor, size_t flat_i
     return 1;
 }
 
+static int tensor_copy_logical_elements(SNEPPXTensor* dst, const SNEPPXTensor* src)
+{
+    if (!dst || !src || dst->size != src->size || dst->item_size != src->item_size)
+        return 0;
+    if (src->size == 0)
+        return 1;
+    if (!dst->data || !src->data)
+        return 0;
+
+    for (size_t flat = 0; flat < src->size; ++flat)
+    {
+        size_t source_offset = 0;
+        if (!compute_offset_flat_checked(src, flat, &source_offset))
+            return 0;
+        memcpy((unsigned char*) dst->data + flat * dst->item_size,
+               (const unsigned char*) src->data + source_offset * src->item_size, src->item_size);
+    }
+    return 1;
+}
+
 static void* aligned_alloc_wrapper(size_t size, size_t alignment)
 {
     return SNEPPX_malloc(size, alignment);
@@ -944,7 +964,11 @@ SNEPPXTensor* SNEPPX_tensor_copy(const SNEPPXTensor* src)
     SNEPPXTensor* dst = SNEPPX_tensor_create(src->shape, src->ndim, src->dtype);
     if (!dst)
         return NULL;
-    memcpy(dst->data, src->data, src->size * src->item_size);
+    if (!tensor_copy_logical_elements(dst, src))
+    {
+        SNEPPX_tensor_destroy(dst);
+        return NULL;
+    }
     return dst;
 }
 
@@ -4054,35 +4078,15 @@ SNEPPXTensor* SNEPPX_tensor_contiguous(const SNEPPXTensor* src)
         SNEPPX_storage_retain(src->storage);
         return SNEPPX_tensor_as_strided(src, src->offset, src->shape, src->ndim, src->strides);
     }
+
     SNEPPXTensor* result = SNEPPX_tensor_create(src->shape, src->ndim, src->dtype);
     if (!result)
         return NULL;
-    /* Strided copy: iterate over all indices */
-    unsigned char* dst = (unsigned char*) result->data;
-    unsigned char* src_data = (unsigned char*) src->data;
-    size_t is = src->item_size;
-    size_t* indices = (size_t*) aligned_alloc_wrapper(src->ndim * sizeof(size_t), 64);
-    if (!indices)
+    if (!tensor_copy_logical_elements(result, src))
     {
         SNEPPX_tensor_destroy(result);
         return NULL;
     }
-    memset(indices, 0, src->ndim * sizeof(size_t));
-    for (size_t flat = 0; flat < src->size; flat++)
-    {
-        size_t tmp = flat;
-        for (size_t i = src->ndim; i > 0; i--)
-        {
-            indices[i - 1] = (src->strides[i - 1] > 0) ? (tmp / src->strides[i - 1]) % src->shape[i - 1] : 0;
-            if (src->strides[i - 1] > 0)
-                tmp %= src->strides[i - 1];
-        }
-        size_t offset = 0;
-        for (size_t i = 0; i < src->ndim; i++)
-            offset += indices[i] * src->strides[i];
-        memcpy(dst + flat * is, src_data + offset * is, is);
-    }
-    SNEPPX_free(indices, src->ndim * sizeof(size_t));
     return result;
 }
 
