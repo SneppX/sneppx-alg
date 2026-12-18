@@ -123,106 +123,97 @@ void SNEPPX_tape_checkpoint_end(SNEPPXTape* tape)
         tape->checkpointing = 0;
 }
 
-static void tape_topological_sort(SNEPPXTape* tape, SNEPPXVariable** sorted, size_t* num_sorted)
+static int tape_topological_sort(SNEPPXTape* tape, SNEPPXVariable** sorted, size_t* num_sorted)
 {
-    if (!tape || !sorted)
-        return;
-    size_t n = tape->num_vars;
-    if (n == 0)
-        return;
-    int* visited = (int*) SNEPPX_malloc(n * sizeof(int), 64);
-    if (!visited)
-        return;
-    memset(visited, 0, n * sizeof(int));
+    if (!tape || !sorted || !num_sorted)
+        return 0;
+
+    const size_t n = tape->num_vars;
     *num_sorted = 0;
+    if (n == 0)
+        return 1;
+    if (n > SIZE_MAX / sizeof(size_t))
+        return 0;
 
-    /* DFS-based topological sort: for each node, visit all parents first */
-    for (size_t i = 0; i < n; i++)
+    /* State: 0 = unvisited, 1 = on the active DFS path, 2 = complete. */
+    size_t* stack = (size_t*) SNEPPX_malloc(n * sizeof(*stack), 64);
+    size_t* next_parent = (size_t*) SNEPPX_malloc(n * sizeof(*next_parent), 64);
+    unsigned char* state = (unsigned char*) SNEPPX_malloc(n * sizeof(*state), 64);
+    if (!stack || !next_parent || !state)
     {
-        if (visited[i])
-            continue;
-        /* Simple stack-based DFS post-order */
-        size_t stack_cap = 64;
-        size_t* stack = (size_t*) SNEPPX_malloc(stack_cap * sizeof(size_t), 64);
-        int* on_stack = (int*) SNEPPX_malloc(n * sizeof(int), 64);
-        if (!stack || !on_stack)
-        {
-            SNEPPX_free(stack, stack_cap * sizeof(size_t));
-            SNEPPX_free(on_stack, n * sizeof(int));
-            break;
-        }
-        memset(on_stack, 0, n * sizeof(int));
-        size_t sp = 0;
-        stack[sp++] = i;
-        on_stack[i] = 1;
-
-        size_t loop_guard = 0;
-        while (sp > 0)
-        {
-            if (++loop_guard > 1000000)
-            {
-                fprintf(stderr, "ERROR: tape_topological_sort infinite loop at i=%zu sp=%zu n=%zu\n", i, sp, n);
-                break;
-            }
-            size_t idx = stack[sp - 1];
-            SNEPPXVariable* var = tape->vars[idx];
-            int all_parents_visited = 1;
-            if (var && var->parents)
-            {
-                for (size_t p = 0; p < var->num_parents; p++)
-                {
-                    SNEPPXVariable* parent = var->parents[p];
-                    if (!parent)
-                        continue;
-                    /* Find parent index in tape vars */
-                    int found = 0;
-                    for (size_t pi = 0; pi < n; pi++)
-                    {
-                        if (tape->vars[pi] == parent)
-                        {
-                            found = 1;
-                            if (!visited[pi])
-                            {
-                                if (!on_stack[pi])
-                                {
-                                    /* Grow stack if needed */
-                                    if (sp >= stack_cap)
-                                    {
-                                        stack_cap *= 2;
-                                        size_t* ns = (size_t*) SNEPPX_malloc(stack_cap * sizeof(size_t), 64);
-                                        if (!ns)
-                                            break;
-                                        memcpy(ns, stack, sp * sizeof(size_t));
-                                        SNEPPX_free(stack, stack_cap / 2 * sizeof(size_t));
-                                        stack = ns;
-                                    }
-                                    stack[sp++] = pi;
-                                    on_stack[pi] = 1;
-                                    all_parents_visited = 0;
-                                }
-                            }
-                            break;
-                        }
-                    }
-                    /* If parent not found on tape, treat as visited (no backward needed) */
-                    if (!found)
-                        continue;
-                    if (!all_parents_visited)
-                        break;
-                }
-            }
-            if (all_parents_visited)
-            {
-                visited[idx] = 1;
-                sorted[(*num_sorted)++] = var;
-                on_stack[idx] = 0;
-                sp--;
-            }
-        }
-        SNEPPX_free(on_stack, n * sizeof(int));
-        SNEPPX_free(stack, stack_cap * sizeof(size_t));
+        SNEPPX_free(stack, n * sizeof(*stack));
+        SNEPPX_free(next_parent, n * sizeof(*next_parent));
+        SNEPPX_free(state, n * sizeof(*state));
+        return 0;
     }
-    SNEPPX_free(visited, n * sizeof(int));
+    memset(state, 0, n * sizeof(*state));
+
+    int success = 1;
+    for (size_t root = 0; root < n && success; ++root)
+    {
+        if (state[root] != 0)
+            continue;
+
+        size_t stack_size = 1;
+        stack[0] = root;
+        next_parent[0] = 0;
+        state[root] = 1;
+
+        while (stack_size > 0)
+        {
+            const size_t top = stack_size - 1;
+            const size_t index = stack[top];
+            SNEPPXVariable* var = tape->vars[index];
+
+            if (var && var->parents && next_parent[top] < var->num_parents)
+            {
+                SNEPPXVariable* parent = var->parents[next_parent[top]++];
+                if (!parent)
+                    continue;
+
+                size_t parent_index = 0;
+                while (parent_index < n && tape->vars[parent_index] != parent)
+                    ++parent_index;
+
+                /* Parents outside this tape are not owned or traversed here. */
+                if (parent_index == n)
+                    continue;
+
+                if (state[parent_index] == 1)
+                {
+                    /* A back-edge means the graph is cyclic, not a DAG. */
+                    success = 0;
+                    break;
+                }
+
+                if (state[parent_index] == 0)
+                {
+                    if (stack_size >= n)
+                    {
+                        success = 0;
+                        break;
+                    }
+                    stack[stack_size] = parent_index;
+                    next_parent[stack_size] = 0;
+                    state[parent_index] = 1;
+                    ++stack_size;
+                }
+                continue;
+            }
+
+            state[index] = 2;
+            sorted[(*num_sorted)++] = var;
+            --stack_size;
+        }
+    }
+
+    SNEPPX_free(stack, n * sizeof(*stack));
+    SNEPPX_free(next_parent, n * sizeof(*next_parent));
+    SNEPPX_free(state, n * sizeof(*state));
+
+    if (!success)
+        *num_sorted = 0;
+    return success;
 }
 
 /**
@@ -234,26 +225,37 @@ void SNEPPX_tape_backward(SNEPPXTape* tape, SNEPPXVariable* loss)
 {
     if (!tape || !loss)
         return;
+    if (!loss->data)
+    {
+        if (loss->grad)
+        {
+            SNEPPX_tensor_destroy(loss->grad);
+            loss->grad = NULL;
+        }
+        return;
+    }
 
     if (loss->grad)
         SNEPPX_tensor_destroy(loss->grad);
     loss->grad = SNEPPX_tensor_ones(loss->data->shape, loss->data->ndim, SNEPPX_FLOAT32);
+    if (!loss->grad)
+        return;
 
     SNEPPXVariable** sorted = NULL;
     size_t n = tape->num_vars;
     size_t num_sorted = 0;
-    if (n > 0)
-    {
-        sorted = (SNEPPXVariable**) SNEPPX_malloc(n * sizeof(SNEPPXVariable*), 64);
-        if (sorted)
-        {
-            tape_topological_sort(tape, sorted, &num_sorted);
-        }
-    }
+    if (n == 0)
+        return;
+    if (n > SIZE_MAX / sizeof(*sorted))
+        goto abort_backward;
+
+    sorted = (SNEPPXVariable**) SNEPPX_malloc(n * sizeof(*sorted), 64);
+    if (!sorted || !tape_topological_sort(tape, sorted, &num_sorted))
+        goto abort_backward;
 
     for (size_t i = num_sorted; i > 0; i--)
     {
-        SNEPPXVariable* var = sorted ? sorted[i - 1] : tape->vars[i - 1];
+        SNEPPXVariable* var = sorted[i - 1];
         if (!var || !var->backward_fn || !var->grad)
             continue;
         if (!var->backward_ctx && var->checkpointed && var->recompute_ctx)
@@ -277,8 +279,15 @@ void SNEPPX_tape_backward(SNEPPXTape* tape, SNEPPXVariable* loss)
         }
     }
 
+    SNEPPX_free(sorted, n * sizeof(*sorted));
+    return;
+
+abort_backward:
     if (sorted)
-        SNEPPX_free(sorted, n * sizeof(SNEPPXVariable*));
+        SNEPPX_free(sorted, n * sizeof(*sorted));
+    SNEPPX_tensor_destroy(loss->grad);
+    loss->grad = NULL;
+    fprintf(stderr, "ERROR: tape backward aborted: graph traversal failed or graph contains a cycle\n");
 }
 
 /**

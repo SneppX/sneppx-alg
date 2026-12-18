@@ -1,4 +1,5 @@
 #include "automatic_differentiation_framework.h"
+#include "polymorphic_memory_allocator.h"
 #include "test_gtest.h"
 #include <math.h>
 #include <stdio.h>
@@ -494,6 +495,123 @@ static void test_concat_backward(void)
     SNEPPX_tape_destroy(tape);
 }
 
+static void test_tape_backward_deep_reverse_record_order(void)
+{
+    enum
+    {
+        CHAIN_LENGTH = 70
+    };
+    size_t shape[] = {1};
+    SNEPPXTape* tape = SNEPPX_tape_create();
+    SNEPPXVariable* chain[CHAIN_LENGTH + 1];
+    SX_ASSERT_NOT_NULL(tape, "deep chain tape");
+    if (!tape)
+        return;
+
+    SNEPPXTensor* initial = SNEPPX_tensor_ones(shape, 1, SNEPPX_FLOAT32);
+    SX_ASSERT_NOT_NULL(initial, "deep chain input tensor");
+    if (!initial)
+    {
+        SNEPPX_tape_destroy(tape);
+        return;
+    }
+
+    chain[0] = SNEPPX_variable_create(initial, 1);
+    SX_ASSERT_NOT_NULL(chain[0], "deep chain input");
+    if (!chain[0])
+    {
+        SNEPPX_tensor_destroy(initial);
+        SNEPPX_tape_destroy(tape);
+        return;
+    }
+
+    for (size_t i = 1; i <= CHAIN_LENGTH; ++i)
+    {
+        chain[i] = SNEPPX_neg(NULL, chain[i - 1]);
+        SX_ASSERT_NOT_NULL(chain[i], "deep chain operation");
+        if (!chain[i])
+        {
+            for (size_t j = 0; j < i; ++j)
+                SNEPPX_variable_destroy(chain[j]);
+            SNEPPX_tape_destroy(tape);
+            return;
+        }
+    }
+
+    /* Reverse insertion order forces DFS to walk more than 64 parent edges. */
+    for (size_t i = CHAIN_LENGTH + 1; i > 0; --i)
+        SNEPPX_tape_record(tape, chain[i - 1]);
+
+    SNEPPX_tape_backward(tape, chain[CHAIN_LENGTH]);
+    SX_ASSERT_NOT_NULL(chain[0]->grad, "deep chain input gradient");
+    if (chain[0]->grad)
+    {
+        SX_ASSERT_NEAR(((float*) chain[0]->grad->data)[0], 1.0f, 1e-6f, "deep chain gradient");
+    }
+    SNEPPX_tape_destroy(tape);
+}
+
+static void test_tape_backward_rejects_cyclic_graph(void)
+{
+    size_t shape[] = {1};
+    SNEPPXTape* tape = SNEPPX_tape_create();
+    SNEPPXTensor* tensor_a = SNEPPX_tensor_ones(shape, 1, SNEPPX_FLOAT32);
+    SNEPPXTensor* tensor_b = SNEPPX_tensor_ones(shape, 1, SNEPPX_FLOAT32);
+    SX_ASSERT_NOT_NULL(tape, "cycle tape");
+    SX_ASSERT_NOT_NULL(tensor_a, "cycle tensor a");
+    SX_ASSERT_NOT_NULL(tensor_b, "cycle tensor b");
+    if (!tape || !tensor_a || !tensor_b)
+    {
+        SNEPPX_tape_destroy(tape);
+        SNEPPX_tensor_destroy(tensor_a);
+        SNEPPX_tensor_destroy(tensor_b);
+        return;
+    }
+
+    SNEPPXVariable* a = SNEPPX_variable_create(tensor_a, 1);
+    SNEPPXVariable* b = SNEPPX_variable_create(tensor_b, 1);
+    SX_ASSERT_NOT_NULL(a, "cycle node a");
+    SX_ASSERT_NOT_NULL(b, "cycle node b");
+    if (!a || !b)
+    {
+        if (!a)
+            SNEPPX_tensor_destroy(tensor_a);
+        if (!b)
+            SNEPPX_tensor_destroy(tensor_b);
+        SNEPPX_variable_destroy(a);
+        SNEPPX_variable_destroy(b);
+        SNEPPX_tape_destroy(tape);
+        return;
+    }
+
+    a->parents = (SNEPPXVariable**) SNEPPX_malloc(sizeof(*a->parents), 64);
+    b->parents = (SNEPPXVariable**) SNEPPX_malloc(sizeof(*b->parents), 64);
+    SX_ASSERT_NOT_NULL(a->parents, "cycle edge a allocation");
+    SX_ASSERT_NOT_NULL(b->parents, "cycle edge b allocation");
+    if (!a->parents || !b->parents)
+    {
+        SNEPPX_free(a->parents, sizeof(*a->parents));
+        SNEPPX_free(b->parents, sizeof(*b->parents));
+        a->parents = NULL;
+        b->parents = NULL;
+        SNEPPX_variable_destroy(a);
+        SNEPPX_variable_destroy(b);
+        SNEPPX_tape_destroy(tape);
+        return;
+    }
+
+    a->parents[0] = b;
+    a->num_parents = 1;
+    b->parents[0] = a;
+    b->num_parents = 1;
+    SNEPPX_tape_record(tape, a);
+    SNEPPX_tape_record(tape, b);
+
+    SNEPPX_tape_backward(tape, b);
+    SX_ASSERT_NULL(b->grad, "cyclic graph aborts before retaining a partial gradient");
+    SNEPPX_tape_destroy(tape);
+}
+
 TEST(test_autodiff, variable_create)
 {
     test_variable_create();
@@ -597,4 +715,12 @@ TEST(test_autodiff, transpose_backward)
 TEST(test_autodiff, concat_backward)
 {
     test_concat_backward();
+}
+TEST(test_autodiff, tape_backward_deep_reverse_record_order)
+{
+    test_tape_backward_deep_reverse_record_order();
+}
+TEST(test_autodiff, tape_backward_rejects_cyclic_graph)
+{
+    test_tape_backward_rejects_cyclic_graph();
 }
