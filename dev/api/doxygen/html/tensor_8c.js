@@ -143,6 +143,7 @@ var tensor_8c =
     [ "SNEPPX_tensor_var", "tensor_8c.html#aca31b0f5ada4e9f24e7f36f3fec12d6a", null ],
     [ "SNEPPX_tensor_where", "tensor_8c.html#a74dee84a57a5eef04099c80510c2ecd6", null ],
     [ "SNEPPX_tensor_zeros", "tensor_8c.html#a9b439187673d93eb82417f960f7bfa8f", null ],
+    [ "tensor_copy_logical_elements", "tensor_8c.html#a9c5611c7ed7d415691ac5896b695b784", null ],
     [ "tensor_prep_contiguous", "tensor_8c.html#a288df43c51c41ea15667447d4abda1e5", null ],
     [ "tensor_view_alloc", "tensor_8c.html#a0435f20131e8a7b73d12be7d7ef5d58f", null ],
     [ "unary_op", "tensor_8c.html#a7838c7caa90e0117f0ed208e32379baf", null ],

@@ -1,82 +1,86 @@
 <map id="backward_log_softmax" name="backward_log_softmax">
-<area shape="rect" id="Node000001" title=" " alt="" coords="5,460,177,487"/>
-<area shape="rect" id="Node000002" href="$ops_8c.html#a6952b1a6e8fe3f485287ec0ae3356805" title=" " alt="" coords="726,54,827,82"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="90,459,94,392,100,344,111,292,127,238,151,185,182,138,223,98,261,80,314,67,377,59,447,55,591,55,713,62,708,65,591,60,448,60,378,64,315,72,263,85,226,102,186,141,155,188,132,240,116,293,105,345,99,392,95,460"/>
-<area shape="rect" id="Node000003" href="$tensor_8c.html#ad054e4c60272e5bea3021d35186edae5" title="Destroy Tensor." alt="" coords="944,206,1120,234"/>
-<area shape="poly" id="edge9_Node000001_Node000003" title=" " alt="" coords="113,457,223,389,343,312,438,255,487,232,540,213,602,196,677,183,733,176,776,174,876,183,967,201,962,203,875,188,776,180,733,181,678,188,603,202,542,218,489,237,441,259,346,317,226,393,117,461"/>
-<area shape="rect" id="Node000004" href="$allocator_8c.html#a546cd41b754723a20662fae2dfaa72d5" title="Free Free." alt="" coords="1464,358,1570,386"/>
-<area shape="poly" id="edge7_Node000001_Node000004" title=" " alt="" coords="89,459,92,387,97,335,108,278,124,218,148,159,180,105,223,60,262,31,299,14,334,5,370,3,446,9,540,15,1033,15,1075,18,1115,26,1154,38,1192,55,1264,97,1329,148,1386,203,1434,257,1501,346,1495,345,1430,261,1382,207,1325,152,1261,102,1190,59,1152,43,1114,31,1074,23,1033,20,540,20,446,14,370,8,335,10,301,19,265,36,226,64,184,109,152,162,129,220,113,279,103,336,97,387,95,460"/>
-<area shape="rect" id="Node000007" href="$allocator_8c.html#a9a159410589cec244445c8abaa1905ff" title="Perform Malloc." alt="" coords="1666,713,1789,741"/>
-<area shape="poly" id="edge8_Node000001_Node000007" title=" " alt="" coords="101,485,157,568,200,624,253,682,315,737,384,783,421,801,459,815,499,824,540,827,1288,827,1342,825,1397,818,1505,797,1601,770,1673,747,1678,746,1602,775,1506,802,1398,823,1343,830,1288,832,540,832,498,829,458,820,419,806,381,788,311,741,249,686,196,627,152,571,101,491"/>
-<area shape="rect" id="Node000008" href="$tensor_8c.html#a2b693c566e721175a26186a61b421557" title="Perform Tensor Expand." alt="" coords="454,333,629,361"/>
-<area shape="poly" id="edge10_Node000001_Node000008" title=" " alt="" coords="142,457,475,363,473,368,144,462"/>
-<area shape="rect" id="Node000015" href="$tensor_8c.html#a11110f02db88bcea348d31d3f4937a6d" title="Perform Tensor Mul." alt="" coords="239,866,391,894"/>
-<area shape="poly" id="edge24_Node000001_Node000015" title=" " alt="" coords="93,485,103,551,123,647,140,700,162,753,191,803,227,846,240,859,235,858,223,850,186,806,157,755,135,702,118,649,98,552,93,490"/>
-<area shape="rect" id="Node000018" href="$tensor_8c.html#a4c59b519f4bca447e0d64b531c6460b8" title="Perform Tensor Softmax." alt="" coords="225,512,405,539"/>
-<area shape="poly" id="edge27_Node000001_Node000018" title=" " alt="" coords="153,486,239,506,235,509,155,491"/>
-<area shape="rect" id="Node000021" href="$tensor_8c.html#aeab0a1566c7a39b08d7854180b0a9bc1" title="Perform Tensor Sub." alt="" coords="240,918,390,946"/>
-<area shape="poly" id="edge31_Node000001_Node000021" title=" " alt="" coords="93,485,98,561,104,614,115,673,131,735,154,796,186,853,227,904,232,910,227,909,223,907,181,856,149,798,126,736,110,674,99,615,93,562,92,491"/>
-<area shape="rect" id="Node000022" href="$tensor_8c.html#a09e03a1346de7bf2fa5aa858a0dc4a8a" title="Perform Tensor Sum." alt="" coords="237,460,392,487"/>
-<area shape="poly" id="edge32_Node000001_Node000022" title=" " alt="" coords="176,471,224,472,220,475,179,476"/>
-<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="826,78,877,98,914,120,949,146,1007,196,1002,196,946,150,911,125,874,103,827,83"/>
-<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="1120,208,1181,206,1249,209,1319,221,1386,243,1422,264,1453,291,1500,346,1495,345,1449,294,1419,268,1384,248,1318,226,1249,215,1181,211,1121,213"/>
-<area shape="rect" id="Node000006" href="$tensor_8c.html#ab304e494ae590b3cf08d4ff51aa3c1f3" title="Perform Storage Release." alt="" coords="1195,257,1378,285"/>
-<area shape="poly" id="edge5_Node000003_Node000006" title=" " alt="" coords="1105,232,1201,253,1196,254,1105,237"/>
-<area shape="rect" id="Node000005" href="$allocator_8c.html#a8fc7ef1ca4e4fa6cbb46f2eab3388c31" title="Perform Secure Zero." alt="" coords="1649,358,1806,386"/>
-<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="1570,370,1636,372,1631,373,1571,375"/>
-<area shape="poly" id="edge6_Node000006_Node000004" title=" " alt="" coords="1337,283,1386,300,1481,350,1476,350,1384,305,1337,288"/>
-<area shape="poly" id="edge15_Node000008_Node000003" title=" " alt="" coords="554,331,604,285,639,262,676,243,740,225,805,214,870,210,931,212,926,214,870,215,806,220,741,230,678,248,641,266,608,290,558,334"/>
-<area shape="poly" id="edge14_Node000008_Node000004" title=" " alt="" coords="629,341,961,336,1173,340,1386,351,1451,360,1446,361,1385,356,1172,345,961,342,630,346"/>
-<area shape="rect" id="Node000009" href="$tensor_8c.html#a8718f6b07c19ae1a8135484b05c11210" title=" " alt="" coords="1433,637,1601,665"/>
-<area shape="poly" id="edge11_Node000008_Node000009" title=" " alt="" coords="629,346,810,352,1032,368,1142,381,1242,398,1326,419,1359,432,1387,446,1410,464,1432,485,1467,532,1492,581,1509,624,1504,621,1487,583,1462,535,1428,488,1407,468,1384,450,1357,437,1324,424,1241,403,1141,386,1031,373,810,357,630,351"/>
-<area shape="rect" id="Node000010" href="$tensor_8c.html#a60f39571f54410661234fbd53acc5c67" title=" " alt="" coords="715,257,838,285"/>
-<area shape="poly" id="edge13_Node000008_Node000010" title=" " alt="" coords="586,330,719,288,715,291,588,335"/>
-<area shape="rect" id="Node000011" href="$tensor_8c.html#a88e961c91f43a684eb026d8324f6a6f4" title="Perform Tensor Empty." alt="" coords="692,409,861,437"/>
-<area shape="poly" id="edge16_Node000008_Node000011" title=" " alt="" coords="587,359,719,403,714,405,587,364"/>
-<area shape="poly" id="edge12_Node000009_Node000007" title=" " alt="" coords="1558,663,1675,707,1670,707,1558,668"/>
-<area shape="rect" id="Node000012" href="$tensor_8c.html#af332dca15a3d406cdb950f0c53db33f5" title="Perform Tensor Fill Scalar." alt="" coords="948,460,1116,487"/>
-<area shape="poly" id="edge17_Node000011_Node000012" title=" " alt="" coords="850,435,946,456,941,457,850,440"/>
-<area shape="poly" id="edge19_Node000012_Node000004" title=" " alt="" coords="1101,457,1452,385,1447,387,1103,462"/>
-<area shape="poly" id="edge18_Node000012_Node000009" title=" " alt="" coords="1046,485,1105,542,1145,573,1189,598,1246,618,1305,633,1364,642,1420,649,1415,649,1363,647,1304,638,1244,624,1187,603,1142,577,1101,546,1045,490"/>
-<area shape="rect" id="Node000013" href="$tensor_8c.html#af9536b16d6897c595a018cf3da7c75d8" title="Create Storage." alt="" coords="1198,561,1375,589"/>
-<area shape="poly" id="edge20_Node000012_Node000013" title=" " alt="" coords="1069,485,1238,555,1233,555,1069,491"/>
-<area shape="rect" id="Node000014" href="$tensor_8c.html#a82cd7add68f3d1d39b225406bc67caaf" title="Perform Tensor Dtype Size." alt="" coords="1188,460,1385,487"/>
-<area shape="poly" id="edge23_Node000012_Node000014" title=" " alt="" coords="1116,471,1175,473,1170,474,1117,476"/>
-<area shape="poly" id="edge22_Node000013_Node000004" title=" " alt="" coords="1349,558,1384,541,1421,508,1454,469,1499,401,1504,398,1458,473,1425,512,1387,545,1351,563"/>
-<area shape="poly" id="edge21_Node000013_Node000009" title=" " alt="" coords="1332,587,1386,604,1462,632,1456,632,1384,609,1332,592"/>
-<area shape="rect" id="Node000016" href="$x25519_8c.html#a195df6cadf2015489e05f3167611deca" title=" " alt="" coords="518,866,564,894"/>
-<area shape="poly" id="edge25_Node000015_Node000016" title=" " alt="" coords="391,878,505,880,499,881,391,883"/>
-<area shape="rect" id="Node000017" href="$x25519_8c.html#a6cb9c57ed53aa1df796137d0bc5e44be" title=" " alt="" coords="737,866,816,894"/>
-<area shape="poly" id="edge26_Node000016_Node000017" title=" " alt="" coords="565,878,724,880,719,880,565,883"/>
-<area shape="rect" id="Node000019" href="$x25519_8c.html#a0478595d5bc6808fe41be58a34c03002" title=" " alt="" coords="508,637,574,665"/>
-<area shape="poly" id="edge28_Node000018_Node000019" title=" " alt="" coords="332,537,386,579,454,622,496,639,491,640,452,627,382,583,332,543"/>
-<area shape="rect" id="Node000020" href="$tensor_8c.html#af2486eb795e9ddbea936a5a7e35fd596" title="Perform Tensor Copy." alt="" coords="697,510,856,538"/>
-<area shape="poly" id="edge29_Node000018_Node000020" title=" " alt="" coords="405,523,684,523,679,526,406,528"/>
-<area shape="poly" id="edge30_Node000020_Node000012" title=" " alt="" coords="849,507,946,490,941,492,851,512"/>
-<area shape="poly" id="edge34_Node000022_Node000003" title=" " alt="" coords="324,458,374,394,411,355,451,319,509,277,557,248,608,227,677,208,741,198,807,195,871,196,931,203,926,205,871,202,807,200,742,203,678,214,610,232,559,253,512,282,455,324,415,359,379,397,328,461"/>
-<area shape="poly" id="edge33_Node000022_Node000019" title=" " alt="" coords="387,485,407,498,420,514,427,530,432,562,436,593,443,608,455,622,473,635,496,644,491,645,471,639,451,626,438,610,431,594,426,563,422,532,415,517,403,502,387,491"/>
-<area shape="rect" id="Node000023" href="$tensor_8c.html#a9b439187673d93eb82417f960f7bfa8f" title="Perform Tensor Zeros." alt="" coords="460,460,622,487"/>
-<area shape="poly" id="edge35_Node000022_Node000023" title=" " alt="" coords="392,471,447,472,442,475,394,476"/>
-<area shape="rect" id="Node000024" href="$tensor_8c.html#a288df43c51c41ea15667447d4abda1e5" title=" " alt="" coords="453,585,629,613"/>
-<area shape="poly" id="edge37_Node000022_Node000024" title=" " alt="" coords="374,485,406,498,466,534,515,574,510,575,463,539,404,503,375,491"/>
-<area shape="poly" id="edge36_Node000023_Node000012" title=" " alt="" coords="622,471,935,472,930,475,623,476"/>
-<area shape="poly" id="edge51_Node000024_Node000024" title=" " alt="" coords="502,584,496,576,501,566,516,561,541,558,568,561,584,569,578,570,566,566,541,564,518,566,505,570,501,576,507,585"/>
-<area shape="rect" id="Node000025" href="$tensor_8c.html#a1a934d15330249655240152823b670f2" title="Perform Tensor Contiguous." alt="" coords="677,600,876,627"/>
-<area shape="poly" id="edge38_Node000024_Node000025" title=" " alt="" coords="629,602,664,606,659,607,630,607"/>
-<area shape="rect" id="Node000029" href="$tensor_8c.html#aa3a89f2c2e728e2b1d627a26266df33d" title="Perform Tensor Is Contiguous." alt="" coords="924,765,1140,793"/>
-<area shape="poly" id="edge50_Node000024_Node000029" title=" " alt="" coords="592,611,630,623,714,656,778,684,841,712,925,744,967,760,962,760,923,749,839,717,775,689,712,660,628,628,593,616"/>
-<area shape="poly" id="edge48_Node000025_Node000003" title=" " alt="" coords="807,597,841,576,874,548,1015,250,1020,247,878,551,845,580,810,602"/>
-<area shape="poly" id="edge40_Node000025_Node000004" title=" " alt="" coords="870,597,1170,546,1308,518,1384,496,1418,475,1448,449,1494,400,1499,397,1452,453,1421,479,1386,501,1309,523,1171,551,871,602"/>
-<area shape="poly" id="edge39_Node000025_Node000009" title=" " alt="" coords="806,625,877,666,900,686,925,702,995,728,1053,740,1188,751,1289,765,1331,764,1384,751,1416,736,1445,717,1491,677,1496,675,1449,721,1419,741,1386,756,1332,769,1288,770,1188,756,1052,745,994,733,922,707,897,690,874,670,805,631"/>
-<area shape="poly" id="edge47_Node000025_Node000012" title=" " alt="" coords="801,597,874,548,897,524,922,503,953,492,949,494,925,508,901,528,877,552,804,601"/>
-<area shape="rect" id="Node000026" href="$tensor_8c.html#aad9a6a41a76d355ac1a9a0a3e617a8bf" title="Perform Storage Retain." alt="" coords="1200,714,1373,742"/>
-<area shape="poly" id="edge41_Node000025_Node000026" title=" " alt="" coords="830,625,924,650,1199,710,1194,711,923,655,830,631"/>
-<area shape="rect" id="Node000027" href="$tensor_8c.html#a05322f1c9959a8df7e1cbc1d87bcde08" title="Perform Tensor As Strided." alt="" coords="935,613,1129,641"/>
-<area shape="poly" id="edge42_Node000025_Node000027" title=" " alt="" coords="876,616,921,621,916,621,877,621"/>
-<area shape="poly" id="edge49_Node000025_Node000029" title=" " alt="" coords="797,625,878,694,900,722,910,733,925,745,952,760,946,759,922,749,906,737,896,725,874,698,795,631"/>
-<area shape="poly" id="edge43_Node000027_Node000026" title=" " alt="" coords="1098,639,1141,657,1156,668,1166,679,1175,689,1189,699,1205,709,1200,708,1187,704,1172,693,1162,682,1153,671,1139,661,1097,644"/>
-<area shape="rect" id="Node000028" href="$tensor_8c.html#a0435f20131e8a7b73d12be7d7ef5d58f" title=" " alt="" coords="1218,662,1356,690"/>
-<area shape="poly" id="edge44_Node000027_Node000028" title=" " alt="" coords="1107,639,1205,660,1200,660,1107,644"/>
-<area shape="poly" id="edge46_Node000028_Node000004" title=" " alt="" coords="1310,659,1346,633,1383,598,1422,547,1456,492,1502,402,1506,399,1460,495,1427,550,1387,602,1350,637,1312,664"/>
-<area shape="poly" id="edge45_Node000028_Node000009" title=" " alt="" coords="1356,666,1421,661,1415,662,1357,671"/>
+<area shape="rect" id="Node000001" title=" " alt="" coords="5,315,177,343"/>
+<area shape="rect" id="Node000002" href="$ops_8c.html#a6952b1a6e8fe3f485287ec0ae3356805" title=" " alt="" coords="265,61,365,88"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="94,314,110,273,136,217,174,157,197,129,223,104,252,89,249,93,226,109,201,133,178,160,141,220,115,275,99,316"/>
+<area shape="rect" id="Node000003" href="$tensor_8c.html#ad054e4c60272e5bea3021d35186edae5" title="Destroy Tensor." alt="" coords="944,213,1120,240"/>
+<area shape="poly" id="edge9_Node000001_Node000003" title=" " alt="" coords="120,313,168,292,224,273,321,250,404,235,477,225,547,219,691,218,876,221,931,224,926,225,876,226,691,224,547,225,478,230,405,240,322,256,225,278,170,297,123,317"/>
+<area shape="rect" id="Node000004" href="$allocator_8c.html#a546cd41b754723a20662fae2dfaa72d5" title="Free Free." alt="" coords="1464,213,1570,240"/>
+<area shape="poly" id="edge7_Node000001_Node000004" title=" " alt="" coords="91,314,101,262,124,188,141,148,163,110,190,76,223,47,264,23,302,9,338,3,373,4,448,14,491,19,540,21,1033,21,1103,27,1171,42,1238,64,1301,91,1410,150,1487,203,1482,203,1407,155,1299,96,1236,69,1170,47,1102,32,1033,26,540,26,490,24,447,19,373,9,338,9,304,14,267,28,226,51,194,79,167,113,146,151,129,190,107,263,97,315"/>
+<area shape="rect" id="Node000007" href="$allocator_8c.html#a9a159410589cec244445c8abaa1905ff" title="Perform Malloc." alt="" coords="1666,598,1789,626"/>
+<area shape="poly" id="edge8_Node000001_Node000007" title=" " alt="" coords="99,341,150,436,192,502,243,572,305,637,339,667,375,693,413,714,454,731,496,741,540,745,1288,745,1346,742,1404,733,1515,702,1613,665,1684,634,1689,632,1615,670,1517,707,1405,738,1346,747,1288,750,540,750,495,747,452,736,411,719,372,697,335,671,301,641,239,575,187,505,146,439,98,346"/>
+<area shape="rect" id="Node000008" href="$tensor_8c.html#a2b693c566e721175a26186a61b421557" title="Perform Tensor Expand." alt="" coords="454,263,629,291"/>
+<area shape="poly" id="edge10_Node000001_Node000008" title=" " alt="" coords="159,312,224,301,334,289,440,282,435,285,335,294,225,306,162,317"/>
+<area shape="rect" id="Node000015" href="$tensor_8c.html#a11110f02db88bcea348d31d3f4937a6d" title="Perform Tensor Mul." alt="" coords="239,315,391,343"/>
+<area shape="poly" id="edge24_Node000001_Node000015" title=" " alt="" coords="176,327,225,328,221,331,178,331"/>
+<area shape="rect" id="Node000018" href="$tensor_8c.html#a4c59b519f4bca447e0d64b531c6460b8" title="Perform Tensor Softmax." alt="" coords="225,367,405,395"/>
+<area shape="poly" id="edge27_Node000001_Node000018" title=" " alt="" coords="153,341,239,362,235,365,155,346"/>
+<area shape="rect" id="Node000023" href="$tensor_8c.html#aeab0a1566c7a39b08d7854180b0a9bc1" title="Perform Tensor Sub." alt="" coords="240,495,390,523"/>
+<area shape="poly" id="edge34_Node000001_Node000023" title=" " alt="" coords="101,341,150,408,185,447,226,480,238,488,233,489,223,485,181,451,146,412,101,346"/>
+<area shape="rect" id="Node000024" href="$tensor_8c.html#a09e03a1346de7bf2fa5aa858a0dc4a8a" title="Perform Tensor Sum." alt="" coords="237,443,392,471"/>
+<area shape="poly" id="edge35_Node000001_Node000024" title=" " alt="" coords="116,341,226,404,278,435,273,436,223,409,117,346"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="364,65,462,57,591,55,662,59,735,68,807,83,877,104,916,123,953,148,1010,201,1005,201,950,153,914,128,875,109,806,88,734,73,662,65,591,61,462,62,367,70"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="1105,209,1188,199,1287,193,1386,199,1452,211,1447,211,1385,204,1287,198,1188,204,1107,215"/>
+<area shape="rect" id="Node000006" href="$tensor_8c.html#ab304e494ae590b3cf08d4ff51aa3c1f3" title="Perform Storage Release." alt="" coords="1195,213,1378,240"/>
+<area shape="poly" id="edge5_Node000003_Node000006" title=" " alt="" coords="1120,224,1182,226,1177,227,1121,229"/>
+<area shape="rect" id="Node000005" href="$allocator_8c.html#a8fc7ef1ca4e4fa6cbb46f2eab3388c31" title="Perform Secure Zero." alt="" coords="1649,213,1806,240"/>
+<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="1570,224,1636,226,1631,227,1571,229"/>
+<area shape="poly" id="edge6_Node000006_Node000004" title=" " alt="" coords="1378,224,1452,226,1447,227,1379,229"/>
+<area shape="poly" id="edge15_Node000008_Node000003" title=" " alt="" coords="610,260,677,249,807,236,931,230,926,232,808,241,678,254,612,265"/>
+<area shape="poly" id="edge14_Node000008_Node000004" title=" " alt="" coords="570,261,619,240,677,221,873,176,954,161,1030,152,1106,148,1187,151,1279,161,1386,177,1431,189,1474,206,1468,206,1429,194,1385,182,1278,166,1187,156,1106,153,1030,157,955,166,874,181,678,226,621,245,573,265"/>
+<area shape="rect" id="Node000009" href="$tensor_8c.html#a8718f6b07c19ae1a8135484b05c11210" title=" " alt="" coords="1433,467,1601,495"/>
+<area shape="poly" id="edge11_Node000008_Node000009" title=" " alt="" coords="611,289,678,300,786,308,879,307,1041,292,1117,288,1198,294,1286,313,1386,351,1422,372,1453,399,1500,455,1495,454,1450,403,1419,376,1384,356,1284,318,1197,299,1117,293,1041,297,880,312,786,314,677,305,612,294"/>
+<area shape="rect" id="Node000010" href="$tensor_8c.html#a60f39571f54410661234fbd53acc5c67" title=" " alt="" coords="715,263,838,291"/>
+<area shape="poly" id="edge13_Node000008_Node000010" title=" " alt="" coords="628,275,702,276,697,278,630,280"/>
+<area shape="rect" id="Node000011" href="$tensor_8c.html#a88e961c91f43a684eb026d8324f6a6f4" title="Perform Tensor Empty." alt="" coords="692,365,861,392"/>
+<area shape="poly" id="edge16_Node000008_Node000011" title=" " alt="" coords="602,289,631,302,646,312,655,323,665,334,679,344,706,359,701,359,676,349,661,338,651,327,642,316,628,306,602,294"/>
+<area shape="poly" id="edge12_Node000009_Node000007" title=" " alt="" coords="1542,493,1693,590,1688,589,1541,498"/>
+<area shape="rect" id="Node000012" href="$tensor_8c.html#af332dca15a3d406cdb950f0c53db33f5" title="Perform Tensor Fill Scalar." alt="" coords="948,437,1116,464"/>
+<area shape="poly" id="edge17_Node000011_Node000012" title=" " alt="" coords="832,390,876,403,970,432,965,432,875,408,832,396"/>
+<area shape="poly" id="edge19_Node000012_Node000004" title=" " alt="" coords="1052,434,1111,394,1187,351,1258,318,1330,288,1454,247,1459,245,1332,293,1260,323,1189,356,1114,399,1054,439"/>
+<area shape="poly" id="edge18_Node000012_Node000009" title=" " alt="" coords="1117,453,1420,475,1415,475,1117,458"/>
+<area shape="rect" id="Node000013" href="$tensor_8c.html#af9536b16d6897c595a018cf3da7c75d8" title="Create Storage." alt="" coords="1198,365,1375,392"/>
+<area shape="poly" id="edge20_Node000012_Node000013" title=" " alt="" coords="1081,434,1187,403,1220,396,1215,398,1189,408,1082,439"/>
+<area shape="rect" id="Node000014" href="$tensor_8c.html#a82cd7add68f3d1d39b225406bc67caaf" title="Perform Tensor Dtype Size." alt="" coords="1188,417,1385,444"/>
+<area shape="poly" id="edge23_Node000012_Node000014" title=" " alt="" coords="1116,441,1175,439,1170,440,1117,447"/>
+<area shape="poly" id="edge22_Node000013_Node000004" title=" " alt="" coords="1308,362,1479,250,1484,248,1311,367"/>
+<area shape="poly" id="edge21_Node000013_Node000009" title=" " alt="" coords="1350,390,1386,403,1438,429,1485,459,1480,458,1436,433,1384,408,1350,396"/>
+<area shape="rect" id="Node000016" href="$x25519_8c.html#a195df6cadf2015489e05f3167611deca" title=" " alt="" coords="518,315,564,343"/>
+<area shape="poly" id="edge25_Node000015_Node000016" title=" " alt="" coords="390,327,504,328,500,330,392,332"/>
+<area shape="rect" id="Node000017" href="$x25519_8c.html#a6cb9c57ed53aa1df796137d0bc5e44be" title=" " alt="" coords="737,417,816,444"/>
+<area shape="poly" id="edge26_Node000016_Node000017" title=" " alt="" coords="565,332,597,343,631,359,645,370,655,381,664,391,679,401,725,421,720,421,676,406,661,395,651,385,642,374,628,363,595,348,565,338"/>
+<area shape="rect" id="Node000019" href="$x25519_8c.html#a0478595d5bc6808fe41be58a34c03002" title=" " alt="" coords="508,417,574,444"/>
+<area shape="poly" id="edge28_Node000018_Node000019" title=" " alt="" coords="381,393,496,419,491,421,382,398"/>
+<area shape="rect" id="Node000020" href="$tensor_8c.html#af2486eb795e9ddbea936a5a7e35fd596" title="Perform Tensor Copy." alt="" coords="697,518,856,546"/>
+<area shape="poly" id="edge29_Node000018_Node000020" title=" " alt="" coords="405,369,458,368,516,372,575,383,631,403,647,414,657,426,679,454,746,509,740,509,675,458,653,429,644,418,628,408,573,388,515,377,458,373,406,374"/>
+<area shape="poly" id="edge31_Node000020_Node000003" title=" " alt="" coords="843,515,874,498,934,397,1014,255,1018,252,938,400,878,502,845,520"/>
+<area shape="poly" id="edge30_Node000020_Node000012" title=" " alt="" coords="822,515,969,470,974,469,823,520"/>
+<area shape="rect" id="Node000021" href="$tensor_8c.html#a9c5611c7ed7d415691ac5896b695b784" title=" " alt="" coords="957,513,1107,558"/>
+<area shape="poly" id="edge32_Node000020_Node000021" title=" " alt="" coords="856,530,944,534,938,535,856,536"/>
+<area shape="rect" id="Node000022" href="$tensor_8c.html#aff300dc7ce3e37e0310786c99f0c5607" title=" " alt="" coords="1212,519,1362,563"/>
+<area shape="poly" id="edge33_Node000021_Node000022" title=" " alt="" coords="1107,535,1199,539,1193,540,1108,540"/>
+<area shape="poly" id="edge37_Node000024_Node000003" title=" " alt="" coords="392,463,513,473,654,479,722,479,784,475,836,467,874,453,903,435,928,412,970,357,1000,301,1019,257,1023,253,1005,303,974,360,932,415,906,439,877,458,838,472,785,480,722,484,654,485,513,479,393,468"/>
+<area shape="poly" id="edge36_Node000024_Node000019" title=" " alt="" coords="392,445,496,435,491,437,394,451"/>
+<area shape="rect" id="Node000025" href="$tensor_8c.html#a9b439187673d93eb82417f960f7bfa8f" title="Perform Tensor Zeros." alt="" coords="460,530,622,558"/>
+<area shape="poly" id="edge38_Node000024_Node000025" title=" " alt="" coords="368,469,406,481,499,522,494,523,404,486,368,474"/>
+<area shape="rect" id="Node000026" href="$tensor_8c.html#a288df43c51c41ea15667447d4abda1e5" title=" " alt="" coords="453,619,629,647"/>
+<area shape="poly" id="edge40_Node000024_Node000026" title=" " alt="" coords="384,469,407,482,425,503,433,524,441,545,455,567,478,590,505,611,500,610,475,594,451,571,436,547,428,525,421,505,403,486,384,474"/>
+<area shape="poly" id="edge39_Node000025_Node000012" title=" " alt="" coords="589,556,649,569,722,578,761,579,800,576,838,568,874,555,890,544,899,530,907,515,922,499,974,472,979,470,925,503,912,518,903,533,894,547,877,560,840,573,801,581,761,584,722,584,648,575,589,561"/>
+<area shape="poly" id="edge53_Node000026_Node000026" title=" " alt="" coords="502,618,496,610,501,601,516,595,541,593,568,595,584,604,578,604,566,600,541,598,518,600,505,605,501,610,507,620"/>
+<area shape="rect" id="Node000027" href="$tensor_8c.html#a1a934d15330249655240152823b670f2" title="Perform Tensor Contiguous." alt="" coords="677,619,876,647"/>
+<area shape="poly" id="edge41_Node000026_Node000027" title=" " alt="" coords="630,631,664,633,659,633,630,636"/>
+<area shape="rect" id="Node000031" href="$tensor_8c.html#aa3a89f2c2e728e2b1d627a26266df33d" title="Perform Tensor Is Contiguous." alt="" coords="924,683,1140,711"/>
+<area shape="poly" id="edge52_Node000026_Node000031" title=" " alt="" coords="614,645,678,656,911,686,905,686,677,661,614,650"/>
+<area shape="poly" id="edge49_Node000027_Node000003" title=" " alt="" coords="803,616,839,591,874,556,893,522,901,493,908,462,921,424,969,329,1012,256,1016,252,974,331,926,426,913,463,906,494,898,524,878,559,842,595,805,621"/>
+<area shape="poly" id="edge48_Node000027_Node000012" title=" " alt="" coords="845,616,874,599,891,576,898,551,904,526,922,499,944,482,967,472,972,470,947,486,926,503,909,528,903,553,896,578,877,603,847,621"/>
+<area shape="poly" id="edge51_Node000027_Node000021" title=" " alt="" coords="829,616,874,599,898,584,922,568,940,563,945,562,925,573,901,588,877,604,831,621"/>
+<area shape="rect" id="Node000028" href="$tensor_8c.html#aad9a6a41a76d355ac1a9a0a3e617a8bf" title="Perform Storage Retain." alt="" coords="1200,639,1373,667"/>
+<area shape="poly" id="edge42_Node000027_Node000028" title=" " alt="" coords="876,634,1187,649,1182,649,876,640"/>
+<area shape="rect" id="Node000029" href="$tensor_8c.html#a05322f1c9959a8df7e1cbc1d87bcde08" title="Perform Tensor As Strided." alt="" coords="935,582,1129,610"/>
+<area shape="poly" id="edge43_Node000027_Node000029" title=" " alt="" coords="875,616,922,612,917,613,876,621"/>
+<area shape="poly" id="edge50_Node000027_Node000031" title=" " alt="" coords="835,645,962,679,956,679,834,650"/>
+<area shape="poly" id="edge44_Node000029_Node000028" title=" " alt="" coords="1097,608,1210,635,1204,635,1097,613"/>
+<area shape="rect" id="Node000030" href="$tensor_8c.html#a0435f20131e8a7b73d12be7d7ef5d58f" title=" " alt="" coords="1218,587,1356,615"/>
+<area shape="poly" id="edge45_Node000029_Node000030" title=" " alt="" coords="1129,595,1205,599,1200,600,1130,601"/>
+<area shape="poly" id="edge47_Node000030_Node000004" title=" " alt="" coords="1355,590,1383,574,1434,443,1503,257,1507,254,1439,445,1387,578,1357,595"/>
+<area shape="poly" id="edge46_Node000030_Node000009" title=" " alt="" coords="1356,584,1384,573,1441,540,1486,507,1491,504,1444,544,1386,578,1357,589"/>
 </map>
