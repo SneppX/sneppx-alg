@@ -494,6 +494,84 @@ static void test_concat_backward(void)
     SNEPPX_tape_destroy(tape);
 }
 
+static void run_add_broadcast_gradient_case(const size_t* b_shape, size_t b_ndim)
+{
+    size_t a_shape[] = {2, 3};
+    const float a_values[] = {1.0f, 2.0f, 3.0f, 4.0f, 5.0f, 6.0f};
+    const float b_values[] = {10.0f, 20.0f, 30.0f};
+
+    SNEPPXTensor* tensor_a = SNEPPX_tensor_create(a_shape, 2, SNEPPX_FLOAT32);
+    SNEPPXTensor* tensor_b = SNEPPX_tensor_create(b_shape, b_ndim, SNEPPX_FLOAT32);
+    SX_ASSERT_NOT_NULL(tensor_a, "broadcast gradient tensor a");
+    SX_ASSERT_NOT_NULL(tensor_b, "broadcast gradient tensor b");
+    if (!tensor_a || !tensor_b)
+    {
+        SNEPPX_tensor_destroy(tensor_a);
+        SNEPPX_tensor_destroy(tensor_b);
+        return;
+    }
+    memcpy(tensor_a->data, a_values, sizeof(a_values));
+    memcpy(tensor_b->data, b_values, sizeof(b_values));
+
+    SNEPPXVariable* a = SNEPPX_variable_create(tensor_a, 0);
+    SNEPPXVariable* b = SNEPPX_variable_create(tensor_b, 1);
+    SX_ASSERT_NOT_NULL(a, "broadcast gradient variable a");
+    SX_ASSERT_NOT_NULL(b, "broadcast gradient variable b");
+    if (!a || !b)
+    {
+        if (!a)
+            SNEPPX_tensor_destroy(tensor_a);
+        if (!b)
+            SNEPPX_tensor_destroy(tensor_b);
+        SNEPPX_variable_destroy(a);
+        SNEPPX_variable_destroy(b);
+        return;
+    }
+
+    SNEPPXTape* tape = SNEPPX_tape_create();
+    if (!tape)
+    {
+        SNEPPX_variable_destroy(a);
+        SNEPPX_variable_destroy(b);
+        return;
+    }
+    SNEPPXVariable* output = SNEPPX_add(tape, a, b);
+    SX_ASSERT_NOT_NULL(output, "broadcast gradient output");
+    if (!output)
+    {
+        SNEPPX_tape_destroy(tape);
+        SNEPPX_variable_destroy(a);
+        SNEPPX_variable_destroy(b);
+        return;
+    }
+
+    SNEPPX_tape_backward(tape, output);
+    SX_ASSERT_NOT_NULL(b->grad, "broadcasted input gradient");
+    if (b->grad)
+    {
+        SX_ASSERT(b->grad->ndim == b_ndim, "broadcast gradient rank");
+        for (size_t i = 0; i < 3; ++i)
+        {
+            size_t index_1d[] = {i};
+            size_t index_2d[] = {0, i};
+            const size_t* index = b_ndim == 1 ? index_1d : index_2d;
+            SX_ASSERT_NEAR(SNEPPX_tensor_get_f32(b->grad, index), 2.0f, 1e-6f, "broadcast gradient sums all rows");
+        }
+    }
+
+    SNEPPX_tape_destroy(tape);
+    SNEPPX_variable_destroy(a);
+    SNEPPX_variable_destroy(b);
+}
+
+static void test_add_backward_reduces_broadcast_gradient(void)
+{
+    size_t vector_shape[] = {3};
+    size_t row_shape[] = {1, 3};
+    run_add_broadcast_gradient_case(vector_shape, 1);
+    run_add_broadcast_gradient_case(row_shape, 2);
+}
+
 TEST(test_autodiff, variable_create)
 {
     test_variable_create();
@@ -597,4 +675,8 @@ TEST(test_autodiff, transpose_backward)
 TEST(test_autodiff, concat_backward)
 {
     test_concat_backward();
+}
+TEST(test_autodiff, add_backward_reduces_broadcast_gradient)
+{
+    test_add_backward_reduces_broadcast_gradient();
 }
