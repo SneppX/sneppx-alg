@@ -590,3 +590,43 @@ TEST(test_tensor_shape, copy_and_contiguous_non_contiguous_view_respect_strides)
 {
     test_copy_and_contiguous_non_contiguous_view_respect_strides();
 }
+
+static void test_reshape_non_contiguous_view_preserves_logical_order(void)
+{
+    size_t source_shape[] = {2, 3};
+    const float values[] = {0.0f, 1.0f, 2.0f, 3.0f, 4.0f, 5.0f};
+    SNEPPXTensor* source = SNEPPX_tensor_empty(source_shape, 2, SNEPPX_FLOAT32);
+    SX_ASSERT_NOT_NULL(source, "reshape source");
+    if (!source)
+        return;
+    memcpy(source->data, values, sizeof(values));
+
+    size_t view_shape[] = {2, 2};
+    size_t view_strides[] = {3, 1};
+    SNEPPXTensor* view = SNEPPX_tensor_as_strided(source, 0, view_shape, 2, view_strides);
+    SX_ASSERT_NOT_NULL(view, "reshape strided view");
+    if (!view)
+    {
+        SNEPPX_tensor_destroy(source);
+        return;
+    }
+
+    size_t flattened_shape[] = {4};
+    SNEPPXTensor* reshaped = SNEPPX_tensor_reshape(view, flattened_shape, 1);
+    SX_ASSERT_NOT_NULL(reshaped, "reshape result");
+    if (reshaped)
+    {
+        const float expected[] = {0.0f, 1.0f, 3.0f, 4.0f};
+        for (size_t i = 0; i < 4; ++i)
+            SX_ASSERT_NEAR(((float*) reshaped->data)[i], expected[i], 1e-6f, "reshape logical element");
+    }
+
+    SNEPPX_tensor_destroy(reshaped);
+    SNEPPX_tensor_destroy(view);
+    SNEPPX_tensor_destroy(source);
+}
+
+TEST(test_tensor_shape, reshape_non_contiguous_view_preserves_logical_order)
+{
+    test_reshape_non_contiguous_view_preserves_logical_order();
+}

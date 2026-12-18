@@ -1042,7 +1042,11 @@ SNEPPXTensor* SNEPPX_tensor_reshape(const SNEPPXTensor* src, const size_t* new_s
     SNEPPXTensor* result = SNEPPX_tensor_empty(resolved_shape, new_ndim, src->dtype);
     if (!result)
         return NULL;
-    memcpy(result->data, src->data, src->size * src->item_size);
+    if (!tensor_copy_logical_elements(result, src))
+    {
+        SNEPPX_tensor_destroy(result);
+        return NULL;
+    }
     return result;
 }
 
